@@ -38,6 +38,10 @@ See [Hippius API](/use/api) for available endpoints.
 Anyone with this token has full access to your account. Never paste it into public documents, repositories, screenshots, or chat messages. If you believe it has been compromised, contact our support team immediately.
 :::
 
+:::danger Don't put this token on dev machines or in CI
+This token can't be revoked or regenerated from the console, so don't save it on a laptop, a server or a CI runner, and don't give it to tools such as `hippius-hub login --hippius-token`. For a machine that needs a key (Object Storage, or pushing to the Hub), create a **master token** under [Object Storage → Master Tokens](/use/console/s3#master-tokens) instead: you can revoke or rotate it there at any time.
+:::
+
 ## Sign-in methods
 
 **Sign-in methods** lists every way into this account: your **Wallet (access key)**, if it has one, the email addresses linked to it, and your social logins.
