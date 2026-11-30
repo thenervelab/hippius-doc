@@ -50,18 +50,23 @@ If you already created a namespace from the CLI and the console says the name is
 
 Once your namespace exists, the console shows the exact commands for your account, with your namespace already filled in. You can copy them from the Hub page, or follow the short version here.
 
-The quickest route is the `hippius-hub` CLI, which sets up Docker for you:
+Log Docker in with any username and a `hip_` key from <BgStyledText>Manage</BgStyledText> as the password, then push:
 
 ```bash
-pip install hippius_hub
-hippius-hub login --hippius-token <your-api-token>
-hippius-hub registry provision <your-namespace> --docker-login
+docker login registry.hippius.com -u me -p hip_...
 
 docker tag my-app:v1 registry.hippius.com/<your-namespace>/my-app:v1
 docker push registry.hippius.com/<your-namespace>/my-app:v1
 ```
 
-Your API token is on the [Settings](/use/console/settings) page. For AI models, `hippius-hub upload` sends model files straight to your namespace without Docker.
+For AI models, use the Hugging Face client with Hippius Hub as its endpoint:
+
+```bash
+pip install -U huggingface_hub
+export HF_ENDPOINT=https://hub.hippius.com
+export HF_TOKEN=hip_...
+hf upload <your-namespace>/my-model ./my-model
+```
 
 The [Hub Quickstart](/registry), [Push](/registry/push) and [Pull](/registry/pull) guides go through every option in more detail.
 

@@ -1,135 +1,103 @@
 ---
 id: cli
-title: The hippius-hub CLI
-sidebar_label: CLI reference
+title: CLI and keys
+sidebar_label: CLI and keys
 slug: /registry/cli
 ---
 
-# The `hippius-hub` CLI
+# CLI and keys
 
-`hippius-hub` is the unified CLI for namespace provisioning, credential management, registry search, and parallel uploads / downloads. It's the same package that ships the Python library: install it once and use either surface.
-
-Full reference and source: [`github.com/thenervelab/hippius-hub`](https://github.com/thenervelab/hippius-hub). For AI agents and coding assistants there's a self-contained reference at [`llms.txt`](https://github.com/thenervelab/hippius-hub/blob/main/llms.txt).
-
----
-
-## Install
+Hippius Hub uses the Hugging Face CLI, `hf`, which comes with `huggingface_hub`. There is no Hippius-specific client to install.
 
 ```bash
-pip install hippius_hub
-
-hippius-hub --version
-hippius-hub --help
+pip install -U huggingface_hub
+hf version
 ```
-
-Published wheels include the pre-built Rust core, so no toolchain is needed. Building from source requires Rust via [rustup](https://rustup.rs). See the [README](https://github.com/thenervelab/hippius-hub#install) for the source path.
-
-PyPI is currently **0.7.0**. The git `main` branch can be ahead (0.7.2 as of 2026-09-07). `pip install hippius_hub` gets the wheel. The CLI prints a notice when a newer wheel exists; set `HIPPIUS_HUB_NO_UPDATE_CHECK=1` to turn it off (also auto-off when `CI=true`).
 
 ---
 
-## Two kinds of credentials
+## Point it at Hippius Hub
 
-| For… | Use | Cached at |
+| Env var | Value | What it does |
 | --- | --- | --- |
-| `registry` and `models` commands | **API token** from [console.hippius.com/dashboard/settings](https://console.hippius.com/dashboard/settings) | `~/.cache/hippius/hub/api_token` |
-| `upload` / `download` (raw OCI registry IO) | Docker registry credentials | `~/.cache/hippius/hub/token` |
+| `HF_ENDPOINT` | `https://hub.hippius.com` | Sends every `hf` and `huggingface_hub` call to Hippius Hub instead of huggingface.co. Set it before Python starts |
+| `HF_TOKEN` | `hip_...` | Your key. Overrides the one saved by `hf auth login` |
+| `HF_HOME` | default `~/.cache/huggingface` | Where the cache and the saved token live. Use a separate one if you also use huggingface.co with a different token |
 
-In practice the API token is all you save by hand. `hippius-hub registry provision <namespace>` mints the docker credentials and writes them into the second cache for you. Pass `--docker-login` to also run `docker login` so `docker push` / `docker pull` work.
-
-```bash
-hippius-hub login --hippius-token <token>
-hippius-hub login --username <you> --password <secret>   # docker creds, manual path
-```
+Put the first two in your shell profile, your container's environment or your CI job's settings.
 
 ---
 
-## Manage your namespace
+## Keys
 
-| Command | Purpose |
+Make keys at [console.hippius.com → Hub → Manage](https://console.hippius.com/dashboard/registry/manage). A key starts with `hip_`, and is shown once when you create it.
+
+```bash
+hf auth login --token hip_...      # saves it under HF_HOME
+hf auth whoami                     # which account the key belongs to
+```
+
+The same key works as:
+
+- `HF_TOKEN` for `huggingface_hub`, `transformers`, `datasets` and anything built on them;
+- the password for `git clone` / `git push` over HTTPS (any username);
+- the password for `docker login registry.hippius.com` (any username).
+
+A key can be limited to some repos or a whole namespace, and to a role (read or write). Give each CI job, server or teammate a key of its own, so you can revoke one without breaking the others.
+
+Hugging Face tokens (`hf_…`) are not accepted. For the same reason, `huggingface.js` (`@huggingface/hub`) can read public repos but cannot sign in.
+
+---
+
+## Common commands
+
+| Goal | Command |
 | --- | --- |
-| `registry plans` | List pricing tiers and quotas |
-| `registry check <name>` | Is a namespace available? |
-| `registry provision <ns> [--docker-login]` | Create your namespace; new projects are public by default. The Free plan requires a balance of at least $10 on the account first |
-| `registry status` | Poll an in-flight provision until the robot secret is ready |
-| `registry me` | Plan, quota, status, and robot login of your active project |
-| `registry repos [--page N --page-size M]` | List your repositories (page size default 50) |
-| `registry repos delete <project>/<repo> [--missing-ok] [-y]` | Delete a whole repository from the CLI |
-| `registry artifacts <repo>` | List artifacts in one repo (page size default 50) |
-| `registry usage` | Storage used + 7-day history |
-| `registry publicity public\|private` | Toggle anonymous-pull access (also resizes quota to the plan's tier) |
-| `registry rotate-token [--docker-login]` | Issue a new docker secret (old one stops working immediately) |
-| `registry keys list` | List scoped keys for the active project |
-| `registry keys create <name> --role read\|push\|push-delete\|admin [--expires-days N] [--docker-login]` | Issue a scoped key; secret printed once |
-| `registry keys show\|rotate\|revoke <key-id>` | Inspect, rotate the secret, or delete a key |
-| `revisions <repo> [--json]` | List a repository's revisions, newest first |
+| Download a file | `hf download <repo> <file>` |
+| Download a repo | `hf download <repo> [--include "*.safetensors"] [--local-dir ./dir]` |
+| Upload a folder or file (large folders are split into commits; re-run to resume) | `hf upload <repo> <local-path> [<path-in-repo>]` |
+| Create a repo | `hf repos create <repo> [--private]` |
+| Delete a repo | `hf repos delete <repo>` |
+| Tag a revision | `hf repos tag create <repo> <tag> [--revision <rev>]` |
+| See the cache | `hf cache ls` |
+
+`hf --help` and `hf <command> --help` list every option. The full reference is the [Hugging Face CLI guide](https://huggingface.co/docs/huggingface_hub/guides/cli). Everything in it applies, except commands for features Hippius Hub does not run (Spaces hardware, Inference Endpoints, Jobs).
 
 ---
 
-## Upload & download
+## Namespaces, plans and billing
 
-```bash
-hippius-hub upload my-models/qwen-7b ./qwen-7b --revision v1
-hippius-hub download my-models/qwen-7b model.safetensors --verify-hash
-hippius-hub diagnose my-models/qwen-7b model.safetensors --verbose --json
-```
+These are managed in the console, not with `hf`:
 
-`--verify-hash` forces the whole-file check when `HIPPIUS_VERIFY_HASH=0`. The check is on by default.
-
-Full workflows with merge semantics, single-file uploads, and HF-mirroring: [Push](/registry/push). Parallel-download tuning: [Pull](/registry/pull#tuning-parallel-downloads).
+- **Namespaces:** create one, and switch it between public and private, on the [Hub console page](/use/console/hub).
+- **Plans:** compare and subscribe on the same page, or at [hippius.com/hippius-hub](https://hippius.com/hippius-hub). Plans are paid from your [account balance](/use/console/billing).
+- **From a terminal:** [`hipc`](/cli/usage) manages the account, billing and Hub plans.
 
 ---
 
-## Search the model index
+## The old `hippius-hub` CLI
 
-Every artifact is parsed server-side (GGUF, safetensors, ONNX, Diffusers) and indexed by format / architecture / parameter count / quantization.
+`hippius_hub` and its `hippius-hub` command were the client for the old registry. They are replaced by `huggingface_hub` and `hf`:
 
-```bash
-hippius-hub models list --format gguf --arch llama --quant int4 --min-params 1000000000 --max-params 8000000000 -q "qwen"
-hippius-hub models list --page 1 --page-size 25
-hippius-hub models show my-models/qwen-7b              # all versions of a repo
-hippius-hub models show my-models/qwen-7b v1           # one version, with file breakdown
-hippius-hub models list --mine                         # restrict to your own
-hippius-hub models formats                             # available filter values
-```
+| Old | New |
+| --- | --- |
+| `pip install hippius_hub` | `pip install huggingface_hub` |
+| `from hippius_hub import ...` | `from huggingface_hub import ...` (same names and arguments) |
+| `hippius-hub login --hippius-token ...` | `hf auth login --token hip_...` |
+| `hippius-hub download <repo> <file>` | `hf download <repo> <file>` |
+| `hippius-hub upload <repo> <dir>` | `hf upload <repo> <dir>` |
+| `hippius-hub registry provision` | Create the namespace in the console |
+| `hippius-hub registry rotate-token`, robot secrets | `hip_` keys in the console |
+| `hippius-hub models list` | `hf models ls`, or `HfApi().list_models(search=...)` |
+| `HIPPIUS_*` env vars | `HF_*` env vars |
+| Cache `~/.cache/hippius/hub` | Cache `~/.cache/huggingface/hub` |
 
-Add `--json` to `models list` / `models show` for machine-readable output.
-
----
-
-## Subscriptions
-
-```bash
-hippius-hub registry subscribe Builder                 # name or numeric plan_id
-hippius-hub registry subscribe Builder --pay-upfront 6 # pay 1–24 months at once
-hippius-hub registry subscriptions                     # list current subscriptions
-hippius-hub registry unsubscribe <sub-id>              # cancel; 30-day grace before hard delete
-```
-
-The CLI resolves the plan name to an id, then POSTs `{"plan_id": <int>}` to `/api/registry/subscribe/`. After `unsubscribe`, docker login stops working on the next sync (about 3 minutes). Artifacts and the project stay until the 30-day grace ends.
-
-Hub has no one-step plan swap. If you subscribe while a paid plan is still active, you can be billed for both. Cancel first, then subscribe to the new plan.
-
-Pricing details: [hippius.com/hippius-hub](https://hippius.com/hippius-hub).
-
----
-
-## Environment variables
-
-| Env var | Default | Purpose |
-| --- | --- | --- |
-| `HIPPIUS_CHUNK_SIZE` | `104857600` (100 MiB) | Per-chunk size for the parallel Rust downloader |
-| `HIPPIUS_VERIFY_HASH` | on | Set to `0`/`false` to skip the whole-file SHA256 check on plain downloads. Chunked downloads always verify |
-| `HIPPIUS_API_URL` | `https://api.hippius.com` | Console API base used by the `registry` and `models` commands |
-| `HIPPIUS_MAX_CONCURRENT` | 16 | Parallel Range connections per file |
-| `HIPPIUS_SNAPSHOT_WORKERS` | 8 | File-parallelism for `snapshot_download` |
-| `HIPPIUS_UPLOAD_WORKERS` | 8 | Upload worker count |
-| `HIPPIUS_HUB_NO_UPDATE_CHECK` | off | Set to `1` to silence the newer-version notice (`CI=true` also silences it) |
+Pushing models with `hippius-hub upload` is refused by the rebuilt Hub. Reading revisions that existed before the rebuild still works with the old client, so nothing breaks the day you switch, but move to `huggingface_hub` for anything new. See [Moving from hippius_hub](/registry#moving-from-hippius_hub).
 
 ---
 
 ## Where to next
 
-- [**Quickstart**](/registry): the five-minute path from zero to push or pull.
-- [**Pull**](/registry/pull): download a file, a whole repo, or pull by digest.
-- [**Push**](/registry/push): provision a namespace and ship your first artifact.
+- [**Quickstart**](/registry): pull a model in three commands.
+- [**Pull**](/registry/pull): download, load in your framework, pin a commit.
+- [**Push**](/registry/push): create repos, upload, mirror a Hugging Face model, push images.

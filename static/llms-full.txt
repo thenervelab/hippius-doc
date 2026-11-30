@@ -145,21 +145,23 @@ An agent that holds its own 12-word access key opens the account at https://docs
 
 ### Hub
 
-`hippius-hub` publishes models and container images. Full cheat sheet: https://raw.githubusercontent.com/thenervelab/hippius-hub/main/llms.txt
+Hippius Hub serves the Hugging Face Hub API at https://hub.hippius.com. Use the stock `huggingface_hub` and its `hf` CLI, not `hippius_hub`. Guide: https://docs.hippius.com/registry
 
 ```bash
-pip install hippius_hub
-hippius-hub login --hippius-token "$HIPPIUS_TOKEN"
-hippius-hub registry check my-models
-hippius-hub registry provision my-models --docker-login
-hippius-hub upload my-models/qwen-7b ./qwen-7b --revision v1
+pip install -U huggingface_hub
+export HF_ENDPOINT=https://hub.hippius.com   # set before Python starts
+export HF_TOKEN=hip_...                      # only for private repos and for pushing
+hf download archive/Qwen3-0.6B
+hf upload my-models/qwen-7b ./qwen-7b
 ```
 
-Creating a namespace needs a balance of at least $10 on the account. A zero balance is refused. The plan price stays zero. Top up, then provision.
+`transformers`, `sentence-transformers`, `datasets`, `llama.cpp` and `git` read the same `HF_ENDPOINT` and work unchanged. `archive/<name>` holds well-known open models mirrored from huggingface.co under their upstream names (`Qwen/Qwen3-8B` is `archive/Qwen3-8B`).
 
-Two logins. `hippius-hub registry` and `hippius-hub models` use the API token saved by `login --hippius-token`. `upload`, `download`, `docker`, and `oras` use the registry robot secret that `provision` prints once. Lost that secret: `hippius-hub registry rotate-token --docker-login`. The old secret stops working immediately.
+Keys start with `hip_` and come from https://console.hippius.com/dashboard/registry/manage. `hf_` tokens are refused. The same key is the password for `git` and for `docker login registry.hippius.com` (any username). Container images push and pull at `registry.hippius.com/<namespace>/<repo>:<tag>`; public images pull with no login. Models pushed through the registry API (`hippius-hub upload`, `oras`, `docker`) are refused with 403.
 
-Namespace names are lowercase letters, digits, and dashes, 1 to 63 characters. Artifacts live at `registry.hippius.com/<namespace>/<repo>:<tag>`. Public images pull with no login. Hub plans are paid from the balance only.
+Create the namespace in the console. Creating it needs a balance of at least $10 on the account. A zero balance is refused. The plan price stays zero. Hub plans are paid from the balance only.
+
+The old client, `hippius_hub`, can still read revisions from before the rebuild, by tag or `@sha256:` digest. Its cheat sheet: https://raw.githubusercontent.com/thenervelab/hippius-hub/main/llms.txt
 
 ### Drive
 
