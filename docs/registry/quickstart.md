@@ -33,7 +33,7 @@ Both use the same account and the same `hip_` keys.
 | --- | --- |
 | Hugging Face API (`HF_ENDPOINT`), web UI, git | [`https://hub.hippius.com`](https://hub.hippius.com) |
 | Container images (`docker login`, `push`, `pull`) | `registry.hippius.com` |
-| Keys | [console.hippius.com → Hub → Manage](https://console.hippius.com/dashboard/registry/manage) |
+| Keys | console.hippius.com → [Object Storage → Master Tokens](/use/console/s3#master-tokens) |
 
 ---
 
@@ -68,7 +68,7 @@ model = AutoModelForCausalLM.from_pretrained("archive/Qwen3-0.6B")
 tokenizer = AutoTokenizer.from_pretrained("archive/Qwen3-0.6B")
 ```
 
-To push, make a key in the console and use it as your token:
+To push, make a key in the console ([Object Storage → Master Tokens](/use/console/s3#master-tokens)) and use it as your token:
 
 ```bash
 export HF_TOKEN=hip_...            # or: hf auth login --token hip_... (saved under HF_HOME)
@@ -106,10 +106,10 @@ docker pull registry.hippius.com/my-namespace/my-app:v1
 
 ## Before you push: a namespace and a key
 
-Pulling public repos needs nothing. Pushing needs two things, both from [console.hippius.com](https://console.hippius.com) under **Hub**:
+Pulling public repos needs nothing. Pushing needs two things, both from [console.hippius.com](https://console.hippius.com):
 
-1. **A namespace.** Your space on the Hub, and the first half of every repo id (`my-namespace/my-model`). Create it on the Hub page. See the [Hub console page](/use/console/hub).
-2. **A `hip_` key.** Make one under **Hub → Manage**. It is your token for `hf`, `huggingface_hub`, `git` and `docker login`. Keys can be limited to some repos and to read or write, which is what you want for CI.
+1. **A namespace.** Your space on the Hub, and the first half of every repo id (`my-namespace/my-model`). Create it on the **Hub** page. See the [Hub console page](/use/console/hub).
+2. **A `hip_` key.** For now, this is an S3 master token: create one under [**Object Storage → Master Tokens**](/use/console/s3#master-tokens). The token is `hip_<access key id>:<secret key>`. It is your token for `hf`, `huggingface_hub`, `git` and `docker login`. Keep it on the machine that needs it, and revoke or rotate it there when you are done. See [CLI and keys](/registry/cli#keys).
 
 :::info A $10 balance before the first namespace
 The Free plan can create a namespace only when the account holds a balance of at least **$10**. A zero balance is refused. Top up on [Billing](/use/console/billing) first. The plan itself stays free.

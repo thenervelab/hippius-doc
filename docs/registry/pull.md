@@ -19,7 +19,7 @@ export HF_HOME=~/.cache/hippius-hf   # if you also use huggingface.co
 
 `huggingface_hub` reads these when it is imported, so set them before Python starts (in the shell, the container's environment, or the CI job), not with `os.environ` halfway through a script that has already imported `transformers`.
 
-Public repos pull with no key, but only if no huggingface.co token is sent. A token saved by `hf auth login` for huggingface.co (`hf_…`) is sent to Hippius Hub too, and refused with `401 Invalid credentials in Authorization header`. A separate `HF_HOME` holds no such token, and also keeps the two hubs' caches apart (the cache is keyed by repo id, not by hub). For a private repo, set `HF_TOKEN=hip_...` with a key from [console.hippius.com → Hub → Manage](https://console.hippius.com/dashboard/registry/manage), or run `hf auth login --token hip_...` once.
+Public repos pull with no key, but only if no huggingface.co token is sent. A token saved by `hf auth login` for huggingface.co (`hf_…`) is sent to Hippius Hub too, and refused with `401 Invalid credentials in Authorization header`. A separate `HF_HOME` holds no such token, and also keeps the two hubs' caches apart (the cache is keyed by repo id, not by hub). For a private repo, set `HF_TOKEN=hip_...` with a key from the console's [Object Storage → Master Tokens](/use/console/s3#master-tokens) (see [CLI and keys](/registry/cli#keys)), or run `hf auth login --token hip_...` once.
 
 ---
 

@@ -50,7 +50,7 @@ If you already created a namespace from the CLI and the console says the name is
 
 Once your namespace exists, the console shows the exact commands for your account, with your namespace already filled in. You can copy them from the Hub page, or follow the short version here.
 
-Log Docker in with any username and a `hip_` key from <BgStyledText>Manage</BgStyledText> as the password, then push:
+Log Docker in with any username and a `hip_` key as the password, then push. For now the key is an S3 master token, `hip_<access key id>:<secret key>`, from [Object Storage → Master Tokens](/use/console/s3#master-tokens) (see [CLI and keys](/registry/cli#keys)):
 
 ```bash
 docker login registry.hippius.com -u me -p hip_...

@@ -24,9 +24,9 @@ export HF_TOKEN=hip_...
 
 Every repo lives at `<namespace>/<repo>`, as on Hugging Face. Create your namespace in [console.hippius.com](https://console.hippius.com) under **Hub**: see the [Hub console page](/use/console/hub). The Free plan needs a balance of at least **$10** on the account before the first namespace; top up on [Billing](/use/console/billing) first.
 
-Make keys under [**Hub → Manage**](https://console.hippius.com/dashboard/registry/manage). A key is your token everywhere: `HF_TOKEN`, `hf auth login --token`, the password for `git` and for `docker login`. It starts with `hip_`. Hugging Face tokens (`hf_…`) are not accepted.
+For now, a key is an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens), written `hip_<access key id>:<secret key>`. A key is your token everywhere: `HF_TOKEN`, `hf auth login --token`, the password for `git` and for `docker login`. Hugging Face tokens (`hf_…`) are not accepted. See [CLI and keys](/registry/cli#keys).
 
-For CI, make a key limited to the repos the job writes, with only the role it needs, and store it as a secret. Revoke it in the console when the job no longer needs it.
+For CI, make a master token for that job alone and store it as a secret. Revoke it under **Master Tokens** when the job no longer needs it. Keys limited to the Hub, with read or write on a namespace or some repos, are coming.
 
 ---
 
@@ -178,7 +178,7 @@ Hippius Hub serves the Hugging Face API for discussions and pull requests (`crea
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `401 Unauthorized` on upload | No key, or an `hf_` token | `export HF_TOKEN=hip_...` from the console |
+| `401 Unauthorized` on upload | No key, or an `hf_` token | `export HF_TOKEN=hip_<id>:<secret>`, a [master token](/use/console/s3#master-tokens) |
 | `401 Invalid credentials in Authorization header`, even on public repos | A huggingface.co token saved by `hf auth login` is being sent | Use a separate `HF_HOME` for Hippius, or set `HF_TOKEN=hip_...` |
 | `403 DENIED: the registry API takes container images, not models` | A model pushed with `hippius-hub upload`, `oras` or `docker` | Push with `huggingface_hub` or `hf` |
 | Uploads go to huggingface.co | `HF_ENDPOINT` was set after `huggingface_hub` was imported | Set it in the shell or environment before Python starts |

@@ -31,7 +31,9 @@ Put these in your shell profile, your container's environment or your CI job's s
 
 ## Keys
 
-Make keys at [console.hippius.com → Hub → Manage](https://console.hippius.com/dashboard/registry/manage). A key starts with `hip_`, and is shown once when you create it.
+For now, a Hub key is an S3 master token. Create one in the console under [**Object Storage → Master Tokens**](/use/console/s3#master-tokens). The secret is shown once when you create it. Your token is the access key id and the secret key joined by a colon: `hip_<access key id>:<secret key>`.
+
+Don't use the API token from console **Settings**: it has full access to your account and cannot be revoked. An S3 sub-token does not work on the Hub.
 
 ```bash
 hf auth login --token hip_...      # saves it under HF_HOME
@@ -44,7 +46,11 @@ The same key works as:
 - the password for `git clone` / `git push` over HTTPS (any username);
 - the password for `docker login registry.hippius.com` (any username).
 
-A key can be limited to some repos or a whole namespace, and to a role (read or write). Give each CI job, server or teammate a key of its own, so you can revoke one without breaking the others.
+A master token can do everything Object Storage can on your account, not just the Hub. Keep each one on the machine or CI job that needs it, give each its own token so you can revoke one without breaking the others, and revoke or rotate it under **Master Tokens** when you are done.
+
+:::info Hub-only keys are coming
+Keys limited to the Hub, with read or write on a namespace or on some repos, are on the way. Until then, use master tokens as above.
+:::
 
 Hugging Face tokens (`hf_…`) are not accepted. For the same reason, `huggingface.js` (`@huggingface/hub`) can read public repos but cannot sign in.
 
