@@ -46,13 +46,18 @@ Both use the same account and the same `hip_` keys.
 # 1. Install the stock Hugging Face client
 pip install -U huggingface_hub
 
-# 2. Point it at Hippius Hub. huggingface_hub reads this when it is imported,
-#    so set it before Python starts.
+# 2. Point it at Hippius Hub. huggingface_hub reads these when it is imported,
+#    so set them before Python starts.
 export HF_ENDPOINT=https://hub.hippius.com
+export HF_HOME=~/.cache/hippius-hf   # keeps your huggingface.co token and cache apart
 
 # 3. Pull a public model: no key needed
 hf download archive/Qwen3-0.6B
 ```
+
+:::warning Already logged in to huggingface.co?
+`huggingface_hub` sends your saved huggingface.co token (`hf_…`) with every request, including to Hippius Hub. Hippius Hub doesn't accept `hf_` tokens and answers `401 Invalid credentials in Authorization header`, even for public repos. A separate `HF_HOME`, as above, avoids that: it holds no token, and keeps a cache of its own. Alternatives: set `HF_TOKEN=hip_...` (it takes precedence over the saved token), or set `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` for anonymous reads.
+:::
 
 Loading works the same way, with no other change to your code:
 
@@ -66,9 +71,11 @@ tokenizer = AutoTokenizer.from_pretrained("archive/Qwen3-0.6B")
 To push, make a key in the console and use it as your token:
 
 ```bash
-export HF_TOKEN=hip_...            # or: hf auth login --token hip_...
+export HF_TOKEN=hip_...            # or: hf auth login --token hip_... (saved under HF_HOME)
 hf upload my-namespace/my-model ./my-model
 ```
+
+To use huggingface.co and Hippius Hub in the same program, leave `HF_ENDPOINT` unset and pass the endpoint per call: `hf_hub_download(..., endpoint="https://hub.hippius.com", token="hip_...")`, or `HfApi(endpoint="https://hub.hippius.com", token="hip_...")`. `transformers` and other libraries follow `HF_ENDPOINT` only.
 
 </TabItem>
 <TabItem value="docker" label="Containers (Docker)">

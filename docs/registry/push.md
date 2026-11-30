@@ -179,6 +179,7 @@ Hippius Hub serves the Hugging Face API for discussions and pull requests (`crea
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | `401 Unauthorized` on upload | No key, or an `hf_` token | `export HF_TOKEN=hip_...` from the console |
+| `401 Invalid credentials in Authorization header`, even on public repos | A huggingface.co token saved by `hf auth login` is being sent | Use a separate `HF_HOME` for Hippius, or set `HF_TOKEN=hip_...` |
 | `403 DENIED: the registry API takes container images, not models` | A model pushed with `hippius-hub upload`, `oras` or `docker` | Push with `huggingface_hub` or `hf` |
 | Uploads go to huggingface.co | `HF_ENDPOINT` was set after `huggingface_hub` was imported | Set it in the shell or environment before Python starts |
 | `docker push` loops on `500 Cannot find server.` | A Docker Desktop proxy routes the push nowhere | Docker Desktop → Settings → Resources → Proxies: disable it or bypass `registry.hippius.com`, then restart |

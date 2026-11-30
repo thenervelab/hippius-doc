@@ -22,9 +22,10 @@ hf version
 | --- | --- | --- |
 | `HF_ENDPOINT` | `https://hub.hippius.com` | Sends every `hf` and `huggingface_hub` call to Hippius Hub instead of huggingface.co. Set it before Python starts |
 | `HF_TOKEN` | `hip_...` | Your key. Overrides the one saved by `hf auth login` |
-| `HF_HOME` | default `~/.cache/huggingface` | Where the cache and the saved token live. Use a separate one if you also use huggingface.co with a different token |
+| `HF_HOME` | e.g. `~/.cache/hippius-hf` | Where the cache and the saved token live (default `~/.cache/huggingface`). If you also use huggingface.co, give Hippius its own: a saved `hf_` token is otherwise sent to Hippius Hub and refused with 401, even for public repos, and the two hubs would share one cache keyed by repo id |
+| `HF_HUB_DISABLE_IMPLICIT_TOKEN` | `1` | Sends no saved token. An alternative to a separate `HF_HOME` for anonymous reads |
 
-Put the first two in your shell profile, your container's environment or your CI job's settings.
+Put these in your shell profile, your container's environment or your CI job's settings.
 
 ---
 
