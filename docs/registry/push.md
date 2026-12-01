@@ -166,6 +166,34 @@ Hippius Hub serves the Hugging Face API for discussions and pull requests (`crea
 
 ---
 
+## Delete a repo
+
+Deleting a repo removes it with every revision and tag, and cannot be undone. It needs a full key, or a key with **Write** on that repo or namespace.
+
+A model or dataset repo is deleted with the Hugging Face client:
+
+```bash
+hf repos delete my-namespace/my-model                    # add --repo-type dataset for a dataset
+```
+
+```python
+from huggingface_hub import HfApi
+HfApi().delete_repo("my-namespace/my-model")             # repo_type="dataset" for a dataset
+```
+
+An image repo (one you pushed with `docker`, `oras`, `crane` or `helm`) is not a model, so the Hugging Face client answers `404 Repository Not Found` for it. Delete it through the Hub's API with `"type": "image"`. Here the key goes to `curl` on its standard input, so it does not show in your shell history or the process list:
+
+```bash
+printf 'header = "Authorization: Bearer %s"\n' "$HIPPIUS_KEY" |
+  curl -K - -X DELETE https://hub.hippius.com/api/repos/delete \
+    -H 'Content-Type: application/json' \
+    -d '{"type": "image", "organization": "my-namespace", "name": "my-image"}'
+```
+
+The Hub answers `200` once the repo is gone; a pull of it then fails.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
