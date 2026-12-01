@@ -6,11 +6,11 @@ description: How Hippo gates irreversible actions behind human approval, protect
 keywords: [hippo, approvals, autonomy rules, kill switch, prompt injection, touched_untrusted]
 ---
 
-Hippo bots act on your behalf, so every action that cannot be undone goes through a **human approval** step first. An Owner can then teach Hippo which recurring actions are safe to run without asking again.
+Hippo bots act on your behalf, so under the default policy every action that cannot be undone goes through a **human approval** step first. An Owner can then teach Hippo which recurring actions are safe to run without asking again.
 
 ## Irreversible actions need approval
 
-Each tool call is classified by the policy engine of `agentd` in your CVM. Actions in these classes stop and wait in **Approvals** until a human decides:
+Each tool call is classified by the policy engine of `agentd` in your CVM. By default, read-only and reversible actions run, and irreversible actions stop and wait in **Approvals** until a human decides. The default policy treats these classes as irreversible:
 
 | Class | Examples |
 |---|---|
@@ -24,13 +24,18 @@ Each tool call is classified by the policy engine of `agentd` in your CVM. Actio
 
 | Outcome | Applies to |
 |---|---|
-| **Refused** | Purchases and payments in the browser (`browser_*` tools refuse them), and any tool matched by an **Always block** rule or a kill switch. |
-| **Approval required** | The classes above, and any sensitive action in a task marked `touched_untrusted`. |
-| **Never auto-approved by a learned rule** | See [What Always allow cannot cover](#what-always-allow-cannot-cover). These actions keep asking a human even after many approvals. |
+| **Refused** | Purchases and payments in the browser (`browser_*` tools refuse them), and any tool matched by an **Always block** rule, a deny rule of the base policy, or a kill switch. |
+| **Approval required** | What the base policy asks for: irreversible actions by default (including the classes above), and remote MCP tools. `delete` and `external_share` are **mandatory approval classes**: even a policy rule set to allow them is turned back into an approval request. |
+| **Allowed** | Read-only and reversible actions under the default policy, and actions covered by an eligible **Always allow** rule (see below). |
 
 ### Prompt-injection protection
 
-Emails, web pages, files, and messages from other bots are **untrusted content**. When a task reads such content, it is marked `touched_untrusted`. From then on, a sensitive action requested in that task always asks a human for approval, even if a learned rule would normally allow it, and the approval card shows that the task read untrusted content.
+Emails, web pages, files, and messages from other bots are **untrusted content**. When a task reads such content, it is marked `touched_untrusted`. The mark does **not** turn every allowed action into an approval request; the base policy above still decides. It adds two precise rules:
+
+- **Learned rules stop applying.** If an action would normally need approval and an **Always allow** rule would have lifted it, the rule is ignored in that task: the action asks a human, and the approval card shows that the task read untrusted content.
+- **Owner sign-off on workspace planning.** The board and project mutations `board_create_card`, `board_update_card`, `project_create`, and `project_update_plan` need approval from the **Owner** in that task, even though they are normally allowed. An action the policy denies stays denied.
+
+Actions the base policy already allows (for example, read-only tools) keep running in a marked task.
 
 ## Learned autonomy
 
@@ -43,7 +48,7 @@ Rules are listed under **Learned autonomy** with their tool, target, bot, and nu
 
 ### What Always allow cannot cover
 
-An **Always allow** rule is only accepted for tools eligible for auto-approval. These are excluded, so they always ask a human:
+An **Always allow** rule is only accepted for tools eligible for auto-approval. The tools below are excluded, so a learned rule never lifts their approval (whether they ask by default is set by the base policy above):
 
 - **Mandatory approval classes:** `delete` and `external_share`.
 - **Billing and payment actions** (class `Payment`), such as creating a Hippius Cloud VM (`hippius_vm_create`).

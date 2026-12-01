@@ -29,7 +29,11 @@ When a bot needs `gh` or `git push` access on a Coding VM, Hippo avoids plaintex
 
 ## Dedicated Coding VMs
 
-Coding VMs are confidential compute VMs tracked per workspace instance (`GET /api/agentcore/instances/{vm_id}/coding-vms/`). A member launches one from the sidebar (**`+ New Coding VM`**), and a bot can **request** one during a Kanban mission with `hippius_vm_create`. Creating a VM is a billing action: it always waits for human approval and cannot be covered by an **Always allow** rule (see [Approvals & Autonomy](/use/hippo/approvals-and-autonomy)).
+Coding VMs are confidential compute VMs tracked per workspace instance (`GET /api/agentcore/instances/{vm_id}/coding-vms/`). The VM is always created by a bot, in the same sequence from every surface:
+
+1. **Request.** A member clicks **`+ New Coding VM`** in Hippo Web or uses the **VMs** tab of the Mobile Companion. Neither creates the VM directly: they send a task to a bot asking it to call `hippius_vm_create` with the chosen preset, name, and region, and return the task. A bot can also decide to request a VM during a Kanban mission.
+2. **Approval.** Creating a VM is a billing action: `hippius_vm_create` waits in **Approvals** for a human decision and cannot be covered by an **Always allow** rule (see [Approvals & Autonomy](/use/hippo/approvals-and-autonomy)).
+3. **Creation and setup.** Once approved, the bot creates the VM, waits for it to run, and applies the preset bootstrap. The VM exists only if the task succeeds; follow the task to see the result.
 
 Each VM starts from the latest Ubuntu LTS base image offered by Hippius Cloud (picked with `hippius_vm_images`). Hippius Cloud ignores `cloud_init` at launch, so after boot the bot runs the preset's bootstrap script over `hippius_vm_exec`. The tools below are what each bootstrap script installs on top of the base image:
 

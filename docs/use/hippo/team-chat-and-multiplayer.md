@@ -25,6 +25,10 @@ Team Chat is enabled per workspace (`AGENTCORE_TEAM_CHAT_ENABLED`) and is curren
 
 From a project, **+ Invite** opens two options.
 
+:::note Ordinary profile only
+Multiplayer projects need the backend to deliver grant tokens to both workspaces. The backend refuses the invitation (HTTP `409` `agentcore-customer-held`) if **either the host or the guest** instance runs the closed customer-held profile (ADR 0011).
+:::
+
 ### Invite a collaborator
 
 Enter an **email address** or a **Hippius SS58 address**. The invited person joins the project with their own Hippius account.

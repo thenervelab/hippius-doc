@@ -34,7 +34,7 @@ flowchart LR
 
   Client <-->|"Ordinary profile: HTTPS / WSS, TLS terminated by the relay"| Relay
   Relay <-->|"Ordinary profile: mTLS via ssh-bridge, relay reads plaintext JSON"| Agentd
-  Client -.->|"Closed profile (ADR 0011): end-to-end channel to the attested key, relay sees ciphertext only"| Agentd
+  Client -.->|"Closed profile (ADR 0011): attested tunnel only, relay sees ciphertext; not used by current apps"| Agentd
   Agentd --- Vault
   Agentd --- Screen
   Agentd --- Store
@@ -68,14 +68,22 @@ Hippo instances run in one of two profiles:
 ### What leaves the CVM
 
 <Unordered>
-  <li><strong>Client ↔ CVM.</strong> Web, Desktop, and Mobile clients reach <code>agentd</code> through the Hippius backend relay (<code>/api/agentcore/instances/&#123;vm_id&#125;/agent/…</code>) over authenticated HTTPS and WebSocket connections. <strong>Ordinary profile:</strong> the relay terminates TLS, reads the JSON request body, and forwards it to <code>agentd</code> over mTLS through the ssh-bridge with a fresh <code>agentd</code> token per request (your client credentials are never forwarded). mTLS protects the hop between the backend and the CVM; it does <strong>not</strong> make the relay blind, so Hippius can read what transits the relay. <strong>Closed profile (ADR 0011):</strong> the client app verifies the CVM attestation and code version, then opens an end-to-end encrypted channel to <code>agentd</code>; the relay no longer terminates TLS or reads bodies and only sees ciphertext, sizes, and timing.</li>
+  <li><strong>Client ↔ CVM, ordinary profile.</strong> Hippo Web, Desktop, and Mobile reach <code>agentd</code> through the Hippius backend relay (<code>/api/agentcore/instances/&#123;vm_id&#125;/agent/…</code>) after Hippius SSO, over authenticated HTTPS and WebSocket connections. The relay terminates TLS, reads the JSON request body, and forwards it to <code>agentd</code> over mTLS through the ssh-bridge with a fresh <code>agentd</code> token per request (your client credentials are never forwarded). mTLS protects the hop between the backend and the CVM; it does <strong>not</strong> make the relay blind, so Hippius can read what transits the relay.</li>
+  <li><strong>Client ↔ CVM, closed profile (ADR 0011).</strong> A closed-profile instance is reachable <strong>only</strong> through the attested byte tunnel (<code>ws/agentcore/instances/&#123;vm_id&#125;/tunnel/</code>): the client verifies the CVM attestation and code version, then opens an end-to-end encrypted channel to <code>agentd</code>, and the relay only sees ciphertext, sizes, and timing. The backend refuses every ordinary relay path for these instances (HTTP <code>409</code> <code>agentcore-customer-held</code>, WebSocket close <code>4009</code>).</li>
+</Unordered>
+
+:::caution Closed profile: client support
+The current Hippo Web, Desktop, and Mobile Companion apps use the ordinary SSO relay path only. Web and Mobile hide closed-profile instances from their instance list, and the relay refuses them. The attested tunnel exists as a client library, but no official Hippo app uses it yet. Until one does, the features described in these guides (bots, Kanban, `/screen`, Team Chat, multiplayer projects, mobile approvals) are **not available** on a closed-profile instance through the official apps.
+:::
+
+<Unordered>
   <li><strong>Inference.</strong> For each model turn, <code>agentd</code> sends the context needed for that turn (instructions, conversation, tool results) to the Hippo inference router, which forwards it to the model provider serving the selected model, or directly to your provider when BYOK is set. Vault secrets are not part of this context. The router is not attested, so in both profiles whoever operates the router can read the model context and influence tool calls through model responses; the closed profile does not change this.</li>
   <li><strong>Backups and audit.</strong> Encrypted backups and the signed audit export go to the instance's own buckets with scoped tokens.</li>
 </Unordered>
 
 ## Multi-platform access (zero client secrets)
 
-All three official Hippo clients authenticate through the Hippius OpenID Connect provider using **OAuth 2.0 Authorization Code + mandatory PKCE (`S256`)** (RFC 8252 / RFC 9700) with scope `agentcore`—never embedding a client secret:
+All three official Hippo clients use the ordinary profile path described above and authenticate through the Hippius OpenID Connect provider using **OAuth 2.0 Authorization Code + mandatory PKCE (`S256`)** (RFC 8252 / RFC 9700) with scope `agentcore`—never embedding a client secret:
 
 | Client | OAuth `client_id` | Redirect URI & Transport | Primary Use |
 |---|---|---|---|

@@ -32,11 +32,15 @@ Switch the board header to **Dev** to manage engineering missions across five st
 | **2. Coding** | `coding` | `Dev Coder` fetches `origin/main`, implements minimal strictly typed changes, runs unit/integration suites, and commits cleanly. |
 | **3. Cross-Review** | `cross_review` | `Cross-Reviewer` (running on a second model family) inspects the diff and test evidence, either requesting fixes (`request_fixes`, up to 3 rounds) or approving (`approve_for_merge`). |
 | **4. Merge Gate** | `merge_gate` | `Security Auditor` (third model family) runs a read-only **5-pillar Security & CVE Audit**: (1) authz & tenant confinement, (2) cryptography, secrets & browser headers, (3) live OSV/GHSA/NVD dependency CVEs & build hooks, (4) concurrency & rollback invariants, and (5) structured Merge Gate verdict. |
-| **5. Shipped** | `shipped` | PR merged / verified live (`mark_shipped` or `approve_and_ship`), with full commit SHA, PR link, and audit trail preserved in the card detail modal. |
+| **5. Shipped** | `shipped` | **Board status.** Set by the coordinator or by a member (`mark_shipped` or `approve_and_ship`); commit SHA, PR link, and history stay in the card detail modal. |
 
 ### Coordinator delivery modes (`/v1/board/coordinator-policy`)
 
-Owners set a workspace default or per-card `delivery_mode`: **`end_to_end`** (autonomous coding, review, audit, and ship), **`merge_only`** (auto-merge, pause before deploy), **`gate_before_merge`** (pause at Merge Gate for human sign-off), or **`manual`** (forced automatically whenever a card touches untrusted external inputs).
+Owners set a workspace default or per-card `delivery_mode`. The mode tells the **automatic coordinator** how far to drive a card on its own: **`end_to_end`** (autonomous coding, review, audit, and ship), **`merge_only`** (auto-merge, pause before deploy), **`gate_before_merge`** (the coordinator pauses at Merge Gate and opens a human approval request), or **`manual`** (the coordinator never ships a card by itself; forced automatically whenever a card touches untrusted external inputs). After an approving review, a `manual` card still moves to `merge_gate`, then waits for a member.
+
+:::caution `shipped` is a board status
+Delivery modes constrain the coordinator, not every transition. A member can mark any card that has left `backlog` as shipped (`mark_shipped`): the board does not check that the PR was merged, that the code was deployed, that the security audit passed, or that an approval was granted (a pending approval on the card is cancelled as superseded). Check the PR and the card history when you need proof of a merge or a review.
+:::
 
 ## Marketing Kanban pipeline (`board_kind: "marketing"`)
 
@@ -54,7 +58,7 @@ Switch the board header to **Marketing** to run multi-agent editorial workflows 
 
 Moving a Marketing card to **Published** (`shipped`) changes the card state; it is not proof that a human approved it or that the content went live. Two separate controls apply:
 
-- **The board transition.** Only `gate_before_merge` requires a human approval before the card reaches `shipped`; `manual` leaves every move to a member. `end_to_end` and `merge_only` let the coordinator mark approved drafts as shipped automatically. Use `gate_before_merge` or `manual` on the Marketing board if you want a human sign-off recorded on the card.
+- **The board transition.** For the coordinator, only `gate_before_merge` opens a human approval before the card reaches `shipped`; with `manual`, an approved draft moves to `merge_gate` and is never shipped automatically. A member can still mark the card shipped by hand in any mode, without an approval. `end_to_end` and `merge_only` let the coordinator mark approved drafts as shipped automatically. Use `gate_before_merge` or `manual` on the Marketing board if you want a human sign-off recorded on the card.
 - **The external publication.** Actually posting the content is a separate tool action by a bot, of class `publish`, governed by the approval policy described in [Approvals & Autonomy](/use/hippo/approvals-and-autonomy). It is independent of the card's delivery mode.
 
 Next, see how bots use isolated browser sessions and dedicated build machines in [Confidential Screen & Coding VMs](/use/hippo/screen-and-coding-vms).
