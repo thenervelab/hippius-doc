@@ -21,7 +21,7 @@ You push and pull from your terminal. The console is where you set Hub up, see w
 <Screenshot src="/img/console/hub/overview.png" alt="The Hub page in the Hippius Console" dark raw />
 
 :::info Hub used to be called Container Registry
-Only the name changed. The address is still `registry.hippius.com` and the CLI commands still start with `hippius-hub registry`, so nothing in your scripts needs updating.
+Hub now serves the Hugging Face API at [`hub.hippius.com`](https://hub.hippius.com) for models and datasets, and the container registry at `registry.hippius.com` for images. The old `hippius-hub` CLI is replaced by the stock Hugging Face tools and stops working on **15 December 2026**. See [Moving from hippius_hub](/registry#moving-from-hippius_hub).
 :::
 
 ## Create your namespace
@@ -32,7 +32,7 @@ Before you can push anything, you need a **namespace**. It's your own space on H
 registry.hippius.com/<your-namespace>/my-app:v1
 ```
 
-The first time you open Hub, the console asks you to choose one. Type a name, and as you type it tells you whether the name is free. Then click <BgStyledText>Create namespace</BgStyledText>. We set it up and create your login for pushing, which usually takes a few seconds.
+The first time you open Hub, the console asks you to choose one. Type a name, and as you type it tells you whether the name is free. Then click <BgStyledText>Create namespace</BgStyledText>. We set it up, which usually takes a few seconds.
 
 <Screenshot src="/img/console/hub/setup.png" alt="Setting up a Hub namespace" dark raw />
 
@@ -44,26 +44,31 @@ You can't rename or delete a namespace from the console, and it appears in every
 
 Every account starts on the free Hub plan, so you do not subscribe before creating the first namespace. Creating it requires a balance of at least **$10** on the account, a spam check. A zero balance is refused. Top up on [Billing](/use/console/billing) first, by card, Bitcoin, USDC or TAO.
 
-If you already created a namespace from the CLI and the console says the name is taken, submit it anyway. The console recognises that it's yours and picks it up.
+If you already created a namespace with the old `hippius-hub` CLI and the console says the name is taken, submit it anyway. The console recognises that it's yours and picks it up.
 
 ## Push your first image
 
-Once your namespace exists, the console shows the exact commands for your account, with your namespace already filled in. You can copy them from the Hub page, or follow the short version here.
+Once your namespace exists, the console shows the commands for your account, with your namespace already filled in. You can copy them from the Hub page, or follow the short version here.
 
-The quickest route is the `hippius-hub` CLI, which sets up Docker for you:
+You need a `hip_` key: create one under [Hub keys](#hub-keys). Log Docker in with any username and the key as the password, passed on stdin, then push:
 
 ```bash
-pip install hippius_hub
-hippius-hub login --hippius-token <your-api-token>
-hippius-hub registry provision <your-namespace> --docker-login
+read -rs HF_TOKEN && export HF_TOKEN      # paste your hip_ key; it isn't shown or saved in history
+printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin
 
 docker tag my-app:v1 registry.hippius.com/<your-namespace>/my-app:v1
 docker push registry.hippius.com/<your-namespace>/my-app:v1
 ```
 
-Your API token is on the [Settings](/use/console/settings) page. For AI models, `hippius-hub upload` sends model files straight to your namespace without Docker.
+For AI models, use the Hugging Face client with Hippius Hub as its endpoint and the same key in `HF_TOKEN`:
 
-The [Hub Quickstart](/registry), [Push](/registry/push) and [Pull](/registry/pull) guides go through every option in more detail.
+```bash
+pip install -U huggingface_hub
+export HF_ENDPOINT=https://hub.hippius.com
+hf upload <your-namespace>/my-model ./my-model
+```
+
+The [Hub Quickstart](/registry), [Push](/registry/push) and [Pull](/registry/pull) guides go through every option in more detail. To copy a model from huggingface.co, see [Mirror from Hugging Face](/registry/mirror).
 
 ## See what you've pushed
 
@@ -85,39 +90,43 @@ Hub counts storage in binary units (GiB), the same way Docker does. A plan sold 
 
 ## Public or private
 
-Your namespace is either public or private, and you can switch at any time from <BgStyledText>Manage</BgStyledText>.
+Each repository is public or private on its own.
 
 <Unordered>
-  <li><strong>Public</strong> means anyone can pull your images, without logging in. New namespaces start public.</li>
-  <li><strong>Private</strong> means only people or machines logged in with your credentials, or with a scoped key you created for them, can pull. Publicity is per namespace, not per repository.</li>
+  <li><strong>Public</strong> means anyone can pull it, without logging in. A model or dataset repo is public unless you create it private.</li>
+  <li><strong>Private</strong> means only your account, and keys you created that reach it, can pull it. An image repo starts private when your first <code>docker push</code> creates it.</li>
 </Unordered>
 
-Pushing always needs your credentials, whichever you choose.
+The switch under <BgStyledText>Manage</BgStyledText> makes every repository already in your namespace public or private at once. To change one repository, use the Hugging Face API, as in [Public and private](/registry/push#public-and-private). Pushing always needs a key, whichever you choose.
 
 <Screenshot src="/img/console/hub/manage.png" alt="Manage Hub" dark raw />
 
 :::info Switching changes how much you can store
-Each Hub plan has one storage allowance for private namespaces and a larger one for public ones. When you switch, you move to the other allowance. If you're close to full, check both figures on your plan before switching to private.
+Each Hub plan has one storage allowance for private repositories and a larger one for public ones. When you switch, the repositories move to the other allowance, and the switch is refused if they would not fit. If you're close to full, check both figures on your plan before switching to private.
 :::
 
-## Your login for pushing
+## Hub keys
 
-Hub gives your namespace its own login, separate from your Hippius account, so you can use it in scripts and CI without sharing your account. You'll find the username under <BgStyledText>Manage</BgStyledText>.
+A Hub key is how your machines, scripts and CI log in to Hub: it is the `HF_TOKEN` for the Hugging Face tools, the password for git, and the password for `docker login`. Keys start with `hip_`. Find them under <BgStyledText>Manage</BgStyledText>, in the **Hub keys** section.
 
-To get a new password for it, click <BgStyledText>Rotate token</BgStyledText>. The console shows the new password once, so copy it straight away, then log Docker in with it:
+Click <BgStyledText>Create Hub key</BgStyledText>, give the key a name (`laptop`, `ci-release`), then choose:
 
-```bash
-docker login registry.hippius.com -u '<your-username>'
-```
+<Unordered>
+  <li><strong>Scoped access</strong>: <strong>Read</strong> or <strong>Write</strong> on one namespace, optionally only one repository. A key on a whole namespace reaches every repo type in it. Use this for servers and CI.</li>
+  <li><strong>Full Hub access</strong>: read, write and manage all your Hub repositories. Use this on your own machine.</li>
+  <li><strong>Expiration</strong>: 7, 30 or 90 days, or never.</li>
+</Unordered>
 
-Or let the CLI do both steps for you:
+The console shows the key once, with an `HF_TOKEN` line and a `docker login … --password-stdin` line to copy. Store it straight away. From the list you can rotate a key (a new secret, the old one stops working) or revoke it.
 
-```bash
-hippius-hub registry rotate-token --docker-login
-```
+:::note Don't see Hub keys yet?
+Hub keys are rolling out in the console. Until you have them, an S3 master token from [Object Storage → Master Tokens](/use/console/s3#master-tokens) works as a full key, written `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
+:::
 
-:::warning Rotating stops the old password working straight away
-Anything still using it, such as a CI pipeline or a server, can't push until you log it in again with the new one.
+The API token from <BgStyledText>Settings</BgStyledText> is not a Hub key, and Hub refuses it. It opens your whole account, so keep it off machines and CI that only need Hub.
+
+:::warning Robot logins end on 15 December 2026
+Namespaces created on the old registry also have a robot login (`robot$<namespace>+<name>`). It still works for `docker login` until **15 December 2026**, then stops. Replace it with a Hub key before then.
 :::
 
 ## Hub plans
@@ -133,23 +142,24 @@ Your plan sets how much you can store and how many projects you can have. These 
 
 <Screenshot src="/img/console/hub/plans.png" alt="Hub plans" dark raw />
 
-**Paying.** Hub plans are paid from your [account balance](/use/console/billing) and renew monthly. Paying a Hub plan by card directly is not available yet, so top up first if your balance is short, by card, Bitcoin, USDC or TAO. Subscribing takes a few seconds to confirm. If it takes longer, give it a moment and refresh rather than subscribing again. Your namespace and login stay exactly as they were.
+**Paying.** Hub plans are paid from your [account balance](/use/console/billing) and renew monthly. Paying a Hub plan by card directly is not available yet, so top up first if your balance is short, by card, Bitcoin, USDC or TAO. Subscribing takes a few seconds to confirm. If it takes longer, give it a moment and refresh rather than subscribing again. Your namespace and keys stay exactly as they were.
 
-Live extras on the catalog: multi-region edge cache (EU + US), vulnerability scanning on push, audit log API on Pro and above, priority support on paid plans. Scoped CI keys already ship (`hippius-hub registry keys`).
+Live extras on the catalog: multi-region edge cache (EU + US), vulnerability scanning on push, audit log API on Pro and above, priority support on paid plans. Scoped keys for CI: see [Hub keys](#hub-keys).
 
 **Switching plans.** Hub has no one-step upgrade or downgrade. The console warns that confirming a second subscribe while a paid plan is active can create a second subscription and bill you for both. Cancel the current plan first, then subscribe to the new one. Do not subscribe twice.
 
 **Cancelling.** When you cancel, your namespace stays available for a **30 day grace period**, and the Hub page shows the exact date it will be deleted. Subscribe again within that time and everything stays as it was.
 
-:::danger After 30 days, your images are deleted
-When the grace period ends, your namespace and everything in it are permanently deleted.
+:::danger After 30 days, your repositories are deleted
+When the grace period ends, your namespace and everything in it, images and models, are permanently deleted.
 :::
 
 ## Where to next
 
 <Unordered>
   <li><a href="/registry">Hub Quickstart</a>: from nothing to your first push or pull in five minutes.</li>
-  <li><a href="/registry/push">Push</a>: images, models and credentials from the CLI.</li>
+  <li><a href="/registry/push">Push</a>: images and models from the CLI.</li>
   <li><a href="/registry/pull">Pull</a>: from Python, the CLI or Docker.</li>
+  <li><a href="/registry/mirror">Mirror from Hugging Face</a>: copy a huggingface.co model into your namespace.</li>
   <li><a href="/use/console/billing">Billing</a>: top up your balance and see everything you pay for.</li>
 </Unordered>
