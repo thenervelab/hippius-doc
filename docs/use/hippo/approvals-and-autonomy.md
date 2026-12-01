@@ -20,7 +20,13 @@ Each tool call is classified by the policy engine of `agentd` in your CVM. Actio
 | `external_share` | Creating an external share link to a file |
 | Infrastructure | Creating or changing Hippius Cloud VMs and other billable resources |
 
-Purchases and payments are always refused for bots.
+### Three outcomes
+
+| Outcome | Applies to |
+|---|---|
+| **Refused** | Purchases and payments in the browser (`browser_*` tools refuse them), and any tool matched by an **Always block** rule or a kill switch. |
+| **Approval required** | The classes above, and any sensitive action in a task marked `touched_untrusted`. |
+| **Never auto-approved by a learned rule** | See [What Always allow cannot cover](#what-always-allow-cannot-cover). These actions keep asking a human even after many approvals. |
 
 ### Prompt-injection protection
 
@@ -35,9 +41,16 @@ When an approval card says **Approved N times before — make autonomous?** (`pr
 
 Rules are listed under **Learned autonomy** with their tool, target, bot, and number of matches. Each rule can be revoked in one click. Learned rules are managed through `GET /v1/autonomy-rules`, `POST /v1/autonomy-rules`, and `DELETE /v1/autonomy-rules/{id}`, and are restricted to the Owner, in person, on their own device.
 
-:::warning Mandatory approval
-`delete` and `external_share` actions can never be set to **Always allow**. They always ask a human.
-:::
+### What Always allow cannot cover
+
+An **Always allow** rule is only accepted for tools eligible for auto-approval. These are excluded, so they always ask a human:
+
+- **Mandatory approval classes:** `delete` and `external_share`.
+- **Billing and payment actions** (class `Payment`), such as creating a Hippius Cloud VM (`hippius_vm_create`).
+- **Remote MCP tools**, whose behavior Hippo cannot verify.
+- **Bot and team expansion:** `bot_create`, `team_create`, and `team_member_add`.
+
+**Always block** rules can be set on every tool, including these.
 
 ## Kill switch
 

@@ -10,12 +10,21 @@ import Unordered from '@site/src/components/Unordered';
 
 This guide walks through launching your Hippo instance, signing in with Hippius SSO, organizing your workspace interface, and configuring per-bot model routing.
 
-## 1. Provision your Hippo instance & sign in
+## 1. Launch your Hippo instance & sign in
 
-1. **Ensure sufficient workspace balance.** Hippo runs on a dedicated Hippius Confidential VM billed from your Hippius account balance, plus metered router inference usage (configurable in **Billing & VM**).
-2. **Open Hippo Web (`https://agent.hippicode.com`)** or launch the **Hippo Desktop** app (`/download`).
-3. **Authenticate via Hippius SSO.** Sign in through the OAuth 2.0 Authorization Code + PKCE (`S256`) flow. Once your workspace instance (`GET /api/agentcore/instances/`) reaches `running` and passes AMD SEV-SNP attestation, Hippo opens a direct authenticated session to `agentd` (`/v1/whoami`).
-4. **Link Hippius Cloud & Drive (optional, 1 click).** From **Connections** (`/connectors`) or **Billing & VM**, connect your Hippius Cloud compute grant (`POST /api/agentcore/instances/{vm_id}/connect-hippius/`) and mount encrypted Hippius Drive folders (`/v1/drive/mounts`).
+Hippo is in controlled rollout: your Hippius account must have Hippo activated (`AGENTCORE_ENABLED`) before an instance can be launched.
+
+1. **Ensure sufficient balance.** The instance is a Hippius Confidential VM billed from your Hippius account balance, plus metered router inference (spend limits in **Billing & VM**).
+2. **Launch the instance from your Hippius account.** The launch is `POST /api/agentcore/instances/`, authorized by a console API token with VM admin rights. With the `hipc` CLI (signed in with a console API token):
+
+   ```bash
+   echo '{}' | hipc api POST /agentcore/instances/ --body-file - --yes
+   ```
+
+   An empty body uses the default flavor and enables VM backups. The Hippo image, its configuration, SSH keys, and a public IP are set by Hippius and refused in the body. The OAuth sessions of the Hippo apps are read-only here: they cannot launch an instance.
+3. **Wait for `running`.** `hipc api GET /agentcore/instances/ --reveal` (or the Hippo app) lists the instance and its state.
+4. **Open Hippo Web (`https://agent.hippicode.com`)** or the **Hippo Desktop** app and sign in with Hippius SSO (OAuth 2.0 Authorization Code + PKCE `S256`). The app finds your instances (`GET /api/agentcore/instances/?accounts=all`), opens the running one (or lets you pick when you have several), and connects to `agentd` through the relay.
+5. **Link Hippius Cloud & Drive (optional).** From **Connections** (`/connectors`) or **Billing & VM**, connect your Hippius Cloud compute grant (`POST /api/agentcore/instances/{vm_id}/connect-hippius/`) and mount encrypted Hippius Drive folders (`/v1/drive/mounts`).
 
 ## 2. Navigate the Hippo workspace
 
@@ -28,17 +37,34 @@ The Hippo studio is organized around three responsive zones:
   <li><strong>Header controls:</strong> Switch between <strong>Light</strong> and <strong>Dark</strong> themes, toggle <strong>English / Français</strong> localization, open <strong>Billing & VM</strong>, or trigger the emergency <strong>Stop all bots</strong> switch.</li>
 </Unordered>
 
-## 3. Configure models, multi-family fallbacks & BYOK
+## 3. Configure models, fallbacks & BYOK
 
-Each bot routes LLM calls through the attested Hippo router or your own provider keys stored in the CVM vault (`PUT /v1/llm-settings`, `PATCH /v1/bots/{bot}`):
+Each bot calls models through the Hippo inference router by default (`PATCH /v1/bots/{bot}`):
 
 | Setting | API Field | Behavior |
 |---|---|---|
 | **Tier default** | `tier` (`strong` \| `cheap`) | Uses the workspace default model for reasoning-heavy (`strong`) or lightweight (`cheap`) tasks when no override is set. |
-| **Primary model** | `model_override` | Pins a specific primary model for the bot (Anthropic, OpenAI, or Google model families). |
-| **Ordered fallback chain** | `fallback_models` | Ordered list of backup models across distinct model families (Anthropic, OpenAI, Google). If the primary provider times out or rate-limits, `agentd` fails over in exact list order. |
+| **Primary model** | `model_override` | Pins a primary model from the router catalog. The router serves several model families, including Claude (Anthropic), GPT (OpenAI), and Gemini (Google) models. |
+| **Ordered fallback chain** | `fallback_models` | Ordered list of backup models, ideally from distinct families. If the primary model fails (timeout, rate limit, provider error), `agentd` moves to the next model in list order. |
 | **Output ceiling** | `max_output_tokens` | Caps completion length per turn (defaults to `16,384` for general bots and `32,768` for specialist engineering/review bots). |
-| **Bring Your Own Key (BYOK)** | `/v1/llm-settings` & `/v1/vault/credentials` | Seal your own Anthropic, OpenAI, or Google API keys directly inside the CVM's LUKS-encrypted vault. Keys are write-only and never appear in chat logs or `GET` responses. |
+
+### Bring Your Own Key (BYOK)
+
+BYOK replaces the Hippo router with your own provider account for the workspace (`GET`/`PUT /v1/llm-settings`). Supported providers:
+
+| Provider | Connector |
+|---|---|
+| SayGM | API key |
+| Anthropic | API key or Anthropic OAuth |
+| OpenAI | API key |
+
+Google keys are **not** a BYOK option: Gemini models are available only through the Hippo router.
+
+The provider key is saved as a connector in the CVM vault. It is write-only and never appears in chat or in `GET` responses. If the connector is revoked, calls fail closed until you update **LLM settings** or reconnect.
+
+:::note Profile
+BYOK is available on the **ordinary** instance profile only. The closed customer-held profile (ADR 0011) does not expose `/v1/llm-settings` and always uses the Hippo router.
+:::
 
 :::warning Never paste API keys into chat
 Always save provider keys, GitHub tokens, or service logins through **Connections**, the inline **CVM Vault** credential card, or **Settings**—never inside a conversation message where prompt history is stored.

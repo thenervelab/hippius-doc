@@ -17,6 +17,8 @@ Team Chat is enabled per workspace (`AGENTCORE_TEAM_CHAT_ENABLED`) and is curren
 - **Rooms:** `#général`, `#dev`, `#marketing`, and your own rooms with **+ New Channel**. Every room Hippo creates is encrypted from its first event.
 - **Direct messages:** encrypted 1:1 conversations with a teammate.
 - **Unencrypted rooms are blocked:** a Matrix room without encryption is shown as blocked and you cannot send messages in it.
+- **Session and token rotation:** Hippo connects to Matrix with OAuth 2.0. The access and refresh tokens are kept in the CVM vault. When the access token expires, Hippo refreshes it and saves the rotated pair in the vault. If the session can no longer be refreshed, Hippo revokes it and Team Chat shows as disconnected until a member connects again.
+- **Where to use it:** reading and sending messages works in Hippo Web and the Desktop app. The Mobile Companion lists rooms and creates rooms only.
 - **Key recovery:** the Owner enters the Matrix recovery key once to restore cross-signing and the Megolm key backup into the encrypted store of the CVM. The recovery key is never saved in the browser and never logged.
 
 ## Multiplayer projects and invitations

@@ -8,7 +8,7 @@ keywords: [hippo, confidential ai agents, amd sev-snp, luks, vcek, customer-held
 
 import Unordered from '@site/src/components/Unordered';
 
-**Hippo** runs autonomous AI agents for personal and team workspaces inside a dedicated **AMD SEV-SNP Confidential Virtual Machine (CVM)**. Every bot conversation, vault credential, browser session, memory store, and Kanban workflow stays encrypted in hardware-isolated memory and on a LUKS-encrypted disk whose keys belong to your instance.
+**Hippo** runs autonomous AI agents for personal and team workspaces inside a dedicated **AMD SEV-SNP Confidential Virtual Machine (CVM)**. The workspace state (conversations, vault credentials, browser profile, memory, and Kanban) is stored inside that CVM, in hardware-encrypted memory and on a LUKS-encrypted disk. Model inference is the exception: the context a bot needs for a turn is sent to the model provider (see [What leaves the CVM](#what-leaves-the-cvm)).
 
 :::info Controlled rollout
 Hippo instances are provisioned per workspace behind workspace activation (`AGENTCORE_ENABLED`). Project multiplayer invites require project activation (`AGENTCORE_PROJECTS_ENABLED`), and integrated Matrix Team Chat (`AGENTCORE_TEAM_CHAT_ENABLED`) is currently scoped to the internal Hippius team in v1.
@@ -21,7 +21,9 @@ Unlike multi-tenant agent platforms that pool prompts, browser cookies, and API 
 ```mermaid
 flowchart LR
   Client["Web · macOS Desktop · Mobile Companion<br/>(OAuth 2.0 + PKCE S256)"]
-  Relay["Hippius Relay & Router<br/>(/api/agentcore/)"]
+  Relay["Hippius backend relay<br/>(/api/agentcore/)"]
+  Router["Hippo inference router"]
+  Providers["Model providers"]
   subgraph CVM["Dedicated Workspace CVM (AMD SEV-SNP)"]
     Agentd["agentd Runtime & Policy Engine"]
     Vault["Customer-Held Encrypted Vault (LUKS)"]
@@ -36,15 +38,37 @@ flowchart LR
   Agentd --- Screen
   Agentd --- Store
   Agentd -->|"Scoped hip_* sub-tokens"| Buckets
+  Agentd -->|"Per-turn model context"| Router
+  Router --> Providers
 ```
 
 ### Security guarantees
 
 <Unordered>
-  <li><strong>Hardware memory encryption (AMD SEV-SNP + VCEK attestation).</strong> The hypervisor and host OS never read guest memory. At boot, the processor signs an attestation report verified against the AMD Versioned Chip Endorsement Key (<code>VCEK</code>) chain before disk keys or network credentials are released.</li>
-  <li><strong>LUKS-encrypted persistent storage & crypto-erasure.</strong> All state inside the CVM (SQLite tasks, bot instructions, browser profile, learned memory, and the encrypted vault) lives on a LUKS volume. Deleting an instance destroys its keys so disk blocks cannot be recovered.</li>
-  <li><strong>Customer-held keys (ADR 0011).</strong> In the closed customer-held profile (<code>agentcore-closed</code>), launch parameters measure only the deterministic workspace <code>account_id</code> (UUIDv5 derived from the owner's <code>acct_...</code> handle) and two instance-specific buckets (<code>hippius-agentcore-&lt;stem&gt;-backup</code> and <code>hippius-agentcore-&lt;stem&gt;-audit</code>). All connector secrets, SSH Ed25519 keys, and BYOK model keys remain sealed inside the guest CVM vault—never stored on <code>hippius-backend</code>, never returned in plaintext in <code>GET</code> responses, and never injected into LLM prompts.</li>
-  <li><strong>Immutable WORM audit journal.</strong> Every tool invocation, approval decision, autonomy rule match, and policy refusal is signed by the CVM's audit key (<code>GET /v1/audit/trust-root</code>) and shipped to the instance's dedicated audit bucket under a <strong>365-day S3 Object Lock COMPLIANCE</strong> retention policy.</li>
+  <li><strong>Hardware memory encryption (AMD SEV-SNP + VCEK attestation).</strong> The hypervisor and host OS cannot read guest memory. At boot, the processor signs an attestation report that is verified against the AMD Versioned Chip Endorsement Key (<code>VCEK</code>) chain before disk keys or credentials are released.</li>
+  <li><strong>LUKS-encrypted persistent storage.</strong> SQLite tasks, bot instructions, browser profile, learned memory, and the encrypted vault live on a LUKS volume inside the CVM.</li>
+  <li><strong>Secrets stay in the CVM vault.</strong> Connector secrets, SSH Ed25519 keys, and BYOK model keys are sealed in the vault of the CVM. They are not stored on <code>hippius-backend</code>, never returned in plaintext by <code>GET</code> responses, and never placed in prompts or chat history.</li>
+  <li><strong>Signed audit journal with WORM export.</strong> Tool actions, approvals, kill switches, spend-cap refusals, and other events are appended to a journal in which every entry is signed by the CVM audit key and chained to the previous one (<code>GET /v1/audit/trust-root</code>). The journal is exported in batches to the instance audit bucket, where <strong>S3 Object Lock</strong> keeps the exported objects immutable for the retention period.</li>
+</Unordered>
+
+### Key custody by profile
+
+Hippo instances run in one of two profiles:
+
+| | Ordinary profile | Closed customer-held profile (ADR 0011) |
+|---|---|---|
+| Availability | Default instance | Restricted launch (`closed`), not generally available |
+| Disk and vault keys | Released to the attested CVM by the key broker | Derived from a **root key that exists only on the owner's devices**. The CVM receives only a derived state key for the current generation, from which it derives its disk, vault, and manifest keys. |
+| Backups | VM backups on | No VM-level backups; encrypted backups use a backup key pair whose **private key never reaches the CVM** |
+| Recovery | Restore from VM backups | 24-word recovery phrase of the root key, held by the owner |
+| BYOK model keys | Available | Not available (see [Getting Started](/use/hippo/getting-started#3-configure-models-fallbacks--byok)) |
+
+### What leaves the CVM
+
+<Unordered>
+  <li><strong>Client ↔ CVM.</strong> Web, Desktop, and Mobile clients reach <code>agentd</code> through the Hippius backend relay (<code>/api/agentcore/instances/&#123;vm_id&#125;/agent/…</code>) over authenticated HTTPS and WebSocket connections. In the closed profile the session to <code>agentd</code> is bound to the attestation of the CVM.</li>
+  <li><strong>Inference.</strong> For each model turn, <code>agentd</code> sends the context needed for that turn (instructions, conversation, tool results) to the Hippo inference router, which forwards it to the model provider serving the selected model, or directly to your provider when BYOK is set. Vault secrets are not part of this context.</li>
+  <li><strong>Backups and audit.</strong> Encrypted backups and the signed audit export go to the instance's own buckets with scoped tokens.</li>
 </Unordered>
 
 ## Multi-platform access (zero client secrets)
@@ -55,7 +79,7 @@ All three official Hippo clients authenticate through the Hippius OpenID Connect
 |---|---|---|---|
 | **Hippo Web** | `agent-web` | `https://agent.hippicode.com/auth/callback` | Full workspace studio: Bots, Projects, Dev/Marketing Kanban, `/screen` live VNC, Skills, Routines, Memory, Team Chat, and Billing & VM. |
 | **Hippo Desktop (macOS)** | `agent-desktop` | Loopback `http://127.0.0.1/callback` or `http://[::1]/callback` (ephemeral port) | Universal macOS `.dmg` native GPUI client (`/download`) with OS-keychain-backed session and silent Matrix E2EE recovery. |
-| **Hippo Companion (iOS & Android)** | `hippo-companion` | Custom URI scheme `hippo-companion://auth/callback` | Mobile supervision: Bots chat, Coding VM launches, Kanban review, E2EE Team Chat, and 1-tap human approvals on the go. |
+| **Hippo Companion (iOS & Android)** | `hippo-companion` | Custom URI scheme `hippo-companion://auth/callback` | Mobile supervision: bots, Kanban boards, approvals, Coding VMs, and the Team Chat room list (see [Mobile Companion](/use/hippo/usage-and-companion-apps#mobile-companion-ios--android)). |
 
 ## Explore the Hippo guides
 

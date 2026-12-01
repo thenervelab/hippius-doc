@@ -17,8 +17,10 @@ Workspace Projects and multiplayer invites require `AGENTCORE_PROJECTS_ENABLED` 
 :::
 
 1. **Define a high-level goal (`POST /v1/projects`).** Describe the outcome you want to ship and choose project visibility (`team_public` by default, or `private`).
-2. **Review and edit the Draft Plan (`POST /v1/projects/{project}/plan`).** Hippo decomposes the goal into ordered **milestones** and nested **tasks**, assigning each task to a local specialist bot or an invited guest bot (`from <user>`). **Nothing executes while `plan_state` is `draft`.**
-3. **Approve to dispatch (`POST /v1/projects/{project}/approve`).** Once the Owner approves the plan, tasks materialize on the Kanban board and dispatch automatically. Project views track per-milestone progress rings, a **Made** folder in encrypted Hippius Drive (`projects/{project_id}/`), an **Updates** log, and threaded comments (`/v1/projects/{project}/comments`).
+2. **Draft the plan.** In the project, click **Draft Plan with Hippo** to fill the editor with milestones and tasks from the goal, or ask the project lead bot to propose a plan (it uses the `project_update_plan` tool). You can also write the plan yourself.
+3. **Edit the Draft Plan.** Change milestones, nested tasks, and assignees (a local bot, or an invited guest bot). **Nothing runs while `plan_state` is `draft`.**
+4. **Save the Draft Plan (`POST /v1/projects/{project}/plan`).** **Save Draft Plan** sends the full milestones and tasks; the route stores the plan you send, it does not generate one.
+5. **Approve & Start Plan (`POST /v1/projects/{project}/approve`).** Once the Owner approves the plan, tasks materialize on the Kanban board and dispatch automatically. Project views track per-milestone progress rings, a **Made** folder in encrypted Hippius Drive (`projects/{project_id}/`), an **Updates** log, and threaded comments (`/v1/projects/{project}/comments`).
 
 ## Dev Kanban pipeline (`board_kind: "dev"`)
 

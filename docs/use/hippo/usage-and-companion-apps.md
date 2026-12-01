@@ -34,12 +34,18 @@ The Hippo Desktop app for macOS is a universal build (Apple Silicon and Intel) s
 
 ## Mobile Companion (iOS & Android)
 
-The **Mobile Companion** signs in with Hippius SSO (OAuth 2.0 with PKCE `S256`, no client secret stored on the phone). Use it to:
+The **Mobile Companion** signs in with Hippius SSO (OAuth 2.0 with PKCE `S256`, no client secret stored on the phone). It has five tabs:
 
-- Follow your bots and their tasks.
-- Check the **Dev** and **Marketing** Kanban boards.
-- Read and write in the encrypted **Team Chat** (when enabled for your workspace).
-- Approve or reject pending actions. Actions with mandatory approval stay manual.
-- Start machines using the capacity of your workspace.
+| Tab | On mobile |
+|---|---|
+| **Bots** | Follow your bots and chat with them |
+| **Kanban** | Check the **Dev** and **Marketing** Kanban boards |
+| **Approvals** | Approve or reject pending actions; actions with mandatory approval stay manual |
+| **VMs** | Start Coding VMs using the capacity of your workspace |
+| **Team Chat** | List the encrypted rooms and create a new room (when Team Chat is enabled) |
+
+:::note Team Chat on mobile
+The mobile app does not show room messages and cannot send messages yet. Read and write in Team Chat from Hippo Web or the Desktop app.
+:::
 
 Back to the [Hippo overview](/use/hippo/overview).
