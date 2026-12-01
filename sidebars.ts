@@ -86,6 +86,7 @@ const sidebars: SidebarsConfig = {
             "registry/quickstart",
             "registry/pull",
             "registry/push",
+            "registry/mirror",
             "registry/cli",
           ],
         },

@@ -19,7 +19,7 @@ export HF_HOME=~/.cache/hippius-hf   # if you also use huggingface.co
 
 `huggingface_hub` reads these when it is imported, so set them before Python starts (in the shell, the container's environment, or the CI job), not with `os.environ` halfway through a script that has already imported `transformers`.
 
-Public repos pull with no key, but only if no huggingface.co token is sent. A token saved by `hf auth login` for huggingface.co (`hf_…`) is sent to Hippius Hub too, and refused with `401 Invalid credentials in Authorization header`. A separate `HF_HOME` holds no such token, and also keeps the two hubs' caches apart (the cache is keyed by repo id, not by hub). For a private repo, set `HF_TOKEN=hip_...` with a key from the console's [Object Storage → Master Tokens](/use/console/s3#master-tokens) (see [CLI and keys](/registry/cli#keys)), or run `hf auth login --token hip_...` once.
+Public repos pull with no key, but only if no huggingface.co token is sent. A token saved by `hf auth login` for huggingface.co (`hf_…`) is sent to Hippius Hub too, and refused with `401 Invalid credentials in Authorization header`. A separate `HF_HOME` holds no such token, and also keeps the two hubs' caches apart (the cache is keyed by repo id, not by hub). For a private repo, set `HF_TOKEN` to a `hip_` key, or run `hf auth login` once and paste it. A key scoped to **Read** on the namespace or repo is enough (see [CLI and keys](/registry/cli#keys)).
 
 ---
 
@@ -61,7 +61,7 @@ docker pull registry.hippius.com/my-namespace/my-app:v1
 docker pull registry.hippius.com/my-namespace/my-app@sha256:0c1a…
 ```
 
-Public images pull without `docker login`. For a private one, `docker login registry.hippius.com` with any username and a `hip_` key as the password.
+Public images pull without `docker login`. For a private one, log in first with any username and a `hip_` key as the password: `printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin`.
 
 </TabItem>
 </Tabs>
@@ -152,7 +152,7 @@ ds = load_dataset("my-namespace/my-dataset")
 
 ## Models mirrored from Hugging Face
 
-The `archive` namespace holds well-known open models that Hippius mirrors from huggingface.co: Qwen, Gemma, Mistral, DeepSeek, Phi, BGE, E5, Whisper, CLIP and more. Each keeps its upstream name and the same commit history, so a commit sha pinned against huggingface.co resolves here too:
+The `archive` namespace holds well-known open models that Hippius mirrors from huggingface.co: Qwen, Gemma, Mistral, DeepSeek, Phi, BGE, E5, Whisper, CLIP and more. Each keeps its upstream name and the same commit history, so a commit sha pinned against huggingface.co resolves here too. The large files are copied as they are at upstream `main`'s latest mirrored commit; at an older commit, a large file that has changed since may answer `503` instead:
 
 | On huggingface.co | On Hippius Hub |
 | --- | --- |
@@ -160,7 +160,7 @@ The `archive` namespace holds well-known open models that Hippius mirrors from h
 | `BAAI/bge-m3` | `archive/bge-m3` |
 | `openai/whisper-large-v3-turbo` | `archive/whisper-large-v3-turbo` |
 
-Mirrors are refreshed from upstream. Gated models (Llama, FLUX, and the like) are not mirrored. To copy a model into your own namespace, see [Mirror a Hugging Face model](/registry/push#mirror-a-hugging-face-model).
+Hippius re-syncs mirrors from upstream from time to time, so one can be behind huggingface.co for a while. To check, compare the two: `hf models info archive/Qwen3-8B --expand sha` here, and the same for `Qwen/Qwen3-8B` with `HF_ENDPOINT=https://huggingface.co`. Gated models (Llama, FLUX, and the like) are not mirrored. To copy a model into your own namespace, see [Mirror from Hugging Face](/registry/mirror).
 
 ---
 
@@ -176,7 +176,7 @@ Repos are git repos, as on Hugging Face. `revision=` takes:
 
 ### Pinned digests from the old registry
 
-Repos that existed before the rebuild were imported with their history: each old tag is now a git tag, and `main` is `main`. References written as `registry.hippius.com/<namespace>/<repo>@sha256:…`, including those stored on-chain by subnets, still resolve over the registry API, and the old `hippius_hub` client can still read those revisions.
+Repos that existed before the rebuild were imported with their history: each old tag is now a git tag, and `main` is `main`. References written as `registry.hippius.com/<namespace>/<repo>@sha256:…`, including those stored on-chain by subnets, still resolve over the registry API. The old `hippius_hub` client can read those revisions only until it stops working on **15 December 2026**; read them with `huggingface_hub` by tag or commit instead.
 
 ---
 

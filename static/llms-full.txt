@@ -67,7 +67,7 @@ Hippius is a distributed cloud. Store encrypted files, serve objects over S3, an
 | Drive | Encrypted files in the browser. Not Object Storage. Files do not cross between them. | https://docs.hippius.com/use/drive |
 | Shared drives | A Drive someone else owns and invited you into. They pay for the storage. | https://docs.hippius.com/use/console/shared-drives |
 | Object Storage | S3-compatible API. Endpoint https://s3.hippius.com only. Region `decentralized`. Path-style. Access key ids start with `hip_`. | https://docs.hippius.com/use/quickstart |
-| Hub | Models and container images. Command: `hippius-hub`. Creating a namespace needs a balance of at least $10, a spam check. The plan price stays zero. | https://docs.hippius.com/registry |
+| Hub | Models and container images. Hugging Face API at https://hub.hippius.com: use `huggingface_hub` and `hf` with `HF_ENDPOINT`; images with docker at `registry.hippius.com`. Creating a namespace needs a balance of at least $10, a spam check. The plan price stays zero. | https://docs.hippius.com/registry |
 | Desktop | Sync folders on macOS, Windows, and Linux. There is no CLI. The agent file is on the staging branch. | https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt |
 | Mobile | Drive on iPhone, on the App Store, and on Android, on Google Play. There is no CLI. | https://docs.hippius.com/use/mobile/getting-started |
 | Console | Sign up, pay, API token, Drive and S3 keys. There is no CLI. The agent calls https://api.hippius.com with the account token. | https://docs.hippius.com/use/console/getting-started |
@@ -150,18 +150,20 @@ Hippius Hub serves the Hugging Face Hub API at https://hub.hippius.com. Use the 
 ```bash
 pip install -U huggingface_hub
 export HF_ENDPOINT=https://hub.hippius.com   # set before Python starts
-export HF_TOKEN=hip_...                      # only for private repos and for pushing
+export HF_TOKEN=hip_...                      # a Hub key; only for private repos and for pushing
 hf download archive/Qwen3-0.6B
 hf upload my-models/qwen-7b ./qwen-7b
 ```
 
-`transformers`, `sentence-transformers`, `datasets`, `llama.cpp` and `git` read the same `HF_ENDPOINT` and work unchanged. `archive/<name>` holds well-known open models mirrored from huggingface.co under their upstream names (`Qwen/Qwen3-8B` is `archive/Qwen3-8B`).
+`transformers`, `sentence-transformers`, `datasets` and `llama.cpp` read the same `HF_ENDPOINT` and work unchanged; `git` clones and pushes https://hub.hippius.com/<namespace>/<repo> URLs. `archive/<name>` holds well-known open models mirrored from huggingface.co under their upstream names (`Qwen/Qwen3-8B` is `archive/Qwen3-8B`).
 
-Keys start with `hip_`. Today a Hub key is an S3 master token from console Object Storage → Master Tokens (https://docs.hippius.com/use/console/s3#master-tokens), used as `hip_<access key id>:<secret key>`; revoke or rotate it there. S3 sub-tokens and the console Settings API token are not Hub keys; never put the Settings API token on a machine. Hub-only keys (read/write on a namespace or repos) are coming. `hf_` tokens are refused. The same key is the password for `git` and for `docker login registry.hippius.com` (any username). Container images push and pull at `registry.hippius.com/<namespace>/<repo>:<tag>`; public images pull with no login. Models pushed through the registry API (`hippius-hub upload`, `oras`, `docker`) are refused with 403.
+Keys start with `hip_`. Create a Hub key in the console under Hub → Manage → Hub keys: scoped (read or write on one namespace, optionally one repo or repo type) or full Hub access, with an expiry of 7, 30 or 90 days or never; rotate or revoke it there. A scoped write key uploads and creates repos but cannot change visibility. Until the Hub keys section is in the user's console, an S3 master token from Object Storage → Master Tokens (https://docs.hippius.com/use/console/s3#master-tokens) works as a full key, used as `hip_<access key id>:<secret key>`. S3 sub-tokens and the console Settings API token are not Hub keys. `hf_` tokens are refused. The same key is the password for `git` and for `docker login registry.hippius.com -u <any> --password-stdin` (never `-p`). Old registry robot logins (`robot$<namespace>+<name>`) work for docker only, until 15 December 2026. Container images push and pull at `registry.hippius.com/<namespace>/<repo>:<tag>`; a new image repo starts private; public images pull with no login. Models pushed with `hippius-hub upload` are refused with 403; models go through the Hugging Face API.
+
+To copy a huggingface.co model into the user's own namespace: download it from huggingface.co (`HF_ENDPOINT` set to https://huggingface.co, no `hip_` key sent), then `hf upload` it to Hippius Hub (`HF_ENDPOINT` set to https://hub.hippius.com, with the `hip_` key); or push its git history with git and git-lfs to keep commit ids. Steps, checks, sync and errors: https://docs.hippius.com/registry/mirror
 
 Create the namespace in the console. Creating it needs a balance of at least $10 on the account. A zero balance is refused. The plan price stays zero. Hub plans are paid from the balance only.
 
-The old client, `hippius_hub`, can still read revisions from before the rebuild, by tag or `@sha256:` digest. Its cheat sheet: https://raw.githubusercontent.com/thenervelab/hippius-hub/main/llms.txt
+The old client, `hippius_hub`, can still read revisions from before the rebuild, by tag or `@sha256:` digest, until it stops working on 15 December 2026. Do not use it for anything new. Its cheat sheet: https://raw.githubusercontent.com/thenervelab/hippius-hub/main/llms.txt
 
 ### Drive
 

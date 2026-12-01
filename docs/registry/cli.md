@@ -31,12 +31,24 @@ Put these in your shell profile, your container's environment or your CI job's s
 
 ## Keys
 
-For now, a Hub key is an S3 master token. Create one in the console under [**Object Storage → Master Tokens**](/use/console/s3#master-tokens). The secret is shown once when you create it. Your token is the access key id and the secret key joined by a colon: `hip_<access key id>:<secret key>`.
+Create Hub keys in the console under **Hub → Manage → Hub keys** (**Create Hub key**). Each key has a name, an expiry (7, 30 or 90 days, or never) and one of two kinds of access:
 
-Don't use the API token from console **Settings**: it has full access to your account and cannot be revoked. An S3 sub-token does not work on the Hub.
+| Access | What it can do | Use it for |
+| --- | --- | --- |
+| **Scoped**, **Read** | Read the repos of one namespace, or one repo, private ones included. Optionally one repo type | Servers and CI jobs that only download |
+| **Scoped**, **Write** | Also upload, push, create repos in the namespace, and move tags and branches. Not change visibility or settings | CI jobs that publish, a mirror job |
+| **Full Hub access** | Read, write and manage all your Hub repos | Your own machine |
+
+The console shows the key once, with ready-made `HF_TOKEN` and `docker login` lines. Rotate or revoke it from the same list. An expired key stops working at once, a revoked one within about a minute.
+
+:::note Your console doesn't show Hub keys yet?
+Hub keys are rolling out in the console. Until you have them, an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens) works as a full key. Your token is the access key id and the secret key joined by a colon: `hip_<access key id>:<secret key>`. A master token can do everything Object Storage can on your account too, so switch to a Hub key when you can. An S3 sub-token does not work on the Hub.
+:::
+
+Don't use the API token from console **Settings** as a Hub key: it opens your whole account, not just the Hub. Keep it off dev machines and CI. If it leaked, regenerate it under **Settings**.
 
 ```bash
-hf auth login --token hip_...      # saves it under HF_HOME
+hf auth login                      # paste the key when asked; saved under HF_HOME
 hf auth whoami                     # which account the key belongs to
 ```
 
@@ -44,13 +56,15 @@ The same key works as:
 
 - `HF_TOKEN` for `huggingface_hub`, `transformers`, `datasets` and anything built on them;
 - the password for `git clone` / `git push` over HTTPS (any username);
-- the password for `docker login registry.hippius.com` (any username).
+- the password for `docker login registry.hippius.com` (any username), passed with `--password-stdin`:
 
-A master token can do everything Object Storage can on your account, not just the Hub. Keep each one on the machine or CI job that needs it, give each its own token so you can revoke one without breaking the others, and revoke or rotate it under **Master Tokens** when you are done.
+```bash
+printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin
+```
 
-:::info Hub-only keys are coming
-Keys limited to the Hub, with read or write on a namespace or on some repos, are on the way. Until then, use master tokens as above.
-:::
+Give each machine or CI job its own key, scoped to what it needs, so you can revoke one without breaking the others.
+
+Robot logins from the old registry (`robot$<namespace>+<name>`) still work for `docker login` until **15 December 2026**, and not for `hf`, `huggingface_hub` or git. Replace them with Hub keys before then.
 
 Hugging Face tokens (`hf_…`) are not accepted. For the same reason, `huggingface.js` (`@huggingface/hub`) can read public repos but cannot sign in.
 
@@ -90,16 +104,18 @@ These are managed in the console, not with `hf`:
 | --- | --- |
 | `pip install hippius_hub` | `pip install huggingface_hub` |
 | `from hippius_hub import ...` | `from huggingface_hub import ...` (same names and arguments) |
-| `hippius-hub login --hippius-token ...` | `hf auth login --token hip_...` |
+| `hippius-hub login --hippius-token ...` | `hf auth login` with a `hip_` key |
 | `hippius-hub download <repo> <file>` | `hf download <repo> <file>` |
 | `hippius-hub upload <repo> <dir>` | `hf upload <repo> <dir>` |
 | `hippius-hub registry provision` | Create the namespace in the console |
-| `hippius-hub registry rotate-token`, robot secrets | `hip_` keys in the console |
+| `hippius-hub registry rotate-token`, `registry keys`, robot secrets | Hub keys in the console (create, rotate, revoke) |
 | `hippius-hub models list` | `hf models ls`, or `HfApi().list_models(search=...)` |
 | `HIPPIUS_*` env vars | `HF_*` env vars |
 | Cache `~/.cache/hippius/hub` | Cache `~/.cache/huggingface/hub` |
 
-Pushing models with `hippius-hub upload` is refused by the rebuilt Hub. Reading revisions that existed before the rebuild still works with the old client, so nothing breaks the day you switch, but move to `huggingface_hub` for anything new. See [Moving from hippius_hub](/registry#moving-from-hippius_hub).
+Pushing models with `hippius-hub upload` is refused by the rebuilt Hub. Reading revisions that existed before the rebuild still works with the old client until **15 December 2026**, when it stops working; 0.8.0 is its final release. Move to `huggingface_hub` before then. See [Moving from hippius_hub](/registry#moving-from-hippius_hub).
+
+If you used `hippius-hub login --hippius-token`, it saved your console API token in `~/.cache/hippius/hub/api_token`. Delete that file once you stop using the old CLI.
 
 ---
 
@@ -107,4 +123,5 @@ Pushing models with `hippius-hub upload` is refused by the rebuilt Hub. Reading 
 
 - [**Quickstart**](/registry): pull a model in three commands.
 - [**Pull**](/registry/pull): download, load in your framework, pin a commit.
-- [**Push**](/registry/push): create repos, upload, mirror a Hugging Face model, push images.
+- [**Push**](/registry/push): create repos, upload, push images.
+- [**Mirror from Hugging Face**](/registry/mirror): copy a huggingface.co model into your namespace and keep it in sync.

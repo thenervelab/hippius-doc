@@ -15,7 +15,7 @@ You push models with the stock Hugging Face client, `huggingface_hub` and its `h
 ```bash
 pip install -U huggingface_hub
 export HF_ENDPOINT=https://hub.hippius.com
-export HF_TOKEN=hip_...
+read -rs HF_TOKEN && export HF_TOKEN     # paste your hip_ key; it isn't shown or saved in history
 ```
 
 ---
@@ -24,9 +24,9 @@ export HF_TOKEN=hip_...
 
 Every repo lives at `<namespace>/<repo>`, as on Hugging Face. Create your namespace in [console.hippius.com](https://console.hippius.com) under **Hub**: see the [Hub console page](/use/console/hub). The Free plan needs a balance of at least **$10** on the account before the first namespace; top up on [Billing](/use/console/billing) first.
 
-For now, a key is an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens), written `hip_<access key id>:<secret key>`. A key is your token everywhere: `HF_TOKEN`, `hf auth login --token`, the password for `git` and for `docker login`. Hugging Face tokens (`hf_…`) are not accepted. See [CLI and keys](/registry/cli#keys).
+Make a key under **Hub → Manage → Hub keys** in the console. A key is your token everywhere: `HF_TOKEN`, `hf auth login`, the password for `git` and for `docker login`. Hugging Face tokens (`hf_…`) are not accepted. If your console doesn't show **Hub keys** yet, an S3 master token works as a full key. See [CLI and keys](/registry/cli#keys).
 
-For CI, make a master token for that job alone and store it as a secret. Revoke it under **Master Tokens** when the job no longer needs it. Keys limited to the Hub, with read or write on a namespace or some repos, are coming.
+For CI, make a key for that job alone, scoped to **Write** on the namespace or repo it pushes to, with an expiry, and store it as a secret. Revoke it under **Hub keys** when the job no longer needs it.
 
 ---
 
@@ -85,12 +85,12 @@ git push                        # username: anything, password: your hip_ key
 <TabItem value="docker" label="Docker">
 
 ```bash
-docker login registry.hippius.com -u me -p hip_...
+printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin
 docker tag my-app:latest registry.hippius.com/my-namespace/my-app:v1
 docker push registry.hippius.com/my-namespace/my-app:v1
 ```
 
-Single-platform images and multi-platform indexes (`docker buildx`) both work.
+Any username works; the `hip_` key is the password. Pass it on stdin with `--password-stdin`, never with `-p`, which leaves it in your shell history and process list. Single-platform images and multi-platform indexes (`docker buildx`) both work, and so do other OCI clients such as `oras`, `crane` and `helm` (`helm registry login registry.hippius.com -u hippius --password-stdin`). A new image repo starts private: see [Public and private](#public-and-private).
 
 </TabItem>
 </Tabs>
@@ -98,49 +98,33 @@ Single-platform images and multi-platform indexes (`docker buildx`) both work.
 Repo names may use upper and lower case, as on Hugging Face, and are case-insensitive: `my-namespace/My-Model` and `my-namespace/my-model` are the same repo.
 
 :::warning Models go through the Hugging Face API, not the registry API
-`registry.hippius.com` takes container images only. Pushing a model with `hippius-hub upload`, `oras push` or `docker push` is refused with `403 DENIED`. Use `huggingface_hub`, `hf` or `git` as above. A repo is either a model repo or an image repo, never both.
+`registry.hippius.com` stores container images and other OCI artifacts. A model pushed with `hippius-hub upload` is refused with `403 DENIED`, and so is any registry push to a name that holds a model repo. Files pushed with `oras push` are stored as an OCI artifact in an image repo, which `hf`, `transformers` and the web UI don't see as a model. Push models with `huggingface_hub`, `hf` or `git` as above. A repo is either a model repo or an image repo, never both.
 :::
 
 ---
 
 ## Mirror a Hugging Face model
 
-To put a copy of a Hugging Face model in your own namespace, download it from huggingface.co and upload it to Hippius Hub. The two steps use the same `hf` CLI with a different endpoint:
+To keep a copy of a huggingface.co model in your own namespace, download it from huggingface.co and upload it here, with the same `hf` CLI pointed at each hub in turn. The short version:
 
 ```bash
-# 1. Download from huggingface.co
-HF_ENDPOINT=https://huggingface.co hf download Qwen/Qwen2.5-7B-Instruct --local-dir ./qwen-7b
+# Download from huggingface.co, sending no token at all
+HF_ENDPOINT=https://huggingface.co HF_HUB_DISABLE_IMPLICIT_TOKEN=1 \
+  hf download Qwen/Qwen3-0.6B --local-dir ./Qwen3-0.6B
 
-# 2. Upload to your namespace on Hippius Hub
-HF_ENDPOINT=https://hub.hippius.com HF_TOKEN=hip_... \
-  hf upload my-namespace/qwen-7b ./qwen-7b
-
-# 3. Check it landed
-HF_ENDPOINT=https://hub.hippius.com hf download my-namespace/qwen-7b config.json
+# Upload to your namespace on Hippius Hub, with your hip_ key in HF_TOKEN
+HF_ENDPOINT=https://hub.hippius.com hf upload my-namespace/Qwen3-0.6B ./Qwen3-0.6B
 ```
 
-`hf download --local-dir` leaves a `.cache/huggingface` folder of its own metadata in `./qwen-7b`. `hf upload` skips it.
+`HF_HUB_DISABLE_IMPLICIT_TOKEN=1` keeps your `hip_` key from being sent to huggingface.co; `hf upload` skips the `.cache/huggingface` folder that `--local-dir` leaves behind. [**Mirror from Hugging Face**](/registry/mirror) walks through it step by step: keeping the two tokens apart, pinning the upstream revision, copying the git history so commit ids match, checking the copy, keeping it in sync, gated models, and the errors you may meet.
 
-Load the copy by its new repo id, with `HF_ENDPOINT` set:
-
-```python
-from transformers import AutoModelForCausalLM
-
-model = AutoModelForCausalLM.from_pretrained("my-namespace/qwen-7b")
-```
-
-Notes:
-
-- **Check first if it is already here.** Many well-known open models are already mirrored by Hippius in the public [`archive`](/registry/pull#models-mirrored-from-hugging-face) namespace, under their upstream names (`archive/Qwen2.5-7B-Instruct`). Use those directly if you don't need your own copy.
-- **Licences and gates still apply.** You are publishing a copy under your namespace. Respect the model's licence, and don't re-publish a gated model publicly: that removes the gate its authors set.
-- **History.** This copies the files at one revision as a new commit, not huggingface.co's git history, so commit shas differ from upstream. Pin your own copy's sha.
-- **Private copies.** Create the repo private first: `hf repos create my-namespace/qwen-7b --private`, then upload.
+Many well-known open models are already mirrored by Hippius in the public [`archive`](/registry/pull#models-mirrored-from-hugging-face) namespace (`archive/Qwen3-0.6B`). Use those directly if you don't need your own copy.
 
 ---
 
 ## Public and private
 
-Each repo is public or private, as on Hugging Face:
+Each repo is public or private, as on Hugging Face. A model or dataset repo is public unless you create it private:
 
 ```python
 from huggingface_hub import create_repo, update_repo_settings
@@ -149,7 +133,15 @@ create_repo("my-namespace/my-model", private=True)
 update_repo_settings("my-namespace/my-model", private=False)   # make it public
 ```
 
-The console's **Manage** page switches a whole namespace at once. Private repos are visible only to your account and the keys you issue. Plans have separate limits for public and private storage, so making repos private counts them against the private limit.
+An image repo is created by its first `docker push` and starts **private**. `huggingface_hub` has no repo type for images, so make one public with the Hub API:
+
+```bash
+curl -X PUT "https://hub.hippius.com/api/images/my-namespace/my-app/settings" \
+  -H "Authorization: Bearer $HF_TOKEN" -H "Content-Type: application/json" \
+  -d '{"private": false}'
+```
+
+Changing a repo's visibility needs a key with full access: a scoped **Write** key can create a private repo but not switch it. The switch on the console's **Manage** page makes every repo already in the namespace public or private at once; it is refused if they would not fit in the plan's storage for that side. Private repos are visible only to your account, members of your organisation, and the keys you issue. Plans have separate limits for public and private storage, so making repos private counts them against the private limit.
 
 ---
 
@@ -161,7 +153,7 @@ from huggingface_hub import HfApi
 api = HfApi()
 api.create_tag("my-namespace/my-model", tag="v1")                 # tag main's current commit
 api.create_branch("my-namespace/my-model", branch="experiment")
-upload_folder(folder_path="./exp", repo_id="my-namespace/my-model", revision="experiment")
+api.upload_folder(folder_path="./exp", repo_id="my-namespace/my-model", revision="experiment")
 ```
 
 Pull them with `revision="v1"` or `revision="experiment"`.
@@ -178,9 +170,12 @@ Hippius Hub serves the Hugging Face API for discussions and pull requests (`crea
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `401 Unauthorized` on upload | No key, or an `hf_` token | `export HF_TOKEN=hip_<id>:<secret>`, a [master token](/use/console/s3#master-tokens) |
-| `401 Invalid credentials in Authorization header`, even on public repos | A huggingface.co token saved by `hf auth login` is being sent | Use a separate `HF_HOME` for Hippius, or set `HF_TOKEN=hip_...` |
-| `403 DENIED: the registry API takes container images, not models` | A model pushed with `hippius-hub upload`, `oras` or `docker` | Push with `huggingface_hub` or `hf` |
+| `401 Unauthorized` on upload | No key, or an `hf_` token | Set `HF_TOKEN` to a `hip_` key from [Hub keys](/registry/cli#keys) |
+| `401 Invalid credentials in Authorization header`, even on public repos | A huggingface.co token saved by `hf auth login` is being sent, or the `hip_` key expired or was revoked | Use a separate `HF_HOME` for Hippius, or set `HF_TOKEN` to a current `hip_` key |
+| `403 Forbidden: this token may not write to …` | A scoped key without **Write** on that namespace or repo | Use a key scoped to it with **Write**, or a full key |
+| `403 Forbidden: … storage quota exceeded …` | The upload doesn't fit in the plan's public or private storage | Delete something, or move to a bigger [plan](/use/console/hub#hub-plans) |
+| `403 DENIED: … the registry API takes container images, not models …` | A model pushed with `hippius-hub upload`, or any registry push to a model repo's name | Push models with `huggingface_hub` or `hf` |
+| `docker login` refused with a `hip_` key | The key expired or was revoked, or it was typed with `-p` and mangled by the shell | Make a new key and log in with `--password-stdin` |
 | Uploads go to huggingface.co | `HF_ENDPOINT` was set after `huggingface_hub` was imported | Set it in the shell or environment before Python starts |
 | `docker push` loops on `500 Cannot find server.` | A Docker Desktop proxy routes the push nowhere | Docker Desktop → Settings → Resources → Proxies: disable it or bypass `registry.hippius.com`, then restart |
 
@@ -189,4 +184,5 @@ Hippius Hub serves the Hugging Face API for discussions and pull requests (`crea
 ## Where to next
 
 - [**Pull**](/registry/pull): download, load in your framework, pin a commit.
+- [**Mirror from Hugging Face**](/registry/mirror): copy a huggingface.co model into your namespace and keep it in sync.
 - [**CLI and keys**](/registry/cli): `hf` commands, environment variables, CI.

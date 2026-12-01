@@ -10,10 +10,10 @@ import TabItem from '@theme/TabItem';
 
 # Hippius Hub
 
-**A Hugging Face–compatible model hub, on Hippius storage.** Hippius Hub serves the Hugging Face Hub API at [`hub.hippius.com`](https://hub.hippius.com). Point the tools you already use at it with one environment variable: `hf`, `huggingface_hub`, `transformers`, `sentence-transformers`, `datasets`, `llama.cpp` and plain `git` work unchanged. It also stores container images for `docker push` and `docker pull`.
+**A Hugging Face–compatible model hub, on Hippius storage.** Hippius Hub serves the Hugging Face Hub API at [`hub.hippius.com`](https://hub.hippius.com). Point the tools you already use at it with one environment variable: `hf`, `huggingface_hub`, `transformers`, `sentence-transformers`, `datasets` and `llama.cpp` work unchanged, and plain `git` clones from `https://hub.hippius.com/<namespace>/<repo>`. It also stores container images for `docker push` and `docker pull`.
 
 :::info Rebuilt on the Hugging Face API
-Hippius Hub used to run on an OCI registry with its own client, `hippius_hub`. It now serves the Hugging Face API itself, so you use the stock `huggingface_hub` instead. Your repos, their names and their tags came across. If you still use `hippius_hub` or `hippius-hub upload`, see [Moving from hippius_hub](#moving-from-hippius_hub).
+Hippius Hub used to run on an OCI registry with its own client, `hippius_hub`. It now serves the Hugging Face API itself, so you use the stock `huggingface_hub` instead. Your repos, their names and their tags came across. The Hub already refuses model uploads from `hippius_hub`, and the old client stops working altogether on **15 December 2026**. If you still use `hippius_hub` or `hippius-hub upload`, see [Moving from hippius_hub](#moving-from-hippius_hub).
 :::
 
 It has two faces:
@@ -33,7 +33,7 @@ Both use the same account and the same `hip_` keys.
 | --- | --- |
 | Hugging Face API (`HF_ENDPOINT`), web UI, git | [`https://hub.hippius.com`](https://hub.hippius.com) |
 | Container images (`docker login`, `push`, `pull`) | `registry.hippius.com` |
-| Keys | console.hippius.com → [Object Storage → Master Tokens](/use/console/s3#master-tokens) |
+| Keys | console.hippius.com → **Hub → Manage → Hub keys** (see [CLI and keys](/registry/cli#keys)) |
 
 ---
 
@@ -68,12 +68,14 @@ model = AutoModelForCausalLM.from_pretrained("archive/Qwen3-0.6B")
 tokenizer = AutoTokenizer.from_pretrained("archive/Qwen3-0.6B")
 ```
 
-To push, make a key in the console ([Object Storage → Master Tokens](/use/console/s3#master-tokens)) and use it as your token:
+To push, make a key in the console ([see below](#before-you-push-a-namespace-and-a-key)) and log in with it:
 
 ```bash
-export HF_TOKEN=hip_...            # or: hf auth login --token hip_... (saved under HF_HOME)
+hf auth login                      # paste your hip_ key when asked; it is saved under HF_HOME
 hf upload my-namespace/my-model ./my-model
 ```
+
+In CI, set `HF_TOKEN` to the key from the job's secrets instead.
 
 To use huggingface.co and Hippius Hub in the same program, leave `HF_ENDPOINT` unset and pass the endpoint per call: `hf_hub_download(..., endpoint="https://hub.hippius.com", token="hip_...")`, or `HfApi(endpoint="https://hub.hippius.com", token="hip_...")`. `transformers` and other libraries follow `HF_ENDPOINT` only.
 
@@ -81,15 +83,16 @@ To use huggingface.co and Hippius Hub in the same program, leave `HF_ENDPOINT` u
 <TabItem value="docker" label="Containers (Docker)">
 
 ```bash
-# 1. Log in with any username and a hip_ key as the password
-docker login registry.hippius.com -u me -p hip_...
+# 1. Log in with any username and a hip_ key as the password, passed on stdin
+read -rs HF_TOKEN && export HF_TOKEN      # paste your hip_ key; it isn't shown or saved in history
+printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin
 
 # 2. Tag and push an image into your namespace
 docker tag my-app:latest registry.hippius.com/my-namespace/my-app:v1
 docker push registry.hippius.com/my-namespace/my-app:v1
 ```
 
-Pulling a public image needs no login:
+A new image repo starts **private**: pulling it needs a login too. To make it public, see [Public and private](/registry/push#public-and-private). Pulling a public image needs no login:
 
 ```bash
 docker pull registry.hippius.com/my-namespace/my-app:v1
@@ -109,13 +112,13 @@ docker pull registry.hippius.com/my-namespace/my-app:v1
 Pulling public repos needs nothing. Pushing needs two things, both from [console.hippius.com](https://console.hippius.com):
 
 1. **A namespace.** Your space on the Hub, and the first half of every repo id (`my-namespace/my-model`). Create it on the **Hub** page. See the [Hub console page](/use/console/hub).
-2. **A `hip_` key.** For now, this is an S3 master token: create one under [**Object Storage → Master Tokens**](/use/console/s3#master-tokens). The token is `hip_<access key id>:<secret key>`. It is your token for `hf`, `huggingface_hub`, `git` and `docker login`. Keep it on the machine that needs it, and revoke or rotate it there when you are done. See [CLI and keys](/registry/cli#keys).
+2. **A `hip_` key.** Create one under **Hub → Manage → Hub keys**: full access, or scoped to read or write on a namespace or one repo, with an expiry. The console shows it once. It is your token for `hf`, `huggingface_hub`, `git` and `docker login`. If your console doesn't show **Hub keys** yet, an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens) works as a full key, written `hip_<access key id>:<secret key>`. See [CLI and keys](/registry/cli#keys).
 
 :::info A $10 balance before the first namespace
 The Free plan can create a namespace only when the account holds a balance of at least **$10**. A zero balance is refused. Top up on [Billing](/use/console/billing) first. The plan itself stays free.
 :::
 
-Only `hip_` keys are accepted. Hugging Face tokens (`hf_…`) are not, and neither are old registry robot passwords for namespaces that have moved to the new Hub.
+Only `hip_` keys are accepted by `hf`, `huggingface_hub` and git. Hugging Face tokens (`hf_…`) are not. Robot logins from the old registry (`robot$<namespace>+<name>`) still work for `docker login` until **15 December 2026**, and never worked with the Hugging Face API: replace them with Hub keys.
 
 ---
 
@@ -129,12 +132,13 @@ Three changes:
 
 The `hippius-hub` CLI becomes `hf`: `hf download`, `hf upload`, `hf auth login`. Repo ids stay the same, `main` stays `main`, and the old tags became git tags, so `revision="v1"` keeps working. The cache moves to `~/.cache/huggingface/hub`, so the first download after the switch fetches again.
 
-Pushing a model with `hippius-hub upload`, `oras` or `docker` is refused with `403 DENIED` and a message pointing here. Reading revisions that were imported from the old registry with `hippius_hub` still works, including by `@sha256:` digest. See [Pull](/registry/pull#pinned-digests-from-the-old-registry).
+Pushing a model with `hippius-hub upload` is refused with `403 DENIED` and a message naming the fix. `hippius_hub` can still read revisions imported from the old registry, including by `@sha256:` digest, but only until it stops working on **15 December 2026**: move before then. Version 0.8.0 is its final release. See [Pull](/registry/pull#pinned-digests-from-the-old-registry).
 
 ---
 
 ## Where to next
 
 - [**Pull**](/registry/pull): download a file or a whole repo, load it in `transformers`, pull an image.
-- [**Push**](/registry/push): create repos, upload models, mirror a Hugging Face model, push images.
+- [**Push**](/registry/push): create repos, upload models, push images.
+- [**Mirror from Hugging Face**](/registry/mirror): copy a huggingface.co model into your namespace, check it, keep it in sync.
 - [**CLI and keys**](/registry/cli): `hf` commands, environment variables, keys for CI.
