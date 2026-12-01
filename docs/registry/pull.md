@@ -160,7 +160,7 @@ The `archive` namespace holds well-known open models that Hippius mirrors from h
 | `BAAI/bge-m3` | `archive/bge-m3` |
 | `openai/whisper-large-v3-turbo` | `archive/whisper-large-v3-turbo` |
 
-Hippius re-syncs mirrors from upstream from time to time, so one can be behind huggingface.co for a while. To check, compare the two: `hf models info archive/Qwen3-8B --expand sha` here, and `HF_ENDPOINT=https://huggingface.co HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf models info Qwen/Qwen3-8B --expand sha` there (`HF_HUB_DISABLE_IMPLICIT_TOKEN=1` keeps your `hip_` key from being sent to huggingface.co). Gated models (Llama, FLUX, and the like) are not mirrored. To copy a model into your own namespace, see [Mirror from Hugging Face](/registry/mirror).
+Hippius refreshes the mirrors from upstream daily, at 02:00 UTC, so one can be up to a day behind huggingface.co. To check, compare the two: `hf models info archive/Qwen3-8B --expand sha` here, and `HF_ENDPOINT=https://huggingface.co HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf models info Qwen/Qwen3-8B --expand sha` there (`HF_HUB_DISABLE_IMPLICIT_TOKEN=1` keeps your `hip_` key from being sent to huggingface.co). Gated models (Llama, FLUX, and the like) are not mirrored. To copy a model into your own namespace, see [Mirror from Hugging Face](/registry/mirror).
 
 ---
 
