@@ -18,6 +18,7 @@ The commands an agent can run are in Tools an agent can run. Object Storage is w
 - [Object Storage — AWS CLI](#object-storage--aws-cli)
 - [Object Storage — rclone](#object-storage--rclone)
 - [Object Storage — Compatibility](#object-storage--compatibility)
+- [Hippo — Confidential AI Agents](#hippo--confidential-ai-agents)
 - [Storage Architecture](#storage-architecture)
 - [Run a Miner](#run-a-miner)
 - [Miner CLI](#miner-cli)
@@ -552,6 +553,20 @@ Public URL format: https://s3.hippius.com/{bucket-name}/{object-key}
 No fixed per-account request limit. Under load the gateway answers 503 SlowDown (retryable, sometimes with Retry-After): retry with backoff, as the AWS SDKs do.
 
 ---
+
+## Hippo — Confidential AI Agents
+
+Hippo runs AI agents for a workspace inside one dedicated AMD SEV-SNP Confidential VM (agentd) with a LUKS-encrypted disk, customer-held vault keys (ADR 0011), and a WORM audit journal. Access: web, macOS Desktop (universal .dmg), and the iOS/Android Mobile Companion (Hippius SSO, OAuth 2.0 + PKCE S256, no client secret). Rollout is controlled: workspace activation (AGENTCORE_ENABLED), multiplayer projects and invitations need project activation (AGENTCORE_PROJECTS_ENABLED), and Team Chat (AGENTCORE_TEAM_CHAT_ENABLED) is limited to the internal Hippius team.
+
+- Bots: per-bot main model (model_override) and ordered fallback models (fallback_models) across Anthropic, OpenAI, Google; BYOK keys sealed in the CVM vault. Skills (SKILL.md playbooks), Routines (schedules and webhooks), verified team memory.
+- Squads: Dev Squad (Hippo, Dev Coder, Cross-Reviewer, Security Auditor) and Marketing Squad (Content Strategist, Brand Reviewer, Growth & Compliance).
+- Kanban: Dev (Backlog, Coding, Cross-review, Merge gate with security and CVE audit, Shipped) and Marketing (Ideas, Drafting, Editorial review, Ready to publish, Published). Projects: goal, Draft Plan, Owner approval, dispatch.
+- Screen (/screen): isolated browser inside the CVM with human/bot handoff; sign in to GitHub, Gmail, Google Calendar in the bot profile. Coding VMs with Node 22, Rust, gh, hipc, Ed25519 SSH key in the agentd vault.
+- Approvals: send, publish, delete, external_share, and infrastructure actions wait for a human; tasks that read untrusted content are marked touched_untrusted. Learned autonomy (/v1/autonomy-rules): Always allow / Always block, Owner only, revocable; delete and external_share can never be always allowed. Kill switch per bot or for all bots (/v1/kill-switch).
+- Team Chat: Matrix E2EE (m.megolm.v1.aes-sha2) rooms and DMs; unencrypted rooms are blocked. Invitations by email or SS58 address; external Hippo bots via one-time hipc_inv_ links or SS58-pinned invites, running on the guest's own VM through an encrypted relay.
+- Spend caps in Billing & VM: monthly, routine daily, per task.
+
+Docs: https://docs.hippius.com/use/hippo/overview
 
 ## Storage Architecture
 

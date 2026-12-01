@@ -1,0 +1,51 @@
+---
+id: kanban-workflows
+title: Unified Kanban Studio (Dev & Marketing) & Projects
+sidebar_label: Kanban & Projects
+description: Plan milestone-based projects with owner sign-off and run autonomous Dev and Marketing Kanban pipelines with multi-model review, 5-pillar CVE audits, and Hippius Drive media.
+keywords: [hippo kanban, dev pipeline, marketing pipeline, projects, milestones, security audit, cve]
+---
+
+import Unordered from '@site/src/components/Unordered';
+
+Hippo combines goal-level **Projects** (`/projects`) with a unified **Kanban Studio** (`/board`) supporting both software engineering (**Dev**) and content operations (**Marketing**) on top of a single encrypted task store.
+
+## Milestone Projects (`Goal -> Draft Plan -> Approve -> Dispatch`)
+
+:::info Feature activation
+Workspace Projects and multiplayer invites require `AGENTCORE_PROJECTS_ENABLED` on the workspace.
+:::
+
+1. **Define a high-level goal (`POST /v1/projects`).** Describe the outcome you want to ship and choose project visibility (`team_public` by default, or `private`).
+2. **Review and edit the Draft Plan (`POST /v1/projects/{project}/plan`).** Hippo decomposes the goal into ordered **milestones** and nested **tasks**, assigning each task to a local specialist bot or an invited guest bot (`from <user>`). **Nothing executes while `plan_state` is `draft`.**
+3. **Approve to dispatch (`POST /v1/projects/{project}/approve`).** Once the Owner approves the plan, tasks materialize on the Kanban board and dispatch automatically. Project views track per-milestone progress rings, a **Made** folder in encrypted Hippius Drive (`projects/{project_id}/`), an **Updates** log, and threaded comments (`/v1/projects/{project}/comments`).
+
+## Dev Kanban pipeline (`board_kind: "dev"`)
+
+Switch the board header to **Dev** to manage engineering missions across five stages (`POST /v1/board/cards/{card}/advance`):
+
+| Stage | API Stage | What Happens |
+|---|---|---|
+| **1. Backlog** | `backlog` | Scoped mission brief (`#N`), target GitHub `repo`, `branch`, execution environment (`Sandbox Worktree` or `Dedicated Hippius VM`), and delivery mode. |
+| **2. Coding** | `coding` | `Dev Coder` fetches `origin/main`, implements minimal strictly typed changes, runs unit/integration suites, and commits cleanly. |
+| **3. Cross-Review** | `cross_review` | `Cross-Reviewer` (running on a second model family) inspects the diff and test evidence, either requesting fixes (`request_fixes`, up to 3 rounds) or approving (`approve_for_merge`). |
+| **4. Merge Gate** | `merge_gate` | `Security Auditor` (third model family) runs a read-only **5-pillar Security & CVE Audit**: (1) authz & tenant confinement, (2) cryptography, secrets & browser headers, (3) live OSV/GHSA/NVD dependency CVEs & build hooks, (4) concurrency & rollback invariants, and (5) structured Merge Gate verdict. |
+| **5. Shipped** | `shipped` | PR merged / verified live (`mark_shipped` or `approve_and_ship`), with full commit SHA, PR link, and audit trail preserved in the card detail modal. |
+
+### Coordinator delivery modes (`/v1/board/coordinator-policy`)
+
+Owners set a workspace default or per-card `delivery_mode`: **`end_to_end`** (autonomous coding, review, audit, and ship), **`merge_only`** (auto-merge, pause before deploy), **`gate_before_merge`** (pause at Merge Gate for human sign-off), or **`manual`** (forced automatically whenever a card touches untrusted external inputs).
+
+## Marketing Kanban pipeline (`board_kind: "marketing"`)
+
+Switch the board header to **Marketing** to run multi-agent editorial workflows with multimodal Drive assets:
+
+| Stage | API Stage | What Happens |
+|---|---|---|
+| **1. Brief / Ideas** | `backlog` | Campaign brief with target `channel` (`X`, `LinkedIn`, `Blog`, `Newsletter`, `Launch`), `target_date` (e.g. `2026-12-05` or `W49`), and optional `media_path` in Hippius Drive. |
+| **2. Drafting** | `coding` | `Content Strategist` reads the brief and inspects attached Hippius Drive visuals (`media_path`) using multimodal vision to draft channel-ready copy. |
+| **3. Brand & Fact Review** | `cross_review` | `Brand & Fact Reviewer` verifies every product claim, URL, and tone rule on an independent model family, requesting revisions if needed. |
+| **4. Approval Gate** | `merge_gate` | **Mandatory human gate** — Hippo never auto-publishes outbound marketing content without explicit human approval. |
+| **5. Published** | `shipped` | Approved asset published and logged with final copy and Drive media references. |
+
+Next, see how bots use isolated browser sessions and dedicated build machines in [Confidential Screen & Coding VMs](/use/hippo/screen-and-coding-vms).

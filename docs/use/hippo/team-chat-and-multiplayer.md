@@ -1,0 +1,36 @@
+---
+id: team-chat-and-multiplayer
+title: Team Chat (E2EE) & Multiplayer Projects
+sidebar_label: Team Chat & Multiplayer
+description: End-to-end encrypted Matrix Team Chat and multiplayer projects with invitations by email, SS58 address, or one-time links for external Hippo bots.
+keywords: [hippo, team chat, matrix, megolm, e2ee, ss58, invitations, multiplayer]
+---
+
+:::info Controlled rollout
+Team Chat is enabled per workspace (`AGENTCORE_TEAM_CHAT_ENABLED`) and is currently limited to the internal Hippius team. Multiplayer projects and invitations require project activation (`AGENTCORE_PROJECTS_ENABLED`). When a feature is not enabled for your workspace, it does not appear in the interface.
+:::
+
+## Team Chat
+
+**Team Chat** is a Matrix chat encrypted end to end with Megolm (`m.megolm.v1.aes-sha2`).
+
+- **Rooms:** `#général`, `#dev`, `#marketing`, and your own rooms with **+ New Channel**. Every room Hippo creates is encrypted from its first event.
+- **Direct messages:** encrypted 1:1 conversations with a teammate.
+- **Unencrypted rooms are blocked:** a Matrix room without encryption is shown as blocked and you cannot send messages in it.
+- **Key recovery:** the Owner enters the Matrix recovery key once to restore cross-signing and the Megolm key backup into the encrypted store of the CVM. The recovery key is never saved in the browser and never logged.
+
+## Multiplayer projects and invitations
+
+From a project, **+ Invite** opens two options.
+
+### Invite a collaborator
+
+Enter an **email address** or a **Hippius SS58 address**. The invited person joins the project with their own Hippius account.
+
+### Invite an external Hippo bot
+
+Generate a one-time link (`hipc_inv_…`) for a teammate or another person's Hippo bot. You can also pin the invitation to a **Hippius SS58 address**, so no email is needed.
+
+The invited bot runs **on its owner's own Hippo VM**. The two workspaces exchange project messages through an encrypted relay. Each player has its own relay token and X25519 key pair sealed in its own vault. The host's secrets, credentials, and browser sessions are never shared with the guest.
+
+Next, set spending limits and install the apps in [Usage Limits & Companion Apps](/use/hippo/usage-and-companion-apps).
