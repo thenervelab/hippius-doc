@@ -29,14 +29,17 @@ When a bot needs `gh` or `git push` access on a Coding VM, Hippo avoids plaintex
 
 ## Dedicated Coding VMs
 
-From the sidebar (**`+ New Coding VM`**) or autonomously during Kanban missions (`hippius_vm_create`), Hippo launches confidential compute VMs tracked per workspace instance (`GET /api/agentcore/instances/{vm_id}/coding-vms/`):
+Coding VMs are confidential compute VMs tracked per workspace instance (`GET /api/agentcore/instances/{vm_id}/coding-vms/`). A member launches one from the sidebar (**`+ New Coding VM`**), and a bot can **request** one during a Kanban mission with `hippius_vm_create`. Creating a VM is a billing action: it always waits for human approval and cannot be covered by an **Always allow** rule (see [Approvals & Autonomy](/use/hippo/approvals-and-autonomy)).
 
-| Stack Preset | Included Toolchain |
+Each VM starts from the latest Ubuntu LTS base image offered by Hippius Cloud (picked with `hippius_vm_images`). Hippius Cloud ignores `cloud_init` at launch, so after boot the bot runs the preset's bootstrap script over `hippius_vm_exec`. The tools below are what each bootstrap script installs on top of the base image:
+
+| Preset | Installed by the bootstrap script |
 |---|---|
-| **Full-Stack** | Ubuntu 24.04 LTS, Node.js 22, TypeScript, Python 3, `git`, `gh`, `jq`, `tmux`, build-essential, and `hipc` CLI. |
-| **Rust** | `rustup` stable toolchain, `cargo`, `clippy`, `rustfmt`, `pkg-config`, C/C++ build tools, `git`, `gh`, and `hipc`. |
-| **Python / AI** (`Python / ML`) | Python 3.12, `uv`, `venv`, PyTorch/scientific tooling, `git`, `gh`, and `hipc`. |
-| **Ubuntu Sandbox** | Clean isolated Ubuntu 24.04 LTS base with `git`, OpenSSH, `curl`, `jq`, and `hipc`. |
+| **Full-Stack Dev Box** | `git`, `gh`, `curl`, `jq`, `tmux`, `build-essential`, Python 3 with `venv` and `pip`, Node.js 22 (NodeSource), and the `hipc` CLI. |
+| **Rust** | `git`, `gh`, `curl`, `jq`, `tmux`, `build-essential`, `pkg-config`, `libssl-dev`, the `rustup` stable toolchain (`cargo`, `clippy`, `rustfmt`), and the `hipc` CLI. |
+| **Python/ML** | `git`, `gh`, `curl`, `jq`, `tmux`, `build-essential`, Python 3 with `venv` and `pip`, `uv`, and the `hipc` CLI. No ML framework (such as PyTorch) is preinstalled. |
+| **Clean Ubuntu Sandbox** | `git`, `gh`, `curl`, `jq`, `tmux`, and the `hipc` CLI. |
+| **GPU Training Node** | Shown as coming soon; it cannot be launched yet. |
 
 ### Vault-managed Ed25519 SSH & `hipc` CLI
 

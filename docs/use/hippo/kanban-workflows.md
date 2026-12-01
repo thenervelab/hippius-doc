@@ -47,7 +47,14 @@ Switch the board header to **Marketing** to run multi-agent editorial workflows 
 | **1. Brief / Ideas** | `backlog` | Campaign brief with target `channel` (`X`, `LinkedIn`, `Blog`, `Newsletter`, `Launch`), `target_date` (e.g. `2026-12-05` or `W49`), and optional `media_path` in Hippius Drive. |
 | **2. Drafting** | `coding` | `Content Strategist` reads the brief and inspects attached Hippius Drive visuals (`media_path`) using multimodal vision to draft channel-ready copy. |
 | **3. Brand & Fact Review** | `cross_review` | `Brand & Fact Reviewer` verifies every product claim, URL, and tone rule on an independent model family, requesting revisions if needed. |
-| **4. Approval Gate** | `merge_gate` | **Mandatory human gate** — Hippo never auto-publishes outbound marketing content without explicit human approval. |
-| **5. Published** | `shipped` | Approved asset published and logged with final copy and Drive media references. |
+| **4. Approval Gate** | `merge_gate` | Reached when the reviewer approves the draft. With `gate_before_merge`, the coordinator opens a human approval request and the card waits here. With `end_to_end` or `merge_only`, the coordinator moves the card to `shipped` without a human decision. With `manual`, nothing moves until a member acts. |
+| **5. Published** | `shipped` | **Board status only:** the content is marked done. This transition does not post anything to X, LinkedIn, a blog, or a newsletter. |
+
+### Board status vs. real publication
+
+Moving a Marketing card to **Published** (`shipped`) changes the card state; it is not proof that a human approved it or that the content went live. Two separate controls apply:
+
+- **The board transition.** Only `gate_before_merge` requires a human approval before the card reaches `shipped`; `manual` leaves every move to a member. `end_to_end` and `merge_only` let the coordinator mark approved drafts as shipped automatically. Use `gate_before_merge` or `manual` on the Marketing board if you want a human sign-off recorded on the card.
+- **The external publication.** Actually posting the content is a separate tool action by a bot, of class `publish`, governed by the approval policy described in [Approvals & Autonomy](/use/hippo/approvals-and-autonomy). It is independent of the card's delivery mode.
 
 Next, see how bots use isolated browser sessions and dedicated build machines in [Confidential Screen & Coding VMs](/use/hippo/screen-and-coding-vms).

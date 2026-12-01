@@ -32,8 +32,9 @@ flowchart LR
   end
   Buckets["Scoped S3 Buckets<br/>(Encrypted Backup + 365-day WORM Audit)"]
 
-  Client <-->|"Authenticated HTTPS / WSS"| Relay
-  Relay <-->|"mTLS / Attested Tunnel"| Agentd
+  Client <-->|"Ordinary profile: HTTPS / WSS, TLS terminated by the relay"| Relay
+  Relay <-->|"Ordinary profile: mTLS via ssh-bridge, relay reads plaintext JSON"| Agentd
+  Client -.->|"Closed profile (ADR 0011): end-to-end channel to the attested key, relay sees ciphertext only"| Agentd
   Agentd --- Vault
   Agentd --- Screen
   Agentd --- Store
@@ -61,13 +62,14 @@ Hippo instances run in one of two profiles:
 | Disk and vault keys | Released to the attested CVM by the key broker | Derived from a **root key that exists only on the owner's devices**. The CVM receives only a derived state key for the current generation, from which it derives its disk, vault, and manifest keys. |
 | Backups | VM backups on | No VM-level backups; encrypted backups use a backup key pair whose **private key never reaches the CVM** |
 | Recovery | Restore from VM backups | 24-word recovery phrase of the root key, held by the owner |
+| What the backend relay can read | Request and response bodies in plaintext: it terminates TLS, reads the JSON body, and issues a fresh `agentd` token per request | Ciphertext only (plus sizes and timing): the client verifies the CVM attestation and opens an end-to-end encrypted channel |
 | BYOK model keys | Available | Not available (see [Getting Started](/use/hippo/getting-started#3-configure-models-fallbacks--byok)) |
 
 ### What leaves the CVM
 
 <Unordered>
-  <li><strong>Client ↔ CVM.</strong> Web, Desktop, and Mobile clients reach <code>agentd</code> through the Hippius backend relay (<code>/api/agentcore/instances/&#123;vm_id&#125;/agent/…</code>) over authenticated HTTPS and WebSocket connections. In the closed profile the session to <code>agentd</code> is bound to the attestation of the CVM.</li>
-  <li><strong>Inference.</strong> For each model turn, <code>agentd</code> sends the context needed for that turn (instructions, conversation, tool results) to the Hippo inference router, which forwards it to the model provider serving the selected model, or directly to your provider when BYOK is set. Vault secrets are not part of this context.</li>
+  <li><strong>Client ↔ CVM.</strong> Web, Desktop, and Mobile clients reach <code>agentd</code> through the Hippius backend relay (<code>/api/agentcore/instances/&#123;vm_id&#125;/agent/…</code>) over authenticated HTTPS and WebSocket connections. <strong>Ordinary profile:</strong> the relay terminates TLS, reads the JSON request body, and forwards it to <code>agentd</code> over mTLS through the ssh-bridge with a fresh <code>agentd</code> token per request (your client credentials are never forwarded). mTLS protects the hop between the backend and the CVM; it does <strong>not</strong> make the relay blind, so Hippius can read what transits the relay. <strong>Closed profile (ADR 0011):</strong> the client app verifies the CVM attestation and code version, then opens an end-to-end encrypted channel to <code>agentd</code>; the relay no longer terminates TLS or reads bodies and only sees ciphertext, sizes, and timing.</li>
+  <li><strong>Inference.</strong> For each model turn, <code>agentd</code> sends the context needed for that turn (instructions, conversation, tool results) to the Hippo inference router, which forwards it to the model provider serving the selected model, or directly to your provider when BYOK is set. Vault secrets are not part of this context. The router is not attested, so in both profiles whoever operates the router can read the model context and influence tool calls through model responses; the closed profile does not change this.</li>
   <li><strong>Backups and audit.</strong> Encrypted backups and the signed audit export go to the instance's own buckets with scoped tokens.</li>
 </Unordered>
 
