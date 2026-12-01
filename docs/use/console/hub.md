@@ -112,7 +112,7 @@ A Hub key is how your machines, scripts and CI log in to Hub: it is the `HF_TOKE
 Click <BgStyledText>Create Hub key</BgStyledText>, give the key a name (`laptop`, `ci-release`), then choose:
 
 <Unordered>
-  <li><strong>Scoped access</strong>: <strong>Read</strong> or <strong>Write</strong> on one namespace, optionally only one repository or one repo type. Use this for servers and CI.</li>
+  <li><strong>Scoped access</strong>: <strong>Read</strong> or <strong>Write</strong> on one namespace, optionally only one repository. A key on a whole namespace reaches every repo type in it. Use this for servers and CI.</li>
   <li><strong>Full Hub access</strong>: read, write and manage all your Hub repositories. Use this on your own machine.</li>
   <li><strong>Expiration</strong>: 7, 30 or 90 days, or never.</li>
 </Unordered>
@@ -120,10 +120,10 @@ Click <BgStyledText>Create Hub key</BgStyledText>, give the key a name (`laptop`
 The console shows the key once, with an `HF_TOKEN` line and a `docker login … --password-stdin` line to copy. Store it straight away. From the list you can rotate a key (a new secret, the old one stops working) or revoke it.
 
 :::note Don't see Hub keys yet?
-Hub keys are rolling out in the console. Until you have them, an S3 master token from [Object Storage → Master Tokens](/use/console/s3#master-tokens) works as a full key, written `hip_<access key id>:<secret key>`. See [CLI and keys](/registry/cli#keys).
+Hub keys are rolling out in the console. Until you have them, an S3 master token from [Object Storage → Master Tokens](/use/console/s3#master-tokens) works as a full key, written `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
 :::
 
-Don't use the API token from <BgStyledText>Settings</BgStyledText> on a machine or in CI: it opens your whole account. Use a Hub key there instead.
+The API token from <BgStyledText>Settings</BgStyledText> is not a Hub key, and Hub refuses it. It opens your whole account, so keep it off machines and CI that only need Hub.
 
 :::warning Robot logins end on 15 December 2026
 Namespaces created on the old registry also have a robot login (`robot$<namespace>+<name>`). It still works for `docker login` until **15 December 2026**, then stops. Replace it with a Hub key before then.

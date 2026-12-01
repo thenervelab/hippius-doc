@@ -87,7 +87,7 @@ local_dir = snapshot_download(
 
 ```bash
 hf download archive/bge-small-en-v1.5
-hf download archive/bge-small-en-v1.5 --include "*.safetensors" "*.json" --local-dir ./bge
+hf download archive/bge-small-en-v1.5 --include "*.safetensors" --include "*.json" --local-dir ./bge
 ```
 
 </TabItem>
@@ -97,7 +97,7 @@ hf download archive/bge-small-en-v1.5 --include "*.safetensors" "*.json" --local
 git clone https://hub.hippius.com/archive/bge-small-en-v1.5
 ```
 
-Large files are stored with Xet. Install [`git-xet`](https://huggingface.co/docs/hub/xet/using-xet-storage#git) so a clone fetches them; without it you get pointer files. For private repos, use your `hip_` key as the password.
+Large files are stored with Xet. Install [`git-lfs`](https://git-lfs.com) or [`git-xet`](https://huggingface.co/docs/hub/xet/using-xet-storage#git) so a clone fetches them; without either you get pointer files. For private repos, use your `hip_` key as the password.
 
 </TabItem>
 </Tabs>
@@ -160,7 +160,7 @@ The `archive` namespace holds well-known open models that Hippius mirrors from h
 | `BAAI/bge-m3` | `archive/bge-m3` |
 | `openai/whisper-large-v3-turbo` | `archive/whisper-large-v3-turbo` |
 
-Hippius re-syncs mirrors from upstream from time to time, so one can be behind huggingface.co for a while. To check, compare the two: `hf models info archive/Qwen3-8B --expand sha` here, and the same for `Qwen/Qwen3-8B` with `HF_ENDPOINT=https://huggingface.co`. Gated models (Llama, FLUX, and the like) are not mirrored. To copy a model into your own namespace, see [Mirror from Hugging Face](/registry/mirror).
+Hippius re-syncs mirrors from upstream from time to time, so one can be behind huggingface.co for a while. To check, compare the two: `hf models info archive/Qwen3-8B --expand sha` here, and `HF_ENDPOINT=https://huggingface.co HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf models info Qwen/Qwen3-8B --expand sha` there (`HF_HUB_DISABLE_IMPLICIT_TOKEN=1` keeps your `hip_` key from being sent to huggingface.co). Gated models (Llama, FLUX, and the like) are not mirrored. To copy a model into your own namespace, see [Mirror from Hugging Face](/registry/mirror).
 
 ---
 
@@ -169,7 +169,7 @@ Hippius re-syncs mirrors from upstream from time to time, so one can be behind h
 Repos are git repos, as on Hugging Face. `revision=` takes:
 
 - a **branch** (`main`), which moves with every commit;
-- a **tag** (`v1`), which you can move with `HfApi().create_tag(..., exist_ok=True)` but usually don't;
+- a **tag** (`v1`), which stays where it is unless you delete it and create it again (`HfApi().delete_tag`, then `create_tag`);
 - a **commit sha**, which never changes. Pin one for CI, deployments and anything you need to reproduce.
 
 `hf` and `HfApi().list_repo_refs(repo_id)` list a repo's branches and tags; `HfApi().list_repo_commits(repo_id)` lists its history.

@@ -71,13 +71,13 @@ tokenizer = AutoTokenizer.from_pretrained("archive/Qwen3-0.6B")
 To push, make a key in the console ([see below](#before-you-push-a-namespace-and-a-key)) and log in with it:
 
 ```bash
-hf auth login                      # paste your hip_ key when asked; it is saved under HF_HOME
+hf auth login                      # choose "Paste an access token", paste your hip_ key; saved under HF_HOME
 hf upload my-namespace/my-model ./my-model
 ```
 
 In CI, set `HF_TOKEN` to the key from the job's secrets instead.
 
-To use huggingface.co and Hippius Hub in the same program, leave `HF_ENDPOINT` unset and pass the endpoint per call: `hf_hub_download(..., endpoint="https://hub.hippius.com", token="hip_...")`, or `HfApi(endpoint="https://hub.hippius.com", token="hip_...")`. `transformers` and other libraries follow `HF_ENDPOINT` only.
+To use huggingface.co and Hippius Hub in the same program, leave `HF_ENDPOINT` unset and pass the endpoint per call: `hf_hub_download(..., endpoint="https://hub.hippius.com", token="hip_...")`, or `HfApi(endpoint="https://hub.hippius.com", token="hip_...")`. `transformers` and other libraries follow `HF_ENDPOINT` only. Calls to huggingface.co then send whatever `HF_TOKEN` or saved token you have, so if that is your `hip_` key, pass `token=False` (or an `hf_` token) on those calls.
 
 </TabItem>
 <TabItem value="docker" label="Containers (Docker)">
@@ -112,7 +112,7 @@ docker pull registry.hippius.com/my-namespace/my-app:v1
 Pulling public repos needs nothing. Pushing needs two things, both from [console.hippius.com](https://console.hippius.com):
 
 1. **A namespace.** Your space on the Hub, and the first half of every repo id (`my-namespace/my-model`). Create it on the **Hub** page. See the [Hub console page](/use/console/hub).
-2. **A `hip_` key.** Create one under **Hub → Manage → Hub keys**: full access, or scoped to read or write on a namespace or one repo, with an expiry. The console shows it once. It is your token for `hf`, `huggingface_hub`, `git` and `docker login`. If your console doesn't show **Hub keys** yet, an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens) works as a full key, written `hip_<access key id>:<secret key>`. See [CLI and keys](/registry/cli#keys).
+2. **A `hip_` key.** Create one under **Hub → Manage → Hub keys**: full access, or scoped to read or write on a namespace or one repo, with an expiry. The console shows it once. It is your token for `hf`, `huggingface_hub`, `git` and `docker login`. If your console doesn't show **Hub keys** yet, an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens) works as a full key, written `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
 
 :::info A $10 balance before the first namespace
 The Free plan can create a namespace only when the account holds a balance of at least **$10**. A zero balance is refused. Top up on [Billing](/use/console/billing) first. The plan itself stays free.
@@ -130,7 +130,7 @@ Three changes:
 2. Set `HF_ENDPOINT=https://hub.hippius.com`.
 3. Use a `hip_` key as the token (`HF_TOKEN`, or `hf auth login`).
 
-The `hippius-hub` CLI becomes `hf`: `hf download`, `hf upload`, `hf auth login`. Repo ids stay the same, `main` stays `main`, and the old tags became git tags, so `revision="v1"` keeps working. The cache moves to `~/.cache/huggingface/hub`, so the first download after the switch fetches again.
+The `hippius-hub` CLI becomes `hf`: `hf download`, `hf upload`, `hf auth login`. Repo ids stay the same, `main` stays `main`, and the old tags became git tags, so `revision="v1"` keeps working. The cache moves to `$HF_HOME/hub` (`~/.cache/huggingface/hub` by default), so the first download after the switch fetches again.
 
 Pushing a model with `hippius-hub upload` is refused with `403 DENIED` and a message naming the fix. `hippius_hub` can still read revisions imported from the old registry, including by `@sha256:` digest, but only until it stops working on **15 December 2026**: move before then. Version 0.8.0 is its final release. See [Pull](/registry/pull#pinned-digests-from-the-old-registry).
 

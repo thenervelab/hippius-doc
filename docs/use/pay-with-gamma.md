@@ -84,7 +84,7 @@ A request signed by the hotkey acts as the hotkey's account on every route of th
 btauth/1 is accepted by the REST API only. It is one more way to sign in, next to the API token, OAuth and the 12-word access key, and it replaces none of them:
 
 - **Object Storage (S3):** the S3 endpoint keeps using S3 access keys. An agent creates its access key through the REST API, signed with btauth/1 (`POST https://api.hippius.com/api/objectstore/master-tokens/` with `{"name": "my-agent"}`; the secret is shown once). It then uses that key with `https://s3.hippius.com` as usual.
-- **Drive, Hub robot logins, service tokens, OAuth and API tokens** work as they did.
+- **Drive, Hub keys, service tokens, OAuth and API tokens** work as they did. Hub robot logins also work, until they end on 15 December 2026.
 - The per-request fee below applies to REST API calls signed with btauth/1 only. S3, Drive and other traffic is billed as usual.
 
 ### The headers

@@ -37,7 +37,7 @@ The `archive` mirror is made by a server-side tool that only Hippius runs. Accou
 ## Before you start
 
 1. **An account and a namespace.** Your namespace is the first half of the new repo id (`my-namespace/Qwen3-0.6B`). Create it on the console's **Hub** page. The Free plan needs a balance of at least **$10** before the first namespace. See [Before you push](/registry#before-you-push-a-namespace-and-a-key).
-2. **A key that can write to your namespace.** In the console, open **Hub → Manage → Hub keys** and create a key with **Scoped access**, permission **Write**, and your namespace. Leave **Repository** empty: the mirror repo doesn't exist yet, and a key limited to one repo cannot create it. If your console doesn't show **Hub keys** yet, use an S3 master token as a full key, `hip_<access key id>:<secret key>`. See [CLI and keys](/registry/cli#keys).
+2. **A key that can write to your namespace.** In the console, open **Hub → Manage → Hub keys** and create a key with **Scoped access**, permission **Write**, and your namespace. Leave **Repository** empty: the mirror repo doesn't exist yet, and a key limited to one repo cannot create it. If your console doesn't show **Hub keys** yet, use an S3 master token as a full key, `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
 3. **The tools.** Python 3.10 or later and `pip install -U huggingface_hub`. These steps were checked with `hf` 2.5.0. For the git way, also [`git-lfs`](https://git-lfs.com) (`git lfs version`).
 4. **For a gated or private model on huggingface.co only:** a Hugging Face token (`hf_…`) with read access to it. See [Gated and private models](#gated-and-private-models) before you copy one.
 
@@ -57,7 +57,7 @@ read -rs HIPPIUS_KEY && export HIPPIUS_KEY
 # huggingface.co: anonymous, or with HF_UPSTREAM_TOKEN when it is set
 hf_up()  { HF_ENDPOINT=https://huggingface.co   HF_HOME="$HOME/.cache/hf-upstream" HF_TOKEN="${HF_UPSTREAM_TOKEN:-}" hf "$@"; }
 # Hippius Hub: always with your hip_ key
-hf_hip() { HF_ENDPOINT=https://hub.hippius.com HF_HOME="$HOME/.cache/hippius-hf"  HF_TOKEN="$HIPPIUS_KEY" hf "$@"; }
+hf_hip() { HF_ENDPOINT=https://hub.hippius.com HF_HOME="$HOME/.cache/hippius-hf"  HF_TOKEN="$HIPPIUS_KEY" HF_HUB_DISABLE_IMPLICIT_TOKEN= hf "$@"; }
 ```
 
 They work in `bash` and `zsh`, and they override any `HF_TOKEN`, `HF_ENDPOINT` or `HF_HOME` already set in your shell. Don't run `hf auth login` with `hf_up`: the folder `~/.cache/hf-upstream` should hold no saved token, so that nothing but `HF_UPSTREAM_TOKEN` is ever sent to huggingface.co. Check the key before going further:
@@ -137,8 +137,9 @@ hf_hip repos tag create "$DST" "upstream-${REV:0:12}"
 hf_hip models ls "$DST"
 
 # Your commit, with the upstream id in its title
-curl -s "https://hub.hippius.com/api/models/$DST/commits/main" \
-  -H "Authorization: Bearer $HIPPIUS_KEY" | python3 -c 'import json,sys; c=json.load(sys.stdin)[0]; print(c["id"], c["title"])'
+printf "Authorization: Bearer %s\n" "$HIPPIUS_KEY" \
+  | curl -s -H @- "https://hub.hippius.com/api/models/$DST/commits/main" \
+  | python3 -c 'import json,sys; c=json.load(sys.stdin)[0]; print(c["id"], c["title"])'
 
 # Download one file back
 hf_hip download "$DST" config.json
@@ -152,7 +153,7 @@ from transformers import AutoModelForCausalLM
 model = AutoModelForCausalLM.from_pretrained("my-namespace/Qwen3-0.6B")
 ```
 
-For a public repo you can drop the `Authorization` header from the `curl` above.
+For a public repo you can drop the `printf` and `-H @-` from the `curl` above. `-H @-` reads the header from stdin, so the key stays out of the command line.
 
 ### Keep it in sync
 

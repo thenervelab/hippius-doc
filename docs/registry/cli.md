@@ -23,7 +23,7 @@ hf version
 | `HF_ENDPOINT` | `https://hub.hippius.com` | Sends every `hf` and `huggingface_hub` call to Hippius Hub instead of huggingface.co. Set it before Python starts |
 | `HF_TOKEN` | `hip_...` | Your key. Overrides the one saved by `hf auth login` |
 | `HF_HOME` | e.g. `~/.cache/hippius-hf` | Where the cache and the saved token live (default `~/.cache/huggingface`). If you also use huggingface.co, give Hippius its own: a saved `hf_` token is otherwise sent to Hippius Hub and refused with 401, even for public repos, and the two hubs would share one cache keyed by repo id |
-| `HF_HUB_DISABLE_IMPLICIT_TOKEN` | `1` | Sends no saved token. An alternative to a separate `HF_HOME` for anonymous reads |
+| `HF_HUB_DISABLE_IMPLICIT_TOKEN` | `1` | Sends no token at all, neither the saved one nor `HF_TOKEN`. For anonymous reads only: with it set, pushes fail with 401 |
 
 Put these in your shell profile, your container's environment or your CI job's settings.
 
@@ -35,20 +35,20 @@ Create Hub keys in the console under **Hub → Manage → Hub keys** (**Create H
 
 | Access | What it can do | Use it for |
 | --- | --- | --- |
-| **Scoped**, **Read** | Read the repos of one namespace, or one repo, private ones included. Optionally one repo type | Servers and CI jobs that only download |
+| **Scoped**, **Read** | Read the repos of one namespace, or one repo, private ones included. Not limited by repo type: a key on a namespace reaches all its repos | Servers and CI jobs that only download |
 | **Scoped**, **Write** | Also upload, push, create repos in the namespace, and move tags and branches. Not change visibility or settings | CI jobs that publish, a mirror job |
 | **Full Hub access** | Read, write and manage all your Hub repos | Your own machine |
 
 The console shows the key once, with ready-made `HF_TOKEN` and `docker login` lines. Rotate or revoke it from the same list. An expired key stops working at once, a revoked one within about a minute.
 
 :::note Your console doesn't show Hub keys yet?
-Hub keys are rolling out in the console. Until you have them, an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens) works as a full key. Your token is the access key id and the secret key joined by a colon: `hip_<access key id>:<secret key>`. A master token can do everything Object Storage can on your account too, so switch to a Hub key when you can. An S3 sub-token does not work on the Hub.
+Hub keys are rolling out in the console. Until you have them, an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens) works as a full key. Your token is the access key id and the secret key joined by a colon: `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). A master token can do everything Object Storage can on your account too, so switch to a Hub key when you can. An S3 sub-token does not work on the Hub.
 :::
 
-Don't use the API token from console **Settings** as a Hub key: it opens your whole account, not just the Hub. Keep it off dev machines and CI. If it leaked, regenerate it under **Settings**.
+The API token from console **Settings** is not a Hub key, and the Hub refuses it. It opens your whole account, so never use it in its place. Keep it off dev machines and CI. If it leaked, regenerate it under **Settings**.
 
 ```bash
-hf auth login                      # paste the key when asked; saved under HF_HOME
+hf auth login                      # choose "Paste an access token", then paste the key; saved under HF_HOME
 hf auth whoami                     # which account the key belongs to
 ```
 
@@ -111,7 +111,7 @@ These are managed in the console, not with `hf`:
 | `hippius-hub registry rotate-token`, `registry keys`, robot secrets | Hub keys in the console (create, rotate, revoke) |
 | `hippius-hub models list` | `hf models ls`, or `HfApi().list_models(search=...)` |
 | `HIPPIUS_*` env vars | `HF_*` env vars |
-| Cache `~/.cache/hippius/hub` | Cache `~/.cache/huggingface/hub` |
+| Cache `~/.cache/hippius/hub` | Cache `$HF_HOME/hub` (`~/.cache/huggingface/hub` by default) |
 
 Pushing models with `hippius-hub upload` is refused by the rebuilt Hub. Reading revisions that existed before the rebuild still works with the old client until **15 December 2026**, when it stops working; 0.8.0 is its final release. Move to `huggingface_hub` before then. See [Moving from hippius_hub](/registry#moving-from-hippius_hub).
 

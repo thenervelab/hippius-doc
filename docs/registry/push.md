@@ -54,7 +54,7 @@ upload_file(
 )
 ```
 
-Each upload is one git commit. Files are deduplicated in chunks with Xet, so re-uploading a checkpoint that changed a little sends only what changed. `upload_folder(..., create_pr=True)` opens a pull request instead of committing to `main`.
+Each `upload_file` call is one git commit; `upload_folder` and `hf upload` split a very large folder into several. Files are deduplicated in chunks with Xet, so re-uploading a checkpoint that changed a little sends only what changed. `upload_folder(..., create_pr=True)` opens a pull request instead of committing to `main`.
 
 </TabItem>
 <TabItem value="model-cli" label="CLI (hf)">
@@ -95,7 +95,7 @@ Any username works; the `hip_` key is the password. Pass it on stdin with `--pas
 </TabItem>
 </Tabs>
 
-Repo names may use upper and lower case, as on Hugging Face, and are case-insensitive: `my-namespace/My-Model` and `my-namespace/my-model` are the same repo.
+Repo names may use upper and lower case, as on Hugging Face, and are case-insensitive: `my-namespace/My-Model` and `my-namespace/my-model` are the same repo. Image names are lowercase only, as Docker requires.
 
 :::warning Models go through the Hugging Face API, not the registry API
 `registry.hippius.com` stores container images and other OCI artifacts. A model pushed with `hippius-hub upload` is refused with `403 DENIED`, and so is any registry push to a name that holds a model repo. Files pushed with `oras push` are stored as an OCI artifact in an image repo, which `hf`, `transformers` and the web UI don't see as a model. Push models with `huggingface_hub`, `hf` or `git` as above. A repo is either a model repo or an image repo, never both.
@@ -136,9 +136,9 @@ update_repo_settings("my-namespace/my-model", private=False)   # make it public
 An image repo is created by its first `docker push` and starts **private**. `huggingface_hub` has no repo type for images, so make one public with the Hub API:
 
 ```bash
-curl -X PUT "https://hub.hippius.com/api/images/my-namespace/my-app/settings" \
-  -H "Authorization: Bearer $HF_TOKEN" -H "Content-Type: application/json" \
-  -d '{"private": false}'
+printf "Authorization: Bearer %s\n" "$HF_TOKEN" \
+  | curl -X PUT -H @- -H "Content-Type: application/json" -d '{"private": false}' \
+      "https://hub.hippius.com/api/images/my-namespace/my-app/settings"
 ```
 
 Changing a repo's visibility needs a key with full access: a scoped **Write** key can create a private repo but not switch it. The switch on the console's **Manage** page makes every repo already in the namespace public or private at once; it is refused if they would not fit in the plan's storage for that side. Private repos are visible only to your account, members of your organisation, and the keys you issue. Plans have separate limits for public and private storage, so making repos private counts them against the private limit.
@@ -176,6 +176,7 @@ Hippius Hub serves the Hugging Face API for discussions and pull requests (`crea
 | `403 Forbidden: … storage quota exceeded …` | The upload doesn't fit in the plan's public or private storage | Delete something, or move to a bigger [plan](/use/console/hub#hub-plans) |
 | `403 DENIED: … the registry API takes container images, not models …` | A model pushed with `hippius-hub upload`, or any registry push to a model repo's name | Push models with `huggingface_hub` or `hf` |
 | `docker login` refused with a `hip_` key | The key expired or was revoked, or it was typed with `-p` and mangled by the shell | Make a new key and log in with `--password-stdin` |
+| `docker login` says `Login Succeeded`, then the push is denied | The password was not a `hip_` key (an `hf_` token, or an S3 secret on its own). The registry treats such a login as anonymous | Log in again with a `hip_` key, written in full |
 | Uploads go to huggingface.co | `HF_ENDPOINT` was set after `huggingface_hub` was imported | Set it in the shell or environment before Python starts |
 | `docker push` loops on `500 Cannot find server.` | A Docker Desktop proxy routes the push nowhere | Docker Desktop → Settings → Resources → Proxies: disable it or bypass `registry.hippius.com`, then restart |
 
