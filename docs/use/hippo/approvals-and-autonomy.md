@@ -33,7 +33,7 @@ Each tool call is classified by the policy engine of `agentd` in your CVM. By de
 Emails, web pages, files, and messages from other bots are **untrusted content**. When a task reads such content, it is marked `touched_untrusted`. The mark does **not** turn every allowed action into an approval request; the base policy above still decides. It adds two precise rules:
 
 - **Learned rules stop applying.** If an action would normally need approval and an **Always allow** rule would have lifted it, the rule is ignored in that task: the action asks a human, and the approval card shows that the task read untrusted content.
-- **Owner sign-off on workspace planning.** The board and project mutations `board_create_card`, `board_update_card`, `project_create`, and `project_update_plan` need approval from the **Owner** in that task, even though they are normally allowed. An action the policy denies stays denied.
+- **Owner sign-off on workspace planning.** The board and project mutations `board_create_card`, `board_update_card`, `project_create`, and `project_update_plan` already require the **Owner** role, so they only run in Owner tasks; a task below Owner is refused by the policy engine whether or not it read untrusted content. In an Owner task marked `touched_untrusted`, these otherwise-allowed mutations additionally need the Owner's in-person approval of the exact action. An action the policy denies stays denied.
 
 Actions the base policy already allows (for example, read-only tools) keep running in a marked task.
 

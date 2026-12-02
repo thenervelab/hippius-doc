@@ -2,7 +2,7 @@
 id: bots-and-squads
 title: Bots, Skills, Squads & Verified Memory
 sidebar_label: Bots, Skills & Memory
-description: Create specialized bots, install SKILL.md playbooks, schedule cron and HMAC webhook routines, bootstrap multi-model Dev and Marketing Squads, and validate durable team memory.
+description: Create specialized bots, install SKILL.md playbooks, schedule cron and HMAC webhook routines, bootstrap multi-model Dev (4 bots) and Marketing (2 bots) Squads, and validate durable team memory.
 keywords: [hippo bots, dev squad, marketing squad, skills, routines, durable memory, cross-review]
 ---
 
@@ -44,13 +44,18 @@ Family separation applies to the **default main models** set when the squad is c
 
 :::
 
-### Marketing Squad & Growth workflow
+### Marketing Squad (two bots)
 
-| Bot / Surface | Role | Responsibility |
+The Marketing bootstrap creates or reuses **two** bots. Its QA slot (`qa_bot`) points to the same reviewer bot; no third bot is provisioned.
+
+| Bot | Role | Responsibility |
 |---|---|---|
 | **Content Strategist** | Drafting Specialist | Turns campaign briefs and attached Hippius Drive media into channel-tailored copy (X, LinkedIn, Blog, Newsletter, Launch). |
-| **Brand & Fact Reviewer** (`Brand Reviewer`) | Editorial & Fact Gate | Verifies every technical claim, link, and tone guideline with a default main model from a different family than `Content Strategist`, before human approval. |
-| **Growth & Compliance** (`/growth`) | Lead & Source Ops | Tracks campaign sources (`/v1/growth/sources`), syncs qualified leads (`/v1/growth/leads`), and enforces human-gated outbound publishing. |
+| **Brand & Fact Reviewer** (`Brand Reviewer`) | Editorial, Fact & QA Gate | Verifies every technical claim, link, and tone guideline with a default main model from a different family than `Content Strategist`, before human approval. Also fills the squad's QA slot. |
+
+### Growth workspace (`/growth`), separate from the squad
+
+**Growth & Compliance** (`/growth`) is a work surface, not a bot of the Marketing Squad: it tracks campaign sources (`/v1/growth/sources`) and syncs qualified leads (`/v1/growth/leads`), with outbound publishing kept behind human approval.
 
 ## Durable Memory & validated learning loop
 
