@@ -30,7 +30,7 @@ Raise the limit or wait for the next period, then start the task again.
 
 ## Desktop app (macOS)
 
-The Hippo Desktop app for macOS is a universal build (Apple Silicon and Intel) shipped as a signed and notarized `.dmg`. It connects to your workspace instance with Hippius SSO and gives you the bots, board, and approvals of the web app. Its native **Screen** page shows the screen status and the handoff buttons but does not display the VNC stream: to see or control the bot's browser, click **Open Interactive Screen in Browser**, wait for the browser session to connect in control mode, then request control. See [Desktop: open the interactive screen first](/use/hippo/screen-and-coding-vms#desktop-open-the-interactive-screen-first).
+The Hippo Desktop app for macOS is a universal build (Apple Silicon and Intel) shipped as a signed and notarized `.dmg`. It connects to your workspace instance with Hippius SSO and gives you the bots, board, and approvals of the web app. Its native **Screen** page shows the screen status and the handoff buttons but does not display the VNC stream: to see or control the bot's browser, click **Open Interactive Screen in Browser** (it opens `/bots/{bot}/screen` if a bot is selected, or the site root otherwise, without the instance ID), check in the browser that you are on the same instance and signed in as the same member, wait for the browser session to connect in control mode, then request control. See [Desktop: open the interactive screen first](/use/hippo/screen-and-coding-vms#desktop-open-the-interactive-screen-first).
 
 ## Mobile Companion (iOS & Android)
 

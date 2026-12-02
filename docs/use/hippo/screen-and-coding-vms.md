@@ -14,7 +14,7 @@ Hippo gives your bots both an **isolated graphical browser inside your Confident
 
 Open **Screen** (`/screen`) in Hippo Web to view and control the Wayland desktop running inside your workspace CVM over an authenticated WebSocket (VNC) stream. The Desktop app has a native **Screen** page for status and handoff, but it does not embed the VNC stream: it opens the Web session in your browser (see [Desktop: open the interactive screen first](#desktop-open-the-interactive-screen-first)). Two different routes and two different tickets are involved:
 
-- **Public ticket and WebSocket route (Hippius backend):** your app calls `POST /api/agentcore/instances/{vm_id}/agent-sockets/` with the body `{"kind": "screen", "mode": "view"}` (watch only) or `{"kind": "screen", "mode": "control"}` (keyboard and mouse; role **Member** or above). The backend answers with a single-use socket URL (`?ticket=…`, valid about 30 seconds) for `wss://…/ws/agentcore/instances/{vm_id}/agent/screen/relay/`, and your app connects to that URL as returned.
+- **Public ticket and WebSocket route (Hippius backend):** your app calls `POST /api/agentcore/instances/{vm_id}/agent-sockets/` with the body `{"kind": "screen", "mode": "view"}` (watch only) or `{"kind": "screen", "mode": "control"}` (keyboard and mouse; role **Member** or above). The backend answers `201 Created` with three fields: `ticket` (single-use), `expires_in` (the ticket lifetime in seconds; rely on this value rather than assuming a fixed duration), and `url`, a **relative path** of the form `/ws/agentcore/instances/{vm_id}/agent/screen/relay/?ticket=…`. The app resolves that path against the backend origin (switching `https` to `wss`) and, before connecting, checks that the resolved URL has the expected backend origin and the screen relay path of **this** instance, no credentials or fragment, and a single `ticket` query parameter equal to the returned `ticket`. If any check fails, the app refuses to connect.
 - **Internal `agentd` ticket:** to issue that socket URL, the backend itself calls `agentd`'s `POST /v1/screen/ticket` and keeps the internal ticket; it never gives it to your app. The public proxy refuses any direct app call to `/v1/screen/ticket`. If `agentd` refuses (for example no display available), the backend relays that refusal.
 - **Internal `agentd` route:** the backend relay forwards the WebSocket connection to `agentd`'s own `/v1/screen/relay` endpoint inside the CVM. Apps never call this internal route directly. Status and actions use `GET /v1/screen`, `POST /v1/screen/control`, and `POST /v1/screen/open-url`.
 
@@ -32,11 +32,11 @@ On the ordinary profile (used by every current Hippo app), the `/screen` stream 
 
 The native **Screen** page of the Desktop app shows the screen status and the handoff buttons (**Take Control**, **Cancel Request**, release, resume). It is not a VNC viewer and does not open a control session by itself. To take control from Desktop, follow this order:
 
-1. Click **Open Interactive Screen in Browser**. Hippo Web opens `/screen` in your default browser.
-2. Wait until that browser session is connected in **control** mode (signed in as the same member, with role Member or above).
+1. Click **Open Interactive Screen in Browser**. Desktop opens Hippo Web in your default browser at `/bots/{bot}/screen` if a bot is selected in Desktop, or at the site root otherwise. The link does **not** carry the instance ID: the browser opens whichever instance is currently selected in Hippo Web.
+2. In the browser, check that you are on **the same instance** and signed in as **the same member** as in Desktop (role Member or above); switch instance or open the bot's screen if needed. Then wait until that browser session is connected in **control** mode.
 3. Then click **Take Control** (in the browser page or on the Desktop page).
 
-If you click **Take Control** on the Desktop page without an open browser control session, the request fails with a conflict (`no open control session of this member`), even when the bot is idle.
+Being signed in as the same member is not enough: a control session open on another instance does not count. If you click **Take Control** on the Desktop page without an open browser control session on the targeted instance, the request fails with a conflict (`no open control session of this member`), even when the bot is idle.
 
 ## GitHub CLI (`gh`) access on a Coding VM
 

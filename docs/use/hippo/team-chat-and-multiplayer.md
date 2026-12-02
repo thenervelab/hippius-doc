@@ -7,7 +7,7 @@ keywords: [hippo, team chat, matrix, megolm, e2ee, ss58, invitations, multiplaye
 ---
 
 :::info Controlled rollout
-Team Chat is enabled per workspace (`AGENTCORE_TEAM_CHAT_ENABLED`) and is currently limited to the internal Hippius team. Multiplayer projects and invitations require project activation (`AGENTCORE_PROJECTS_ENABLED`). When a feature is not enabled for your workspace, it does not appear in the interface.
+Team Chat is enabled per workspace (`AGENTCORE_TEAM_CHAT_ENABLED`) and is currently limited to the internal Hippius team. Multiplayer projects and invitations require project activation (`AGENTCORE_PROJECTS_ENABLED`). Visibility of an entry point is not the same as service availability: Hippo Web shows Team Chat only when Team Chat is enabled in its configuration, but the Mobile Companion always shows its **Team Chat** tab to signed-in users. If the service is not enabled for your workspace, that tab shows an error instead of the room list.
 :::
 
 ## Team Chat
@@ -15,7 +15,7 @@ Team Chat is enabled per workspace (`AGENTCORE_TEAM_CHAT_ENABLED`) and is curren
 **Team Chat** is a Matrix chat encrypted end to end with Megolm (`m.megolm.v1.aes-sha2`).
 
 :::caution Where the end-to-end encryption stops
-Megolm protects messages **between Matrix clients, on the Matrix side** (homeserver and federation). Your Matrix client is `agentd` inside your CVM: it decrypts the messages and returns their plaintext content as JSON to Hippo Web, Desktop, and Mobile, and it receives the plaintext of messages you send. In the ordinary profile, that JSON travels through the Hippius backend relay, which terminates TLS and **can read the message content in transit** between the app and the CVM (see [Overview](/use/hippo/overview)). The same applies to the Matrix recovery key, which is sent in the body of the recovery request.
+Megolm protects messages **between Matrix clients, on the Matrix side** (homeserver and federation). Your Matrix client is `agentd` inside your CVM: it decrypts the messages and returns their plaintext content as JSON to Hippo Web and Desktop (the Mobile Companion only lists and creates rooms; it does not read or send messages), and it receives the plaintext of messages you send. In the ordinary profile, that JSON travels through the Hippius backend relay, which terminates TLS and **can read the message content in transit** between the app and the CVM (see [Overview](/use/hippo/overview)). The same applies to the Matrix recovery key, which is sent in the body of the recovery request.
 :::
 
 - **Rooms:** `#général`, `#dev`, `#marketing`, and your own rooms with **+ New Channel**. Every room Hippo creates is encrypted from its first event.
