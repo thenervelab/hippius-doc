@@ -168,7 +168,7 @@ Hippius Hub serves the Hugging Face API for discussions and pull requests (`crea
 
 ## Delete a repo
 
-Deleting a repo removes it with every revision and tag, and cannot be undone. It needs a full key, or a key with **Write** on that repo or namespace.
+Deleting a repo removes it with every revision and tag, and cannot be undone. It needs a full key: a scoped key, **Write** included, is refused with `403`. In an organisation, the full key's account must also be an admin of it.
 
 A model or dataset repo is deleted with the Hugging Face client:
 
