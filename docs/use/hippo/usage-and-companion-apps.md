@@ -41,7 +41,7 @@ The **Mobile Companion** signs in with Hippius SSO (OAuth 2.0 with PKCE `S256`, 
 | **Bots** | Follow your bots and chat with them |
 | **Kanban** | Check the **Dev** and **Marketing** Kanban boards |
 | **Approvals** | Approve or reject pending actions; actions with mandatory approval stay manual |
-| **VMs** | Ask a bot to launch a Coding VM on your workspace capacity: the request becomes a bot task, `hippius_vm_create` waits for approval, then setup (`hippius_vm_exec`) needs its own approval; the VM is created and billed before setup, even if the task later fails, so check the VM list before retrying ([details](/use/hippo/screen-and-coding-vms#dedicated-coding-vms)) |
+| **VMs** | Ask a bot to launch a Coding VM on your workspace capacity: the request becomes a bot task, `hippius_vm_create` waits for approval, then setup (`hippius_vm_exec`) needs its own approval; the VM is created and billed before setup, even if the task later fails, so check the VM list before retrying. The mobile request asks for Ubuntu 24.04 LTS and describes the stack to the bot (for example PyTorch CPU for `python_ml`) instead of passing the Web bootstrap script ([details](/use/hippo/screen-and-coding-vms#preset-from-the-mobile-companion-vms-tab)) |
 | **Team Chat** | List the encrypted rooms and create a new room (when Team Chat is enabled) |
 
 :::note Team Chat on mobile

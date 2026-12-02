@@ -46,15 +46,30 @@ Coding VMs are confidential compute VMs tracked per workspace instance (`GET /ap
 
 A **created** VM is not necessarily a **ready** VM. If boot or setup fails (or the setup approval is rejected), the task fails but the VM is not removed: it still exists and is still billed. Before retrying a failed task, check the Coding VM list (or `hipc` / Hippius Cloud) and reuse, stop, or delete the existing VM instead of creating a duplicate.
 
-Each VM starts from the latest Ubuntu LTS base image offered by Hippius Cloud (picked with `hippius_vm_images`). Hippius Cloud ignores `cloud_init` at launch, so after boot the bot runs the preset's bootstrap script over `hippius_vm_exec`. The tools below are what each bootstrap script installs on top of the base image:
+Hippius Cloud ignores `cloud_init` at launch, so software is always installed after boot over `hippius_vm_exec`. The Web and mobile requests do **not** follow the same procedure.
 
-| Preset | Installed by the bootstrap script |
+### Preset from Hippo Web (`+ New Coding VM`)
+
+The Web dialog asks the bot for the latest Ubuntu LTS base image offered by Hippius Cloud (picked with `hippius_vm_images`) and passes it an explicit bootstrap script to run over `hippius_vm_exec`. The table below is what each Web script installs on top of the base image:
+
+| Preset | Installed by the Web bootstrap script |
 |---|---|
 | **Full-Stack Dev Box** | `git`, `gh`, `curl`, `jq`, `tmux`, `build-essential`, Python 3 with `venv` and `pip`, Node.js 22 (NodeSource), and the `hipc` CLI. |
 | **Rust** | `git`, `gh`, `curl`, `jq`, `tmux`, `build-essential`, `pkg-config`, `libssl-dev`, the `rustup` stable toolchain (`cargo`, `clippy`, `rustfmt`), and the `hipc` CLI. |
-| **Python/ML** | `git`, `gh`, `curl`, `jq`, `tmux`, `build-essential`, Python 3 with `venv` and `pip`, `uv`, and the `hipc` CLI. No ML framework (such as PyTorch) is preinstalled. |
+| **Python/ML** | `git`, `gh`, `curl`, `jq`, `tmux`, `build-essential`, Python 3 with `venv` and `pip`, `uv`, and the `hipc` CLI. The Web script installs no ML framework (such as PyTorch). |
 | **Clean Ubuntu Sandbox** | `git`, `gh`, `curl`, `jq`, `tmux`, and the `hipc` CLI. |
 | **GPU Training Node** | Shown as coming soon; it cannot be launched yet. |
+
+### Preset from the Mobile Companion (**VMs** tab)
+
+The mobile app asks the bot for **Ubuntu 24.04 LTS** and sends a *description* of the stack to configure, not a script: the bot decides which commands to run, so check the result on the VM. The requested stacks are:
+
+| Preset | Software requested from the bot |
+|---|---|
+| `fullstack` | Node.js 22, TypeScript, Python 3.12, Docker, and PostgreSQL client tools. |
+| `rust` | `rustup` stable toolchain, Cargo, `clippy`, `rustfmt`, `pkg-config`, and `build-essential`. |
+| `python_ml` | Python 3.12, `uv`, `venv`, **PyTorch CPU**, and scientific computing packages. |
+| `sandbox` | Clean isolated environment with Git, OpenSSH, `curl`, and `jq`. |
 
 ### Vault-managed Ed25519 SSH & `hipc` CLI
 
