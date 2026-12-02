@@ -74,7 +74,7 @@ The mobile app asks the bot for **Ubuntu 24.04 LTS** and sends a *description* o
 ### Vault-managed Ed25519 SSH & `hipc` CLI
 
 - **Vault SSH keys:** `agentd` generates and seals an **Ed25519 SSH keypair** inside its vault (`hippius_ssh_key_ensure`), attaches only the public key at VM creation, and runs non-interactive commands via `hippius_vm_exec` over single-use `:443` WebSocket terminal tickets.
-- **Preinstalled `hipc` CLI:** Every preset installs the current `hipc` CLI (`0.17+`, [see CLI guide](/cli/usage)) so agents can inspect infrastructure safely with `--dry-run` before requesting `--yes` approval:
+- **`hipc` CLI:** When the Web bootstrap script succeeds, every Web preset has the current `hipc` CLI (`0.17+`, [see CLI guide](/cli/usage)). The mobile stack requests do not ask for `hipc`: on a VM requested from the Mobile Companion, ask the bot to install it, or check `hipc --version`, before relying on it. With `hipc` available, agents can inspect infrastructure safely with `--dry-run` before requesting `--yes` approval:
 
 ```bash
 hipc auth status
