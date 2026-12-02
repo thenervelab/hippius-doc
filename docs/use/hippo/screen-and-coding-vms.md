@@ -20,12 +20,20 @@ Open **Screen** (`/screen`) in Hippo Web or Desktop to view and control the Wayl
   <li><strong>Batch form & multi-box entry:</strong> Bots fill multi-input forms in a single action using <code>browser_type</code> batch <code>fields</code> (up to 32 CSS selectors per call) or inject CVM Vault logins and RFC 6238 6-digit TOTP codes on exact-match <code>https://</code> origins via <code>browser_fill_credential</code> without ever exposing secret values to the LLM. Password fields and payment/checkout buttons remain blocked to raw model text entry.</li>
 </Unordered>
 
-## Zero-secret GitHub CLI (`gh`) bridge
+## GitHub CLI (`gh`) access on a Coding VM
 
-When a bot needs `gh` or `git push` access on a Coding VM, Hippo avoids plaintext Personal Access Tokens in chat:
+When a bot needs `gh` or `git push` on a Coding VM, there are two distinct paths. They do not offer the same guarantees.
 
-1. On the Coding VM, the bot runs `gh auth login -h github.com -p https -w` non-interactively and captures the 8-character device code, **or** opens an inline encrypted **CVM Vault** credential prompt (`auto_provision: "coding_vms_gh"`).
-2. In `/screen`, the already signed-in GitHub session opens `https://github.com/login/device` to complete authorization—keeping credentials confined to the encrypted VMs.
+### Device-code flow (no PAT to provide)
+
+1. On the Coding VM, the bot runs `gh auth login -h github.com -p https -w` non-interactively and captures the 8-character device code.
+2. In `/screen`, the already signed-in GitHub session opens `https://github.com/login/device` and the code is entered there.
+
+Nobody types or pastes a Personal Access Token: the GitHub token is issued by GitHub directly to `gh` on the Coding VM. "Zero secret" here means only that you do not provide a PAT; it is not a claim about the relay.
+
+### CVM Vault credential prompt (you enter a new secret)
+
+If the device-code flow is not possible, the bot can open an inline **CVM Vault** credential prompt (for example a GitHub PAT with `auto_provision: "coding_vms_gh"`). The values you type are sent to `agentd` in the JSON body of the request. On the ordinary profile this request goes through the Hippius backend relay, which terminates TLS and can read that body before forwarding it (see [Overview](/use/hippo/overview)). Once received, the secret is sealed in the CVM vault and is not returned in `GET` responses nor placed in prompts; that encryption at rest does not make the relay blind while you enter it.
 
 ## Dedicated Coding VMs
 
@@ -33,7 +41,10 @@ Coding VMs are confidential compute VMs tracked per workspace instance (`GET /ap
 
 1. **Request.** A member clicks **`+ New Coding VM`** in Hippo Web or uses the **VMs** tab of the Mobile Companion. Neither creates the VM directly: they send a task to a bot asking it to call `hippius_vm_create` with the chosen preset, name, and region, and return the task. A bot can also decide to request a VM during a Kanban mission.
 2. **Approval.** Creating a VM is a billing action: `hippius_vm_create` waits in **Approvals** for a human decision and cannot be covered by an **Always allow** rule (see [Approvals & Autonomy](/use/hippo/approvals-and-autonomy)).
-3. **Creation and setup.** Once approved, the bot creates the VM, waits for it to run, and applies the preset bootstrap. The VM exists only if the task succeeds; follow the task to see the result.
+3. **Creation.** Once approved, the bot calls `hippius_vm_create`. The VM is created and recorded in the workspace inventory immediately, and billing starts from that point.
+4. **Setup.** The bot then waits for the VM to run and applies the preset bootstrap over `hippius_vm_exec`. By default `hippius_vm_exec` needs its own Owner approval, separate from the creation approval, so the task can pause again in **Approvals**.
+
+A **created** VM is not necessarily a **ready** VM. If boot or setup fails (or the setup approval is rejected), the task fails but the VM is not removed: it still exists and is still billed. Before retrying a failed task, check the Coding VM list (or `hipc` / Hippius Cloud) and reuse, stop, or delete the existing VM instead of creating a duplicate.
 
 Each VM starts from the latest Ubuntu LTS base image offered by Hippius Cloud (picked with `hippius_vm_images`). Hippius Cloud ignores `cloud_init` at launch, so after boot the bot runs the preset's bootstrap script over `hippius_vm_exec`. The tools below are what each bootstrap script installs on top of the base image:
 

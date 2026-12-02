@@ -11,7 +11,7 @@ import Unordered from '@site/src/components/Unordered';
 **Hippo** runs autonomous AI agents for personal and team workspaces inside a dedicated **AMD SEV-SNP Confidential Virtual Machine (CVM)**. The workspace state (conversations, vault credentials, browser profile, memory, and Kanban) is stored inside that CVM, in hardware-encrypted memory and on a LUKS-encrypted disk. Model inference is the exception: the context a bot needs for a turn is sent to the model provider (see [What leaves the CVM](#what-leaves-the-cvm)).
 
 :::info Controlled rollout
-Hippo instances are provisioned per workspace behind workspace activation (`AGENTCORE_ENABLED`). Project multiplayer invites require project activation (`AGENTCORE_PROJECTS_ENABLED`), and integrated Matrix Team Chat (`AGENTCORE_TEAM_CHAT_ENABLED`) is currently scoped to the internal Hippius team in v1.
+Hippo instances are provisioned per workspace behind a service-wide switch (`AGENTCORE_ENABLED`) plus per-caller eligibility. Project multiplayer invites require project activation (`AGENTCORE_PROJECTS_ENABLED`), and integrated Matrix Team Chat (`AGENTCORE_TEAM_CHAT_ENABLED`) is currently scoped to the internal Hippius team in v1.
 :::
 
 ## One Confidential VM per workspace
@@ -48,7 +48,7 @@ flowchart LR
 <Unordered>
   <li><strong>Hardware memory encryption (AMD SEV-SNP + VCEK attestation).</strong> The hypervisor and host OS cannot read guest memory. At boot, the processor signs an attestation report that is verified against the AMD Versioned Chip Endorsement Key (<code>VCEK</code>) chain before disk keys or credentials are released.</li>
   <li><strong>LUKS-encrypted persistent storage.</strong> SQLite tasks, bot instructions, browser profile, learned memory, and the encrypted vault live on a LUKS volume inside the CVM.</li>
-  <li><strong>Secrets stay in the CVM vault.</strong> Connector secrets, SSH Ed25519 keys, and BYOK model keys are sealed in the vault of the CVM. They are not stored on <code>hippius-backend</code>, never returned in plaintext by <code>GET</code> responses, and never placed in prompts or chat history.</li>
+  <li><strong>Secrets stay in the CVM vault.</strong> Connector secrets, SSH Ed25519 keys, and BYOK model keys are sealed in the vault of the CVM. They are not stored on <code>hippius-backend</code>, never returned in plaintext by <code>GET</code> responses, and never placed in prompts or chat history. Encryption at rest does not make the relay blind when you <em>enter</em> a new secret: on the ordinary profile, the values typed in a CVM Vault prompt travel in a request body that the relay can read before it reaches <code>agentd</code>.</li>
   <li><strong>Signed audit journal with WORM export.</strong> Tool actions, approvals, kill switches, spend-cap refusals, and other events are appended to a journal in which every entry is signed by the CVM audit key and chained to the previous one (<code>GET /v1/audit/trust-root</code>). The journal is exported in batches to the instance audit bucket, where <strong>S3 Object Lock</strong> keeps the exported objects immutable for the retention period.</li>
 </Unordered>
 

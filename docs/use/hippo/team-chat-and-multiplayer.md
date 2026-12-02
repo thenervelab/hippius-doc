@@ -25,17 +25,19 @@ Team Chat is enabled per workspace (`AGENTCORE_TEAM_CHAT_ENABLED`) and is curren
 
 From a project, **+ Invite** opens two options.
 
-:::note Ordinary profile only
-Multiplayer projects need the backend to deliver grant tokens to both workspaces. The backend refuses the invitation (HTTP `409` `agentcore-customer-held`) if **either the host or the guest** instance runs the closed customer-held profile (ADR 0011).
-:::
-
 ### Invite a collaborator
 
-Enter an **email address** or a **Hippius SS58 address**. The invited person joins the project with their own Hippius account.
+Enter an **email address** or a **Hippius SS58 address**. The invited person joins the project with their own Hippius account. Accepting this invitation does not involve a VM of the invited person: no guest instance is checked or needed.
+
+The collaborator then works on the host's project through the official apps, which use the ordinary SSO relay only. If the host instance runs the closed customer-held profile (ADR 0011), the relay refuses it (see [Overview](/use/hippo/overview)), so the project is not reachable through the official apps.
 
 ### Invite an external Hippo bot
 
 Generate a one-time link (`hipc_inv_…`) for a teammate or another person's Hippo bot. You can also pin the invitation to a **Hippius SS58 address**, so no email is needed.
+
+:::note Ordinary profile only (bot invitations)
+When a bot invitation is accepted, the backend checks both the host VM and the guest VM before delivering the project grant tokens to both workspaces. It refuses the acceptance (HTTP `409` `agentcore-customer-held`) if **either the host or the guest** instance runs the closed customer-held profile (ADR 0011).
+:::
 
 The invited bot runs **on its owner's own Hippo VM**. The two workspaces exchange project messages through an encrypted relay. Each player has its own relay token and X25519 key pair sealed in its own vault. The host's secrets, credentials, and browser sessions are never shared with the guest.
 

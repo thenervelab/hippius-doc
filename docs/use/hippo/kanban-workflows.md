@@ -51,14 +51,18 @@ Switch the board header to **Marketing** to run multi-agent editorial workflows 
 | **1. Brief / Ideas** | `backlog` | Campaign brief with target `channel` (`X`, `LinkedIn`, `Blog`, `Newsletter`, `Launch`), `target_date` (e.g. `2026-12-05` or `W49`), and optional `media_path` in Hippius Drive. |
 | **2. Drafting** | `coding` | `Content Strategist` reads the brief and inspects attached Hippius Drive visuals (`media_path`) using multimodal vision to draft channel-ready copy. |
 | **3. Brand & Fact Review** | `cross_review` | `Brand & Fact Reviewer` verifies every product claim, URL, and tone rule on an independent model family, requesting revisions if needed. |
-| **4. Approval Gate** | `merge_gate` | Reached when the reviewer approves the draft. With `gate_before_merge`, the coordinator opens a human approval request and the card waits here. With `end_to_end` or `merge_only`, the coordinator moves the card to `shipped` without a human decision. With `manual`, nothing moves until a member acts. |
+| **4. Approval Gate** | `merge_gate` | Reached when the reviewer approves the draft, in every delivery mode (including `manual`) and without a human decision. From here: with `gate_before_merge`, the coordinator opens a human approval request and the card waits; with `end_to_end` or `merge_only`, the coordinator moves the card to `shipped` unless the escalation policy opens an approval; with `manual`, the card stays here and is never shipped automatically. |
 | **5. Published** | `shipped` | **Board status only:** the content is marked done. This transition does not post anything to X, LinkedIn, a blog, or a newsletter. |
 
 ### Board status vs. real publication
 
 Moving a Marketing card to **Published** (`shipped`) changes the card state; it is not proof that a human approved it or that the content went live. Two separate controls apply:
 
-- **The board transition.** For the coordinator, only `gate_before_merge` opens a human approval before the card reaches `shipped`; with `manual`, an approved draft moves to `merge_gate` and is never shipped automatically. A member can still mark the card shipped by hand in any mode, without an approval. `end_to_end` and `merge_only` let the coordinator mark approved drafts as shipped automatically. Use `gate_before_merge` or `manual` on the Marketing board if you want a human sign-off recorded on the card.
+- **The board transition.** Two different things can open a human approval on a card:
+  - *The pause built into the mode:* `gate_before_merge` always opens an approval request before the coordinator ships the card.
+  - *Escalation policy:* in any automatic mode (`gate_before_merge`, `merge_only`, `end_to_end`), the coordinator's escalation policy can open an approval request at a stage (for example after coding or review) when its conditions are met. This is conditional, not guaranteed.
+
+  `manual` does not create an approval record: an approved draft moves to `merge_gate` without human intervention and then waits for a member to act, and the member who marks it shipped does so without a recorded approval. A member can mark a card shipped by hand in any mode. If you want a human sign-off recorded on every Marketing card, use `gate_before_merge`.
 - **The external publication.** Actually posting the content is a separate tool action by a bot, of class `publish`, governed by the approval policy described in [Approvals & Autonomy](/use/hippo/approvals-and-autonomy). It is independent of the card's delivery mode.
 
 Next, see how bots use isolated browser sessions and dedicated build machines in [Confidential Screen & Coding VMs](/use/hippo/screen-and-coding-vms).

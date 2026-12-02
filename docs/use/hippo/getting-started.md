@@ -12,7 +12,12 @@ This guide walks through launching your Hippo instance, signing in with Hippius 
 
 ## 1. Launch your Hippo instance & sign in
 
-Hippo is in controlled rollout: your Hippius account must have Hippo activated (`AGENTCORE_ENABLED`) before an instance can be launched.
+Hippo is in controlled rollout. Several checks apply to every launch:
+
+- **Service switch.** `AGENTCORE_ENABLED` is a setting of the Hippius service, not a per-account activation. When it is off, Hippo is unavailable to everyone.
+- **Who is calling.** Eligibility is judged on the person making the request (currently Hippius staff and members of the Hippo beta group), not on the account acted in.
+- **Target account.** The account in which the instance is launched must have Compute access.
+- **Token rights.** The console API token must carry VM rights on that account (`admin` to launch, `viewer` to list).
 
 1. **Ensure sufficient balance.** The instance is a Hippius Confidential VM billed from your Hippius account balance, plus metered router inference (spend limits in **Billing & VM**).
 2. **Launch the instance from your Hippius account.** The launch is `POST /api/agentcore/instances/`, authorized by a console API token with VM admin rights. With the `hipc` CLI (signed in with a console API token):
@@ -21,7 +26,7 @@ Hippo is in controlled rollout: your Hippius account must have Hippo activated (
    echo '{}' | hipc api POST /agentcore/instances/ --body-file - --yes
    ```
 
-   An empty body uses the default flavor and enables VM backups. The Hippo image, its configuration, SSH keys, and a public IP are set by Hippius and refused in the body. The OAuth sessions of the Hippo apps are read-only here: they cannot launch an instance.
+   An empty body uses the default flavor and enables VM backups. The Hippo image and its configuration are set by Hippius and refused in the body. The instance is launched **without an SSH key and without a public IP** (`public_ip` other than `false` is refused); it is reached only through the Hippius relay. The OAuth sessions of the Hippo apps are read-only here: they cannot launch an instance.
 3. **Wait for `running`.** `hipc api GET /agentcore/instances/ --reveal` (or the Hippo app) lists the instance and its state.
 4. **Open Hippo Web (`https://agent.hippicode.com`)** or the **Hippo Desktop** app and sign in with Hippius SSO (OAuth 2.0 Authorization Code + PKCE `S256`). The app finds your instances (`GET /api/agentcore/instances/?accounts=all`), opens the running one (or lets you pick when you have several), and connects to `agentd` through the relay.
 5. **Link Hippius Cloud & Drive (optional).** From **Connections** (`/connectors`) or **Billing & VM**, connect your Hippius Cloud compute grant (`POST /api/agentcore/instances/{vm_id}/connect-hippius/`) and mount encrypted Hippius Drive folders (`/v1/drive/mounts`).
