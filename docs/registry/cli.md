@@ -37,9 +37,11 @@ Create Hub keys in the console under **Hub → Manage → Hub keys** (**Create H
 | --- | --- | --- |
 | **Scoped**, **Read** | Read the repos of one namespace, or one repo, private ones included. Not limited by repo type: a key on a namespace reaches all its repos | Servers and CI jobs that only download |
 | **Scoped**, **Write** | Also upload, push, create repos in the namespace, and move tags and branches. Not change a repo's visibility or settings, rename it or delete it: those need a full key, and in an organisation an account that is an admin of it | CI jobs that publish, a mirror job |
-| **Full Hub access** | Read, write and manage all your Hub repos | Your own machine |
+| **Full Hub access** | Read, write and manage all your Hub repos, including changing their visibility or settings, renaming and deleting them | Your own machine |
 
-The console shows the key once, with ready-made `HF_TOKEN` and `docker login` lines. Rotate or revoke it from the same list. An expired key stops working at once, a revoked one within about a minute.
+A scoped key names a namespace and, optionally, one **Repository** in it. With no repository, it reaches every repo in the namespace, of every type. When you name one, set **Repo type** (model, dataset or space) if it is not a model, so the key points at the right repo.
+
+The console shows the key once, as `hip_<id>:<secret>`, with ready-made `HF_TOKEN` and `docker login` lines. Copy all of it, colon included. **Rotate** gives the key a new secret and revokes the old one; **Revoke** disables it for good. An expired key stops working at once, a revoked one within about a minute.
 
 :::note Your console doesn't show Hub keys yet?
 Hub keys are rolling out in the console. Until you have them, an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens) works as a full key. Your token is the access key id and the secret key joined by a colon: `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). A master token can do everything Object Storage can on your account too, so switch to a Hub key when you can. An S3 sub-token does not work on the Hub.
@@ -47,19 +49,25 @@ Hub keys are rolling out in the console. Until you have them, an S3 master token
 
 The API token from console **Settings** is not a Hub key, and the Hub refuses it. It opens your whole account, so never use it in its place. Keep it off dev machines and CI. If it leaked, regenerate it under **Settings**.
 
+Set the key in your environment, as the console shows it:
+
 ```bash
-hf auth login                      # choose "Paste an access token", then paste the key; saved under HF_HOME
+export HF_ENDPOINT=https://hub.hippius.com
+export HF_TOKEN='<hub-key>'
 hf auth whoami                     # which account the key belongs to
 ```
+
+To keep the key out of your shell history, type `read -rs HF_TOKEN && export HF_TOKEN` and paste it instead. On your own machine you can also save it with `hf auth login` (choose "Paste an access token"); it is kept under `HF_HOME`.
 
 The same key works as:
 
 - `HF_TOKEN` for `huggingface_hub`, `transformers`, `datasets` and anything built on them;
 - the password for `git clone` / `git push` over HTTPS (any username);
-- the password for `docker login registry.hippius.com` (any username), passed with `--password-stdin`:
+- the password for `docker login` and `oras login` to `registry.hippius.com` (user `hippius`, though any name works), passed with `--password-stdin`:
 
 ```bash
 printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin
+printf '%s\n' "$HF_TOKEN" | oras login registry.hippius.com -u hippius --password-stdin
 ```
 
 Give each machine or CI job its own key, scoped to what it needs, so you can revoke one without breaking the others.
@@ -78,7 +86,8 @@ Hugging Face tokens (`hf_…`) are not accepted. For the same reason, `huggingfa
 | Download a repo | `hf download <repo> [--include "*.safetensors"] [--local-dir ./dir]` |
 | Upload a folder or file (large folders are split into commits; re-run to resume) | `hf upload <repo> <local-path> [<path-in-repo>]` |
 | Create a repo | `hf repos create <repo> [--private]` |
-| Delete a repo | `hf repos delete <repo>` |
+| Make a repo private or public (full key) | `hf repos settings <repo> --private` / `--public` |
+| Delete a repo (full key) | `hf repos delete <repo>` |
 | Tag a revision | `hf repos tag create <repo> <tag> [--revision <rev>]` |
 | See the cache | `hf cache ls` |
 
@@ -90,7 +99,7 @@ Hugging Face tokens (`hf_…`) are not accepted. For the same reason, `huggingfa
 
 These are managed in the console, not with `hf`:
 
-- **Namespaces:** create one, and switch it between public and private, on the [Hub console page](/use/console/hub).
+- **Namespaces:** create one, and make all its repos public or private at once, on the [Hub console page](/use/console/hub).
 - **Plans:** compare and subscribe on the same page, or at [hippius.com/hippius-hub](https://hippius.com/hippius-hub). Plans are paid from your [account balance](/use/console/billing).
 - **From a terminal:** [`hipc`](/cli/usage) manages the account, billing and Hub plans.
 
@@ -104,7 +113,7 @@ These are managed in the console, not with `hf`:
 | --- | --- |
 | `pip install hippius_hub` | `pip install huggingface_hub` |
 | `from hippius_hub import ...` | `from huggingface_hub import ...` (same names and arguments) |
-| `hippius-hub login --hippius-token ...` | `hf auth login` with a `hip_` key |
+| `hippius-hub login --hippius-token ...` | `HF_TOKEN` set to a Hub key, or `hf auth login` |
 | `hippius-hub download <repo> <file>` | `hf download <repo> <file>` |
 | `hippius-hub upload <repo> <dir>` | `hf upload <repo> <dir>` |
 | `hippius-hub registry provision` | Create the namespace in the console |
