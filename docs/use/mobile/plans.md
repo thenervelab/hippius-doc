@@ -28,7 +28,7 @@ That depends on how you sign in:
 
 Screenshots and screen recordings you take on a computer are stored in your Drive too, and count toward the same plan. On the Free Drive Plan, recordings stop at 5 minutes, 25 recordings can be kept in total, and captures carry a small Hippius watermark. See [Free and paid plans](/use/captures/plans).
 
-When you need more space, paid plans go up to many terabytes and are billed monthly. Plans and prices change from time to time, so the console always has the current list. [Drive plans](/use/console/billing#drive-plans) in the console guide explains how paying works, including topping up your balance by card, Bitcoin, USDC, or TAO.
+When you need more space, paid plans go up to many terabytes and are billed monthly. Plans and prices change from time to time, so the console always has the current list. [Drive plans](/use/console/billing#drive-plans) in the console guide explains how paying works, including topping up your balance by card, Bitcoin, USDC, TAO, hAlpha or [gamma](/use/pay-with-gamma).
 
 ## What the app shows {#what-the-app-shows}
 
