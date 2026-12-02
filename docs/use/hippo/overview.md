@@ -2,7 +2,7 @@
 id: overview
 title: Hippo — Confidential AI Agents
 sidebar_label: Overview & Architecture
-description: Dedicated AMD SEV-SNP Confidential VM per workspace, LUKS disk encryption, customer-held keys (ADR 0011), signed and chained audit journal exported to an S3 Object Lock (WORM) bucket, required by release builds, and Web, macOS Desktop, and Mobile Companion access.
+description: Dedicated AMD SEV-SNP Confidential VM per Hippo instance, LUKS disk encryption, customer-held keys (ADR 0011), signed and chained audit journal exported to an S3 Object Lock (WORM) bucket, required by release builds, and Web, macOS Desktop, and Mobile Companion access.
 keywords: [hippo, confidential ai agents, amd sev-snp, luks, vcek, customer-held keys, worm audit]
 ---
 
@@ -11,12 +11,12 @@ import Unordered from '@site/src/components/Unordered';
 **Hippo** runs autonomous AI agents for personal and team workspaces inside a dedicated **AMD SEV-SNP Confidential Virtual Machine (CVM)**. The workspace state (conversations, vault credentials, browser profile, memory, and Kanban) is stored inside that CVM, in hardware-encrypted memory and on a LUKS-encrypted disk. Model inference is the exception: the context a bot needs for a turn is sent to the model provider (see [What leaves the CVM](#what-leaves-the-cvm)).
 
 :::info Controlled rollout
-Hippo instances are provisioned per workspace behind a service-wide switch (`AGENTCORE_ENABLED`) plus per-caller eligibility. Project multiplayer invites require project activation (`AGENTCORE_PROJECTS_ENABLED`), and integrated Matrix Team Chat (`AGENTCORE_TEAM_CHAT_ENABLED`) is currently scoped to the internal Hippius team in v1.
+Hippo instances are provisioned behind a service-wide switch (`AGENTCORE_ENABLED`) plus per-caller eligibility. Project multiplayer invites require project activation (`AGENTCORE_PROJECTS_ENABLED`), and integrated Matrix Team Chat (`AGENTCORE_TEAM_CHAT_ENABLED`) is currently scoped to the internal Hippius team in v1.
 :::
 
-## One Confidential VM per workspace
+## One Confidential VM per instance
 
-Unlike multi-tenant agent platforms that pool prompts, browser cookies, and API tokens in shared application servers, Hippo provisions **one dedicated Confidential VM (`agentd`) per workspace**:
+Unlike multi-tenant agent platforms that pool prompts, browser cookies, and API tokens in shared application servers, Hippo provisions **one dedicated Confidential VM (`agentd`) per Hippo instance**. The isolation boundary is the instance, not the account: one Hippius account can host several Hippo instances, and each one has its own CVM, its own vault, and its own backup root and WORM audit prefix (two instances of the same account never share them). In this documentation, **workspace** means the space of one instance: its bots, members, Kanban, memory, and Coding VMs.
 
 ```mermaid
 flowchart LR

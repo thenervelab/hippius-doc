@@ -7,7 +7,7 @@ keywords: [hippo, team chat, matrix, megolm, e2ee, ss58, invitations, multiplaye
 ---
 
 :::info Controlled rollout
-Team Chat is enabled per workspace (`AGENTCORE_TEAM_CHAT_ENABLED`) and is currently limited to the internal Hippius team. Multiplayer projects and invitations require project activation (`AGENTCORE_PROJECTS_ENABLED`). Visibility of an entry point is not the same as service availability: Hippo Web shows Team Chat only when Team Chat is enabled in its configuration, but the Mobile Companion always shows its **Team Chat** tab to signed-in users. If the service is not enabled for your workspace, that tab shows an error instead of the room list.
+Team Chat is enabled per instance (`AGENTCORE_TEAM_CHAT_ENABLED`) and is currently limited to the internal Hippius team. Multiplayer projects and invitations require project activation (`AGENTCORE_PROJECTS_ENABLED`). Visibility of an entry point is not the same as service availability: Hippo Web shows Team Chat only when Team Chat is enabled in its configuration, but the Mobile Companion always shows its **Team Chat** tab to signed-in users. If the service is not enabled for your workspace, that tab shows an error instead of the room list.
 :::
 
 ## Team Chat
@@ -18,10 +18,20 @@ Team Chat is enabled per workspace (`AGENTCORE_TEAM_CHAT_ENABLED`) and is curren
 Megolm protects messages **between Matrix clients, on the Matrix side** (homeserver and federation). Your Matrix client is `agentd` inside your CVM: it decrypts the messages and returns their plaintext content as JSON to Hippo Web and Desktop (the Mobile Companion only lists and creates rooms; it does not read or send messages), and it receives the plaintext of messages you send. In the ordinary profile, that JSON travels through the Hippius backend relay, which terminates TLS and **can read the message content in transit** between the app and the CVM (see [Overview](/use/hippo/overview)). The same applies to the Matrix recovery key, which is sent in the body of the recovery request.
 :::
 
+:::warning One shared Matrix session per instance
+The CVM holds **one active Matrix session**, connected by the Owner. Every member uses that same session: Hippo checks your role on the workspace, not a Matrix identity of your own. Enabling the service is not enough to use Team Chat:
+
+- **Connect, disconnect, key recovery:** role **Owner**. Until the Owner connects the session, Team Chat shows as disconnected.
+- **Create rooms and DMs, send messages:** role **Member** or above.
+- **Read messages:** role **Viewer** or above.
+
+As a result, a "direct message" is 1:1 only on the Matrix side (between the Matrix account of the session and the peer). Inside Hippo it is **not private between two members**: every member with Viewer or above on the instance can read every room and DM the shared session can access.
+:::
+
 - **Rooms:** `#général`, `#dev`, `#marketing`, and your own rooms with **+ New Channel**. Every room Hippo creates is encrypted from its first event.
-- **Direct messages:** encrypted 1:1 conversations with a teammate.
+- **Direct messages:** encrypted 1:1 Matrix conversations between the shared session's Matrix account and a peer user (readable by all members of the instance, see above).
 - **Unencrypted rooms are blocked:** a Matrix room without encryption is shown as blocked and you cannot send messages in it.
-- **Session and token rotation:** Hippo connects to Matrix with OAuth 2.0. The access and refresh tokens are kept in the CVM vault. When the access token expires, Hippo refreshes it and saves the rotated pair in the vault. If the session can no longer be refreshed, Hippo revokes it and Team Chat shows as disconnected until a member connects again.
+- **Session and token rotation:** Hippo connects to Matrix with OAuth 2.0. The access and refresh tokens are kept in the CVM vault. When the access token expires, Hippo refreshes it and saves the rotated pair in the vault. If the session can no longer be refreshed, Hippo revokes it and Team Chat shows as disconnected until the Owner connects again.
 - **Where to use it:** reading and sending messages works in Hippo Web and the Desktop app. The Mobile Companion lists rooms and creates rooms only.
 - **Key recovery:** the Owner enters the Matrix recovery key once to restore cross-signing and the Megolm key backup into the encrypted store of the CVM. The recovery key is never saved in the browser and never logged, but it travels in the request body through the relay like any other app request: "not logged" does not mean "invisible to the relay".
 
