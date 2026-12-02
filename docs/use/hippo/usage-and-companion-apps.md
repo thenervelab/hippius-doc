@@ -12,11 +12,15 @@ Open **Billing & VM** → **Usage & Spend Limits** to set three limits in USD. L
 
 | Limit | What it stops |
 |---|---|
-| **Monthly cap** | All router usage of the workspace for the month |
+| **Monthly cap** | Hippius-billed router usage of the workspace for the month |
 | **Routine daily cap** | Usage of scheduled routines per day |
 | **Per-task cap** | A single task |
 
 Routines also have their own **limit per run**, set when you create or edit the routine.
+
+:::warning Limits do not cover BYOK provider charges
+These limits apply only to inference billed by Hippius. Calls made with your own provider key ([BYOK](/use/hippo/getting-started#bring-your-own-key-byok)) are relayed by the router before the spend-limit check: they are recorded in the usage export at a Hippius cost of zero, do not count toward the monthly, routine daily, or per-task limits, and keep running when a limit is at zero or reached. Control BYOK spending on the provider side, in the console of your Anthropic, OpenAI, or SayGM account (usage limits, budgets, or alerts where the provider offers them), or revoke the connector in **LLM settings**.
+:::
 
 ### When a limit is reached
 

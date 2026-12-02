@@ -53,8 +53,10 @@ Each bot calls models through the Hippo inference router by default (`PATCH /v1/
 | **Ordered fallback chain** | `fallback_models` | Ordered list of backup models, ideally from distinct families. On the first attempt of a turn, if the primary model fails with an eligible error (timeout, rate limit, provider error), `agentd` moves to the next model in list order. This order describes the initial attempt only: when a turn is retried (for example after the response stream is cut mid-way), the chain is rotated and the retry can start directly on a fallback model instead of retrying the primary. |
 | **Output ceiling** | `max_output_tokens` | Caps completion length per turn (defaults to `16,384` for general bots and `32,768` for specialist engineering/review bots). |
 
-:::note Squad bootstrap can change models
-Re-running a squad bootstrap keeps an existing bot's `model_override` unless the bootstrap request explicitly names a model, in which case that model replaces it. If a bot's `fallback_models` list is empty, the bootstrap repopulates it with the default chain.
+:::note Squad bootstrap and model changes can rewrite your settings
+- **Explicit model in the bootstrap request:** that model replaces the existing bot's `model_override`.
+- **No `model_override` on an existing specialist:** if the bot relies only on its `tier`, re-running the bootstrap sets `model_override` to the squad's default model for that role, even when the request names no model. Set an explicit `model_override` if you want to keep a tier-only bot unchanged, or check the bot settings after each bootstrap.
+- **Fallbacks:** if a bot's `fallback_models` list is empty, the bootstrap repopulates it with the default chain. A model promoted to primary (by the bootstrap or by editing `model_override`) is removed from `fallback_models`, so the chain can get shorter: review it after changing the primary model.
 :::
 
 ### Bring Your Own Key (BYOK)
@@ -68,6 +70,10 @@ BYOK bills model calls to your own provider account instead of the Hippo account
 | OpenAI | API key |
 
 Google keys are **not** a BYOK option: Gemini models are available only through the Hippo router.
+
+**Fallbacks under BYOK stay on your provider.** With Hippo-managed routing, a fallback chain can move from one model family to another (for example Claude to GPT to Gemini). With BYOK, every attempt, including fallbacks, uses the provider of your configured connector: only the model name changes. With an Anthropic key, a GPT fallback is sent to Anthropic, not to OpenAI, and fails. Put only models available from your BYOK provider in `model_override` and `fallback_models`.
+
+**Spending limits do not apply to BYOK calls.** The Hippo [spending limits](/use/hippo/usage-and-companion-apps#spending-limits) cover inference billed by Hippius only. BYOK calls are recorded at a Hippius cost of zero and keep running when a limit is reached; control them in your provider account (usage limits, budgets, or alerts where the provider offers them).
 
 The provider key is stored at rest as a connector in the CVM vault. It is write-only and never appears in chat or in `GET` responses, but it is transmitted to the Hippo router with every model call, as described above. If the connector is revoked, calls fail closed until you update **LLM settings** or reconnect.
 
