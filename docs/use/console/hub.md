@@ -42,7 +42,7 @@ A name can use lowercase letters, numbers and dashes, up to 63 characters, and c
 You can't rename or delete a namespace from the console, and it appears in every image path you push.
 :::
 
-Every account starts on the free Hub plan, so you do not subscribe before creating the first namespace. Creating it requires a balance of at least **$10** on the account, a spam check. A zero balance is refused. Top up on [Billing](/use/console/billing) first, by card, Bitcoin, USDC or TAO.
+Every account starts on the free Hub plan, so you do not subscribe before creating the first namespace. Creating it requires a balance of at least **$10** on the account, a spam check. A zero balance is refused. Top up on [Billing](/use/console/billing) first, by card, Bitcoin, USDC, TAO, hAlpha or [gamma](/use/pay-with-gamma).
 
 If you already created a namespace with the old `hippius-hub` CLI and the console says the name is taken, submit it anyway. The console recognises that it's yours and picks it up.
 
@@ -192,7 +192,7 @@ Your plan sets how much you can store and how many projects you can have. These 
 
 <Screenshot src="/img/console/hub/plans.png" alt="Hub plans" dark raw />
 
-**Paying.** Hub plans are paid from your [account balance](/use/console/billing) and renew monthly. Paying a Hub plan by card directly is not available yet, so top up first if your balance is short, by card, Bitcoin, USDC or TAO. Subscribing takes a few seconds to confirm. If it takes longer, give it a moment and refresh rather than subscribing again. Your namespace and keys stay exactly as they were.
+**Paying.** Hub plans are paid from your [account balance](/use/console/billing) and renew monthly. Paying a Hub plan by card directly is not available yet, so top up first if your balance is short, by card, Bitcoin, USDC, TAO, hAlpha or [gamma](/use/pay-with-gamma). Subscribing takes a few seconds to confirm. If it takes longer, give it a moment and refresh rather than subscribing again. Your namespace and keys stay exactly as they were.
 
 Each plan card lists the plan's extras, such as priority support on paid plans. For scoped keys for CI, see [Hub keys](#hub-keys).
 
