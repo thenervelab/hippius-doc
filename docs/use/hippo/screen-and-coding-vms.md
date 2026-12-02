@@ -2,7 +2,7 @@
 id: screen-and-coding-vms
 title: Confidential Screen (/screen) & Dedicated Coding VMs
 sidebar_label: Screen & Coding VMs
-description: Stream the CVM's isolated browser over live VNC, sign into GitHub, Gmail, and Google Calendar with zero external OAuth secrets, authorize gh CLI, and launch dedicated Coding VMs.
+description: Stream the CVM's isolated browser over live VNC, sign into GitHub, Gmail, and Google Calendar without configuring an external OAuth app, authorize gh CLI, and launch dedicated Coding VMs.
 keywords: [hippo screen, vnc browser, github cli device auth, coding vms, ed25519 ssh vault, hipc]
 ---
 
@@ -14,9 +14,13 @@ Hippo gives your bots both an **isolated graphical browser inside your Confident
 
 Open **Screen** (`/screen`) in Hippo Web or Desktop to view and control the Wayland desktop running inside your workspace CVM over an authenticated WebSocket stream (`/v1/screen`, `/v1/screen/ticket`, `/v1/screen/relay`):
 
+:::warning What the relay can see in `/screen`
+On the ordinary profile (used by every current Hippo app), the `/screen` stream goes through the Hippius backend relay (`/v1/screen/relay`), which forwards the binary RFB (VNC) frames in **both directions**. The stream is **not** end-to-end encrypted between your app and the CVM: the relay can read the screen images **and your keyboard and mouse input**, including anything you type while signing in to GitHub, Gmail, or Google Calendar (passwords, one-time codes). Only the cookies that result from the sign-in stay in the CVM's browser profile. "No external OAuth secret" means you do not configure an OAuth app or hand over a token; it does not make the stream confidential from the relay. See [What leaves the CVM](/use/hippo/overview#what-leaves-the-cvm).
+:::
+
 <Unordered>
-  <li><strong>Instant human ↔ bot handoff (<code>POST /v1/screen/control</code>):</strong> Take mouse and keyboard control at any moment. While a human member holds control, bot <code>{"browser_*"}</code> and <code>{"screen_*"}</code> tools pause immediately (<code>client has control</code>) so actions never collide.</li>
-  <li><strong>1-click GitHub, Gmail & Google Calendar sign-in:</strong> Launch <code>https://github.com/login</code>, <code>https://mail.google.com/</code>, or <code>https://calendar.google.com/</code> via the quick-connect bar (<code>POST /v1/screen/open-url</code>) and sign in once. Session cookies live strictly inside the CVM's LUKS-encrypted browser profile—requiring <strong>zero external OAuth app secrets or third-party token relays</strong>. Signing into Google once authenticates both Gmail and Google Calendar.</li>
+  <li><strong>Human ↔ bot handoff (<code>POST /v1/screen/control</code>):</strong> A member (role Member or above) can request mouse and keyboard control. If the bot is idle, control is granted right away. If a bot action already holds the screen, the request waits (<code>ClientRequested</code>): new bot <code>{"browser_*"}</code> and <code>{"screen_*"}</code> calls are refused (<code>client has control</code>), but the action already in progress can finish; control passes to you when that action releases the screen or when the request timeout expires, whichever comes first. A <strong>Viewer</strong> can watch the screen but cannot take control.</li>
+  <li><strong>1-click GitHub, Gmail & Google Calendar sign-in:</strong> Launch <code>https://github.com/login</code>, <code>https://mail.google.com/</code>, or <code>https://calendar.google.com/</code> via the quick-connect bar (<code>POST /v1/screen/open-url</code>) and sign in once. The resulting session cookies are stored inside the CVM's LUKS-encrypted browser profile, and you do not configure any external OAuth app or hand over a token. What you type during the sign-in still crosses the relay (see the warning above). Signing into Google once authenticates both Gmail and Google Calendar.</li>
   <li><strong>Batch form & multi-box entry:</strong> Bots fill multi-input forms in a single action using <code>browser_type</code> batch <code>fields</code> (up to 32 CSS selectors per call) or inject CVM Vault logins and RFC 6238 6-digit TOTP codes on exact-match <code>https://</code> origins via <code>browser_fill_credential</code> without ever exposing secret values to the LLM. Password fields and payment/checkout buttons remain blocked to raw model text entry.</li>
 </Unordered>
 
