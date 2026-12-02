@@ -27,23 +27,29 @@ Owners and members with write access can create and tune bots (`POST /v1/bots`, 
 
 ## Preconfigured Dev & Marketing Squads
 
-From the **Board** (`/board`), `POST /v1/board/bootstrap-team` provisions idempotent multi-agent squads engineered around **cross-family model separation**:
+From the **Board** (`/board`), `POST /v1/board/bootstrap-team` provisions idempotent multi-agent squads whose **default** main models come from different model families:
 
-### Dev Squad (3 distinct model families)
+### Dev Squad (distinct default model families)
 
 | Bot | Role | Responsibility |
 |---|---|---|
 | **Hippo** | Workspace Coordinator | Scopes goals, drafts milestone plans, routes tasks, and summarizes outcomes. |
 | **Dev Coder** | Autonomous Engineer | Implements scoped code changes, runs unit/integration suites on Sandbox Worktrees or Coding VMs, and opens clean commits/PRs. |
-| **Cross-Reviewer** | Second-Family Reviewer | Reviews diffs, edge cases, and test proof on a **different model family** than `Dev Coder` so blind spots never correlate. |
-| **Security Auditor** | Third-Family Gatekeeper | When dispatched by the coordinator, runs the 5-pillar read-only security & CVE audit at the Merge Gate using a **third independent model family** (Anthropic / OpenAI / Google separation). |
+| **Cross-Reviewer** | Second-Family Reviewer | Reviews diffs, edge cases, and test proof with a default main model from a **different family** than the `Dev Coder` default, to reduce shared blind spots. |
+| **Security Auditor** | Third-Family Gatekeeper | When dispatched by the coordinator, runs the 5-pillar read-only security & CVE audit at the Merge Gate with a default main model from a **third family** (Anthropic / OpenAI / Google defaults). |
+
+:::caution Model separation is a default, not a guarantee
+
+Family separation applies to the **default main models** set when the squad is created. The default fallback chains overlap (for example, a coder fallback can be the reviewer's main model), and when the bots already exist the bootstrap keeps their configured models and fallbacks. A fallback, a `model_override`, or a manual change can therefore make the coder and its reviewer run on the same family for a given card. Check each bot's model settings if you rely on this separation.
+
+:::
 
 ### Marketing Squad & Growth workflow
 
 | Bot / Surface | Role | Responsibility |
 |---|---|---|
 | **Content Strategist** | Drafting Specialist | Turns campaign briefs and attached Hippius Drive media into channel-tailored copy (X, LinkedIn, Blog, Newsletter, Launch). |
-| **Brand & Fact Reviewer** (`Brand Reviewer`) | Editorial & Fact Gate | Verifies every technical claim, link, and tone guideline against a distinct model family before human approval. |
+| **Brand & Fact Reviewer** (`Brand Reviewer`) | Editorial & Fact Gate | Verifies every technical claim, link, and tone guideline with a default main model from a different family than `Content Strategist`, before human approval. |
 | **Growth & Compliance** (`/growth`) | Lead & Source Ops | Tracks campaign sources (`/v1/growth/sources`), syncs qualified leads (`/v1/growth/leads`), and enforces human-gated outbound publishing. |
 
 ## Durable Memory & validated learning loop
