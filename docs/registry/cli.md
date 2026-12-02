@@ -36,7 +36,7 @@ Create Hub keys in the console under **Hub → Manage → Hub keys** (**Create H
 | Access | What it can do | Use it for |
 | --- | --- | --- |
 | **Scoped**, **Read** | Read the repos of one namespace, or one repo, private ones included. Not limited by repo type: a key on a namespace reaches all its repos | Servers and CI jobs that only download |
-| **Scoped**, **Write** | Also upload, push, create repos in the namespace, and move tags and branches. Not change a repo's visibility or settings, rename it or delete it: those need a full key | CI jobs that publish, a mirror job |
+| **Scoped**, **Write** | Also upload, push, create repos in the namespace, and move tags and branches. Not change a repo's visibility or settings, rename it or delete it: those need a full key, and in an organisation an account that is an admin of it | CI jobs that publish, a mirror job |
 | **Full Hub access** | Read, write and manage all your Hub repos | Your own machine |
 
 The console shows the key once, with ready-made `HF_TOKEN` and `docker login` lines. Rotate or revoke it from the same list. An expired key stops working at once, a revoked one within about a minute.
