@@ -35,9 +35,9 @@ Create Hub keys in the console under **Hub → Manage → Hub keys** (**Create H
 
 | Access | What it can do | Use it for |
 | --- | --- | --- |
-| **Scoped**, **Read** | Read the repos of one namespace, or of one repo in it, private ones included | Servers and CI jobs that only download |
-| **Scoped**, **Write** | Also upload, push, create repos in the namespace, and move tags and branches. Not delete repos, and not switch them between public and private | CI jobs that publish, a mirror job |
-| **Full Hub access** | Read, write and manage all your Hub repos, including deleting them and changing their visibility | Your own machine |
+| **Scoped**, **Read** | Read the repos of one namespace, or one repo, private ones included. Not limited by repo type: a key on a namespace reaches all its repos | Servers and CI jobs that only download |
+| **Scoped**, **Write** | Also upload, push, create repos in the namespace, and move tags and branches. Not change a repo's visibility or settings, rename it or delete it: those need a full key, and in an organisation an account that is an admin of it | CI jobs that publish, a mirror job |
+| **Full Hub access** | Read, write and manage all your Hub repos, including changing their visibility or settings, renaming and deleting them | Your own machine |
 
 A scoped key names a namespace and, optionally, one **Repository** in it. With no repository, it reaches every repo in the namespace, of every type. When you name one, set **Repo type** (model, dataset or space) if it is not a model, so the key points at the right repo.
 

@@ -160,6 +160,8 @@ Click <BgStyledText>Create Hub key</BgStyledText>, give the key a name (`laptop-
   <li><strong>Expiration</strong>: 7, 30 or 90 days, or never.</li>
 </Unordered>
 
+A scoped key never manages a repository, even with **Write**. A **Write** key on a namespace can upload, push and create repos there, and one limited to a repository can upload and push to it but not create repos. Changing a repository's visibility or settings, renaming it and deleting it need a full key: a scoped key gets `403`. In an organisation, the full key's account must also be an admin of it.
+
 The console shows the key once, as `hip_<id>:<secret>`, with an `HF_TOKEN` line and a `docker login … --password-stdin` line to copy. Store it straight away: it can't be shown again. The list shows each key's id, its scope, and when it was created, expires and was last rotated.
 
 <Unordered>
