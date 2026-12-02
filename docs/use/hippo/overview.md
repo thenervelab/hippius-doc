@@ -2,7 +2,7 @@
 id: overview
 title: Hippo — Confidential AI Agents
 sidebar_label: Overview & Architecture
-description: Dedicated AMD SEV-SNP Confidential VM per workspace, LUKS disk encryption, customer-held keys (ADR 0011), WORM audit journal, and Web, macOS Desktop, and Mobile Companion access.
+description: Dedicated AMD SEV-SNP Confidential VM per workspace, LUKS disk encryption, customer-held keys (ADR 0011), signed and chained audit journal (optional S3 Object Lock export), and Web, macOS Desktop, and Mobile Companion access.
 keywords: [hippo, confidential ai agents, amd sev-snp, luks, vcek, customer-held keys, worm audit]
 ---
 
@@ -30,7 +30,7 @@ flowchart LR
     Screen["Isolated Browser & Wayland Desktop (/screen)"]
     Store["SQLite Store · Memory · Kanban"]
   end
-  Buckets["Scoped S3 Buckets<br/>(Encrypted Backup + 365-day WORM Audit)"]
+  Buckets["Scoped S3 Buckets<br/>(Encrypted Backup + optional Object Lock audit export)"]
 
   Client <-->|"Ordinary profile: HTTPS / WSS, TLS terminated by the relay"| Relay
   Relay <-->|"Ordinary profile: mTLS via ssh-bridge, relay reads plaintext JSON"| Agentd
@@ -49,7 +49,7 @@ flowchart LR
   <li><strong>Hardware memory encryption (AMD SEV-SNP + VCEK attestation).</strong> The hypervisor and host OS cannot read guest memory. At boot, the processor signs an attestation report that is verified against the AMD Versioned Chip Endorsement Key (<code>VCEK</code>) chain before disk keys or credentials are released.</li>
   <li><strong>LUKS-encrypted persistent storage.</strong> SQLite tasks, bot instructions, browser profile, learned memory, and the encrypted vault live on a LUKS volume inside the CVM.</li>
   <li><strong>Secrets stay in the CVM vault.</strong> Connector secrets, SSH Ed25519 keys, and BYOK model keys are sealed in the vault of the CVM. They are not stored on <code>hippius-backend</code>, never returned in plaintext by <code>GET</code> responses, and never placed in prompts or chat history. Encryption at rest does not make the relay blind when you <em>enter</em> a new secret: on the ordinary profile, the values typed in a CVM Vault prompt travel in a request body that the relay can read before it reaches <code>agentd</code>.</li>
-  <li><strong>Signed audit journal with WORM export.</strong> Tool actions, approvals, kill switches, spend-cap refusals, and other events are appended to a journal in which every entry is signed by the CVM audit key and chained to the previous one (<code>GET /v1/audit/trust-root</code>). The journal is exported in batches to the instance audit bucket, where <strong>S3 Object Lock</strong> keeps the exported objects immutable for the retention period.</li>
+  <li><strong>Signed audit journal, optional WORM export.</strong> Tool actions, approvals, kill switches, spend-cap refusals, and other events are appended to a journal in which every entry is signed by the CVM audit key and chained to the previous one (<code>GET /v1/audit/trust-root</code>). This local journal always exists. <strong>Separately</strong>, when an audit bucket is configured for the instance (endpoint, bucket, and S3 credentials), the journal is exported in batches to that bucket, where <strong>S3 Object Lock</strong> (COMPLIANCE) keeps the exported objects immutable for the retention period, 365 days by default (configurable). This export is not systematic: an instance without audit bucket configuration runs with the local journal only, and delivery of these credentials is currently off by default. Ask your operator whether the export is active before relying on an immutable copy.</li>
 </Unordered>
 
 ### Key custody by profile
@@ -78,7 +78,7 @@ The current Hippo Web, Desktop, and Mobile Companion apps use the ordinary SSO r
 
 <Unordered>
   <li><strong>Inference.</strong> For each model turn, <code>agentd</code> sends the context needed for that turn (instructions, conversation, tool results) to the Hippo inference router, which forwards it to the model provider serving the selected model, or directly to your provider when BYOK is set. Vault secrets are not part of this context. The router is not attested, so in both profiles whoever operates the router can read the model context and influence tool calls through model responses; the closed profile does not change this.</li>
-  <li><strong>Backups and audit.</strong> Encrypted backups and the signed audit export go to the instance's own buckets with scoped tokens.</li>
+  <li><strong>Backups and audit.</strong> Encrypted backups go to the instance's own buckets with scoped tokens; the signed audit export goes there too, only when an audit bucket is configured.</li>
 </Unordered>
 
 ## Multi-platform access (zero client secrets)

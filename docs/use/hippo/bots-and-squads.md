@@ -36,7 +36,7 @@ From the **Board** (`/board`), `POST /v1/board/bootstrap-team` provisions idempo
 | **Hippo** | Workspace Coordinator | Scopes goals, drafts milestone plans, routes tasks, and summarizes outcomes. |
 | **Dev Coder** | Autonomous Engineer | Implements scoped code changes, runs unit/integration suites on Sandbox Worktrees or Coding VMs, and opens clean commits/PRs. |
 | **Cross-Reviewer** | Second-Family Reviewer | Reviews diffs, edge cases, and test proof on a **different model family** than `Dev Coder` so blind spots never correlate. |
-| **Security Auditor** | Third-Family Gatekeeper | Runs the 5-pillar read-only security & CVE audit at the Merge Gate using a **third independent model family** (Anthropic / OpenAI / Google separation). |
+| **Security Auditor** | Third-Family Gatekeeper | When dispatched by the coordinator, runs the 5-pillar read-only security & CVE audit at the Merge Gate using a **third independent model family** (Anthropic / OpenAI / Google separation). |
 
 ### Marketing Squad & Growth workflow
 
@@ -51,7 +51,7 @@ From the **Board** (`/board`), `POST /v1/board/bootstrap-team` provisions idempo
 Hippo maintains a local encrypted memory store (`/memory`, `/v1/memory`) inside your CVM—never synced to `hippius-backend` or leaked into shared chat rooms:
 
 <Unordered>
-  <li><strong>Post-task learning proposals:</strong> After non-trivial tasks, Hippo extracts concrete fact and procedure candidates (<code>GET /v1/tasks/&#123;task&#125;/learning-proposals</code>). Nothing becomes an active procedure until a member explicitly validates it (<code>POST /v1/memory/&#123;id&#125;/validate</code>) or rejects it (<code>/reject</code>).</li>
+  <li><strong>Post-task learning proposals (off by default):</strong> This mechanism is separate from team memory and only runs when the workspace enables the learning loop (<code>AGENTCORE_LEARNING_LOOP_ENABLED</code>, disabled by default). When it is enabled, after non-trivial tasks, Hippo extracts concrete fact and procedure candidates (<code>GET /v1/tasks/&#123;task&#125;/learning-proposals</code>). Nothing becomes an active procedure until a member explicitly validates it (<code>POST /v1/memory/&#123;id&#125;/validate</code>) or rejects it (<code>/reject</code>).</li>
   <li><strong>Bounded recall & 24-hour consolidation:</strong> Task prompts recall at most <code>2,000</code> tokens of relevant validated memory. Every 24 hours, the background consolidator deduplicates entries, decays unused unverified items (<code>0.97^days</code>), and raises contradiction flags (<code>GET /v1/memory/flags</code>) for human resolution.</li>
   <li><strong>Full lifecycle control:</strong> Search (<code>/v1/memory/search</code>), inspect revision history (<code>/v1/memory/&#123;id&#125;/revisions</code>), forget individual memories or entire untrusted sources (<code>POST /v1/memory/forget</code>), and export/import workspace memory snapshots.</li>
 </Unordered>
