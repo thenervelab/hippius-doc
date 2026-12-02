@@ -68,8 +68,9 @@ Give the PAT the narrowest scope and the shortest expiry that the work needs.
 
 Coding VMs are confidential compute VMs tracked per workspace instance (`GET /api/agentcore/instances/{vm_id}/coding-vms/`). The VM is always created by a bot, in the same sequence from every surface:
 
-1. **Request.** A member clicks **`+ New Coding VM`** in Hippo Web or uses the **VMs** tab of the Mobile Companion. Neither creates the VM directly: they send a task to a bot asking it to call `hippius_vm_create` with the chosen preset, name, and region, and return the task. A bot can also decide to request a VM during a Kanban mission.
-2. **Approval.** Creating a VM is a billing action: `hippius_vm_create` waits in **Approvals** for a human decision and cannot be covered by an **Always allow** rule (see [Approvals & Autonomy](/use/hippo/approvals-and-autonomy)).
+1. **Request.** In Hippo Web, an **Owner** clicks **`+ VM`** (the button is shown to Owners only). In the Mobile Companion, the **VMs** tab offers **`+ New Coding VM`**; the button is not filtered by role, but it only submits an ordinary task to a bot. Neither creates the VM directly: they send a task to a bot asking it to call `hippius_vm_create` with the chosen preset, name, and region, and return the task. A bot can also decide to request a VM during a Kanban mission.
+   - **Prerequisite — Owner role.** `hippius_vm_create`, `hippius_vm_action`, and `hippius_vm_exec` require the task to run under the **Owner** role. A task started by a Member (for example from the mobile button) is refused by the policy engine **before** any approval is created; this is a role check, not an approval decision. Read-only tools (`hippius_vm_list`, `hippius_vm_get`, flavors, images) need Member or above.
+2. **Approval.** For a task under the Owner role, creating a VM is a billing action: `hippius_vm_create` waits in **Approvals** for a human decision and cannot be covered by an **Always allow** rule (see [Approvals & Autonomy](/use/hippo/approvals-and-autonomy)).
 3. **Creation.** Once approved, the bot calls `hippius_vm_create`. The VM is created and recorded in the workspace inventory immediately, and billing starts from that point.
 4. **Setup.** The bot then waits for the VM to run and applies the preset bootstrap over `hippius_vm_exec`. By default `hippius_vm_exec` needs its own Owner approval, separate from the creation approval, so the task can pause again in **Approvals**.
 
@@ -77,7 +78,7 @@ A **created** VM is not necessarily a **ready** VM. If boot or setup fails (or t
 
 Hippius Cloud ignores `cloud_init` at launch, so software is always installed after boot over `hippius_vm_exec`. The Web and mobile requests do **not** follow the same procedure.
 
-### Preset from Hippo Web (`+ New Coding VM`)
+### Preset from Hippo Web (`+ VM`)
 
 The Web dialog asks the bot for the latest Ubuntu LTS base image offered by Hippius Cloud (picked with `hippius_vm_images`) and passes it an explicit bootstrap script to run over `hippius_vm_exec`. The table below is what each Web script installs on top of the base image:
 

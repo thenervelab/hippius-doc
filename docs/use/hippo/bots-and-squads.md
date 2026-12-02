@@ -40,7 +40,7 @@ From the **Board** (`/board`), `POST /v1/board/bootstrap-team` provisions idempo
 
 :::caution Model separation is a default, not a guarantee
 
-Family separation applies to the **default main models** set when the squad is created. The default fallback chains overlap (for example, a coder fallback can be the reviewer's main model), and when the bots already exist the bootstrap keeps their configured models and fallbacks. A fallback, a `model_override`, or a manual change can therefore make the coder and its reviewer run on the same family for a given card. Check each bot's model settings if you rely on this separation.
+Family separation applies to the **default main models** set when the squad is created. The default fallback chains overlap (for example, a coder fallback can be the reviewer's main model), and when the bots already exist the bootstrap keeps their configured main model unless the bootstrap request explicitly names one (which replaces it), and repopulates an empty fallback chain with the default one. A retried turn (for example after a cut response stream) can also start directly on a fallback model rather than the main one. A fallback, a `model_override`, or a manual change can therefore make the coder and its reviewer run on the same family for a given card. Check each bot's model settings if you rely on this separation.
 
 :::
 

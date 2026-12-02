@@ -50,12 +50,16 @@ Each bot calls models through the Hippo inference router by default (`PATCH /v1/
 |---|---|---|
 | **Tier default** | `tier` (`strong` \| `cheap`) | Uses the workspace default model for reasoning-heavy (`strong`) or lightweight (`cheap`) tasks when no override is set. |
 | **Primary model** | `model_override` | Pins a primary model from the router catalog. The router serves several model families, including Claude (Anthropic), GPT (OpenAI), and Gemini (Google) models. |
-| **Ordered fallback chain** | `fallback_models` | Ordered list of backup models, ideally from distinct families. If the primary model fails (timeout, rate limit, provider error), `agentd` moves to the next model in list order. |
+| **Ordered fallback chain** | `fallback_models` | Ordered list of backup models, ideally from distinct families. On the first attempt of a turn, if the primary model fails with an eligible error (timeout, rate limit, provider error), `agentd` moves to the next model in list order. This order describes the initial attempt only: when a turn is retried (for example after the response stream is cut mid-way), the chain is rotated and the retry can start directly on a fallback model instead of retrying the primary. |
 | **Output ceiling** | `max_output_tokens` | Caps completion length per turn (defaults to `16,384` for general bots and `32,768` for specialist engineering/review bots). |
+
+:::note Squad bootstrap can change models
+Re-running a squad bootstrap keeps an existing bot's `model_override` unless the bootstrap request explicitly names a model, in which case that model replaces it. If a bot's `fallback_models` list is empty, the bootstrap repopulates it with the default chain.
+:::
 
 ### Bring Your Own Key (BYOK)
 
-BYOK replaces the Hippo router with your own provider account for the workspace (`GET`/`PUT /v1/llm-settings`). Supported providers:
+BYOK bills model calls to your own provider account instead of the Hippo account (`GET`/`PUT /v1/llm-settings`). It does **not** bypass the Hippo router: for each model call, `agentd` sends the turn context **and your provider credential** (in the `x-agent-byok-credential` header) over HTTPS to the router, which can read both and calls the provider with your credential. Supported providers:
 
 | Provider | Connector |
 |---|---|
@@ -65,7 +69,7 @@ BYOK replaces the Hippo router with your own provider account for the workspace 
 
 Google keys are **not** a BYOK option: Gemini models are available only through the Hippo router.
 
-The provider key is saved as a connector in the CVM vault. It is write-only and never appears in chat or in `GET` responses. If the connector is revoked, calls fail closed until you update **LLM settings** or reconnect.
+The provider key is stored at rest as a connector in the CVM vault. It is write-only and never appears in chat or in `GET` responses, but it is transmitted to the Hippo router with every model call, as described above. If the connector is revoked, calls fail closed until you update **LLM settings** or reconnect.
 
 :::note Profile
 BYOK is available on the **ordinary** instance profile only. The closed customer-held profile (ADR 0011) does not expose `/v1/llm-settings` and always uses the Hippo router.
