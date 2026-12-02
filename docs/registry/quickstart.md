@@ -68,14 +68,14 @@ model = AutoModelForCausalLM.from_pretrained("archive/Qwen3-0.6B")
 tokenizer = AutoTokenizer.from_pretrained("archive/Qwen3-0.6B")
 ```
 
-To push, make a key in the console ([see below](#before-you-push-a-namespace-and-a-key)) and log in with it:
+To push, make a Hub key in the console ([see below](#before-you-push-a-namespace-and-a-key)), set it as `HF_TOKEN`, and upload:
 
 ```bash
-hf auth login                      # choose "Paste an access token", paste your hip_ key; saved under HF_HOME
+export HF_TOKEN='<hub-key>'        # your Hub key, hip_<id>:<secret>
 hf upload my-namespace/my-model ./my-model
 ```
 
-In CI, set `HF_TOKEN` to the key from the job's secrets instead.
+`hf upload` creates the repo if it doesn't exist yet; add `--private` to keep it private. In CI, set `HF_TOKEN` from the job's secrets.
 
 To use huggingface.co and Hippius Hub in the same program, leave `HF_ENDPOINT` unset and pass the endpoint per call: `hf_hub_download(..., endpoint="https://hub.hippius.com", token="hip_...")`, or `HfApi(endpoint="https://hub.hippius.com", token="hip_...")`. `transformers` and other libraries follow `HF_ENDPOINT` only. Calls to huggingface.co then send whatever `HF_TOKEN` or saved token you have, so if that is your `hip_` key, pass `token=False` (or an `hf_` token) on those calls.
 
@@ -83,8 +83,8 @@ To use huggingface.co and Hippius Hub in the same program, leave `HF_ENDPOINT` u
 <TabItem value="docker" label="Containers (Docker)">
 
 ```bash
-# 1. Log in with any username and a hip_ key as the password, passed on stdin
-read -rs HF_TOKEN && export HF_TOKEN      # paste your hip_ key; it isn't shown or saved in history
+# 1. Log in as hippius, with your Hub key as the password, passed on stdin
+export HF_TOKEN='<hub-key>'
 printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin
 
 # 2. Tag and push an image into your namespace
@@ -92,7 +92,7 @@ docker tag my-app:latest registry.hippius.com/my-namespace/my-app:v1
 docker push registry.hippius.com/my-namespace/my-app:v1
 ```
 
-A new image repo starts **private**: pulling it needs a login too. To make it public, see [Public and private](/registry/push#public-and-private). Pulling a public image needs no login:
+`oras` logs in the same way (`oras login registry.hippius.com -u hippius --password-stdin`). A new image repo starts **private**: pulling it needs a login too. To make it public, see [Public and private](/registry/push#public-and-private). Pulling a public image needs no login:
 
 ```bash
 docker pull registry.hippius.com/my-namespace/my-app:v1
@@ -112,7 +112,7 @@ docker pull registry.hippius.com/my-namespace/my-app:v1
 Pulling public repos needs nothing. Pushing needs two things, both from [console.hippius.com](https://console.hippius.com):
 
 1. **A namespace.** Your space on the Hub, and the first half of every repo id (`my-namespace/my-model`). Create it on the **Hub** page. See the [Hub console page](/use/console/hub).
-2. **A `hip_` key.** Create one under **Hub → Manage → Hub keys**: full access, or scoped to read or write on a namespace or one repo, with an expiry. The console shows it once. It is your token for `hf`, `huggingface_hub`, `git` and `docker login`. If your console doesn't show **Hub keys** yet, an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens) works as a full key, written `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
+2. **A Hub key.** Create one under **Hub → Manage → Hub keys**: full access, or scoped to read or write on a namespace or one repo, with an expiry. The console shows it once, as `hip_<id>:<secret>`. It is your token for `hf`, `huggingface_hub`, `git`, `docker login` and `oras login`. Deleting a repo and making it public or private need a full key. If your console doesn't show **Hub keys** yet, an S3 master token from [**Object Storage → Master Tokens**](/use/console/s3#master-tokens) works as a full key, written `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
 
 :::info A $10 balance before the first namespace
 The Free plan can create a namespace only when the account holds a balance of at least **$10**. A zero balance is refused. Top up on [Billing](/use/console/billing) first. The plan itself stays free.
@@ -128,7 +128,7 @@ Three changes:
 
 1. `pip install huggingface_hub` and import from `huggingface_hub` instead of `hippius_hub`. The functions have the same names and arguments.
 2. Set `HF_ENDPOINT=https://hub.hippius.com`.
-3. Use a `hip_` key as the token (`HF_TOKEN`, or `hf auth login`).
+3. Use a Hub key as the token (`HF_TOKEN`, or `hf auth login`).
 
 The `hippius-hub` CLI becomes `hf`: `hf download`, `hf upload`, `hf auth login`. Repo ids stay the same, `main` stays `main`, and the old tags became git tags, so `revision="v1"` keeps working. The cache moves to `$HF_HOME/hub` (`~/.cache/huggingface/hub` by default), so the first download after the switch fetches again.
 
@@ -139,6 +139,6 @@ Pushing a model with `hippius-hub upload` is refused with `403 DENIED` and a mes
 ## Where to next
 
 - [**Pull**](/registry/pull): download a file or a whole repo, load it in `transformers`, pull an image.
-- [**Push**](/registry/push): create repos, upload models, push images.
+- [**Push**](/registry/push): create repos, upload models, push images, make repos public or private, delete them.
 - [**Mirror from Hugging Face**](/registry/mirror): copy a huggingface.co model into your namespace, check it, keep it in sync.
 - [**CLI and keys**](/registry/cli): `hf` commands, environment variables, keys for CI.

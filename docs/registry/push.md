@@ -15,8 +15,10 @@ You push models with the stock Hugging Face client, `huggingface_hub` and its `h
 ```bash
 pip install -U huggingface_hub
 export HF_ENDPOINT=https://hub.hippius.com
-read -rs HF_TOKEN && export HF_TOKEN     # paste your hip_ key; it isn't shown or saved in history
+export HF_TOKEN='<hub-key>'              # your Hub key, hip_<id>:<secret>
 ```
+
+Set both before Python starts: `huggingface_hub` reads them when it is imported. To keep the key out of your shell history, type `read -rs HF_TOKEN && export HF_TOKEN` and paste it instead.
 
 ---
 
@@ -24,7 +26,7 @@ read -rs HF_TOKEN && export HF_TOKEN     # paste your hip_ key; it isn't shown o
 
 Every repo lives at `<namespace>/<repo>`, as on Hugging Face. Create your namespace in [console.hippius.com](https://console.hippius.com) under **Hub**: see the [Hub console page](/use/console/hub). The Free plan needs a balance of at least **$10** on the account before the first namespace; top up on [Billing](/use/console/billing) first.
 
-Make a key under **Hub → Manage → Hub keys** in the console. A key is your token everywhere: `HF_TOKEN`, `hf auth login`, the password for `git` and for `docker login`. Hugging Face tokens (`hf_…`) are not accepted. If your console doesn't show **Hub keys** yet, an S3 master token works as a full key. See [CLI and keys](/registry/cli#keys).
+Make a key under **Hub → Manage → Hub keys** in the console and copy all of it, `hip_<id>:<secret>`. A key is your token everywhere: `HF_TOKEN`, `hf auth login`, the password for `git` and for `docker login`. Hugging Face tokens (`hf_…`) are not accepted. If your console doesn't show **Hub keys** yet, an S3 master token works as a full key. See [CLI and keys](/registry/cli#keys).
 
 For CI, make a key for that job alone, scoped to **Write** on the namespace or repo it pushes to, with an expiry, and store it as a secret. Revoke it under **Hub keys** when the job no longer needs it.
 
@@ -90,7 +92,16 @@ docker tag my-app:latest registry.hippius.com/my-namespace/my-app:v1
 docker push registry.hippius.com/my-namespace/my-app:v1
 ```
 
-Any username works; the `hip_` key is the password. Pass it on stdin with `--password-stdin`, never with `-p`, which leaves it in your shell history and process list. Single-platform images and multi-platform indexes (`docker buildx`) both work, and so do other OCI clients such as `oras`, `crane` and `helm` (`helm registry login registry.hippius.com -u hippius --password-stdin`). A new image repo starts private: see [Public and private](#public-and-private).
+The user name is `hippius` (any name works) and the `hip_` key is the password. Pass it on stdin with `--password-stdin`, never with `-p`, which leaves it in your shell history and process list. Single-platform images and multi-platform indexes (`docker buildx`) both work. A new image repo starts private: see [Public and private](#public-and-private).
+
+Other OCI clients log in the same way. With `oras`:
+
+```bash
+printf '%s\n' "$HF_TOKEN" | oras login registry.hippius.com -u hippius --password-stdin
+oras push registry.hippius.com/my-namespace/my-artifact:v1 ./model.bin
+```
+
+`crane` and `helm` work too (`helm registry login registry.hippius.com -u hippius --password-stdin`).
 
 </TabItem>
 </Tabs>
@@ -124,16 +135,28 @@ Many well-known open models are already mirrored by Hippius in the public [`arch
 
 ## Public and private
 
-Each repo is public or private, as on Hugging Face. A model or dataset repo is public unless you create it private:
+Each repo is public or private, as on Hugging Face. Anyone can download a public repo without a key; a private one needs a key that reaches it. A model or dataset repo is public unless you create it private:
 
-```python
-from huggingface_hub import create_repo, update_repo_settings
-
-create_repo("my-namespace/my-model", private=True)
-update_repo_settings("my-namespace/my-model", private=False)   # make it public
+```bash
+hf upload my-namespace/my-model ./my-model --private      # creates it private
+hf repos settings my-namespace/my-model --private         # make an existing repo private
+hf repos settings my-namespace/my-model --public          # make it public
 ```
 
-An image repo is created by its first `docker push` and starts **private**. `huggingface_hub` has no repo type for images, so make one public with the Hub API:
+The same in Python:
+
+```python
+from huggingface_hub import HfApi
+
+api = HfApi()
+api.create_repo("my-namespace/my-model", private=True, exist_ok=True)
+api.update_repo_settings("my-namespace/my-model", private=True)
+api.update_repo_settings("my-namespace/my-model", private=False)   # make it public
+```
+
+Add `--repo-type dataset` (or `repo_type="dataset"`) for a dataset.
+
+An image repo is created by its first `docker push` and starts **private**. The Hugging Face client has no repo type for images, so make one public with the Hub API:
 
 ```bash
 printf "Authorization: Bearer %s\n" "$HF_TOKEN" \
@@ -141,7 +164,22 @@ printf "Authorization: Bearer %s\n" "$HF_TOKEN" \
       "https://hub.hippius.com/api/images/my-namespace/my-app/settings"
 ```
 
-Changing a repo's visibility needs a key with full access: a scoped **Write** key can create a private repo but not switch it. The switch on the console's **Manage** page makes every repo already in the namespace public or private at once; it is refused if they would not fit in the plan's storage for that side. Private repos are visible only to your account, members of your organisation, and the keys you issue. Plans have separate limits for public and private storage, so making repos private counts them against the private limit.
+### Every repo at once
+
+This makes every repo in a namespace private, as **Make all private** on the console's **Manage** page does. `"private": false` makes them all public:
+
+```bash
+curl -X PUT "$HF_ENDPOINT/api/namespaces/my-namespace/visibility" \
+  -H "Authorization: Bearer $HF_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"private": true}'
+```
+
+The answer says how many repos changed. `409` means they would not fit under the storage limit they move to, and nothing changed.
+
+### Who can change visibility
+
+Changing visibility needs a **full** Hub key. A scoped **Write** key can create a private repo, but not switch a repo between public and private. Private repos are visible only to your account, members of your organisation, and the keys you issue. Plans have separate limits for public and private storage, so making repos private counts them against the private limit. Repos imported from the old registry are what `@sha256:` references point at: once private, those references resolve only with a key.
 
 ---
 
@@ -168,7 +206,7 @@ Hippius Hub serves the Hugging Face API for discussions and pull requests (`crea
 
 ## Delete a repo
 
-Deleting a repo removes it with every revision and tag, and cannot be undone. It needs a full key, or a key with **Write** on that repo or namespace.
+Deleting a repo removes it with every revision and tag, and cannot be undone. It needs a **full** Hub key: a scoped key, even one with **Write**, is refused with `403`.
 
 A model or dataset repo is deleted with the Hugging Face client:
 
@@ -184,13 +222,15 @@ HfApi().delete_repo("my-namespace/my-model")             # repo_type="dataset" f
 An image repo (one you pushed with `docker`, `oras`, `crane` or `helm`) is not a model, so the Hugging Face client answers `404 Repository Not Found` for it. Delete it through the Hub's API with `"type": "image"`. Here the key goes to `curl` on its standard input, so it does not show in your shell history or the process list:
 
 ```bash
-printf 'header = "Authorization: Bearer %s"\n' "$HIPPIUS_KEY" |
+printf 'header = "Authorization: Bearer %s"\n' "$HF_TOKEN" |
   curl -K - -X DELETE https://hub.hippius.com/api/repos/delete \
     -H 'Content-Type: application/json' \
     -d '{"type": "image", "organization": "my-namespace", "name": "my-image"}'
 ```
 
 The Hub answers `200` once the repo is gone; a pull of it then fails.
+
+A repo imported from the old registry whose revisions are referenced by `@sha256:` digest can't be deleted: the Hub answers `409`, because deleting it would break every pull by digest. [Contact us](/use/console/support) to retire it instead.
 
 ---
 
@@ -201,6 +241,7 @@ The Hub answers `200` once the repo is gone; a pull of it then fails.
 | `401 Unauthorized` on upload | No key, or an `hf_` token | Set `HF_TOKEN` to a `hip_` key from [Hub keys](/registry/cli#keys) |
 | `401 Invalid credentials in Authorization header`, even on public repos | A huggingface.co token saved by `hf auth login` is being sent, or the `hip_` key expired or was revoked | Use a separate `HF_HOME` for Hippius, or set `HF_TOKEN` to a current `hip_` key |
 | `403 Forbidden: this token may not write to …` | A scoped key without **Write** on that namespace or repo | Use a key scoped to it with **Write**, or a full key |
+| `403 Forbidden: this needs the admin role …` on delete or a visibility change | A scoped key. Deleting and switching public or private need a full key | Use a full Hub key |
 | `403 Forbidden: … storage quota exceeded …` | The upload doesn't fit in the plan's public or private storage | Delete something, or move to a bigger [plan](/use/console/hub#hub-plans) |
 | `403 DENIED: … the registry API takes container images, not models …` | A model pushed with `hippius-hub upload`, or any registry push to a model repo's name | Push models with `huggingface_hub` or `hf` |
 | `docker login` refused with a `hip_` key | The key expired or was revoked, or it was typed with `-p` and mangled by the shell | Make a new key and log in with `--password-stdin` |
