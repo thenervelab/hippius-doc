@@ -50,9 +50,13 @@ Each web search and each page fetch reserves budget before it runs and is refuse
 :::warning BYOK calls are not counted, the rest of the task still is
 Model calls made with your own provider key ([BYOK](/use/hippo/getting-started#bring-your-own-key-byok)) are relayed by the router before the spend-limit check: they are recorded in the usage export at a Hippius cost of zero, do not count toward the limits, and keep running when a limit is at zero or reached.
 
-Audio can also use a BYOK connector: speech-to-text and text-to-speech go through your **OpenAI** or **SayGM** connector when one is configured. These audio calls are also recorded at a Hippius cost of zero and keep working with a monthly cap at zero.
+Audio (speech-to-text and text-to-speech) depends on the active BYOK connector:
 
-Control BYOK spending on the provider side, in the console of your Anthropic, OpenAI, or SayGM account (usage limits, budgets, or alerts where the provider offers them), or revoke the connector in **LLM settings**. The other Hippius-billed calls, such as web searches, page fetches, managed audio without a BYOK connector, or the billed browsing proxy, are still billed by Hippius and still subject to the limits in the table above.
+- **No BYOK connector**: audio goes through the Hippo-managed router, is billed by Hippius, and counts toward the monthly cap.
+- **OpenAI or SayGM connector**: audio goes through that connector and is billed by the provider account; it is recorded at a Hippius cost of zero and keeps working with a monthly cap at zero.
+- **Anthropic connector**: audio is refused with an invalid-request error (HTTP `422`). It does **not** fall back to managed audio: the router is not called and Hippius bills nothing. To use audio, change the connector in **LLM settings** (switch to OpenAI or SayGM, or remove the BYOK connector to use managed audio).
+
+Control BYOK spending on the provider side, in the console of your Anthropic, OpenAI, or SayGM account (usage limits, budgets, or alerts where the provider offers them), or revoke the connector in **LLM settings**. The other Hippius-billed calls, such as web searches, page fetches, managed audio when no BYOK connector is configured, or the billed browsing proxy, are still billed by Hippius and still subject to the limits in the table above.
 :::
 
 ### When a limit is reached
@@ -66,6 +70,15 @@ What happens depends on which call is refused:
 - **A web search or a page fetch is refused**: only that tool call fails. The refusal, with the cap that was reached, is returned to the bot as a tool error, and the task is **not** stopped by it: the bot can continue with other steps. This matters most with [BYOK](/use/hippo/getting-started#bring-your-own-key-byok), where model calls are not capped, so a task can keep running after its web calls are refused.
 - **A managed audio call is refused**: the transcription or speech request fails with a spend-cap API error (`cost_cap_exceeded`) shown to the caller; it is not a tool error returned to a bot.
 - **The bot's browser is refused**: a new connection fails. For `https` pages, Chromium shows its own tunnel/proxy error rather than a Hippo page; plain `http` pages show the proxy's error page (HTTP 402 for a spend cap). A tunnel already open keeps running with the budget it has already reserved, then closes when that budget is used up.
+
+:::caution Lowering a cap does not cut tunnels that are already open
+The router reads the caps when a `/screen` tunnel opens and keeps using those same values each time it extends that tunnel's reservation; the periodic check on an open tunnel only verifies that the instance is still an authorized client, it does not reload its caps. Two different situations follow:
+
+- **An extension is refused** under the caps the tunnel opened with (the cap is reached): the tunnel finishes on the budget it has already reserved, then closes.
+- **The Owner lowers the cap after the tunnel opened** (even to $0): new connections are refused once the router has picked up the new cap, but a tunnel that was already open can keep reserving budget under the cap it opened with until it ends (idle, maximum duration or size, closed by the page, or instance no longer authorized).
+
+The lower cap applies to the browser only to tunnels opened after the router has picked it up.
+:::
 
 To resume capped work, raise the limit or wait for the next period, then start the task again.
 
@@ -82,7 +95,7 @@ The **Mobile Companion** signs in with Hippius SSO (OAuth 2.0 with PKCE `S256`, 
 | **Bots** | Follow your bots and chat with them |
 | **Kanban** | Check the **Dev** and **Marketing** Kanban boards |
 | **Approvals** | Approve or reject pending actions; actions with mandatory approval stay manual |
-| **VMs** | **`+ New Coding VM`** asks a bot to launch a Coding VM on your workspace capacity. The button is visible to every member, but the request becomes an ordinary bot task and the VM tools require the **Owner** role: a Member's task is refused before any approval. For an Owner's task, `hippius_vm_create` waits for approval, then setup (`hippius_vm_exec`) needs its own approval; the VM is created and billed before setup, even if the task later fails, so check the VM list before retrying. The mobile request asks for Ubuntu 24.04 LTS and describes the stack to the bot (for example PyTorch CPU for `python_ml`) instead of passing the Web bootstrap script ([details](/use/hippo/screen-and-coding-vms#preset-from-the-mobile-companion-vms-tab)) |
+| **VMs** | **`+ New Coding VM`** asks a bot to launch a Coding VM on your workspace capacity. The button is visible to every member, but the request becomes an ordinary bot task and the VM tools require the **Owner** role: a Member's task is refused before any approval. For an Owner's task, `hippius_vm_create` waits for approval, then setup (`hippius_vm_exec`) needs a separate approval by default (an eligible **Always allow** rule can cover it for a task that has not touched untrusted content); the VM is created and billed before setup, even if the task later fails, so check the VM list before retrying. The mobile request asks for Ubuntu 24.04 LTS and describes the stack to the bot (for example PyTorch CPU for `python_ml`) instead of passing the Web bootstrap script ([details](/use/hippo/screen-and-coding-vms#preset-from-the-mobile-companion-vms-tab)) |
 | **Team Chat** | List the encrypted rooms and create a new room (when Team Chat is enabled) |
 
 :::note Team Chat on mobile
