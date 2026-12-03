@@ -59,6 +59,13 @@ An **Always allow** rule is only accepted for tools eligible for auto-approval. 
 
 ## Kill switch
 
-Any member can stop one bot or **all bots** at once, giving a reason (`POST /v1/kill-switch`). Only the Owner can release a kill switch. Releasing it does not restart tasks that already failed; you start them again yourself.
+Any member acting in person can stop one bot or **all bots** of the workspace, giving a reason (`POST /v1/kill-switch`). Only the Owner can release a kill switch. Releasing it does not restart tasks that already failed; you start them again yourself.
+
+- **Per-bot switch:** you can only target a bot you can access. A bot that is private to another member is answered as *not found*, so you cannot stop (or discover) it from your account.
+- **All-bots switch:** covers every bot of the workspace.
+
+:::caution The kill switch does not interrupt an action already in progress
+The switch is checked **between steps** of a task, not during one. A step that has already started (for example an email being sent, a post being published, or a file being deleted) runs to its end, and its effect stands; the switch does not cancel or roll it back. The task then stops at the next checkpoint with a kill-switch reason, and no further step runs. To prevent a specific irreversible action, rely on approvals and **Always block** rules, which act *before* the tool runs.
+:::
 
 Next, see how teams work together in [Team Chat & Multiplayer Projects](/use/hippo/team-chat-and-multiplayer).

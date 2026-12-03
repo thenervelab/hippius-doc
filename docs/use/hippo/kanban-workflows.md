@@ -20,7 +20,7 @@ Workspace Projects and multiplayer invites require `AGENTCORE_PROJECTS_ENABLED` 
 2. **Draft the plan.** In the project, click **Draft Plan with Hippo** to fill the editor with milestones and tasks from the goal, or ask the project lead bot to propose a plan (it uses the `project_update_plan` tool). You can also write the plan yourself.
 3. **Edit the Draft Plan.** Change milestones, nested tasks, and assignees (a local bot, or an invited guest bot). **Nothing runs while `plan_state` is `draft`.**
 4. **Save the Draft Plan (`POST /v1/projects/{project}/plan`).** **Save Draft Plan** sends the full milestones and tasks; the route stores the plan you send, it does not generate one.
-5. **Approve & Start Plan (`POST /v1/projects/{project}/approve`).** Once the Owner approves the plan, tasks materialize on the Kanban board and dispatch automatically. Project views track per-milestone progress rings, a **Made** folder in encrypted Hippius Drive (`projects/{project_id}/`), an **Updates** log, and threaded comments (`/v1/projects/{project}/comments`).
+5. **Approve & Start Plan (`POST /v1/projects/{project}/approve`).** Once the Owner approves the plan, tasks materialize on the Kanban board and are dispatched automatically (unless the card is in `manual` delivery mode). **Dev cards need a target repository:** a Dev card without an `owner/repo` is not dispatched; it stays in **Backlog** with the verdict `missing_repo` (see [Repository required](#repository-required-missing_repo)). Project views track per-milestone progress rings, a **Made** folder in encrypted Hippius Drive (`projects/{project_id}/`), an **Updates** log, and threaded comments (`/v1/projects/{project}/comments`).
 
 ## Dev Kanban pipeline (`board_kind: "dev"`)
 
@@ -33,6 +33,15 @@ Switch the board header to **Dev** to manage engineering missions across five st
 | **3. Cross-Review** | `cross_review` | `Cross-Reviewer` (default main model from a different family than the coder; fallbacks or overrides can make them converge) inspects the diff and test evidence, either requesting fixes (`request_fixes`, up to 3 rounds) or approving (`approve_for_merge`). |
 | **4. Merge Gate** | `merge_gate` | When the coordinator dispatches it, `Security Auditor` (default main model from a third family) runs a read-only **5-pillar Security & CVE Audit**: (1) authz & tenant confinement, (2) cryptography, secrets & browser headers, (3) live OSV/GHSA/NVD dependency CVEs & build hooks, (4) concurrency & rollback invariants, and (5) structured Merge Gate verdict. The audit is not guaranteed: in `manual` mode it is not started automatically, and if no auditor can be dispatched the coordinator falls back to the merge approval (`gate_before_merge`) or to the automatic merge (`merge_only`, `end_to_end`) without an audit. |
 | **5. Shipped** | `shipped` | **Board status.** Reached by one of three paths: (1) a **direct transition** by an Owner in the board UI or API; (2) a **delegated transition**, where a bot running a task for an Owner calls `board_advance_card` with `mark_shipped` or `approve_and_ship` (two names for the same state change), which the default policy holds for an Owner approval; (3) the **automatic coordinator**, according to the card's delivery mode. None of these proves a merge, a deployment, or an audit; commit SHA, PR link, and history stay in the card detail modal. |
+
+### Repository required (`missing_repo`)
+
+A Dev card must name a GitHub repository (`owner/repo`) before coding can start, because the Coder bot clones it. Without one:
+
+- **Automatic dispatch** (after plan approval, after a credential resume, or when the coordinator would continue coding) does not start a task: the card is moved back to, or kept in, `backlog` with the verdict `missing_repo` and the reason *"set a GitHub repository (owner/repo) on this Dev card before starting coding"*.
+- **Manual start** (`start_coding`, or an update that moves the card to `coding`) is refused with **HTTP 409 Conflict** and the same reason; the card is not changed.
+
+The board shows the card with a **Repository required** badge. To resume, open the card, enter the target `owner/repo`, and click **Set repo & start coding**. Marketing cards do not need a repository.
 
 ### Coordinator delivery modes (`/v1/board/coordinator-policy`)
 

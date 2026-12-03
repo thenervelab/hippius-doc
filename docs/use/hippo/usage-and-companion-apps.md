@@ -75,9 +75,15 @@ What happens depends on which call is refused:
 The router reads the caps when a `/screen` tunnel opens and keeps using those same values each time it extends that tunnel's reservation; the periodic check on an open tunnel only verifies that the instance is still an authorized client, it does not reload its caps. Two different situations follow:
 
 - **An extension is refused** under the caps the tunnel opened with (the cap is reached): the tunnel finishes on the budget it has already reserved, then closes.
-- **The Owner lowers the cap after the tunnel opened** (even to $0): new connections are refused once the router has picked up the new cap, but a tunnel that was already open can keep reserving budget under the cap it opened with until it ends (idle, maximum duration or size, closed by the page, or instance no longer authorized).
+- **The Owner lowers the cap after the tunnel opened**: a tunnel that was already open can keep reserving budget under the cap it opened with until it ends (idle, maximum duration or size, closed by the page, or instance no longer authorized), whatever the new value.
 
-The lower cap applies to the browser only to tunnels opened after the router has picked it up.
+Once the router has picked up the new cap, it applies to **new** connections only, and each new connection must first reserve an initial chunk of budget:
+
+- **Lowered, but budget remains** (the new cap minus what is already committed still covers the initial reservation): new connections are **still accepted**, and are refused only once the remaining budget no longer covers that reservation.
+- **Lowered below what is committed plus the initial reservation**: new connections are refused (HTTP 402 / tunnel error), while open tunnels continue as described above.
+- **Set to $0**: every new connection is refused; open tunnels still continue until they end.
+
+A cap is therefore a way to stop **future** browser spending, not a way to close tunnels that are already open.
 :::
 
 To resume capped work, raise the limit or wait for the next period, then start the task again.
