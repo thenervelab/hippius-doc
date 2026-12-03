@@ -69,11 +69,11 @@ BYOK bills model calls to your own provider account instead of the Hippo account
 | Anthropic | API key or Anthropic OAuth |
 | OpenAI | API key |
 
-Google keys are **not** a BYOK option: Gemini models are available only through the Hippo router.
+There is **no direct Google BYOK connector**: you cannot save a Google API key. Gemini models remain reachable with Hippo-managed routing, or under BYOK through a provider that serves them (SayGM can serve Gemini models with your SayGM key).
 
-**Fallbacks under BYOK stay on your provider.** With Hippo-managed routing, a fallback chain can move from one model family to another (for example Claude to GPT to Gemini). With BYOK, every attempt, including fallbacks, uses the provider of your configured connector: only the model name changes. With an Anthropic key, a GPT fallback is sent to Anthropic, not to OpenAI, and fails. Put only models available from your BYOK provider in `model_override` and `fallback_models`.
+**Fallbacks under BYOK stay on your provider, not necessarily on one model family.** With BYOK, every attempt, including fallbacks, is sent to the provider of your configured connector with your key: only the model name changes. The chain can still move between model families when that provider serves them: with a SayGM key, a fallback from a Claude or GPT model to a Gemini model is sent to SayGM and is billed to your SayGM account. With an Anthropic key, a GPT fallback is sent to Anthropic, not to OpenAI, and fails. Put in `model_override` and `fallback_models` only models that your BYOK provider serves. With Hippo-managed routing, the router picks the provider of each model, so a chain can freely move from one family to another (for example Claude to GPT to Gemini).
 
-**Spending limits do not apply to BYOK calls.** The Hippo [spending limits](/use/hippo/usage-and-companion-apps#spending-limits) cover inference billed by Hippius only. BYOK calls are recorded at a Hippius cost of zero and keep running when a limit is reached; control them in your provider account (usage limits, budgets, or alerts where the provider offers them).
+**Spending limits do not apply to BYOK model calls.** The Hippo [spending limits](/use/hippo/usage-and-companion-apps#spending-limits) cover calls billed by Hippius. BYOK model calls are recorded at a Hippius cost of zero and keep running when a limit is reached; control them in your provider account (usage limits, budgets, or alerts where the provider offers them). Other Hippius-billed calls of the same task, such as web searches and page fetches, still count and are still stopped at the limit.
 
 The provider key is stored at rest as a connector in the CVM vault. It is write-only and never appears in chat or in `GET` responses, but it is transmitted to the Hippo router with every model call, as described above. If the connector is revoked, calls fail closed until you update **LLM settings** or reconnect.
 
