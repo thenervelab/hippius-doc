@@ -13,10 +13,10 @@ Open **Billing & VM** → **Usage & Spend Limits** to set three limits in USD. L
 | Limit | Scope | What it stops |
 |---|---|---|
 | **Monthly cap** | Owner account, all Hippo instances together | Hippius-billed router usage of the calendar month (UTC) |
-| **Routine daily cap** | Applied to each instance | Usage of scheduled routines per day |
-| **Per-task cap** | Applied to each instance | A single task |
+| **Routine daily cap** | Each routine, on each instance | The usage of **one** routine in one day (UTC); it is not a daily pot shared by all routines |
+| **Per-task cap** | Each task, on each instance | The usage of a single task |
 
-Routines also have their own **limit per run**, set when you create or edit the routine.
+The routine daily and per-task caps only apply to calls that carry a routine or task attribution; see [What the limits cover](#what-the-limits-cover). Routines also have their own **limit per run**, set when you create or edit the routine.
 
 ### How the monthly cap is shared between instances
 
@@ -36,17 +36,23 @@ The router enforces each instance's envelope separately; it does not keep one li
 
 ### What the limits cover
 
-The limits cover calls **billed by Hippius through the router**. The list below gives the main examples and is not exhaustive:
+The limits cover calls **billed by Hippius through the router**. The monthly cap applies to all of them; the routine daily cap and the per-task cap only apply when the call is attributed to a routine or a task. The table gives the main examples and is not exhaustive:
 
-- model calls (inference) routed with Hippo-managed keys;
-- the bots' web calls made through the router: each web search and each page fetch is a billable call that reserves budget against the same limits before it runs, and is refused when a limit is reached;
-- managed audio, when it is enabled: speech-to-text transcription and text-to-speech synthesis billed by Hippius;
-- the bot's browser, when its traffic goes through the billed browsing proxy of the router.
+| Usage | Monthly cap | Routine daily cap | Per-task cap |
+|---|---|---|---|
+| Model calls (inference) with Hippo-managed keys during a task or routine | Yes | Yes, when the task belongs to a routine | Yes |
+| Web search and page fetch by a bot during a task | Yes | Yes, when the task belongs to a routine | Yes |
+| Managed audio (speech-to-text and text-to-speech) | Yes | No: audio calls carry no task or routine attribution | No |
+| The bot's browser (`/screen`) through the billed browsing proxy | Yes | No: the screen is not tied to a task | No |
 
-:::warning BYOK model calls are not counted, the rest of the task still is
-Model calls made with your own provider key ([BYOK](/use/hippo/getting-started#bring-your-own-key-byok)) are relayed by the router before the spend-limit check: they are recorded in the usage export at a Hippius cost of zero, do not count toward the limits, and keep running when a limit is at zero or reached. Control that spending on the provider side, in the console of your Anthropic, OpenAI, or SayGM account (usage limits, budgets, or alerts where the provider offers them), or revoke the connector in **LLM settings**.
+Each web search and each page fetch reserves budget before it runs and is refused when a limit is reached. The browsing proxy reserves budget for each tunnel in chunks as data flows.
 
-BYOK only changes who pays for **model calls**. The other Hippius-billed calls of the same task, such as web searches, page fetches, managed audio, or the billed browsing proxy, are still billed by Hippius and still stopped by the monthly, routine daily, and per-task limits.
+:::warning BYOK calls are not counted, the rest of the task still is
+Model calls made with your own provider key ([BYOK](/use/hippo/getting-started#bring-your-own-key-byok)) are relayed by the router before the spend-limit check: they are recorded in the usage export at a Hippius cost of zero, do not count toward the limits, and keep running when a limit is at zero or reached.
+
+Audio can also use a BYOK connector: speech-to-text and text-to-speech go through your **OpenAI** or **SayGM** connector when one is configured. These audio calls are also recorded at a Hippius cost of zero and keep working with a monthly cap at zero.
+
+Control BYOK spending on the provider side, in the console of your Anthropic, OpenAI, or SayGM account (usage limits, budgets, or alerts where the provider offers them), or revoke the connector in **LLM settings**. The other Hippius-billed calls, such as web searches, page fetches, managed audio without a BYOK connector, or the billed browsing proxy, are still billed by Hippius and still subject to the limits in the table above.
 :::
 
 ### When a limit is reached
@@ -57,7 +63,9 @@ What happens depends on which call is refused:
   - a bot shows **Paused: spend cap reached**;
   - a task shows **This task reached its spending cap and stopped.**, with a button to open **Billing & VM**;
   - a routine run shows **stopped at cap**.
-- **Another billed call is refused** (for example a web search or a page fetch): only that tool call fails. The refusal, with the cap that was reached, is returned to the bot as a tool error, and the task is **not** stopped by it: the bot can continue with other steps. This matters most with [BYOK](/use/hippo/getting-started#bring-your-own-key-byok), where model calls are not capped, so a task can keep running after its web calls are refused.
+- **A web search or a page fetch is refused**: only that tool call fails. The refusal, with the cap that was reached, is returned to the bot as a tool error, and the task is **not** stopped by it: the bot can continue with other steps. This matters most with [BYOK](/use/hippo/getting-started#bring-your-own-key-byok), where model calls are not capped, so a task can keep running after its web calls are refused.
+- **A managed audio call is refused**: the transcription or speech request fails with a spend-cap API error (`cost_cap_exceeded`) shown to the caller; it is not a tool error returned to a bot.
+- **The bot's browser is refused**: a new connection fails. For `https` pages, Chromium shows its own tunnel/proxy error rather than a Hippo page; plain `http` pages show the proxy's error page (HTTP 402 for a spend cap). A tunnel already open keeps running with the budget it has already reserved, then closes when that budget is used up.
 
 To resume capped work, raise the limit or wait for the next period, then start the task again.
 
