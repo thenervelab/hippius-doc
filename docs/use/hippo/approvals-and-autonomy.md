@@ -61,7 +61,7 @@ An **Always allow** rule is only accepted for tools eligible for auto-approval. 
 
 Any member acting in person can stop one bot or **all bots** of the workspace, giving a reason (`POST /v1/kill-switch`). Only the Owner can release a kill switch. Releasing it does not restart tasks that already failed; you start them again yourself.
 
-- **Per-bot switch:** you can only target a bot you can access. A bot that is private to another member is answered as *not found*, so you cannot stop (or discover) it from your account.
+- **Per-bot switch:** you can only engage or release a switch on a bot you can access; a request targeting a bot that is private to another member is refused as *not found*. This protects the action only, not visibility: the kill-switch state (`GET /v1/kill-switch`) lists every bot that has a switch history entry, including bots private to another member, with the bot identifier, whether its switch is engaged, who last changed it, when, and the reason given. Do not put sensitive information in a kill-switch reason.
 - **All-bots switch:** covers every bot of the workspace.
 
 :::caution The kill switch does not interrupt an action already in progress

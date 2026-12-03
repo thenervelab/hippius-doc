@@ -20,7 +20,11 @@ Workspace Projects and multiplayer invites require `AGENTCORE_PROJECTS_ENABLED` 
 2. **Draft the plan.** In the project, click **Draft Plan with Hippo** to fill the editor with milestones and tasks from the goal, or ask the project lead bot to propose a plan (it uses the `project_update_plan` tool). You can also write the plan yourself.
 3. **Edit the Draft Plan.** Change milestones, nested tasks, and assignees (a local bot, or an invited guest bot). **Nothing runs while `plan_state` is `draft`.**
 4. **Save the Draft Plan (`POST /v1/projects/{project}/plan`).** **Save Draft Plan** sends the full milestones and tasks; the route stores the plan you send, it does not generate one.
-5. **Approve & Start Plan (`POST /v1/projects/{project}/approve`).** Once the Owner approves the plan, tasks materialize on the Kanban board and are dispatched automatically (unless the card is in `manual` delivery mode). **Dev cards need a target repository:** a Dev card without an `owner/repo` is not dispatched; it stays in **Backlog** with the verdict `missing_repo` (see [Repository required](#repository-required-missing_repo)). Project views track per-milestone progress rings, a **Made** folder in encrypted Hippius Drive (`projects/{project_id}/`), an **Updates** log, and threaded comments (`/v1/projects/{project}/comments`).
+5. **Approve & Start Plan (`POST /v1/projects/{project}/approve`).** The plan's cards already exist on the Kanban board, in **Backlog**, with `plan_state: draft` and the `manual` delivery mode. Owner approval switches them to `plan_state: approved` and wakes the guest relay; it does not by itself start a local bot. What happens next depends on the assignee:
+   - **Local bot cards** stay in **Backlog** until someone starts them: an explicit **start coding** (`start_coding`, or moving the card to `coding`), or a change of the card's delivery mode away from `manual`, which lets the coordinator pick it up. A Dev card without `owner/repo` cannot be started this way (see [Repository required](#repository-required-missing_repo)).
+   - **Guest bot cards** (assigned to an invited guest bot) are sent by the relay to the guest's own Hippo instance as soon as the plan is approved, while they are in **Backlog** and not yet dispatched. The relay does not check the card's repository or delivery mode.
+
+   Project views track per-milestone progress rings, a **Made** folder in encrypted Hippius Drive (`projects/{project_id}/`), an **Updates** log, and threaded comments (`/v1/projects/{project}/comments`).
 
 ## Dev Kanban pipeline (`board_kind: "dev"`)
 
@@ -38,7 +42,7 @@ Switch the board header to **Dev** to manage engineering missions across five st
 
 A Dev card must name a GitHub repository (`owner/repo`) before coding can start, because the Coder bot clones it. Without one:
 
-- **Automatic dispatch** (after plan approval, after a credential resume, or when the coordinator would continue coding) does not start a task: the card is moved back to, or kept in, `backlog` with the verdict `missing_repo` and the reason *"set a GitHub repository (owner/repo) on this Dev card before starting coding"*.
+- **Automatic pickup** of an approved card (a card created directly with a non-`manual` delivery mode, a delivery mode changed away from `manual` on an idle card, a resume after a credential is saved, or an approved escalation that would continue coding) does not start a task: the card is moved back to, or kept in, `backlog` with the verdict `missing_repo` and the reason *"set a GitHub repository (owner/repo) on this Dev card before starting coding"*. Plan approval alone does not set this verdict, since it does not start local cards.
 - **Manual start** (`start_coding`, or an update that moves the card to `coding`) is refused with **HTTP 409 Conflict** and the same reason; the card is not changed.
 
 The board shows the card with a **Repository required** badge. To resume, open the card, enter the target `owner/repo`, and click **Set repo & start coding**. Marketing cards do not need a repository.
