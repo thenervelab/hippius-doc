@@ -98,6 +98,12 @@ Public objects are readable at:
 https://s3.hippius.com/{bucket}/{key}
 ```
 
+:::warning Public read vs. public listing — keep private files out of public buckets
+**Public read** (`s3:GetObject`) lets anyone with a file's exact URL download it. **Public listing** (`s3:ListBucket` in a bucket policy, or a `public-read` bucket ACL) lets anyone anonymously list **every file name** in the bucket and download them without guessing URLs.
+
+If you mix private user files (for example, chat attachments or exports) into a public bucket alongside public images, anyone can enumerate and download them. Use **private buckets + [presigned URLs](#share-a-time-limited-download)** for user files, and reserve public buckets strictly for assets meant for everyone. Hippius also emails the account owner when a bucket becomes public.
+:::
+
 New buckets start locked down, with the same defaults as AWS:
 
 <Unordered>
