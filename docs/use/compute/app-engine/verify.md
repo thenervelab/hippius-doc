@@ -574,14 +574,7 @@ A procedure to collect an app VM's inputs and run `hippius-app-verify` without a
   <li><code>GET $API/apps/&lt;vm_id&gt;/</code>. Keep <code>public_ip</code>, <code>tls</code>, <code>evidence</code>, <code>evidence_proxy</code> and <code>compose</code>. Prefer the user's own local compose file if they gave one; otherwise use <code>compose</code> from this response and say so in your report.</li>
   <li>Draw <code>NONCE=$(openssl rand -hex 32)</code> and fetch one plain-HTTP evidence sample (<code>&lt;evidence.url&gt;?nonce=$NONCE</code> if <code>evidence</code> is set, else <code>&lt;evidence_proxy.url&gt;?nonce=$NONCE</code> with the token and extract <code>.evidence</code>) to read <code>manifest_sha256</code>. Confirm <code>nonce_hex == $NONCE</code> and <code>vm_id</code> equals the app's.</li>
   <li><code>GET $API/manifests/&lt;manifest_sha256&gt;.json</code> and verify its SHA-256. Read <code>.ovmf.sha256</code>, fetch <code>GET $API/manifests/artefacts/&lt;ovmf.sha256&gt;</code> to <code>ovmf.fd</code>, and verify its SHA-256.</li>
-  <li>Run <code>hippius-app-verify</code>:
-    <Unordered>
-      <li>If <code>public_ip</code> and <code>tls</code> are set: <code>hippius-app-verify tls://&lt;public_ip&gt;:&lt;tls.port&gt; --compose &lt;file&gt; --manifest &lt;manifest.json&gt; --ovmf ovmf.fd --quiet</code> (binds the TLS connection: <code>channel_bound: true</code>).</li>
-      <li>Else if <code>public_ip</code> is set: <code>hippius-app-verify http://&lt;public_ip&gt;:9080 --compose &lt;file&gt; --manifest &lt;manifest.json&gt; --ovmf ovmf.fd --quiet</code>.</li>
-      <li>Else (no public IP yet, relayed evidence): <code>hippius-app-verify --evidence evidence.json --nonce $NONCE --compose &lt;file&gt; --manifest &lt;manifest.json&gt; --ovmf ovmf.fd --quiet</code>.</li>
-    </Unordered>
-    If <code>hippius-app-verify</code> isn't installed, stop and report the fetched data as <strong>not verified</strong>.
-  </li>
+  <li>Run <code>hippius-app-verify</code>: if <code>public_ip</code> and <code>tls</code> are set, run <code>hippius-app-verify tls://&lt;public_ip&gt;:&lt;tls.port&gt; --compose &lt;file&gt; --manifest &lt;manifest.json&gt; --ovmf ovmf.fd --quiet</code> (<code>channel_bound: true</code>); else if <code>public_ip</code> is set, run <code>hippius-app-verify http://&lt;public_ip&gt;:9080 --compose &lt;file&gt; --manifest &lt;manifest.json&gt; --ovmf ovmf.fd --quiet</code>; else (relayed evidence), run <code>hippius-app-verify --evidence evidence.json --nonce $NONCE --compose &lt;file&gt; --manifest &lt;manifest.json&gt; --ovmf ovmf.fd --quiet</code>. If <code>hippius-app-verify</code> isn't installed, stop and report the fetched data as <strong>not verified</strong>.</li>
   <li>Report <code>level</code>, <code>failed_step</code> and <code>reason</code> if present, <code>facts.compose_sha256</code>, <code>facts.manifest_sha256</code>, <code>facts.channel_bound</code>, <code>facts.spki_bound</code> (when present), and every entry of <code>residuals</code> and <code>notes</code>.</li>
 </Ordered>
 
