@@ -26,7 +26,7 @@ A verdict proves **integrity of what runs, rooted in AMD**. It doesn't prove tha
 | [The CLI, `hippius-app-verify`](#with-the-cli) | Anyone: owner, users, auditors, CI | The verifier, the app's public IP, the compose you expect | Yes, apart from the release key you pin and, while the manifest bucket is private during the beta hold, the manifest and firmware you fetch through the relay. Over `tls://` it also binds your TLS 1.3 connection to the attested VM |
 | [The raw API, with curl](#with-the-raw-api) | Scripts and AI agents that collect the inputs | An API token on the app's account | Collects inputs only: a verdict still needs a verifier |
 
-Hippius never computes a verdict. Anything the API or the console fetches for you from the VM or from AMD is labelled **not verified by Hippius** (`X-Hippius-Relay: unverified`). Only a verifier, in the browser or on the command line, turns those documents into a verdict.
+Hippius never computes a verdict. Anything the API or the console fetches for you from the VM or from AMD is marked **not verified by Hippius** (`"verified": false` on `/runtime/` and `/evidence/` JSON responses, and `X-Hippius-Relay: unverified` on `/manifests/` and `/kds/` blob relays). Only a verifier, in the browser or on the command line, turns those documents into a verdict.
 
 ## What a verifier checks
 
@@ -387,7 +387,7 @@ The fields a verification uses:
 
 `compose_sha256` and `compose` are Hippius's record. Check your own file against the evidence, not against these.
 
-`tls` is `null`, `owner_keys` is `[]`, and `evidence.{tls_url, app_tls_url, tls_verify_command}` are `null` when the compose sets no `x-hippius.tls`. `evidence` is `null` and `verifiable_publicly` is `false` only while the public IPv4 is still being attached.
+`tls` is `null`, `owner_keys` is `[]`, and `evidence.{tls_url, app_tls_url, tls_verify_command}` are `null` when the compose sets no `x-hippius.tls`. `evidence` is `null` and `verifiable_publicly` is `false` whenever the VM currently has no public IPv4 (while attachment is in progress, if automatic attachment retries were exhausted, or if unpaid arrears detached the address).
 
 ### Runtime: what Hippius sees
 
@@ -500,7 +500,7 @@ curl -s -H "$AUTH" -H "$UA" \
 
 `NN` is a firmware level in decimal, zero-padded to at least two digits (`00` to `255`). The chip id and levels come from the report; the verifier computes these URLs itself. The same paths work against `https://kdsintf.amd.com/` directly without a token. 120 relay requests a minute.
 
-All relay responses carry `X-Hippius-Relay: unverified`.
+All `/manifests/` and `/kds/` relay responses carry `X-Hippius-Relay: unverified`.
 
 ### 8. Verify
 
