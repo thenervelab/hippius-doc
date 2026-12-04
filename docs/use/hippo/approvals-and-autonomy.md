@@ -44,20 +44,27 @@ An **Always allow** rule is ignored only when the per-action check flags the act
 If an action would normally need approval and an **Always allow** rule would have lifted it, the rule is ignored and the action asks a human (the approval card shows that the task read untrusted content) when the check finds, for example:
 
 - content from an **email**, a **Drive file**, a **remote MCP tool**, or a **message from another bot**;
-- **web content from another origin** than the action's target;
+- **web content from another host** than the action's target host, or a page on that host not read over HTTPS on the default port (see the `/screen` exception below);
 - the **output of a different tool** used to drive this action (cross-tool pivot), outside the exceptions below;
 - a task **not started directly by a member** (relay or shared context), a task with attached inputs, or source tracking that was truncated;
 - an earlier failed step, outside the exceptions below.
 
 #### Exceptions where a learned rule still applies
 
-- **Same-origin browsing in `/screen`.** For a browser action whose target is an HTTP(S) origin, pages the bot read with the `/screen` browser tools on **that same origin** do not block a rule for that exact tool and target. Example: after `browser_read` on `github.com`, existing **Always allow** rules for `browser_type` and `browser_submit` on `web:github.com` apply without a new approval. Web content from any other origin, or read by a non-browser tool, still blocks the rule.
+- **Same-host browsing in `/screen`.** A learned rule for `browser_type` or `browser_submit` targets a **host**, not a full origin: the target is `web:<host>`, built from the host of `page_url` (`browser_type`) or `target` (`browser_submit`) with the scheme and port removed. An **Always allow** rule for `web:github.com` therefore covers that tool on any scheme and port of `github.com`; do not rely on it to confine the bot to the port or service you approved. The provenance check then compares the pages the bot read with the `/screen` browser tools to this host target: pages read on that same host over HTTPS on the default port (443), or over HTTP on port 80 of a loopback host, do not block the rule; pages read on another host, on a non-default port, over plain HTTP on a non-loopback host, or read by a non-browser tool still block it. Example: after `browser_read` on `https://github.com`, existing **Always allow** rules for `browser_type` and `browser_submit` on `web:github.com` apply without a new approval. This provenance check is separate from the browser's own execution checks (`browser_type` only types into the page read as `page_url`; `browser_submit` only lets the page's requests to the `target` prefix through), which apply to every call whether or not a rule lifted its approval.
 - **Repeating the same irreversible tool.** The output of an earlier call of the same irreversible tool does not block a rule for that tool.
 - **`hippius_vm_exec` in an Owner task.** Outputs of Hippius Cloud controls (`hippius_vm_list`, `hippius_vm_get`, `hippius_vm_wait`, `hippius_vm_flavors`, `hippius_vm_images`, `hippius_billing_overview`, `hippius_ssh_key_ensure`, and earlier `hippius_vm_create`, `hippius_vm_action`, or `hippius_vm_exec` calls), of workspace tools (`skill_read`, `board_list_cards`, `project_list`, `credential_request`, board and project mutations, `board_advance_card`), and Owner workspace screenshots attached from Drive do not block a rule for `hippius_vm_exec`. Untrusted provenance carried by those tools still blocks it, for example a tainted board card or a skill imported from GitHub. This exception is limited to `hippius_vm_exec`: VM command output used to drive any other tool still blocks that tool's rule.
 
 #### Owner sign-off on workspace planning
 
-The board and project mutations `board_create_card`, `board_update_card`, `project_create`, and `project_update_plan` already require the **Owner** role, so they only run in Owner tasks; a task below Owner is refused by the policy engine whether or not it read untrusted content. These tools do not use the exceptions above: they use a task-level check, and any external source other than trusted workspace or VM inspection outputs makes them need the Owner's in-person approval of the exact action, even though they are otherwise allowed. An action the policy denies stays denied.
+The board and project mutations `board_create_card`, `board_update_card`, `project_create`, and `project_update_plan` already require the **Owner** role, so they only run in Owner tasks; a task below Owner is refused by the policy engine whether or not it read untrusted content. These tools do not use the exceptions above: they use a task-level check that makes them need the Owner's in-person approval of the exact action, even though they are otherwise allowed, as soon as **any** of the following holds:
+
+- the task was **not started directly by a member** (relay, routine, or another bot);
+- the task has **attached inputs** (for example a Drive file or screenshot attached to the message), even before the bot reads any external source — the Owner screenshot exception for `hippius_vm_exec` does not apply here;
+- the task carries a **shared context**;
+- the task's **source tracking was truncated**;
+- an **earlier step failed**, unless that step was a trusted workspace or VM inspection tool;
+- the task recorded any source other than the output of trusted workspace or VM inspection tools (an email, a Drive file, a web page, a remote MCP tool, another bot's message, or the output of another tool); when no source is recorded, the task's `touched_untrusted` flag decides. An action the policy denies stays denied.
 
 Actions the base policy already allows (for example, read-only tools) keep running in a marked task.
 
