@@ -30,10 +30,34 @@ Each tool call is classified by the policy engine of `agentd` in your CVM. By de
 
 ### Prompt-injection protection
 
-Emails, web pages, files, and messages from other bots are **untrusted content**. When a task reads such content, it is marked `touched_untrusted`. The mark does **not** turn every allowed action into an approval request; the base policy above still decides. It adds two precise rules:
+Emails, web pages, files, and messages from other bots are **untrusted content**. When a task reads such content, Hippo records it in two ways:
 
-- **Learned rules stop applying.** If an action would normally need approval and an **Always allow** rule would have lifted it, the rule is ignored in that task: the action asks a human, and the approval card shows that the task read untrusted content.
-- **Owner sign-off on workspace planning.** The board and project mutations `board_create_card`, `board_update_card`, `project_create`, and `project_update_plan` already require the **Owner** role, so they only run in Owner tasks; a task below Owner is refused by the policy engine whether or not it read untrusted content. In an Owner task marked `touched_untrusted`, these otherwise-allowed mutations additionally need the Owner's in-person approval of the exact action. An action the policy denies stays denied.
+- **`touched_untrusted` (task flag).** A summary flag saying that the task has read untrusted content at some point. It does **not** turn every allowed action into an approval request, and it is **not** passed as-is to the approval decision: the base policy above still decides.
+- **Sources (per action).** Hippo also keeps where each piece of untrusted content came from (tool, origin). Before **each** action, it checks these sources against **that specific action** and decides whether the action is "untrusted" for approval purposes.
+
+:::warning Reading a page does not guarantee a human approval
+An **Always allow** rule is ignored only when the per-action check flags the action. In the cases listed under [Exceptions](#exceptions-where-a-learned-rule-still-applies), a task marked `touched_untrusted` can still run an action covered by an existing **Always allow** rule without asking again. Keep rules narrow (one tool, one target, one bot) and revoke the ones you no longer need.
+:::
+
+#### When learned rules stop applying
+
+If an action would normally need approval and an **Always allow** rule would have lifted it, the rule is ignored and the action asks a human (the approval card shows that the task read untrusted content) when the check finds, for example:
+
+- content from an **email**, a **Drive file**, a **remote MCP tool**, or a **message from another bot**;
+- **web content from another origin** than the action's target;
+- the **output of a different tool** used to drive this action (cross-tool pivot), outside the exceptions below;
+- a task **not started directly by a member** (relay or shared context), a task with attached inputs, or source tracking that was truncated;
+- an earlier failed step, outside the exceptions below.
+
+#### Exceptions where a learned rule still applies
+
+- **Same-origin browsing in `/screen`.** For a browser action whose target is an HTTP(S) origin, pages the bot read with the `/screen` browser tools on **that same origin** do not block a rule for that exact tool and target. Example: after `browser_read` on `github.com`, existing **Always allow** rules for `browser_type` and `browser_submit` on `web:github.com` apply without a new approval. Web content from any other origin, or read by a non-browser tool, still blocks the rule.
+- **Repeating the same irreversible tool.** The output of an earlier call of the same irreversible tool does not block a rule for that tool.
+- **`hippius_vm_exec` in an Owner task.** Outputs of Hippius Cloud controls (`hippius_vm_list`, `hippius_vm_get`, `hippius_vm_wait`, `hippius_vm_flavors`, `hippius_vm_images`, `hippius_billing_overview`, `hippius_ssh_key_ensure`, and earlier `hippius_vm_create`, `hippius_vm_action`, or `hippius_vm_exec` calls), of workspace tools (`skill_read`, `board_list_cards`, `project_list`, `credential_request`, board and project mutations, `board_advance_card`), and Owner workspace screenshots attached from Drive do not block a rule for `hippius_vm_exec`. Untrusted provenance carried by those tools still blocks it, for example a tainted board card or a skill imported from GitHub. This exception is limited to `hippius_vm_exec`: VM command output used to drive any other tool still blocks that tool's rule.
+
+#### Owner sign-off on workspace planning
+
+The board and project mutations `board_create_card`, `board_update_card`, `project_create`, and `project_update_plan` already require the **Owner** role, so they only run in Owner tasks; a task below Owner is refused by the policy engine whether or not it read untrusted content. These tools do not use the exceptions above: they use a task-level check, and any external source other than trusted workspace or VM inspection outputs makes them need the Owner's in-person approval of the exact action, even though they are otherwise allowed. An action the policy denies stays denied.
 
 Actions the base policy already allows (for example, read-only tools) keep running in a marked task.
 
