@@ -39,12 +39,7 @@ An app is billed like a VM of the same size plus its public IPv4: there is no se
   <li><strong>You write a compose file.</strong> It follows a strict subset of the compose format: images pinned by digest, double-quoted values, no variables. The console validates the file as you type and offers <strong>Fix it</strong> to rewrite a standard compose file into that subset. See <a href="/use/compute/app-engine/deploy#compose-requirements">compose requirements</a>.</li>
   <li><strong>Hippius launches a sealed VM</strong> from the published app image. The compose file's SHA-256 is written into the VM's measured boot parameters, so changing one byte of the file changes the measurement.</li>
   <li><strong>The runner inside the VM checks the file</strong> against that measured hash before it starts anything, pulls each image by its digest, and starts your services. It never starts part of an app: if a check fails, nothing runs, and the VM reports why.</li>
-  <li><strong>The VM serves signed evidence</strong> in two ways:
-    <Unordered>
-      <li><strong>Plain HTTP on TCP port <code>9080</code></strong> (always on): serves an AMD-signed attestation report bound to a fresh caller nonce plus the runner's signed container observation (<code>channel_bound: false</code>).</li>
-      <li><strong>RA-TLS on TCP port <code>9443</code> and <code>x-hippius.tls.port</code></strong> (when <code>x-hippius.tls</code> is configured): the runner generates a TLS key inside the VM, terminates TLS 1.3 for your app on <code>x-hippius.tls.port</code>, and serves fresh evidence (plus optional owner-authenticated logs over RA-TLS) on <code>9443</code> bound to that same TLS key. Verifying with <code>hippius-app-verify tls://&lt;ip&gt;:&lt;port&gt;</code> yields <code>channel_bound: true</code> and <code>spki_bound: true</code>.</li>
-    </Unordered>
-  </li>
+  <li><strong>The VM serves signed evidence</strong> on TCP port <code>9080</code> over plain HTTP (<code>channel_bound: false</code>) and, when <code>x-hippius.tls</code> is configured, over RA-TLS on TCP port <code>9443</code> and <code>x-hippius.tls.port</code> using a TLS key generated inside the VM (plus optional owner-authenticated logs on <code>9443</code>; verifying with <code>hippius-app-verify tls://&lt;ip&gt;:&lt;port&gt;</code> yields <code>channel_bound: true</code> and <code>spki_bound: true</code>).</li>
   <li><strong>Anyone verifies</strong> that evidence in the browser (WebAssembly verifier on the console's <strong>Verify</strong> tab) or from the command line with <code>hippius-app-verify</code>, against AMD's root keys, the published app image and their own copy of the compose. See <a href="/use/compute/app-engine/verify">Verifying an app</a>.</li>
 </Unordered>
 
