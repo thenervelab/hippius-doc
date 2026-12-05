@@ -5,7 +5,7 @@ sidebar_label: Compose rules
 slug: /use/compute/app-engine/compose-rules
 unlisted: true
 displayed_sidebar: docsSidebar
-description: Every rule of the Hippius app engine compose grammar v1, with what it means. The restricted YAML gate, the compose grammar, the accepted values, and the bundle, launch, update and runner codes. Beta.
+description: Every rule of the Hippius app engine compose grammar v1, with what it means. The restricted YAML gate, the compose grammar, workload guest socket and zero-knowledge owner secrets rules, accepted values, and bundle, launch, update and runner codes. Beta.
 ---
 
 The [app engine](/use/compute/app-engine) checks every compose file against grammar v1. The console, the control plane, the runner inside the VM and the verifier all apply the same rules, and refuse the same file with the same rule id.
@@ -73,8 +73,8 @@ These rules check what the file says.
 | `service-count` | More than 64 services. |
 | `x-hippius-missing` | No `x-hippius` block. |
 | `x-hippius-version` | `x-hippius.version` is missing or not `1`. |
-| `x-hippius-key` | An unknown key in `x-hippius` (allowed: `version`, `secrets`, `logs`, `owner_keys`, `publish_compose`, `upgrade_from`, `tls`) or in `x-hippius.tls` (allowed: `port`, `upstream`). |
-| `x-hippius-value` | An `x-hippius` value out of form: `logs` outside `"none"` \| `"public"` \| `"owner"`; `publish_compose` not `true` or `false`; `upgrade_from` empty or not distinct 64-character lowercase hex hashes; `tls` not a map; `owner_keys` not `1` to `16` distinct `"ed25519:<64 lowercase hex>"` strings where each decodes to a large-order Ed25519 public key; `owner_keys` present without `logs: "owner"` or missing with it; or `logs: "owner"` without `x-hippius.tls`. |
+| `x-hippius-key` | An unknown key in `x-hippius` (allowed: `version`, `secrets`, `secrets_source`, `secrets_persistence`, `logs`, `owner_keys`, `publish_compose`, `upgrade_from`, `tls`, `guest_socket`), in `x-hippius.tls` (allowed: `port`, `upstream`), or in `x-hippius.guest_socket.<service>` (allowed: `quote`, `derive_key`). |
+| `x-hippius-value` | An `x-hippius` value out of form: `secrets_source` outside `"bundle"` \| `"owner"`, or `"owner"` without at least one secret in `x-hippius.secrets`; `secrets_persistence` outside `"sealed"` \| `"memory"`, or set without `secrets_source: "owner"`; `logs` outside `"none"` \| `"public"` \| `"owner"`; `publish_compose` not `true` or `false`; `upgrade_from` empty or not distinct 64-character lowercase hex hashes; `tls` not a map; `owner_keys` not `1` to `16` distinct `"ed25519:<64 lowercase hex>"` strings where each decodes to a large-order Ed25519 public key; `owner_keys` present without `logs: "owner"` or `secrets_source: "owner"`, or missing with either; `logs: "owner"` without `x-hippius.tls` or `secrets_source: "owner"`; or `guest_socket` empty, not a map of service capability maps, or a service entry without `quote: true` or `derive_key: true`. |
 | `secret-name` | A secret name outside `[A-Z][A-Z0-9_]{0,63}`. |
 | `secret-duplicate` | A secret declared twice. |
 | `service-name` | A service name outside `[a-z0-9][a-z0-9_-]{0,62}`. |
@@ -92,7 +92,7 @@ These rules check what the file says.
 | `mount-key` | A mount key outside the exact set (`volume.subpath`, `volume.nocopy`, `bind`, `consistency`, ...). |
 | `mount-type` | A mount type other than `volume` or `tmpfs` (`bind`, `image`, `npipe`, `cluster`). |
 | `mount-source` | A volume mount whose source is not a declared top-level volume. |
-| `mount-target` | A mount target that is not an absolute normalised path, or two mounts on one path. |
+| `mount-target` | A mount target that is not an absolute normalised path, two mounts on one path, or (on a service opted in via `x-hippius.guest_socket`) a volume or `tmpfs` mount at `/run`, `/run/hippius` or `/run/hippius/...` overlapping `/run/hippius/guest.sock`. |
 | `tmpfs-form` | A `tmpfs` entry with options, or an empty `tmpfs` block. |
 | `volume-name` | A volume name outside `[a-z0-9][a-z0-9_-]{0,62}`. |
 | `volume-config` | A top-level volume with options (`driver`, `driver_opts`, `external`, `name`). |
@@ -116,6 +116,8 @@ These rules check what the file says.
 | `cap-drop-form` | A `cap_drop` entry is not an upper-case capability, or is repeated. |
 | `tls-port` | `x-hippius.tls.port` is missing, not a port integer `1..65535`, a reserved port (`9080`, `9443`, `51820`), or also listed in a service's published `ports`. |
 | `tls-upstream` | `x-hippius.tls.upstream` is missing or not `"<declared service>:<port>"` (`1..65535`). |
+| `guest-socket-service` | `x-hippius.guest_socket` names a service that is not declared under `services`. |
+| `guest-socket-master-seed` | Symmetric `APP_MASTER_SEED` rule: `APP_MASTER_SEED` is listed in `services.<name>.secrets` (it stays in runner memory for `/run/hippius/guest.sock` `POST /v1/derive-key` and cannot be mounted as a file), `derive_key: true` is set without `x-hippius.secrets_source: "owner"` or without `"APP_MASTER_SEED"` in `x-hippius.secrets`, or `"APP_MASTER_SEED"` is declared in `x-hippius.secrets` without any service setting `derive_key: true`. |
 
 ### Runner only
 
@@ -142,7 +144,7 @@ A service may use: `image`, `command`, `entrypoint`, `environment`, `ports`, `ex
 | `expose` | A list of distinct strings, ports 1 to 65535. |
 | `volumes` (service) | A list of maps: `type: "volume"` with `source` (a declared volume), `target`, optional `read_only`; or `type: "tmpfs"` with `target`, optional `read_only`, optional `tmpfs:` → `size`. |
 | `tmpfs` | A list of absolute paths. |
-| Absolute paths (`target`, `tmpfs`, `working_dir`) | `/` then segments of `[A-Za-z0-9._@+-]`, none empty, `.` or `..`, no trailing `/`, not `/` alone, at most 4096 bytes. Mount targets distinct within a service. |
+| Absolute paths (`target`, `tmpfs`, `working_dir`) | `/` then segments of `[A-Za-z0-9._@+-]`, none empty, `.` or `..`, no trailing `/`, not `/` alone, at most 4096 bytes. Mount targets distinct within a service, and never `/run`, `/run/hippius` or `/run/hippius/...` on a service listed in `x-hippius.guest_socket`. |
 | `depends_on` | A list of service names, or a map of names to `condition` (`"service_started"`, `"service_healthy"`, `"service_completed_successfully"`) and optional `required`. No cycles. |
 | `restart` | `"no"`, `"always"`, `"on-failure"`, `"unless-stopped"`. |
 | `healthcheck` | `test` (a list starting `"CMD"`, `"CMD-SHELL"` or `"NONE"`), durations `interval`, `timeout`, `start_period`, `start_interval`, `retries` (an integer ≥ 1), `disable` (bool). |
@@ -159,8 +161,8 @@ A service may use: `image`, `command`, `entrypoint`, `environment`, `ports`, `ex
 | `hostname` | One lowercase DNS label. |
 | `networks` (service) | A list of distinct declared networks, or `"default"`. |
 | `extra_hosts` | A list of `"<host>=<ip>"`, with the IP in its canonical form. |
-| `secrets` (service) | A list of distinct names from `x-hippius.secrets`. |
-| `x-hippius` | `version: 1` (required); `secrets` (distinct `[A-Z][A-Z0-9_]{0,63}`); `logs` (`"none"`, `"public"` or `"owner"`); `owner_keys` (`1` to `16` distinct `"ed25519:<64 lowercase hex>"` large-order Ed25519 public keys; required with `logs: "owner"` and refused otherwise); `tls` (`port`: integer `1` to `65535`, not reserved and not in `ports`; `upstream`: `"<declared service>:<port>"`; required with `logs: "owner"`); `publish_compose` (bool); `upgrade_from` (non-empty list of distinct SHA-256 hashes, 64 lowercase hex). |
+| `secrets` (service) | A list of distinct names from `x-hippius.secrets`, except `APP_MASTER_SEED` (reserved in runner memory for `x-hippius.guest_socket.<service>.derive_key: true`). |
+| `x-hippius` | `version: 1` (required); `secrets` (distinct `[A-Z][A-Z0-9_]{0,63}`, required when `secrets_source` is `"owner"`; `APP_MASTER_SEED` allowed if and only if a service sets `guest_socket.<service>.derive_key: true`); `secrets_source` (`"bundle"` default, or `"owner"` for zero-knowledge owner secrets pushed to `:9443` over RA-TLS with `hipc compute app-engine apps push-secrets`); `secrets_persistence` (`"sealed"` default under AMD PSP VCEK `GUEST_POLICY \| MEASUREMENT`, or `"memory"`; allowed only with `secrets_source: "owner"`); `logs` (`"none"`, `"public"` or `"owner"`); `owner_keys` (`1` to `16` distinct `"ed25519:<64 lowercase hex>"` large-order Ed25519 public keys; required with `logs: "owner"` or `secrets_source: "owner"` and refused otherwise); `tls` (`port`: integer `1` to `65535`, not reserved and not in `ports`; `upstream`: `"<declared service>:<port>"`; `logs: "owner"` requires `tls` or `secrets_source: "owner"`); `guest_socket` (non-empty map of `<declared service>: { quote: <bool>, derive_key: <bool> }` with at least one `true`, mounting `/run/hippius/guest.sock` for `GET /v1/info`, `POST /v1/quote` over `HIPPIUS_APP_WORKLOAD_QUOTE_V1` verified by `hipc compute app-engine verify-quote`, and `POST /v1/derive-key` `HKDF-SHA256` over `APP_MASTER_SEED`); `publish_compose` (bool); `upgrade_from` (non-empty list of distinct SHA-256 hashes, 64 lowercase hex). |
 
 ## API, bundle and runner refusal codes
 
@@ -173,9 +175,10 @@ Beyond grammar v1, the API and the runner inside the VM return stable refusal co
 | `app-compose-required` | No `compose` string was sent. An empty file is `yaml-empty`. |
 | `app-too-many-ports` | More than 64 published ports. |
 | `app-secrets-invalid` | `secrets` is not a JSON object of string values. |
+| `app-secrets-owner-managed` | `secrets` was submitted on `POST apps/` or `PUT apps/<vm_id>/compose/` while `x-hippius.secrets_source` is `"owner"`. Hippius stores no secret ciphertext and builds the launch bundle without `secrets` (any secret in the bundle is refused as `secret-forbidden-in-bundle`); push secrets directly to `:9443` over RA-TLS with `hipc compute app-engine apps push-secrets`. |
 | `app-secret-name-invalid` | A secret name outside `[A-Z][A-Z0-9_]{0,63}` (or over 256 UTF-8 bytes). |
 | `app-secret-undeclared` | A value was sent for a secret name not declared in `x-hippius.secrets`. |
-| `app-secret-missing` | A secret declared in `x-hippius.secrets` has no value (neither submitted nor stored). |
+| `app-secret-missing` | A secret declared in `x-hippius.secrets` (with `secrets_source: "bundle"`) has no value (neither submitted nor stored). |
 | `app-secret-too-large` | One secret value exceeds 64 KiB. |
 | `app-bundle-too-large` | The compose and secrets bundle exceeds 256 KiB. |
 | `app-bundle-too-many-values` | The launch bundle exceeds `4096` JSON values. |
@@ -189,6 +192,9 @@ Beyond grammar v1, the API and the runner inside the VM return stable refusal co
 | 400 | `app-public-ip-required` | `public_ip: false` was sent on `POST apps/`. Every app requires a public IPv4 (also `409` on `DELETE /api/compute/vms/<vm_id>/public-ip/`). |
 | 400 | `app-field-not-allowed` | A generic VM create field not accepted on an app (`image`, `app`, `app_config`, `ssh_key_ids`, `ssh_key_id`, `ssh_public_key`, `open_ssh`, `dedicated_disks`, `pinned_ack`, `pinned_ack_version`). |
 | 400 | `app-key-mode-unsupported` | Customer-held key fields (`key_mode`, `guardian_pk`, `guardian_ep`, `customer_keys`) are not available for apps in this phase. |
+| 400 | `app-tls-unavailable` | `x-hippius.tls` is not enabled on this account or guest release (`tls` in `hipc compute app-engine get`). |
+| 400 | `app-guest-socket-unavailable` | `x-hippius.guest_socket` is not enabled on this account or guest release yet (`guest_socket` in `hipc compute app-engine get`). |
+| 400 | `app-owner-secrets-unavailable` | `x-hippius.secrets_source: "owner"` is not enabled on this account or guest release yet (`owner_secrets` in `hipc compute app-engine get`). |
 | 400 | `app-fix-too-large`, `app-fix-unparseable` | `POST fix/` input exceeds 64 KiB (or expands past 256 KiB), or cannot be parsed as single-document YAML without tags or duplicate keys. |
 | 400 | `app-update-empty` | `PUT apps/<vm_id>/compose/` sent neither `compose` nor `secrets`. |
 | 409 | `app-public-ip-unavailable` | Public IPv4 addresses are not currently offered (`no-free-public-ip` when none is free). |
@@ -210,12 +216,14 @@ On the VM, the runner applies the same checks before it starts anything. If one 
 | `compose-mismatch` | The compose doesn't hash to the value in the VM's measurement. |
 | `bundle-missing`, `bundle-invalid` | The VM didn't receive a valid launch bundle. |
 | `compose-invalid:<rule>` | Grammar v1 or the Docker Compose differential check refused the compose. |
-| `secret-missing:<NAME>` | A declared secret is not in the bundle. |
+| `awaiting-secrets` | `x-hippius.secrets_source` is `"owner"` and no matching sealed secrets are on disk yet (or `secrets_persistence` is `"memory"`). Port `9443` RA-TLS is listening for `hipc compute app-engine apps push-secrets`, and no container has started yet. |
+| `secret-missing:<NAME>` | A declared bundle secret is not in the bundle. |
 | `secret-undeclared:<NAME>` | The bundle carries a secret the compose doesn't declare. |
+| `secret-forbidden-in-bundle` | The bundle carries `secrets` despite `x-hippius.secrets_source: "owner"`. |
 | `lineage-refused` | Existing volumes were written by a compose not listed in `x-hippius.upgrade_from`. |
 | `volume-unsafe:<name>` | A volume path on disk is a symlink, mount point or non-directory. |
 | `pull-failed:<image>` | Pulling `<image>` failed (retried with exponential backoff). |
-| `tls-failed` | `x-hippius.tls` is configured and RA-TLS setup or port binding failed (fatal: nothing started). |
+| `tls-failed` | `x-hippius.tls` or `x-hippius.secrets_source: "owner"` is configured and RA-TLS setup or port binding failed (fatal: nothing started). |
 | `engine-failed` | `dockerd` failed to start in its required configuration, or `docker compose up` failed. |
 | `firewall-failed` | The guest input firewall couldn't be applied, so no container was started. |
 | `firewall-failed+engine-failed` | Neither the guest firewall could be closed nor the Docker project confirmed empty after a failed startup. |
