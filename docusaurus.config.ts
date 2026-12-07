@@ -29,7 +29,6 @@ const config: Config = {
   projectName: "hippius-doc",
 
   onBrokenLinks: "throw",
-  onBrokenMarkdownLinks: "throw",
   onBrokenAnchors: "warn",
 
   i18n: {
@@ -39,6 +38,9 @@ const config: Config = {
 
   markdown: {
     mermaid: true,
+    hooks: {
+      onBrokenMarkdownLinks: "throw",
+    },
   },
 
   plugins: [
