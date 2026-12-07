@@ -152,7 +152,7 @@ hipc compute app-engine apps verify <vm_id> --compose-file docker-compose.yaml
 
 The console shows `tls_verify_command` (when `x-hippius.tls` is set), `verify_command`, and `push_secrets_command` (when `x-hippius.secrets_source: "owner"` is set) on the **Verify** tab, and `GET apps/<vm_id>/` returns them under `evidence`. Because you choose which manifest anchor to trust, append your manifest flags (`--manifest-file ... --ovmf-file ...` or `--trust-index ... --release-key ...`; see [Choose the manifests you trust](#choose-the-manifests-you-trust)) when running `verify_command` or `tls_verify_command` directly — or run `hipc compute app-engine apps verify <vm_id> --compose-file docker-compose.yaml` on your own account. Always inspect commands from API responses before running them, and never pipe them to a shell.
 
-The verifier prints the verdict as JSON on standard output, and a human-readable summary on standard error. Add `--quiet` to omit the summary.
+The verifier prints a human-readable summary in text mode, or the `hippius.app-verdict.v1` JSON document on standard output when you pass the global `--json` flag (`hipc --json compute app-engine verify ...`).
 
 ### Choose the manifests you trust
 
@@ -161,9 +161,9 @@ A verdict uses only the app image manifests you trust. With `hipc compute app-en
 | Flag | Trust | Notes |
 |---|---|---|
 | `--manifest-file <path>` | Exactly the manifests you pin | Repeatable. Pinned by the SHA-256 of the file's bytes. The stronger choice. |
-| `--pin-file <path>` | The SHA-256 hashes in a file, one per line | `#` starts a comment; pair with `--manifests <dir or url>`. |
+| `--pin-file <path>` | The SHA-256 hashes in a file, one per line | `#` starts a comment; pair with `--manifests <dir or url>` or `--manifest-file`. |
 | `--manifests <dir or url>` | Nothing on its own | Where pinned or indexed manifests are read: a folder of `<sha256>.json` files, or a base URL. |
-| `--trust-index <url or file>` with `--release-key <hex or file>` | Every non-revoked manifest in the signed index whose entry is signed by a pinned release key | Verifies the signed index head (`--index-head`, default `index-head.json` next to the index; max age 7 days via `--index-max-age`, rollback sequence tracked in `--cache-dir`) and refuses withdrawn manifests. Weaker than pinning: the summary prints the matched manifest first so you can pin `--manifest-file`. With a local index file, pass `--manifests <dir>` too. |
+| `--trust-index <url or path>` with `--release-key <hex or path>` | Every non-revoked manifest in the signed index whose entry is signed by a pinned release key | Verifies the signed index head (`--index-head`, default `index-head.json` next to the index; optional `--index-max-age <seconds>`, rollback sequence tracked in `--cache-dir`) and refuses withdrawn manifests. Weaker than pinning: the summary prints the matched manifest first so you can pin `--manifest-file`. With a local index file, pass `--manifests <dir>` too. |
 
 While the manifest bucket is private during the beta hold, fetch the manifest (`GET .../manifests/<sha256>.json`) and firmware (`GET .../manifests/artefacts/<ovmf.sha256>`) through the [authenticated relays](#4-get-the-image-index-and-signed-head) and pass `--manifest-file <path> --ovmf-file <path>` (or run `hipc compute app-engine apps verify <vm_id> --compose-file docker-compose.yaml`, which fetches and SHA-256-verifies them for you).
 
@@ -171,25 +171,16 @@ While the manifest bucket is private during the beta hold, fetch the manifest (`
 
 | Flag | What it does |
 |---|---|
-| `--url <tls://ip:port \| http://ip:9080>` | Live VM evidence endpoint (`tls://` binds your TLS 1.3 connection; `http://` checks plain HTTP `:9080`). |
-| `--compose-file <path>` | The compose you expect, exact bytes (`-` reads standard input). |
-| `--compose-sha256 <hex>` | Only the SHA-256 of the compose you expect. |
-| `--compose-from-evidence` | Shows whichever compose the VM measured (the app must set `x-hippius.publish_compose: true`). Proves which compose runs, not that it's one you chose. |
-| `--evidence-port <port>` | RA-TLS evidence port in `tls://` mode (`9443` by default). |
-| `--tls-timeout <1..600>` | Single overall deadline in seconds (`60` by default) for the entire `tls://` exchange: DNS resolution, TCP connects, TLS 1.3 handshakes, and the evidence or owner request. |
-| `--evidence-file <path> --nonce <64 hex>` | Verifies a recorded evidence document offline instead of asking a live VM (`nonce_source: "caller"`). |
-| `--spki-sha256 <64 hex>` | With `--evidence-file <path> --nonce <64 hex>` from an RA-TLS port: checks the RA-TLS `REPORT_DATA` binding against the TLS key DER SPKI SHA-256 you supply (`spki_source: "caller"`, `spki_bound: true`, `channel_bound: false`). |
-| `--cert-extension <path>` | With `--spki-sha256`: raw bytes of the recorded certificate's RA-TLS extension (`2.23.133.5.4.9` `extnValue`), verified against the same SPKI. |
-| `--index-head <url or file>` | With `--trust-index`: path or URL to `index-head.json` (defaults to `index-head.json` next to `--trust-index`). |
-| `--index-max-age <seconds>` / `--no-index-max-age` | Maximum age of `index-head.json` (`604800` = 7 days by default; if disabled, rollback protection requires `--cache-dir` plus `--index-min-seq <n>` or `--index-tofu` on first use). |
-| `--ovmf-file <path>` | Local firmware image, instead of fetching `ovmf.url` from the manifest. Repeatable. |
-| `--kds-url <url>` | AMD's certificate service, `https://kdsintf.amd.com` by default. |
-| `--offline` | Fetches nothing over HTTP(S) except live VM evidence; manifests, firmware and VCEKs must be local or cached. |
-| `--cache-dir <dir>` | Cache for firmware images, VCEKs and index head sequence numbers. Cached bytes are re-verified on read. |
-| `--allow-unknown-kernel` | Accepts a kernel absent from the verifier's table, adding the `kernel-unverified` residual. A kernel below the floor is still refused. |
-| `--quiet` | No summary on standard error. |
-
-`--anchor` checks the image index head against a record on the Hippius chain. That chain record isn't live yet: leave `--anchor` at its default, `off`.
+| `--url <tls://host:port \| http://host:9080>` | Live VM evidence endpoint (`tls://` binds your TLS 1.3 connection; `http://` checks plain HTTP `:9080`). |
+| `--compose-file <path>` | The compose you expect, exact UTF-8 bytes (`-` reads standard input; symlinks are refused). |
+| `--evidence-port <port>` | RA-TLS evidence port on the VM when `--url` targets a separate `x-hippius.tls.port` (`9443` by default). |
+| `--evidence-file <path> --nonce <64 hex>` | Verifies a recorded `hippius.app-evidence.v1` JSON document offline instead of challenging a live VM (`nonce_source: "caller"`). |
+| `--index-head <url or path>` | With `--trust-index`: path or URL to `index-head.json` (defaults to sibling `index-head.json` beside `--trust-index`). |
+| `--index-max-age <seconds>` | Maximum age of `index-head.json` in seconds when verifying `--trust-index`. |
+| `--ovmf-file <path>` | Local OVMF firmware image matched by SHA-256, instead of fetching `ovmf.url` from the manifest. Repeatable. |
+| `--cache-dir <path>` | Directory to cache downloaded manifests, OVMF images, AMD VCEK certificates, and index head sequence numbers (re-verified on read). |
+| `--allow-unknown-kernel` | Downgrades a measured kernel absent from the built-in kernel table to a `kernel-unverified` residual warning (a kernel below the security floor is still refused). |
+| `--json` | Global `hipc` flag (`hipc --json ...`): emits the `hippius.app-verdict.v1` JSON document on standard output (and structured JSON errors on standard error). |
 
 ### Verifying a workload quote
 
@@ -271,21 +262,19 @@ How `push-secrets` guarantees confidentiality and integrity:
 <Ordered>
   <li><strong>Private file checks up front:</strong> both <code>--owner-key-file</code> and <code>--secrets-file</code> must be regular files (never symlinks, stdin or argv) owned by your effective user with mode <code>0600</code> in a non-world-writable directory, and the secret names must match <code>x-hippius.secrets</code> in your local <code>--compose-file</code>.</li>
   <li><strong>Pre-push RA-TLS attestation gate:</strong> <code>hipc</code> connects directly to <code>tls://&lt;public_ip&gt;:9443</code> (ALPN <code>hippius-evidence/1</code>) and verifies the AMD SEV-SNP report, launch measurement, <code>&lt;vm_id&gt;</code>, your local compose SHA-256 and <code>channel_bound: true</code> (accepting <code>awaiting-secrets</code> or <code>running</code> for that exact measured compose). If any check fails, <strong>zero secret bytes and zero signatures leave your machine</strong>.</li>
-  <li><strong>Session-bound authenticated delivery:</strong> on that <strong>same</strong> TLS 1.3 connection, <code>hipc</code> fetches a single-use 32-byte nonce from <code>GET /secrets/nonce</code>, signs the owner request under <code>HIPPIUS_APP_OWNER_REQ_V1</code> binding <code>vm_id</code>, <code>spki_sha256</code>, the nonce and payload, and posts the secret map to <code>POST /secrets</code> (up to 384 KiB; individual values up to 64 KiB).</li>
+  <li><strong>Session-bound authenticated delivery:</strong> on that <strong>same</strong> TLS 1.3 connection, <code>hipc</code> fetches a single-use 32-byte nonce from <code>GET /secrets/nonce</code>, signs the canonical CBOR tuple <code>["HIPPIUS_APP_OWNER_BODY_REQ_V1", "hippius-evidence/1", vm_id, spki_sha256, "POST", "/secrets", server_nonce, sha256(body)]</code>, and posts the secret map to <code>POST /secrets</code> (up to 384 KiB; individual values up to 64 KiB).</li>
   <li><strong>Hardware sealing or RAM-only storage:</strong> with <code>secrets_persistence: "sealed"</code> (the default), the runner encrypts the secret map to <code>/var/lib/hippius-data/.hippius-app-sealed-secrets</code> using <code>ChaCha20-Poly1305</code> under an <code>HKDF-SHA256</code> key derived from the AMD PSP's VCEK-bound hardware key (<code>GUEST_POLICY | MEASUREMENT</code>, VMPL 0) and AEAD AAD binding <code>vm_id</code>, <code>compose_sha256</code> and <code>owner_keys</code>, so normal reboots of the same VM and compose unseal automatically while any compose, <code>owner_keys</code> or guest-component measurement change requires a fresh push. With <code>secrets_persistence: "memory"</code>, any sealed file is removed at boot and secrets live only in zeroizing guest RAM and <code>/run/secrets</code> tmpfs.</li>
 </Ordered>
 
 ### Exit codes
 
+`hipc` uses its standard three exit codes across all App Engine verification and owner commands:
+
 | Code | Meaning |
 |---|---|
-| `0` | `running` (or verified with `channel_bound: true` and `logs` written or `push-secrets` accepted) |
-| `1` | `launched` (including `awaiting-secrets` on `verify`), not `running` (for `logs`, no logs request was signed) |
-| `2` | Verification failed (`level: "none"`): don't trust the app (no `logs` or `push-secrets` request was signed or sent) |
-| `3` | Could not run: bad flag, unsafe key or secrets file permissions, file/network/TLS error, or refused index |
-| `4` | `logs` / `push-secrets`: RA-TLS verification succeeded (`channel_bound: true`), while the VM refused the owner request (`400` bad query/secret payload, `401` missing/consumed nonce, `403` key not in `owner_keys` or invalid signature, `404` feature not enabled or unknown container, `409` state conflict, `429` rate-limited, `503` unavailable) |
-
-Codes `5` and `6` apply only to the chain anchor check (`--anchor`), which isn't live yet.
+| `0` | `level: "running"` (or verified with `channel_bound: true` and `logs` written or `push-secrets` accepted) |
+| `1` | Validation, attestation or transport error: `level: "none"` (failed attestation — don't trust the app; no `logs` or `push-secrets` request was signed or sent), `level: "launched"` without `running` (such as `awaiting-secrets` or `starting`), or a VM/network refusal |
+| `2` | Usage error before contacting the VM: bad or missing flag, missing trust source, compose failing grammar v1 locally, or unsafe `0600` permissions on `--owner-key-file` / `--secrets-file` |
 
 ### Read the output
 
@@ -345,7 +334,7 @@ The CLI prints one of three exact `RUNNING` summary headers depending on how the
 | `level` | `channel_bound` / `spki_bound` | Exact CLI summary | Meaning |
 |---|---|---|---|
 | `running` | `true` / `true` | `RUNNING — bound to this TLS connection (RA-TLS)` | Live `tls://<ip>:<port>` check: everything in `launched` and `running` passed, the verifier read `spki_sha256` from its own TLS 1.3 handshake (`spki_source: "handshake"`), and the AMD report binds that key and fresh nonce. |
-| `running` | `false` / `true` | `RUNNING — the VM holds the TLS key you supplied (no connection of this verifier's is bound)` | Recorded RA-TLS evidence verified with `--spki-sha256` (`spki_source: "caller"`): the attested VM holds that TLS key, though this verifier run did not perform the TLS handshake itself. |
+| `running` | `false` / `true` | `RUNNING — the VM holds the TLS key you supplied (no connection of this verifier's is bound)` | Recorded RA-TLS evidence verified in the Rust library against a caller-supplied TLS key SPKI (`spki_source: "caller"`): the attested VM holds that TLS key, though this verifier run did not perform the TLS handshake itself. |
 | `running` | `false` / absent | `RUNNING — not bound to this connection (phase 1)` | Plain HTTP (`http://<ip>:9080`, recorded HTTP evidence, or browser verification): a genuine VM runs your compose and answered your nonce, without binding your network connection. |
 | `launched` | any | `LAUNCHED (not running)` | A report signed by the AMD chip proves this VM booted the published app image with your exact compose and answered your nonce, while `failed_step` is `running` (`reason` and `observation.state` explain why). |
 | `none` | — | `FAILED` | A check failed before `launched`. The verifier names `failed_step` and `reason`. Don't trust the app. |
@@ -374,7 +363,7 @@ Every verdict also carries two `notes` while they apply: `tcb-floor-provisional`
   <li><strong>The history of the volume data.</strong> A verdict covers what runs, not what the volumes hold or who wrote it.</li>
   <li><strong>What the containers do at runtime.</strong> Code an image downloads, or loads from its volumes, is the app's own behaviour. Read the compose and its images to judge that.</li>
   <li><strong>Plain-HTTP and browser connection binding.</strong> Verifying <code>:9080</code> or verifying in the browser leaves <code>channel_bound: false</code>; use <code>x-hippius.tls</code> with <code>hipc compute app-engine verify --url tls://&lt;ip&gt;:&lt;port&gt;</code> for <code>channel_bound: true</code>.</li>
-  <li><strong>Public manifest bucket and on-chain anchor.</strong> During the beta publish hold, manifests, <code>index-head.json</code> and boot artefacts are served through the authenticated backend relay rather than an anonymous bucket, and the on-chain index anchor (<code>--anchor</code>) isn't live yet.</li>
+  <li><strong>Public manifest bucket and on-chain anchor.</strong> During the beta publish hold, manifests, <code>index-head.json</code> and boot artefacts are served through the authenticated backend relay rather than an anonymous bucket, and the on-chain index anchor isn't live yet.</li>
 </Unordered>
 
 ## With the raw API
@@ -645,7 +634,7 @@ A procedure to collect an app VM's inputs and run `hipc compute app-engine verif
   <li><code>GET $API/apps/&lt;vm_id&gt;/</code>. Keep <code>public_ip</code>, <code>tls</code>, <code>secrets_source</code>, <code>evidence</code>, <code>evidence_proxy</code> and <code>compose</code>. Prefer the user's own local compose file if they gave one; otherwise use <code>compose</code> from this response and say so in your report (or run <code>hipc compute app-engine apps verify &lt;vm_id&gt; [--compose-file &lt;file&gt;]</code> directly if <code>hipc</code> is authenticated).</li>
   <li>Draw <code>NONCE=$(openssl rand -hex 32)</code> and fetch one plain-HTTP evidence sample (<code>&lt;evidence.url&gt;?nonce=$NONCE</code> if <code>evidence</code> is set, else <code>&lt;evidence_proxy.url&gt;?nonce=$NONCE</code> with the token and extract <code>.evidence</code>) to read <code>manifest_sha256</code>. Confirm <code>nonce_hex == $NONCE</code> and <code>vm_id</code> equals the app's.</li>
   <li><code>GET $API/manifests/&lt;manifest_sha256&gt;.json</code> and verify its SHA-256. Read <code>.ovmf.sha256</code>, fetch <code>GET $API/manifests/artefacts/&lt;ovmf.sha256&gt;</code> to <code>ovmf.fd</code>, and verify its SHA-256.</li>
-  <li>Run <code>hipc compute app-engine verify</code>: if <code>public_ip</code> and <code>tls</code> are set, run <code>hipc compute app-engine verify --url tls://&lt;public_ip&gt;:&lt;tls.port&gt; --compose-file &lt;file&gt; --manifest-file &lt;manifest.json&gt; --ovmf-file ovmf.fd --quiet</code> (<code>channel_bound: true</code>); else if <code>public_ip</code> is set and <code>secrets_source</code> is <code>"owner"</code>, run <code>hipc compute app-engine verify --url tls://&lt;public_ip&gt;:9443 --compose-file &lt;file&gt; --manifest-file &lt;manifest.json&gt; --ovmf-file ovmf.fd --quiet</code> (<code>channel_bound: true</code>); else if <code>public_ip</code> is set, run <code>hipc compute app-engine verify --url http://&lt;public_ip&gt;:9080 --compose-file &lt;file&gt; --manifest-file &lt;manifest.json&gt; --ovmf-file ovmf.fd --quiet</code>; else (relayed evidence), run <code>hipc compute app-engine verify --evidence-file evidence.json --nonce $NONCE --compose-file &lt;file&gt; --manifest-file &lt;manifest.json&gt; --ovmf-file ovmf.fd --quiet</code>. If <code>hipc</code> isn't installed, stop and report the fetched data as <strong>not verified</strong>.</li>
+  <li>Run <code>hipc --json compute app-engine verify</code>: if <code>public_ip</code> and <code>tls</code> are set, run <code>hipc --json compute app-engine verify --url tls://&lt;public_ip&gt;:&lt;tls.port&gt; --compose-file &lt;file&gt; --manifest-file &lt;manifest.json&gt; --ovmf-file ovmf.fd</code> (<code>channel_bound: true</code>); else if <code>public_ip</code> is set and <code>secrets_source</code> is <code>"owner"</code>, run <code>hipc --json compute app-engine verify --url tls://&lt;public_ip&gt;:9443 --compose-file &lt;file&gt; --manifest-file &lt;manifest.json&gt; --ovmf-file ovmf.fd</code> (<code>channel_bound: true</code>); else if <code>public_ip</code> is set, run <code>hipc --json compute app-engine verify --url http://&lt;public_ip&gt;:9080 --compose-file &lt;file&gt; --manifest-file &lt;manifest.json&gt; --ovmf-file ovmf.fd</code>; else (relayed evidence), run <code>hipc --json compute app-engine verify --evidence-file evidence.json --nonce $NONCE --compose-file &lt;file&gt; --manifest-file &lt;manifest.json&gt; --ovmf-file ovmf.fd</code>. If <code>hipc</code> isn't installed, stop and report the fetched data as <strong>not verified</strong>.</li>
   <li>Report <code>level</code>, <code>failed_step</code> and <code>reason</code> if present, <code>facts.compose_sha256</code>, <code>facts.manifest_sha256</code>, <code>facts.channel_bound</code>, <code>facts.spki_bound</code> (when present), and every entry of <code>residuals</code> and <code>notes</code>.</li>
 </Ordered>
 
@@ -653,9 +642,9 @@ Rules for the answer:
 
 <Unordered>
   <li>Exit code <code>0</code> and <code>level: "running"</code>: state whether the connection is bound — <code>"running — bound to this TLS connection (RA-TLS)"</code> when <code>facts.channel_bound</code> is <code>true</code>, or <code>"running — not bound to this connection"</code> when <code>facts.channel_bound</code> is <code>false</code> — never just <code>"verified"</code>.</li>
-  <li>Exit code <code>1</code>, <code>level: "launched"</code>: the expected compose booted, while the running check failed (for example <code>awaiting-secrets</code> or <code>starting</code>); report <code>reason</code> and <code>facts.observation.state</code>.</li>
-  <li>Exit code <code>2</code>, <code>level: "none"</code>: tell the user not to trust the app, with <code>failed_step</code> and <code>reason</code>.</li>
-  <li>Exit code <code>3</code> (or <code>4</code> on <code>logs</code> / <code>push-secrets</code>): the check or owner request failed to complete; report the error clearly.</li>
+  <li>Exit code <code>1</code> with <code>level: "launched"</code> in the JSON verdict: the expected compose booted, while the running check failed (for example <code>awaiting-secrets</code> or <code>starting</code>); report <code>reason</code> and <code>facts.observation.state</code>.</li>
+  <li>Exit code <code>1</code> with <code>level: "none"</code> in the JSON verdict: tell the user not to trust the app, with <code>failed_step</code> and <code>reason</code> (if standard output is empty and standard error holds an error object, report that transport or owner-request error clearly).</li>
+  <li>Exit code <code>2</code>: bad flag, missing trust source, or unsafe private-file permissions prevented the command from running; report the error clearly.</li>
   <li>Without the verifier, never turn <code>runtime/</code>, <code>evidence_state</code> or matching hashes into a verdict.</li>
   <li>Never claim confidentiality of bundle secrets or unencrypted volumes from Hippius, never claim an on-chain anchor record, and never claim connection binding unless <code>facts.channel_bound</code> is <code>true</code>.</li>
 </Unordered>
