@@ -48,12 +48,12 @@ The [compose rules reference](/use/compute/app-engine/compose-rules) lists every
 | `version` | yes | The grammar version. Always `1`. |
 | `secrets` | when `secrets_source: "owner"` | The names of the [secrets](#secrets) the app receives. Each is `[A-Z][A-Z0-9_]{0,63}`, for example `"DB_PASSWORD"`. `APP_MASTER_SEED` is reserved for `guest_socket.<service>.derive_key: true` and cannot be mounted in `services.<name>.secrets`. |
 | `secrets_source` | no | `"bundle"` (the default: values sent to Hippius at launch/update) or `"owner"` ([zero-knowledge owner secrets](#zero-knowledge-owner-secrets): Hippius never receives or stores values; pushed directly to `:9443` over RA-TLS with `hipc compute app-engine apps push-secrets`, requires `secrets` and `owner_keys`). `"owner"` requires `owner_secrets: true` in `hipc compute app-engine get` (`400 app-owner-secrets-unavailable` otherwise). |
-| `secrets_persistence` | no | Allowed only with `secrets_source: "owner"`: `"sealed"` (the default: hardware-sealed to the VM's data disk under the AMD PSP's VCEK-derived key, surviving normal reboots of the same compose and `owner_keys`) or `"memory"` (held in guest RAM and tmpfs only; cleared on every reboot or restart). |
+| `secrets_persistence` | no | Allowed only with `secrets_source: "owner"`: `"memory"` (**recommended** while measured-ACPI firmware is not yet the fleet default: held in zeroizing guest RAM and `/run/secrets` tmpfs only, requiring an attested `push-secrets` after every reboot) or `"sealed"` (the default: hardware-sealed to the VM's data disk under the AMD PSP's VCEK-derived key, surviving normal reboots of the same compose and `owner_keys` without a verifier in the loop). |
 | `tls` | no | `{ port: <1..65535>, upstream: "<service>:<port>" }`. Turns on RA-TLS: the runner generates a TLS key inside the VM, terminates TLS 1.3 on `tls.port` and forwards decrypted HTTP/TCP to `upstream` (a declared service and container port), and serves RA-TLS evidence on port `9443` with the same key. `tls.port` cannot be reserved (`9080`, `9443`, `51820`) or also listed in `ports`. Port `9443` RA-TLS also runs automatically when `secrets_source: "owner"` is set without `tls`. |
 | `logs` | no | `"none"` (the default), `"public"`, or `"owner"`. `"public"` serves the recent logs of each service to anyone on port `9080`. `"owner"` serves container logs only over RA-TLS on port `9443` to holders of `owner_keys`; it requires `owner_keys` and either `tls` or `secrets_source: "owner"`. |
 | `owner_keys` | when `logs: "owner"` or `secrets_source: "owner"` | `1` to `16` distinct `"ed25519:<64 lowercase hex>"` strings, each a valid Ed25519 public key of large order. Required when `logs` is `"owner"` or `secrets_source` is `"owner"`, and refused otherwise. See [Owner logs over RA-TLS](/use/compute/app-engine/verify#owner-logs-over-ra-tls) and [Zero-knowledge owner secrets](#zero-knowledge-owner-secrets). |
 | `guest_socket` | no | Map of `<declared service>: { quote: <bool>, derive_key: <bool> }`, mounting a dedicated Unix socket at `/run/hippius/guest.sock` inside each opted-in service (`quote` or `derive_key` must be `true`). Requires `guest_socket: true` in `hipc compute app-engine get` (`400 app-guest-socket-unavailable` otherwise). See [Workload guest socket](#workload-guest-socket). |
-| `publish_compose` | no | `true` makes the evidence and workload quotes carry the compose file (`compose_b64`), so a verifier can inspect it without getting it from you. |
+| `publish_compose` | no | `true` makes the evidence and workload quotes carry the full compose file (`compose_b64`, including any plaintext `environment` entries — keep secrets in `x-hippius.secrets`, never in `environment`) so a verifier can inspect it without getting it from you. |
 | `upgrade_from` | no | Distinct 64-character lowercase hex SHA-256 hashes of earlier composes whose volumes this compose may open. See [Updates and lineage](#updates-and-lineage). Leave the key out when there are none: an empty list is refused. |
 
 ### Example
@@ -180,7 +180,7 @@ x-hippius:
   secrets:
     - "UPSTREAM_API_KEY"
   secrets_source: "owner"
-  secrets_persistence: "sealed"
+  secrets_persistence: "memory"
   owner_keys:
     - "ed25519:eff071b19d1647db12b68c4e6f9ce86d8d9b68b268a21050bab3501d8aa5279b"
 ```
@@ -206,8 +206,8 @@ How `x-hippius.secrets_persistence` controls reboot behaviour:
 
 | `secrets_persistence` | Behaviour |
 |---|---|
-| `"sealed"` (default) | The runner encrypts the secret map to `/var/lib/hippius-data/.hippius-app-sealed-secrets` with `ChaCha20-Poly1305` under an `HKDF-SHA256` key derived from the AMD PSP's VCEK-bound hardware key (`GUEST_POLICY \| MEASUREMENT`, VMPL 0) and a fresh 32-byte random salt, with AEAD AAD binding `vm_id`, `compose_sha256` and `owner_keys`. Normal reboots of the same VM, compose and `owner_keys` unseal automatically without waiting. Changing the compose, `owner_keys` or guest launch measurement changes the hardware key or AAD, so the new revision waits in `awaiting-secrets` until you push again (leaving the previous envelope intact if an update rolls back before you push). |
-| `"memory"` | Any sealed file on disk is deleted at boot; secrets live only in zeroizing guest RAM and `/run/secrets` tmpfs. Every reboot, stop/start or failover returns the VM to `awaiting-secrets` until you run `push-secrets` again. |
+| `"memory"` (**recommended** until measured-ACPI firmware is the fleet default) | Secrets live strictly in zeroizing guest RAM (`APP_MASTER_SEED`) and `/run/secrets` tmpfs (`0444` inside a `0711` `root:root` directory). Every reboot, stop/start or failover returns the VM to `awaiting-secrets` until you run `push-secrets` again, so a fresh verifier check (including `index-head.json` `seq` floor, newest `guest_release`, and TCB checks) runs before any secret enters the VM. Any prior `.hippius-app-sealed-secrets` file from an earlier `"sealed"` compose revision is left untouched on disk (never unsealed or deleted) so rolling back to that `"sealed"` revision does not lose its envelope. |
+| `"sealed"` (default) | `POST /secrets` returns `200 OK` only after the runner has durably encrypted and synced the secret map to `/var/lib/hippius-data/.hippius-app-sealed-secrets` (`0600`) with `ChaCha20-Poly1305` under an `HKDF-SHA256` key derived from the AMD PSP's VCEK-bound hardware key (`GUEST_POLICY \| MEASUREMENT`, VMPL 0) and a fresh 32-byte random salt, with AEAD AAD binding `vm_id`, `compose_sha256` and `owner_keys` (including `APP_MASTER_SEED` when `derive_key: true` is used). Normal reboots of the same VM, compose and `owner_keys` unseal unattended with no remote verifier in the boot loop — convenient for unattended availability, with the residual that host-controlled inputs outside `MEASUREMENT` (such as `host-acpi` until static-ACPI firmware is the default, or whole-disk state replay on the same host) are not re-verified by `hipc` at boot. Changing the compose, `owner_keys` or guest launch measurement changes the hardware key or AAD, so the new revision waits in `awaiting-secrets` until you push again. |
 
 ## Workload guest socket
 
@@ -234,7 +234,7 @@ x-hippius:
     - "APP_MASTER_SEED"
     - "UPSTREAM_API_KEY"
   secrets_source: "owner"
-  secrets_persistence: "sealed"
+  secrets_persistence: "memory"
   owner_keys:
     - "ed25519:eff071b19d1647db12b68c4e6f9ce86d8d9b68b268a21050bab3501d8aa5279b"
   guest_socket:
