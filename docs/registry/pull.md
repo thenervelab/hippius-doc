@@ -10,62 +10,58 @@ import TabItem from '@theme/TabItem';
 
 # Pulling models & images
 
-Public namespaces pull anonymously. Private namespaces need a login. See [Push](/registry/push#provision-a-namespace) for the one-shot provisioning step that also writes the credentials hippius-hub uses on pull.
+Hippius Hub serves the Hugging Face Hub API, so you pull with the Hugging Face tools you already have. Set one environment variable first:
+
+```bash
+export HF_ENDPOINT=https://hub.hippius.com
+export HF_HOME=~/.cache/hippius-hf   # if you also use huggingface.co
+```
+
+`huggingface_hub` reads these when it is imported, so set them before Python starts (in the shell, the container's environment, or the CI job), not with `os.environ` halfway through a script that has already imported `transformers`.
+
+Public repos pull with no key, but only if no huggingface.co token is sent. A token saved by `hf auth login` for huggingface.co (`hf_…`) is sent to Hippius Hub too, and refused with `401 Invalid credentials in Authorization header`. A separate `HF_HOME` holds no such token, and also keeps the two hubs' caches apart (the cache is keyed by repo id, not by hub). For a private repo, set `HF_TOKEN` to a `hip_` key, or run `hf auth login` once and paste it. A key scoped to **Read** on the namespace or repo is enough (see [CLI and keys](/registry/cli#keys)).
 
 ---
 
 ## Pull a single file
 
 <Tabs groupId="registry-flow">
-<TabItem value="model-python" label="Python (huggingface_hub)">
+<TabItem value="model-python" label="Python">
 
 ```python
-from hippius_hub import hf_hub_download
+from huggingface_hub import hf_hub_download
 
 path = hf_hub_download(
-    repo_id="my-models/qwen-7b",
+    repo_id="archive/Qwen3-0.6B",
     filename="config.json",
-    revision="v1",
 )
-print(path)  # ~/.cache/hippius/hub/models--my-models--qwen-7b/snapshots/v1/config.json
+print(path)  # $HF_HOME/hub/models--archive--Qwen3-0.6B/snapshots/<sha>/config.json
 ```
 
-Drop-in for [`hf_hub_download`](https://huggingface.co/docs/huggingface_hub/guides/download#download-a-single-file). The cache layout matches `huggingface_hub`. Point `transformers.from_pretrained(..., cache_dir="~/.cache/hippius/hub")` at that cache after a download, or pass the local folder from `snapshot_download`. `import hippius_hub as huggingface_hub` does not patch `transformers`.
+`revision=` takes a branch, a tag or a commit sha.
 
 </TabItem>
-<TabItem value="model-cli" label="CLI (hippius-hub)">
+<TabItem value="model-cli" label="CLI (hf)">
 
 ```bash
-# Single file: uses the parallel Rust downloader
-hippius-hub download my-models/qwen-7b model.safetensors --revision v1
-
-# Force the whole-file SHA256 check (already the default; use if HIPPIUS_VERIFY_HASH=0)
-hippius-hub download my-models/qwen-7b model.safetensors --verify-hash
+hf download archive/Qwen3-0.6B config.json
+hf download my-namespace/my-model model.safetensors --revision v1
 ```
 
-Optional flags: `--revision <tag>`, `--chunk-size <bytes>` (defaults to `HIPPIUS_CHUNK_SIZE`), `--cache-dir <path>`.
+`hf` is installed with `pip install -U huggingface_hub`.
 
 </TabItem>
 <TabItem value="docker" label="Docker">
 
 ```bash
 # Pull by tag
-docker pull registry.hippius.com/my-models/my-app:v1
+docker pull registry.hippius.com/my-namespace/my-app:v1
 
 # Pull by digest (immutable)
-docker pull registry.hippius.com/my-models/my-app@sha256:0c1a…
+docker pull registry.hippius.com/my-namespace/my-app@sha256:0c1a…
 ```
 
-Public images pull without `docker login`. The same reference works anywhere an image is accepted (`Dockerfile`, `docker-compose.yml`, Kubernetes pod specs).
-
-</TabItem>
-<TabItem value="oras" label="ORAS">
-
-```bash
-oras pull registry.hippius.com/my-models/my-artifact:v1
-```
-
-[`oras`](https://oras.land) pulls arbitrary OCI artifacts. Small files (under 256 MiB) are plain blobs. Files of 256 MiB and above are stored chunked; `oras pull` returns packs and a pointer. Use `hippius-hub download` or the Python client to reassemble the original file.
+Public images pull without `docker login`. For a private one, log in first with any username and a `hip_` key as the password: `printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin`.
 
 </TabItem>
 </Tabs>
@@ -75,75 +71,122 @@ oras pull registry.hippius.com/my-models/my-artifact:v1
 ## Pull a whole repo
 
 <Tabs groupId="registry-flow">
-<TabItem value="model-python" label="Python (huggingface_hub)">
+<TabItem value="model-python" label="Python">
 
 ```python
-from hippius_hub import snapshot_download
+from huggingface_hub import snapshot_download
 
 local_dir = snapshot_download(
-    repo_id="my-models/qwen-7b",
-    revision="v1",
-    allow_patterns=["*.safetensors", "*.json"],
-    ignore_patterns="optimizer*",
-    max_workers=8,
+    repo_id="archive/bge-small-en-v1.5",
+    allow_patterns=["*.safetensors", "*.json", "*.txt"],
 )
 ```
 
-Drop-in for [`snapshot_download`](https://huggingface.co/docs/huggingface_hub/guides/download#download-an-entire-repository). For whole-repo pulls this is the recommended path: it parallelizes across files and lays bytes out in the HF cache shape. Then call `from_pretrained` with `cache_dir="~/.cache/hippius/hub"` (or pass `local_dir`).
+</TabItem>
+<TabItem value="model-cli" label="CLI (hf)">
+
+```bash
+hf download archive/bge-small-en-v1.5
+hf download archive/bge-small-en-v1.5 --include "*.safetensors" --include "*.json" --local-dir ./bge
+```
 
 </TabItem>
-<TabItem value="model-cli" label="CLI (hippius-hub)">
+<TabItem value="git" label="git">
 
-The CLI's `download` command pulls one file at a time. For pulling **every file in a revision**, prefer `snapshot_download` from Python: it parallelizes across files and matches the HF cache layout.
+```bash
+git clone https://hub.hippius.com/archive/bge-small-en-v1.5
+```
 
-If you really want shell only, list files with `hippius-hub models show <repo> <revision> --json` or list revisions with `hippius-hub revisions <repo> [--json]` (newest first), then loop `hippius-hub download`.
-
-</TabItem>
-<TabItem value="docker" label="Docker">
-
-A Docker image is one manifest. `docker pull <image>:<tag>` already pulls every layer it references. There's no separate "whole repo" command.
+Large files are stored with Xet. Install [`git-lfs`](https://git-lfs.com) or [`git-xet`](https://huggingface.co/docs/hub/xet/using-xet-storage#git) so a clone fetches them; without either you get pointer files. For private repos, use your `hip_` key as the password.
 
 </TabItem>
 </Tabs>
 
 ---
 
-## Tag vs digest
+## Load a model in your framework
 
-Tags (`:v1`, `:main`) are **mutable**: re-pushing to the same revision moves the tag onto a new manifest. Digests (`@sha256:…`) are **immutable**: the same bytes forever.
+With `HF_ENDPOINT` set, libraries built on `huggingface_hub` load from Hippius Hub with no code change.
 
-- Pin to a **digest** for CI/CD, Kubernetes manifests, and anywhere reproducibility matters.
-- Use a **tag** for interactive development and the "give me the latest" case.
+<Tabs groupId="framework">
+<TabItem value="transformers" label="transformers">
 
-`hippius-hub models show <repo>` prints every tag and digest indexed for a repo.
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model = AutoModelForCausalLM.from_pretrained("archive/Qwen3-0.6B")
+tokenizer = AutoTokenizer.from_pretrained("archive/Qwen3-0.6B")
+```
+
+</TabItem>
+<TabItem value="st" label="sentence-transformers">
+
+```python
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("archive/all-MiniLM-L6-v2")
+embeddings = model.encode(["Hippius Hub serves the Hugging Face API"])
+```
+
+</TabItem>
+<TabItem value="llamacpp" label="llama.cpp (GGUF)">
+
+```bash
+HF_ENDPOINT=https://hub.hippius.com \
+  llama-cli --hf-repo archive/Qwen3-4B-GGUF --hf-file Qwen3-4B-Q4_K_M.gguf -p "Hello"
+```
+
+</TabItem>
+<TabItem value="datasets" label="datasets">
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset("my-namespace/my-dataset")
+```
+
+</TabItem>
+</Tabs>
 
 ---
 
-## Tuning parallel downloads
+## Models mirrored from Hugging Face
 
-The Rust downloader ships in the wheel, so there is no compile step.
+The `archive` namespace holds well-known open models that Hippius mirrors from huggingface.co: Qwen, Gemma, Mistral, DeepSeek, Phi, BGE, E5, Whisper, CLIP and more. Each keeps its upstream name and the same commit history, so a commit sha pinned against huggingface.co resolves here too. The large files are copied as they are at upstream `main`'s latest mirrored commit; at an older commit, a large file that has changed since may answer `503` instead:
 
-| Env var | Default | What it does |
-| --- | --- | --- |
-| `HIPPIUS_CHUNK_SIZE` | `104857600` (100 MiB) | Per-chunk size for the parallel Rust downloader. Smaller = more parallel requests, larger = fewer/bigger requests. |
-| `HIPPIUS_VERIFY_HASH` | on (`true`) | Whole-file SHA256 check on plain downloads. Set to `0`/`false` to skip. Chunked downloads always verify. |
-| `HIPPIUS_MAX_CONCURRENT` | 16 | Parallel Range connections per file. |
-| `HIPPIUS_CONNECT_TIMEOUT` | 30 | Connect timeout in seconds. |
-| `HIPPIUS_READ_TIMEOUT` | (client default) | Read timeout in seconds. |
-| `HIPPIUS_SNAPSHOT_WORKERS` | 8 | `snapshot_download` file-parallelism. |
-| `HIPPIUS_UPLOAD_WORKERS` | 8 | Upload worker count. |
+| On huggingface.co | On Hippius Hub |
+| --- | --- |
+| `Qwen/Qwen3-8B` | `archive/Qwen3-8B` |
+| `BAAI/bge-m3` | `archive/bge-m3` |
+| `openai/whisper-large-v3-turbo` | `archive/whisper-large-v3-turbo` |
 
-For `snapshot_download`, `max_workers=8` (the default) parallelizes across files. Bump it higher on fat connections.
+Hippius refreshes the mirrors from upstream daily, at 02:00 UTC, so one can be up to a day behind huggingface.co. To check, compare the two: `hf models info archive/Qwen3-8B --expand sha` here, and `HF_ENDPOINT=https://huggingface.co HF_HUB_DISABLE_IMPLICIT_TOKEN=1 hf models info Qwen/Qwen3-8B --expand sha` there (`HF_HUB_DISABLE_IMPLICIT_TOKEN=1` keeps your `hip_` key from being sent to huggingface.co). Gated models (Llama, FLUX, and the like) are not mirrored. To copy a model into your own namespace, see [Mirror from Hugging Face](/registry/mirror).
 
-If a download is slow, run `hippius-hub diagnose <repo> <file> [--verbose] [--json]` first. The hub repo also has [`docs/diagnosing-speed.md`](https://github.com/thenervelab/hippius-hub/blob/main/docs/diagnosing-speed.md).
+---
 
-## Python surface
+## Branches, tags and commits
 
-Besides `hf_hub_download` and `snapshot_download`: `upload_file`, `upload_folder`, `create_repo`, `delete_repo`, `repo_info`, `model_info`, `list_repo_files`, `repo_exists`, `revision_exists`, `file_exists`, `login`, and `HippiusApi` (subclass of `HfApi`). Every function accepts `endpoint=`. `console.models_list(...)` is the Python form of `hippius-hub models list`.
+Repos are git repos, as on Hugging Face. `revision=` takes:
+
+- a **branch** (`main`), which moves with every commit;
+- a **tag** (`v1`), which stays where it is unless you delete it and create it again (`HfApi().delete_tag`, then `create_tag`);
+- a **commit sha**, which never changes. Pin one for CI, deployments and anything you need to reproduce.
+
+`hf` and `HfApi().list_repo_refs(repo_id)` list a repo's branches and tags; `HfApi().list_repo_commits(repo_id)` lists its history.
+
+### Pinned digests from the old registry
+
+Repos that existed before the rebuild were imported with their history: each old tag is now a git tag, and `main` is `main`. References written as `registry.hippius.com/<namespace>/<repo>@sha256:…`, including those stored on-chain by subnets, still resolve over the registry API. The old `hippius_hub` client can read those revisions only until it stops working on **15 December 2026**; read them with `huggingface_hub` by tag or commit instead.
+
+---
+
+## Download speed
+
+`huggingface_hub` downloads large files through Xet, in parallel chunks. To tune it, use the standard `huggingface_hub` settings, such as `HF_XET_HIGH_PERFORMANCE=1` on a fast machine, and `max_workers=` on `snapshot_download`. The `HIPPIUS_*` variables belonged to the old `hippius_hub` client and are not read by `huggingface_hub`.
 
 ---
 
 ## Where to next
 
-- [**Push**](/registry/push): upload your own models or container images.
-- [**CLI reference**](/registry/cli): every `hippius-hub` command, grouped by goal.
+- [**Push**](/registry/push): create repos, upload models, push images.
+- [**CLI and keys**](/registry/cli): `hf` commands and keys for CI.

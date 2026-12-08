@@ -18,7 +18,7 @@ The Management API handles everything outside of the S3 data plane:
 | Area | What you can do |
 |------|----------------|
 | **Token management** | Create, list, rotate, and revoke master and sub tokens |
-| **Billing** | Check the balance, list transactions and invoices, top up by card (Stripe), Bitcoin (BTCPay) or USDC (x402), read your TAO deposit address, and subscribe to Drive / Object Storage / Hub plans from the existing balance |
+| **Billing** | Check the balance, top up, subscribe to Drive / Object Storage / Hub plans from the existing balance |
 | **Account** | Manage account settings and access keys |
 | **Compute** | Create and manage VMs, managed databases and Kubernetes clusters. See [Compute API](#compute-api) |
 
@@ -62,7 +62,7 @@ Virtual machines, managed databases and Kubernetes clusters are driven through t
 <Unordered>
   <li><strong>Base URL</strong>: <code>https://api.hippius.com/api</code>. VMs are under <code>/compute/</code>, databases under <code>/databases/</code>, Kubernetes under <code>/kubernetes/</code>.</li>
   <li><strong>Authentication</strong>: <code>Authorization: Token YOUR_TOKEN</code>, as above. Add <code>X-Hippius-Account: acct_...</code> to act in a shared account.</li>
-  <li><strong>Specification</strong>: the OpenAPI (Swagger 2.0) document is at <a href="https://api.hippius.com/swagger.json">api.hippius.com/swagger.json</a>, with the endpoints and their fields.</li>
+  <li><strong>Specification</strong>: the OpenAPI 3.0 document is at <a href="https://api.hippius.com/openapi.json">api.hippius.com/openapi.json</a> (Swagger 2.0 remains at <a href="https://api.hippius.com/swagger.json">api.hippius.com/swagger.json</a>), with the endpoints and their fields.</li>
 </Unordered>
 
 To create a VM and connect to it:
