@@ -1,0 +1,75 @@
+name: PR checks
+
+# The deploy workflows build the image only after a merge. These jobs run the
+# same steps on the pull request, and audit the whole lockfile so that a new
+# dependency with a known advisory is caught before it ships.
+
+on:
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Same version as "packageManager" in package.json and the Dockerfile.
+      - run: npm install -g pnpm@9.12.3
+
+      # Fails on high and critical advisories anywhere in the lockfile. It can
+      # also fail on a pull request that touches no dependency, when a new
+      # advisory is published; fix it in its own pull request.
+      - run: pnpm audit --audit-level high
+
+  build:
+    name: Typecheck, image build and start
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Build the image first: its context must not contain a local node_modules.
+      - name: Build the image
+        run: docker build -t docs-pr .
+
+      - name: Start the image and request pages
+        run: |
+          docker run -d --name docs-pr -p 127.0.0.1:3000:3000 docs-pr
+          curl --silent --show-error --fail --retry 30 --retry-delay 2 --retry-all-errors \
+            -o /dev/null http://127.0.0.1:3000/
+          for path in /learn/intro /use/quickstart /llms.txt /sitemap.xml; do
+            curl --silent --show-error --fail --location -o /dev/null "http://127.0.0.1:3000$path"
+            echo "ok $path"
+          done
+
+      - name: Server logs
+        if: failure()
+        run: docker logs docs-pr
+
+      - name: Typecheck
+        run: |
+          npm install -g pnpm@9.12.3
+          pnpm install --frozen-lockfile
+          pnpm typecheck
