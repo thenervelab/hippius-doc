@@ -72,6 +72,7 @@ jobs:
         REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
         REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
       run: |
+        
         # Create namespace if it doesn't exist
         kubectl create namespace hippius-documentation || true
         

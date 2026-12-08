@@ -105,7 +105,7 @@ export const PRODUCTS: (SmallCardInfo & {
   {
     title: "Hub",
     description:
-      "Push and pull AI models and container images with hippius-hub, docker or oras.",
+      "Push and pull AI models and container images. A drop-in for the Hugging Face Hub, docker and oras.",
     icon: <Icons.Global className="text-primary-50 relative size-7" />,
     cta: { label: "Publish your first model", href: "/registry" },
   },
