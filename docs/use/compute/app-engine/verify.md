@@ -83,10 +83,12 @@ Install `hipc` via Homebrew, the release installer script or GitHub Releases (`g
 # Homebrew
 brew trust thenervelab/tap && brew install thenervelab/tap/hipc
 
-# Or the release installer script (Linux and macOS)
+# Or the release installer script (Linux and macOS; verifies the Sigstore cosign >= 3.0 bundle by default)
 curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 hipc version
 ```
+
+`install.sh` requires `cosign` (`>= 3.0`) on `PATH` by default and verifies the release tarball's Sigstore bundle against the `thenervelab/hippius-cli` GitHub Actions release workflow before installing (`HIPC_INSTALL_SKIP_SIGNATURE=1` opts out explicitly when `cosign` is unavailable).
 
 ### The release key
 
@@ -144,7 +146,7 @@ hipc compute app-engine verify \
   --ovmf-file ovmf.fd
 ```
 
-If the app is on your Hippius account, `apps verify` resolves `<vm_id>`, fetches the published manifest and firmware through your account's relays while the artefact bucket is private, checks against your local `--compose-file` (or the stored compose if omitted), and connects over RA-TLS automatically whenever `x-hippius.tls` or `x-hippius.secrets_source: "owner"` is active:
+If the app is on your Hippius account, `apps verify` resolves `<vm_id>`, fetches the published manifest and firmware through your account's relays while the artefact bucket is private, enforces a persisted monotonic `(seq, head_version)` floor per release key under `~/.hippius/app-engine/heads/` plus the newest indexed `guest_release` by default (`--min-guest-release <N>` to override), checks against your local `--compose-file` (or `--compose-sha256 <64 hex>`, or `--trust-api-compose` when you explicitly want to verify against the API-returned compose and TLS port), and connects over RA-TLS automatically whenever `x-hippius.tls` or `x-hippius.secrets_source: "owner"` is active:
 
 ```bash
 hipc compute app-engine apps verify <vm_id> --compose-file docker-compose.yaml
@@ -163,7 +165,7 @@ A verdict uses only the app image manifests you trust. With `hipc compute app-en
 | `--manifest-file <path>` | Exactly the manifests you pin | Repeatable. Pinned by the SHA-256 of the file's bytes. The stronger choice. |
 | `--pin-file <path>` | The SHA-256 hashes in a file, one per line | `#` starts a comment; pair with `--manifests <dir or url>` or `--manifest-file`. |
 | `--manifests <dir or url>` | Nothing on its own | Where pinned or indexed manifests are read: a folder of `<sha256>.json` files, or a base URL. |
-| `--trust-index <url or path>` with `--release-key <hex or path>` | Every non-revoked manifest in the signed index whose entry is signed by a pinned release key | Verifies the signed index head (`--index-head`, default `index-head.json` next to the index; optional `--index-max-age <seconds>`, rollback sequence tracked in `--cache-dir`) and refuses withdrawn manifests. Weaker than pinning: the summary prints the matched manifest first so you can pin `--manifest-file`. With a local index file, pass `--manifests <dir>` too. |
+| `--trust-index <url or path>` with `--release-key <hex or path>` | Every non-revoked manifest in the signed index whose entry is signed by a pinned release key | Verifies the signed index head (`--index-head`, default `index-head.json` next to the index; 7-day `--index-max-age` enforced by default unless `--no-index-max-age` is paired with a populated rollback cache, `--index-min-seq`, or `--index-tofu`; monotonic `(seq, head_version)` floor persisted per release key in `--cache-dir`, defaulting to `~/.hippius/app-engine`) and refuses withdrawn manifests. Weaker than pinning: the summary prints the matched manifest first so you can pin `--manifest-file`. With a local index file, pass `--manifests <dir>` too. |
 
 While the manifest bucket is private during the beta hold, fetch the manifest (`GET .../manifests/<sha256>.json`) and firmware (`GET .../manifests/artefacts/<ovmf.sha256>`) through the [authenticated relays](#4-get-the-image-index-and-signed-head) and pass `--manifest-file <path> --ovmf-file <path>` (or run `hipc compute app-engine apps verify <vm_id> --compose-file docker-compose.yaml`, which fetches and SHA-256-verifies them for you).
 
@@ -172,7 +174,7 @@ While the manifest bucket is private during the beta hold, fetch the manifest (`
 | Flag | What it does |
 |---|---|
 | `--url <tls://host:port \| http://host:9080>` | Live VM evidence endpoint (`tls://` binds your TLS 1.3 connection; `http://` checks plain HTTP `:9080`). |
-| `--compose-file <path>` | The compose you expect, exact UTF-8 bytes (`-` reads standard input; symlinks are refused). |
+| `--compose-file <path>` | The compose you expect, exact UTF-8 bytes (`-` reads standard input; symlinks are refused). `verify` requires one of `--compose-file`, `--compose-sha256 <64 hex>`, or `--compose-from-evidence` (and `apps verify` requires one of `--compose-file`, `--compose-sha256`, or `--trust-api-compose`). |
 | `--evidence-port <port>` | RA-TLS evidence port on the VM when `--url` targets a separate `x-hippius.tls.port` (`9443` by default). |
 | `--evidence-file <path> --nonce <64 hex>` | Verifies a recorded `hippius.app-evidence.v1` JSON document offline instead of challenging a live VM (`nonce_source: "caller"`). |
 | `--index-head <url or path>` | With `--trust-index`: path or URL to `index-head.json` (defaults to sibling `index-head.json` beside `--trust-index`). |
@@ -204,7 +206,7 @@ hipc compute app-engine verify-quote \
   --ovmf-file ovmf.fd
 ```
 
-`verify-quote` runs the full AMD SEV-SNP certificate chain, TCB, launch measurement, compose hash, grammar v1 (confirming the service enabled `quote: true` in `x-hippius.guest_socket`) and container observation checks against `HIPPIUS_APP_WORKLOAD_QUOTE_V1`. Pass `--service <NAME>` to require a specific container identity and `--user-data <HEX>` to require exact bound `user_data` bytes (for example the hash of an application key or response payload).
+`verify-quote` runs the full AMD SEV-SNP certificate chain, TCB, launch measurement, compose hash, grammar v1 (confirming the service enabled `quote: true` in `x-hippius.guest_socket`) and container observation checks against `HIPPIUS_APP_WORKLOAD_QUOTE_V1`. Workload quotes have no interactive challenge nonce, so `verify-quote` requires both a service expectation (`--service <NAME>` or `--any-service`) and a `user_data` expectation (`--user-data <HEX>` or `--any-user-data`).
 
 ### Owner logs over RA-TLS
 
@@ -261,9 +263,9 @@ How `push-secrets` guarantees confidentiality and integrity:
 
 <Ordered>
   <li><strong>Private file checks up front:</strong> both <code>--owner-key-file</code> and <code>--secrets-file</code> must be regular files (never symlinks, stdin or argv) owned by your effective user with mode <code>0600</code> in a non-world-writable directory, and the secret names must match <code>x-hippius.secrets</code> in your local <code>--compose-file</code>.</li>
-  <li><strong>Pre-push RA-TLS attestation gate:</strong> <code>hipc</code> connects directly to <code>tls://&lt;public_ip&gt;:9443</code> (ALPN <code>hippius-evidence/1</code>) and verifies the AMD SEV-SNP report, launch measurement, <code>&lt;vm_id&gt;</code>, your local compose SHA-256 and <code>channel_bound: true</code> (accepting <code>awaiting-secrets</code> or <code>running</code> for that exact measured compose). If any check fails, <strong>zero secret bytes and zero signatures leave your machine</strong>.</li>
-  <li><strong>Session-bound authenticated delivery:</strong> on that <strong>same</strong> TLS 1.3 connection, <code>hipc</code> fetches a single-use 32-byte nonce from <code>GET /secrets/nonce</code>, signs the canonical CBOR tuple <code>["HIPPIUS_APP_OWNER_BODY_REQ_V1", "hippius-evidence/1", vm_id, spki_sha256, "POST", "/secrets", server_nonce, sha256(body)]</code>, and posts the secret map to <code>POST /secrets</code> (up to 384 KiB; individual values up to 64 KiB).</li>
-  <li><strong>Hardware sealing or RAM-only storage:</strong> with <code>secrets_persistence: "sealed"</code> (the default), the runner encrypts the secret map to <code>/var/lib/hippius-data/.hippius-app-sealed-secrets</code> using <code>ChaCha20-Poly1305</code> under an <code>HKDF-SHA256</code> key derived from the AMD PSP's VCEK-bound hardware key (<code>GUEST_POLICY | MEASUREMENT</code>, VMPL 0) and AEAD AAD binding <code>vm_id</code>, <code>compose_sha256</code> and <code>owner_keys</code>, so normal reboots of the same VM and compose unseal automatically while any compose, <code>owner_keys</code> or guest-component measurement change requires a fresh push. With <code>secrets_persistence: "memory"</code>, any sealed file is removed at boot and secrets live only in zeroizing guest RAM and <code>/run/secrets</code> tmpfs.</li>
+  <li><strong>Pre-push RA-TLS attestation gate:</strong> <code>hipc</code> verifies and advances the persisted per-release-key <code>(seq, head_version)</code> floor on <code>index-head.json</code>, requires the VM's attested <code>guest_release</code> to be at least the newest indexed release by default (<code>--min-guest-release &lt;N&gt;</code> to override), connects directly to <code>tls://&lt;public_ip&gt;:9443</code> (ALPN <code>hippius-evidence/1</code>), and verifies the AMD SEV-SNP report, launch measurement, <code>&lt;vm_id&gt;</code>, your local compose SHA-256, <code>channel_bound: true</code>, zero foreign containers (<code>observation.foreign == 0</code>), and exact manifest runner/transform version match. If any check fails, <strong>zero secret bytes and zero signatures leave your machine</strong>.</li>
+  <li><strong>Session-bound authenticated delivery:</strong> on that <strong>same</strong> TLS 1.3 connection, <code>hipc</code> fetches a single-use 32-byte nonce from <code>GET /secrets/nonce</code>, signs the canonical CBOR tuple <code>["HIPPIUS_APP_OWNER_BODY_REQ_V1", "hippius-evidence/1", vm_id, spki_sha256, "POST", "/secrets", server_nonce, sha256(body)]</code>, and posts the secret map to <code>POST /secrets</code> (up to 384 KiB; individual values strictly capped at 64 KiB in both CLI and guest).</li>
+  <li><strong>Hardware sealing or RAM-only storage:</strong> with <code>secrets_persistence: "memory"</code> (<strong>recommended</strong> while measured-ACPI firmware is not yet the fleet default), secrets live strictly in zeroizing guest RAM and <code>/run/secrets</code> tmpfs (leaving any prior <code>.hippius-app-sealed-secrets</code> envelope untouched on disk for rollback) and every reboot requires a fresh attested <code>push-secrets</code>. With <code>secrets_persistence: "sealed"</code> (the default), <code>POST /secrets</code> answers <code>200 OK</code> <strong>only after</strong> the runner has encrypted and synced the secret map to <code>/var/lib/hippius-data/.hippius-app-sealed-secrets</code> (<code>0600</code>) using <code>ChaCha20-Poly1305</code> under an <code>HKDF-SHA256</code> key derived from the AMD PSP's VCEK-bound hardware key (<code>GUEST_POLICY | MEASUREMENT</code>, VMPL 0) and AEAD AAD binding <code>vm_id</code>, <code>compose_sha256</code> and <code>owner_keys</code>, so normal reboots of the same VM and compose unseal unattended.</li>
 </Ordered>
 
 ### Exit codes

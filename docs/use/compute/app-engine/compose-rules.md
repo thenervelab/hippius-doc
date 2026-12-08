@@ -153,7 +153,7 @@ A service may use: `image`, `command`, `entrypoint`, `environment`, `ports`, `ex
 | `cpus` | An integer 1 to 999, or a string such as `"0.5"` or `"1.25"` (at most two decimals, no trailing zero). |
 | `user` | `"<user>"` or `"<user>:<group>"`, each `[A-Za-z0-9_.-]{1,64}`. |
 | `read_only`, `init` | `true` or `false`. |
-| `cap_drop` | A list of distinct capabilities, such as `"NET_RAW"`. |
+| `cap_drop` | A list of distinct capabilities, such as `"NET_RAW"`. Note: the runner's fixed override drops `NET_RAW` by default on every service and blocks `AF_PACKET` in the default seccomp profile so a container cannot spoof L2/ARP traffic on the Docker bridge. |
 | `ulimits` | A map of `[a-z]+` to an integer, or to `soft` and `hard` integers with `soft` ≤ `hard`. |
 | `pids_limit` | An integer ≥ 1. |
 | `stop_signal` | `"SIG..."`, such as `"SIGTERM"`, at most 16 bytes. |
