@@ -356,8 +356,6 @@ The first step is not a warning, it is an **inventory**. The app reads your acco
 
 Only groups that hold something get a checkbox to tick, so you are only asked to confirm what you actually have. **Compute** and **Registry and network** only appear if you run virtual machines, databases or images from the console, and **Storage allowance** only if your account has a plan. The **Access and account** checkbox covers any remaining balance.
 
-On iPhone, **Compute** and **Registry and network** only appear if they hold something, **Storage allowance** takes the place of **Subscriptions**, and there is no **Credits** group. The **Access and account** checkbox covers any remaining balance.
-
 If you do have a **running** VM or managed database, that blocks the request until it is decommissioned from the console.
 
 ### The steps

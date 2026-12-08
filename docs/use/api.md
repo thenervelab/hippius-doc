@@ -18,7 +18,7 @@ The Management API handles everything outside of the S3 data plane:
 | Area | What you can do |
 |------|----------------|
 | **Token management** | Create, list, rotate, and revoke master and sub tokens |
-| **Billing** | Check the balance, top up, subscribe to Drive / Object Storage / Hub plans from the existing balance |
+| **Billing** | Check the balance, list transactions and invoices, top up by card (Stripe), Bitcoin (BTCPay) or USDC (x402), read your TAO deposit address, and subscribe to Drive / Object Storage / Hub plans from the existing balance |
 | **Account** | Manage account settings and access keys |
 | **Compute** | Create and manage VMs, managed databases and Kubernetes clusters. See [Compute API](#compute-api) |
 
