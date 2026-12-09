@@ -103,6 +103,7 @@ const sidebars: SidebarsConfig = {
               items: [
                 "use/compute/virtual-machines",
                 "use/compute/networking",
+                "use/compute/docker",
                 "use/compute/resize",
                 "use/compute/vm-backups",
                 "use/compute/vm-failover",

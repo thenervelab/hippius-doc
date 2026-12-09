@@ -72,6 +72,7 @@ Prices per 730-hour month, on the default NVMe OS disk: vCPU $18, memory $2.50/G
 - Create a VM and connect over SSH or from the browser: https://docs.hippius.com/use/virtual-machines
 - Public IPv4, firewall rules and published ports: https://docs.hippius.com/use/compute/networking
 - Resize a VM (vCPU and memory; the disk is kept): https://docs.hippius.com/use/compute/resize
+- Docker and Docker Compose on a VM: install Ubuntu's `docker.io docker-compose-v2` (get.docker.com fails on held packages, by design), and put Docker's data-root and containerd root on the encrypted disk `/var/lib/hippius-data`, otherwise containers fail with an overlay mount error: https://docs.hippius.com/use/compute/docker
 - VM backups and restore: https://docs.hippius.com/use/compute/vm-backups
 - Dedicated disks (whole physical HDD/SSD/NVMe disks, exact tier, pinned VM, own quota): https://docs.hippius.com/use/compute/dedicated-disks
 - VM failover: if a VM's server dies, the VM restarts on another server in the same region from its latest backup, keeping its IP and NetBird address; data since that backup is lost. Automatic failover is opt-in per VM, at creation (switch under Automatic backups; API `"failover_mode": "auto"` with `backup_interval_s`) or later in the Backups panel. Offered in France only today. Active after the first full backup: https://docs.hippius.com/use/compute/vm-failover
