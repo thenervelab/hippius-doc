@@ -72,7 +72,7 @@ Install or upgrade `hipc` (`github.com/thenervelab/hippius-cli`; see [CLI and SD
 
 ### `hipc sandbox create`
 
-Launch a dedicated AMD SEV-SNP sandbox VM and poll `GET /api/compute/sandboxes/<id>/` every `1.5s` until `status` reaches `ready`.
+Launch a dedicated AMD SEV-SNP sandbox VM and poll `GET /api/compute/sandboxes/<id>/` every `1.5s` until `status` reaches `ready` (stopping immediately if `status` enters `failed`, `stopped`, or `stopping`).
 
 ```bash
 hipc sandbox create \
@@ -92,7 +92,7 @@ hipc sandbox create \
 - `--region`: optional two-letter ISO 3166-1 country code (for example `DE` or `FR`).
 - `--env`: non-secret environment variable `KEY=VALUE` (`^[A-Za-z_][A-Za-z0-9_]{0,127}$`), repeatable up to `64` entries (`<= 16 KiB` total). Never pass secrets here.
 - `--no-wait`: return immediately after `201 Created` without polling for `ready`.
-- `--wait-timeout`: client poll deadline in seconds (`1..3600`, default `180`). If polling times out or the sandbox enters `failed` / `stopped`, `hipc` still prints the last sandbox JSON document on stdout so `sandbox_id` is preserved.
+- `--wait-timeout`: client poll deadline in seconds (`1..3600`, default `180`). Polling stops on `ready`, `failed`, `stopped`, or `stopping`; if polling times out or ends in `failed`, `stopped`, or `stopping`, `hipc` still preserves the last sandbox JSON document (`after_write`) so `sandbox_id` is never lost.
 
 ### `hipc sandbox list`
 
@@ -138,7 +138,7 @@ hipc sandbox exec <sandbox_id> \
 - `--env`: per-command non-secret `KEY=VALUE` overrides (repeatable up to `64` entries, `<= 16 KiB`).
 - `--timeout`: execution timeout in seconds (`1..300`, default `60`). `hipc` automatically extends its HTTP client timeout by 15 seconds beyond `--timeout`.
 - `--shell`: joins trailing arguments and runs them under `/bin/bash -lc` (`<= 64 KiB`). Without `--shell`, trailing arguments (`1..256` items, `<= 64 KiB`) execute directly as an `argv` vector without a shell.
-- **Output & exit status**: in text mode at a terminal, guest `stdout` writes directly to stdout and guest `stderr` lines are noted on stderr. In JSON mode (`--json`), `hipc` prints the full exec envelope (`exit_code`, `signal`, `timed_out`, `truncated`, `stdout`, `stderr`, `stdout_b64`, `stderr_b64`, `duration_ms`). Non-zero guest `exit_code` or timeout exits `hipc` with status `1`. For `stdin` payloads, custom `max_output_bytes`, or non-blocking async execution, use [`POST /api/compute/sandboxes/<id>/exec/`](#execute-a-command-sync-or-async).
+- **Output & exit status**: in text mode at a terminal, guest `stdout` writes directly to stdout, guest `stderr` lines are noted on stderr, and a non-zero exit code or timeout exits `1`. In JSON mode (`--json` or non-TTY), a command with `exit_code == 0` prints the exec JSON document (`exit_code`, `signal`, `timed_out`, `truncated`, `stdout`, `stderr`, `stdout_b64`, `stderr_b64`, `duration_ms`) on `stdout` and exits `0`; a non-zero exit code, terminating signal, or timeout leaves `stdout` empty, writes a structured error JSON object on `stderr` with the full exec document under `error.details`, and exits `1`. For `stdin` payloads, custom `max_output_bytes`, or non-blocking async execution, use [`POST /api/compute/sandboxes/<id>/exec/`](#execute-a-command-sync-or-async).
 
 ### `hipc sandbox cp`
 
@@ -168,10 +168,10 @@ hipc sandbox ls <sandbox_id> [<ABS_PATH>]
 
 ### `hipc sandbox extend`
 
-Add `--ttl` seconds (`>= 60`) to an active sandbox's `expires_at` timestamp, up to the account's total lifetime ceiling (`<= 86,400s` from `created_at`). Requires `--yes`.
+Add `--ttl <60..86400>` seconds to an active sandbox's `expires_at` timestamp, up to the account's total lifetime ceiling (`<= 86,400s` anchored from `created_at`). Requires `--yes`.
 
 ```bash
-hipc sandbox extend <sandbox_id> --ttl 600 --yes
+hipc sandbox extend <sandbox_id> --ttl <60..86400> --yes
 ```
 
 ### `hipc sandbox kill`
@@ -227,8 +227,16 @@ Edge WAF rules block default language client headers such as `Python-urllib/3.x`
   "last_heartbeat_at": "2026-12-10T10:00:14.410000+00:00",
   "teardown_requested_at": null,
   "stopped_at": null,
-  "phases": {},
-  "phase_durations": {},
+  "phases": {
+    "launch_requested": "2026-12-10T10:00:00.120000Z",
+    "launched": "2026-12-10T10:00:01.050000Z",
+    "guest.agent_ready": "2026-12-10T10:00:14.405000Z",
+    "ready": "2026-12-10T10:00:14.410000Z"
+  },
+  "phase_durations": {
+    "control_plane_launch": 0.93,
+    "total_ready": 14.285
+  },
   "attestation": {
     "verified": true,
     "verdict": "attested",
@@ -245,6 +253,10 @@ Edge WAF rules block default language client headers such as `Python-urllib/3.x`
 }
 ```
 
+:::note Dynamic PriceBook `estimated_cost`
+`estimated_cost` in the example above is illustrative: at runtime it is computed dynamically from `billed_seconds` and the active `ComputePrice` PriceBook entry for the sandbox flavor (`sandbox-small`, `sandbox-medium`, or `sandbox-large`). Because `sandbox-*` flavors are unlisted internal flavors omitted from `/api/compute/flavors/` and `/api/compute/public-prices/`, query the authenticated PriceBook endpoint `GET /api/compute/prices/` (or read `estimated_cost` directly) for live rates.
+:::
+
 ### List and Inspect Sandboxes
 
 - **`GET /api/compute/sandboxes/?status=ready&limit=50`** (`sandbox:read` or `sandbox`): returns `{"sandboxes": [...]}` ordered newest-first (`limit`: `1..50`, default `50`). List items omit the four large base64 attestation blobs (`ratls_cert_b64`, `secrets_kem_pk_b64`, `snp_report_b64`, `vcek_cert_b64`).
@@ -252,7 +264,7 @@ Edge WAF rules block default language client headers such as `Python-urllib/3.x`
 
 ### Destroy a Sandbox
 
-`DELETE /api/compute/sandboxes/<id>/` — requires `sandbox` scope. Idempotently transitions the sandbox to `stopped`, freezes `billed_seconds` at `teardown_requested_at` (subject to the 60-second minimum if `ready_at` was reached), schedules immediate VM destruction and ephemeral LUKS2 key erasure, and returns `200 OK` with the final sandbox object.
+`DELETE /api/compute/sandboxes/<id>/` — requires `sandbox` scope. Transitions active sandboxes (`pending`, `booting`, `attesting`, `ready`, `stopping`) to `stopped`, freezes `billed_seconds` at `teardown_requested_at` (subject to the 60-second minimum if `ready_at` was reached), schedules immediate VM destruction and ephemeral LUKS2 key erasure, and returns `200 OK` with the final sandbox object. Calling `DELETE` on an already terminal sandbox is idempotent and preserves its terminal status (`stopped` or `failed`).
 
 ### Execute a Command (Sync or Async)
 

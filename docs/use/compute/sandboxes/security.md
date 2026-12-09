@@ -8,15 +8,15 @@ description: Honest security guarantees and trust boundaries of Hippius Confiden
 
 import Unordered from '@site/src/components/Unordered';
 
-Confidential Sandboxes run on untrusted physical servers operated across the Hippius network while protecting guest memory and disk confidentiality from the physical host through AMD EPYC SEV-SNP hardware isolation. At the same time, **v1 routes `exec` and `files` traffic through the Hippius API control plane**. This page states plainly what is guaranteed by hardware cryptography today, and what is visible to Hippius Backend in v1.
+Confidential Sandboxes run on untrusted physical servers operated across the Hippius network while protecting guest memory and writable ephemeral LUKS2 disk confidentiality from the physical host through AMD EPYC SEV-SNP hardware isolation (the public read-only base template `rootfs.img` is integrity-protected by `dm-verity`, not secret). At the same time, **v1 routes `exec` and `files` traffic through the Hippius API control plane**. This page states plainly what is guaranteed by hardware cryptography today, and what is visible to Hippius Backend in v1.
 
 ## SEV-SNP Trust Model: Guarantees and Boundaries
 
 | Threat / Question | Protected Against Physical Host / Miner? | Protected Against Hippius Control Plane in v1? |
 |---|---|---|
 | **Guest RAM inspection or tampering** | **Yes.** Encrypted in hardware by the AMD EPYC memory controller (`VMPL 0`, `policy.debug = 0`, `policy.migrate_ma = 0`). | **Yes.** Hippius does not hold the processor's per-VM memory encryption key. |
-| **Ephemeral disk (`/workspace`) inspection** | **Yes.** Formatted with an ephemeral LUKS2 key generated inside SEV-SNP encrypted guest RAM and destroyed on teardown; never written to host storage or escrow. | **Yes** at rest on the host; however, any file uploaded or downloaded via `/api/compute/sandboxes/<id>/files/` transits the Hippius API in plaintext over TLS. |
-| **Root filesystem tampering** | **Yes.** Immutable `dm-verity` squashfs rootfs whose root hash is bound into the signed SEV-SNP launch measurement. | **Yes.** Any modification alters the AMD-signed `MEASUREMENT` digest, which you can inspect via `GET /api/compute/sandboxes/<id>/`. |
+| **Ephemeral disk (`/workspace`) inspection** | **Yes.** Writable ephemeral volume formatted with a LUKS2 key generated inside SEV-SNP encrypted guest RAM and destroyed on teardown; never written to host storage or escrow. | **Yes** at rest on the host; however, any file uploaded or downloaded via `/api/compute/sandboxes/<id>/files/` transits the Hippius API in plaintext over TLS. |
+| **Root filesystem tampering** | **Yes** *(integrity; public base image is not secret)*. Public read-only squashfs `rootfs.img` verified block-by-block via `dm-verity`, whose root hash is bound into the signed SEV-SNP launch measurement. | **Yes.** Any modification alters the AMD-signed `MEASUREMENT` digest, which you can inspect via `GET /api/compute/sandboxes/<id>/`. |
 | **`exec` commands, `stdin`, `stdout`, `stderr`** | **Yes.** Multiplexed over an outbound TLS 1.3 WebSocket from inside the encrypted CVM; the host only sees encrypted TLS packets, and cleartext `userdata` is never passed to the host. | **No (v1 boundary).** `exec` commands, `stdin`, `stdout`, `stderr`, creation-time `env`, and `/files/` payloads traverse the Hippius API backend and Redis/Channels RPC layer in transit. |
 | **Cross-tenant container/kernel escape** | **Yes.** `1` dedicated CVM per sandbox; zero shared guest kernels or multi-tenant container colocation. | **Yes.** Every sandbox has its own VM, ephemeral LUKS2 key, and lifetime-pinned Ed25519 identity. |
 
