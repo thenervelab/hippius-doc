@@ -122,6 +122,16 @@ const sidebars: SidebarsConfig = {
               ],
             },
             "use/compute/runners",
+            {
+              type: "category",
+              label: "Sandboxes (Beta)",
+              collapsed: true,
+              items: [
+                "use/compute/sandboxes/overview",
+                "use/compute/sandboxes/cli-and-api",
+                "use/compute/sandboxes/security",
+              ],
+            },
             // ⚠️ App engine (beta) pages are `unlisted: true` until the beta
             // opens: reachable by direct link (the console links to
             // /use/compute/app-engine/verify), not indexed, not in the sidebar.

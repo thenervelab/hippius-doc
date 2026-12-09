@@ -60,7 +60,7 @@ To get a token from a user's 12-word access key inside your own app, see [Access
 Virtual machines, managed databases and Kubernetes clusters are driven through the same API.
 
 <Unordered>
-  <li><strong>Base URL</strong>: <code>https://api.hippius.com/api</code>. VMs are under <code>/compute/</code>, databases under <code>/databases/</code>, Kubernetes under <code>/kubernetes/</code>.</li>
+  <li><strong>Base URL</strong>: <code>https://api.hippius.com/api</code>. VMs are under <code>/compute/</code>, single-use confidential sandboxes under <code>/compute/sandboxes/</code> (requiring explicit opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes; see <a href="/use/compute/sandboxes/cli-and-api">Sandbox CLI and REST API</a>), databases under <code>/databases/</code>, Kubernetes under <code>/kubernetes/</code>.</li>
   <li><strong>Authentication</strong>: <code>Authorization: Token YOUR_TOKEN</code>, as above. Add <code>X-Hippius-Account: acct_...</code> to act in a shared account.</li>
   <li><strong>Specification</strong>: the OpenAPI 3.0 document is at <a href="https://api.hippius.com/openapi.json">api.hippius.com/openapi.json</a> (Swagger 2.0 remains at <a href="https://api.hippius.com/swagger.json">api.hippius.com/swagger.json</a>), with the endpoints and their fields.</li>
 </Unordered>
