@@ -251,6 +251,8 @@ CDN prices, billed hourly from the balance like compute: data out $0.010 per GB 
 
 CDN WAF (available on every zone, from its Security tab): per-zone custom rules (Cloudflare-style expressions), rate limits answered 429 and counted per cache node, IP/ASN/country lists, log-only mode, versions with rollback. Standard $5 per zone per month (25 rules, 5 rate limits), Advanced $20 (100 rules, 25 rate limits, regex, 7-day events), billed per second while the mode is not off; blocked requests are never billed. Details: https://docs.hippius.com/use/cdn
 
+Docker and Docker Compose run on a VM. Install Ubuntu's packages, `sudo apt-get install -y docker.io docker-compose-v2` (`get.docker.com` stops on held packages, kept on purpose for the attested image; never unhold them). Then put Docker's data on the encrypted disk: in /etc/docker/daemon.json `{"data-root": "/var/lib/hippius-data/docker", "storage-driver": "overlay2", "features": {"containerd-snapshotter": false}}`, and containerd `root = "/var/lib/hippius-data/containerd"` in /etc/containerd/config.toml, then restart containerd and docker. With the default location every container fails with an overlay mount `invalid argument`. Tested on Ubuntu 24.04, survives a reboot: https://docs.hippius.com/use/compute/docker
+
 Hub stores images. It does not run them.
 
 ---
