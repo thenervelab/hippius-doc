@@ -375,7 +375,9 @@ The API lets a script or an agent fetch every input a verifier needs. It doesn't
 Base URL `https://api.hippius.com`. Every API call below needs a user API token of the app's account, from console **Settings** (direct calls to the VM's `:9080` and `:9443` ports need no Hippius token):
 
 ```bash
-export HIPPIUS_TOKEN=...            # never commit it, never paste it in chat
+# Paste the token and press Enter: read -rs keeps it off the screen and out of your shell history.
+# Never commit it, never paste it in chat.
+read -rs HIPPIUS_TOKEN && export HIPPIUS_TOKEN
 API=https://api.hippius.com/api/compute/app-engine
 AUTH="Authorization: Token $HIPPIUS_TOKEN"
 UA="User-Agent: my-verify-script/1.0"

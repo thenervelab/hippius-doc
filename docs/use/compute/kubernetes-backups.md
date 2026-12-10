@@ -80,18 +80,38 @@ You need:
 
 ### 1. Serve the decrypted bucket with rclone
 
-On a machine the target cluster can reach, run these three commands, filling in `endpoint`, `bucket` and the passwords from your keys file:
+On a machine the target cluster can reach, run the commands below, filling in `ENDPOINT`, `BUCKET` and `YOUR_ACCESS_KEY`. You are prompted for your S3 secret key and for the two passwords from your keys file (`RCLONE_CRYPT_PASSWORD` and `RCLONE_CRYPT_SALT`), so none of them is typed on a command line, where it would be saved in your shell history and readable in the process list (`ps`):
 
 ```bash
-rclone config create hippius s3 provider=Other endpoint=ENDPOINT region=auto force_path_style=true access_key_id=YOUR_ACCESS_KEY secret_access_key=YOUR_SECRET_KEY
-rclone config create vault crypt remote=hippius:BUCKET password='RCLONE_CRYPT_PASSWORD' password2='RCLONE_CRYPT_SALT'
-rclone serve s3 vault: --addr 0.0.0.0:8080 --auth-key 'restoreak,restoresk'
+# Prompted, not echoed, not saved in the shell history
+read -rs -p "S3 secret key: " S3_SECRET_KEY; echo
+read -rs -p "RCLONE_CRYPT_PASSWORD: " CRYPT_PASSWORD; echo
+read -rs -p "RCLONE_CRYPT_SALT: " CRYPT_SALT; echo
+
+# The S3 remote "hippius" and the crypt remote "vault", set through the environment
+export RCLONE_CONFIG_HIPPIUS_TYPE=s3
+export RCLONE_CONFIG_HIPPIUS_PROVIDER=Other
+export RCLONE_CONFIG_HIPPIUS_ENDPOINT=ENDPOINT
+export RCLONE_CONFIG_HIPPIUS_REGION=auto
+export RCLONE_CONFIG_HIPPIUS_FORCE_PATH_STYLE=true
+export RCLONE_CONFIG_HIPPIUS_ACCESS_KEY_ID=YOUR_ACCESS_KEY
+export RCLONE_CONFIG_HIPPIUS_SECRET_ACCESS_KEY="$S3_SECRET_KEY"
+export RCLONE_CONFIG_VAULT_TYPE=crypt
+export RCLONE_CONFIG_VAULT_REMOTE=hippius:BUCKET
+# crypt takes its passwords in rclone's obscured form: "rclone obscure -" reads one from stdin
+export RCLONE_CONFIG_VAULT_PASSWORD="$(printf '%s\n' "$CRYPT_PASSWORD" | rclone obscure -)"
+export RCLONE_CONFIG_VAULT_PASSWORD2="$(printf '%s\n' "$CRYPT_SALT" | rclone obscure -)"
+unset S3_SECRET_KEY CRYPT_PASSWORD CRYPT_SALT
+
+# The key pair Velero uses against this server: replace both values with your own
+export RCLONE_AUTH_KEY='"restoreak,restoresk"'
+rclone serve s3 vault: --addr 0.0.0.0:8080
 ```
 
-`rclone config create` stores the two crypt passwords in rclone's obscured form for you. The last command serves the decrypted backups as S3 on port 8080, with the access key `restoreak` and secret `restoresk`.
+Nothing is written to rclone's config file: the remotes exist only in this shell, and closing it removes them. If you would rather keep them, run the interactive `rclone config` instead, which also prompts for the secrets. The last command serves the decrypted backups as S3 on port 8080, with the access key `restoreak` and secret `restoresk`.
 
 :::warning Don't expose this server to the internet
-Anyone who reaches port 8080 with those credentials can read your decrypted backups. Run it on a private network, or limit port 8080 to the target cluster with a firewall, change the `--auth-key` pair to your own values, and stop it once the restore is done.
+Anyone who reaches port 8080 with those credentials can read your decrypted backups. Run it on a private network, or limit port 8080 to the target cluster with a firewall, change the `RCLONE_AUTH_KEY` pair to your own values, and stop it once the restore is done.
 :::
 
 ### 2. Point Velero at it and restore
@@ -100,8 +120,11 @@ In the cluster you restore into, create the repository password before you insta
 
 ```bash
 kubectl create namespace velero
-kubectl -n velero create secret generic velero-repo-credentials \
-  --from-literal=repository-password='KOPIA_REPOSITORY_PASSWORD'
+# Prompted, so the password is not saved in your shell history or shown in the process list
+read -rs -p "KOPIA_REPOSITORY_PASSWORD: " KOPIA_PASSWORD; echo
+printf '%s' "$KOPIA_PASSWORD" | kubectl -n velero create secret generic velero-repo-credentials \
+  --from-file=repository-password=/dev/stdin
+unset KOPIA_PASSWORD
 ```
 
 Then install Velero with a backup storage location that points at the rclone server, for example with these values for the Velero Helm chart:
