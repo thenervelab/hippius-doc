@@ -58,7 +58,7 @@ hipc sandbox kill sbx_0123456789abcdef01234567 --yes
 export API="https://api.hippius.com/api/compute/sandboxes"
 export HIPPIUS_PAT="hipc_pat_YOUR_SCOPED_TOKEN"
 
-# 1. Launch and wait up to 60s on the initial request for hardware attestation
+# 1. Launch and wait up to 30s on the initial request for hardware attestation
 curl -sS -X POST "$API/" \
   -H "Authorization: Token $HIPPIUS_PAT" \
   -H "User-Agent: hippius-sandbox-quickstart/1.0" \
@@ -68,7 +68,7 @@ curl -sS -X POST "$API/" \
     "size": "small",
     "ttl_seconds": 900,
     "wait": true,
-    "wait_timeout_s": 60
+    "wait_timeout_s": 30
   }'
 
 # 2. Execute a command once status is "ready"

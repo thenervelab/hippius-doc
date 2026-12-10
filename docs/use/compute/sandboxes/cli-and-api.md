@@ -117,7 +117,7 @@ hipc sandbox get <sandbox_id>
 
 ### `hipc sandbox exec`
 
-Execute a command synchronously inside a `ready` sandbox.
+Execute a command inside a `ready` sandbox. Commands with `--timeout <= 30` (the default) return synchronously in a single `200 OK` response; commands with `--timeout > 30` are automatically dispatched asynchronously by the API (`202 Accepted`) and polled transparently by `hipc` until completion.
 
 ```bash
 # Direct argv execution (recommended — no shell quoting or injection risks)
@@ -127,22 +127,22 @@ hipc sandbox exec <sandbox_id> \
   [--timeout <1..300>] \
   -- <PROG> [<ARGS>...]
 
-# Shell execution under /bin/bash -lc
+# Shell execution under /bin/bash -lc (timeout > 30s auto-dispatches 202 and polls transparently)
 hipc sandbox exec <sandbox_id> \
   [--cwd /workspace] \
   [--timeout 120] \
   --shell -- "uv venv && uv pip install pytest && uv run pytest -q"
 ```
 
-- `--cwd`: working directory inside the guest (absolute normalized POSIX path without `..`, default `/workspace`).
+- `--cwd`: working directory inside the guest (absolute normalized POSIX path without `..`, strictly confined to `/workspace`, `/home/sandbox`, or `/tmp`; default `/workspace`).
 - `--env`: per-command non-secret `KEY=VALUE` overrides (repeatable up to `64` entries, `<= 16 KiB`).
-- `--timeout`: execution timeout in seconds (`1..300`, default `60`). `hipc` automatically extends its HTTP client timeout by 15 seconds beyond `--timeout`.
+- `--timeout`: execution timeout in seconds (`1..300`, server default `30`). When `--timeout > 30`, the server automatically returns `202 Accepted` and `hipc` polls `GET .../exec/<exec_id>/` transparently until the command finishes.
 - `--shell`: joins trailing arguments and runs them under `/bin/bash -lc` (`<= 64 KiB`). Without `--shell`, trailing arguments (`1..256` items, `<= 64 KiB`) execute directly as an `argv` vector without a shell.
-- **Output & exit status**: in text mode at a terminal, guest `stdout` writes directly to stdout, guest `stderr` lines are noted on stderr, and a non-zero exit code or timeout exits `1`. In JSON mode (`--json` or non-TTY), a command with `exit_code == 0` prints the exec JSON document (`exit_code`, `signal`, `timed_out`, `truncated`, `stdout`, `stderr`, `stdout_b64`, `stderr_b64`, `duration_ms`) on `stdout` and exits `0`; a non-zero exit code, terminating signal, or timeout leaves `stdout` empty, writes a structured error JSON object on `stderr` with the full exec document under `error.details`, and exits `1`. For `stdin` payloads, custom `max_output_bytes`, or non-blocking async execution, use [`POST /api/compute/sandboxes/<id>/exec/`](#execute-a-command-sync-or-async).
+- **Output & exit status**: in text mode at a terminal, guest `stdout` writes directly to stdout, guest `stderr` lines are noted on stderr, and a non-zero exit code or timeout exits `1`. In JSON mode (`--json` or non-TTY), a command with `exit_code == 0` prints the exec JSON document (`exit_code`, `signal`, `timed_out`, `truncated`, `stdout`, `stderr`, `stdout_b64`, `stderr_b64`, `duration_ms`) on `stdout` and exits `0`; a non-zero exit code, terminating signal, or timeout leaves `stdout` empty, writes a structured error JSON object on `stderr` with the full exec document under `error.details`, and exits `1`. For `stdin` payloads, custom `max_output_bytes`, or manual async polling, use [`POST /api/compute/sandboxes/<id>/exec/`](#execute-a-command-sync-or-async).
 
 ### `hipc sandbox cp`
 
-Copy files between your local machine and a `ready` sandbox. Exactly one side must be `<sandbox_id>:/abs/path` and the other a local file path (prefix local filenames containing `:` with `./`).
+Copy regular files between your local machine and a `ready` sandbox. Exactly one side must be `<sandbox_id>:/abs/path` (strictly confined to `/workspace`, `/home/sandbox`, or `/tmp`) and the other a local file path (prefix local filenames containing `:` with `./`).
 
 ```bash
 # Upload a local file (up to 512 MiB, chunked automatically in 1.5 MiB PUTs)
@@ -154,13 +154,13 @@ hipc sandbox cp sbx_0123456789abcdef01234567:/workspace/result.json ./result.jso
 
 <Unordered>
   <li><strong>Chunked uploads (<code>&lt;= 512 MiB</code>):</strong> reads regular local files up to <code>512 MiB</code> and uploads raw <code>application/octet-stream</code> chunks of <code>1.5 MiB</code> (<code>1,572,864</code> bytes) each, sending <code>?append=false</code> on the first chunk and <code>?append=true</code> on subsequent chunks with <code>mkdirs=true</code> and optional octal <code>--mode</code> (<code>0000..7777</code>, default <code>0644</code>). Automatically paces and retries <code>429</code> responses across the 60-second RPC rate-limit window.</li>
-  <li><strong>Local upload safety guards:</strong> walks parent directories with <code>O_DIRECTORY | O_NOFOLLOW</code> so symbolic links (including ancestor directory symlinks) are strictly rejected, and refuses local credential files (your <code>hipc</code> <code>config.toml</code> and AWS CLI credential/config files).</li>
+  <li><strong>Local &amp; guest file safety guards:</strong> locally, <code>hipc</code> walks parent directories with <code>O_DIRECTORY | O_NOFOLLOW</code> so symbolic links (including ancestor directory symlinks) are strictly rejected, and refuses local credential files (your <code>hipc</code> <code>config.toml</code> and AWS CLI credential/config files). Inside the guest, file operations run as unprivileged <code>uid 1000</code>, are confined to <code>/workspace</code>, <code>/home/sandbox</code>, and <code>/tmp</code>, and reject non-regular files and character/block devices.</li>
   <li><strong>Safe downloads (<code>&lt;= 4 MiB</code>):</strong> fetches up to the API's <code>4 MiB</code> single-file download ceiling and creates the destination exclusively with permissions <code>0600</code>, refusing to overwrite an existing local file or follow a symlink.</li>
 </Unordered>
 
 ### `hipc sandbox ls`
 
-List entries (`name`, `type`, `size`, `mode`, `mtime`) inside a guest directory (default `/workspace`).
+List entries (`name`, `type`, `size`, `mode`, `mtime`) inside a guest directory confined to `/workspace`, `/home/sandbox`, or `/tmp` (default `/workspace`).
 
 ```bash
 hipc sandbox ls <sandbox_id> [<ABS_PATH>]
@@ -205,7 +205,7 @@ Edge WAF rules block default language client headers such as `Python-urllib/3.x`
 | `env` | object | `{}` | Map of up to `64` non-secret `KEY: "VALUE"` strings (`<= 16 KiB` UTF-8 total). Wiped from PostgreSQL upon first `ready`. |
 | `metadata` | object | `{}` | Map of up to `32` keys (`1..64` chars) to scalar JSON values (`str`, `int`, `float`, `bool`, `null`), `<= 8 KiB` serialized. |
 | `wait` | boolean | `false` | Also accepted as query parameter `?wait=true`. Holds the HTTP request up to `wait_timeout_s` waiting for `ready`, `failed`, or `stopped`. |
-| `wait_timeout_s` | integer | `60` | `1..60` seconds server-side wait ceiling on the initial `POST`. If still `booting` or `attesting` when `wait_timeout_s` elapses, `201 Created` returns the current state; poll `GET /api/compute/sandboxes/<id>/` until `ready`. |
+| `wait_timeout_s` | integer | `30` | `1..30` seconds server-side wait ceiling on the initial `POST`. If still `booting` or `attesting` when `wait_timeout_s` elapses, `201 Created` returns the current state; poll `GET /api/compute/sandboxes/<id>/` until `ready`. |
 
 ```json title="201 Created — POST /api/compute/sandboxes/"
 {
@@ -273,15 +273,15 @@ Edge WAF rules block default language client headers such as `Python-urllib/3.x`
 | Field | Type | Default | Constraints |
 |---|---|---|---|
 | `cmd` *(or `argv`)* | `string` or `string[]` | *required* | Non-empty string (`<= 64 KiB`, executed via `/bin/bash -lc`), or array of `1..256` strings (`<= 64 KiB` total, executed directly as `argv` with no shell). |
-| `cwd` | string | `"/workspace"` | Absolute POSIX path (`1..1024` chars, starting with `/`, no `..` segments). |
+| `cwd` | string | `"/workspace"` | Absolute POSIX path (`1..1024` chars, starting with `/`, no `..` segments), strictly confined to `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `env` | object | `{}` | Up to `64` per-command `KEY: "VALUE"` entries (`<= 16 KiB`). |
 | `stdin` / `stdin_b64` | string | `""` | Optional stdin payload (UTF-8 `stdin` or base64 `stdin_b64`, mutually exclusive, `<= 1 MiB` decoded; `413 stdin_too_large` above `1 MiB`). |
-| `timeout_s` | integer | `60` | `1..300` seconds. Timed-out processes are terminated and return `timed_out: true`. |
+| `timeout_s` | integer | `30` | `1..300` seconds. Runs synchronously (`200 OK`) when `timeout_s <= 30` and `async` is `false`; automatically dispatches asynchronously (`202 Accepted` + `poll_url`) whenever `timeout_s > 30`. Timed-out processes are terminated and return `timed_out: true`. |
 | `max_output_bytes` | integer | `4194304` | `1024..4194304` (`1 KiB..4 MiB` combined `stdout + stderr` capture cap; excess sets `truncated: true`). |
-| `async` | boolean | `false` | Also accepted as `?async=true`. When `false`, blocks and returns `200 OK` with output. When `true`, dispatches immediately and returns `202 Accepted` with `exec_id` and `poll_url`. |
+| `async` | boolean | `false` | Also accepted as `?async=true`. When `false` and `timeout_s <= 30`, blocks and returns `200 OK` with output. When `true` — or automatically when `timeout_s > 30` — dispatches immediately and returns `202 Accepted` with `exec_id` and `poll_url`. |
 
-:::info Streaming `exec` is Phase 2
-Passing `"stream": true` returns `400 streaming_not_supported` in v1. For commands running up to 300 seconds without holding an HTTP connection open, pass `"async": true` and poll `GET /api/compute/sandboxes/<id>/exec/<exec_id>/`.
+:::info 30-second synchronous threshold & Phase 2 streaming
+Commands run synchronously (`200 OK`) up to `timeout_s <= 30`. Whenever `timeout_s > 30` or `"async": true` is set, the API automatically returns `202 Accepted` with a `poll_url` (`GET /api/compute/sandboxes/<id>/exec/<exec_id>/`) so HTTP workers are never held open beyond 30 seconds (`hipc sandbox exec` handles `202 Accepted` polling transparently). Passing `"stream": true` returns `400 streaming_not_supported` in v1 (scheduled for Phase 2).
 :::
 
 <Tabs groupId="exec-mode">
@@ -355,7 +355,7 @@ While running, the poll endpoint returns `200 OK` with `"status": "running"`. Wh
 
 ### Upload, Download, and List Files
 
-All file routes require the **`sandbox`** PAT scope and an absolute POSIX `path` (`1..1024` chars, starting with `/`, no `..` traversal segments).
+All file routes require the **`sandbox`** PAT scope and an absolute POSIX `path` (`1..1024` chars, starting with `/`, no `..` traversal segments) strictly confined to **`/workspace`**, **`/home/sandbox`**, or **`/tmp`**. Inside the guest, file operations execute as unprivileged `uid 1000` and reject non-regular files (such as FIFOs, sockets, or character and block devices).
 
 #### Upload File or Chunk (`PUT .../files/`)
 
@@ -404,7 +404,7 @@ Accepts `{"add_seconds": <int >= 60>}` (or `{"ttl_seconds": <int >= 60>}`). Veri
 :::danger Never send secret values to `POST .../secrets/`
 The Hippius backend API refuses to receive secret material on this endpoint. Sending any non-empty secret payload returns **`400 Bad Request`** with `"code": "plaintext_secrets_refused"`.
 
-When called with an empty body (`{}`) on an attested `ready` sandbox, `POST .../secrets/` returns `200 OK` with `"mode": "owner_secrets_direct"`, a 120-second one-time 32-byte `nonce_b64`, the guest's attested `ratls` certificate (`cert_b64`, `spki_sha256`), and its `hpke` key (`X25519-HKDF-SHA256` / `ChaCha20Poly1305`, `public_key_b64`) bound inside the SEV-SNP `REPORT_DATA` for Phase 2 direct client-to-CVM RA-TLS secret delivery. See [Security and Networking](/use/compute/sandboxes/security#secrets-and-phase-2-ra-tls-delivery).
+When called with an empty body (`{}`) on an attested `ready` sandbox, `POST .../secrets/` returns `200 OK` with `sandbox_id`, `vm_id`, `"mode": "owner_secrets_direct"`, the guest's attested `ratls` identity (`{cert_b64, spki_sha256}`), its `hpke` encryption key (`{kem: "X25519-HKDF-SHA256", aead: "ChaCha20Poly1305", public_key_b64}`), and `attestation` (`{product, measurement, agent_ed25519_pk, snp_report_b64, vcek_cert_b64}`) bound inside the SEV-SNP `REPORT_DATA` for Phase 2 direct client-to-CVM RA-TLS secret delivery. See [Security and Networking](/use/compute/sandboxes/security#secrets-and-phase-2-ra-tls-delivery).
 :::
 
 ---
@@ -475,7 +475,7 @@ def main() -> None:
             "size": "small",
             "ttl_seconds": 300,
             "wait": True,
-            "wait_timeout_s": 60,
+            "wait_timeout_s": 30,
         },
     )
     sandbox_id = sbx["sandbox_id"]

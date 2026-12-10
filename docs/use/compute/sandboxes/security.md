@@ -37,7 +37,8 @@ Before a sandbox can transition to `ready` — and before a single second of bil
 Inside the CVM, user workloads run in a locked-down unprivileged execution context rather than as `root`:
 
 <Unordered>
-  <li><strong>Unprivileged user (<code>uid 1000</code>):</strong> every <code>exec</code> command and <code>files</code> operation runs as <code>uid 1000</code> with <code>NoNewPrivileges</code> set.</li>
+  <li><strong>Unprivileged user (<code>uid 1000</code>):</strong> every <code>exec</code> command and <code>files</code> operation runs as unprivileged <code>uid 1000</code> with <code>NoNewPrivileges</code> set, rejecting non-regular files and character or block devices on file reads and writes.</li>
+  <li><strong>Strict guest path confinement (<code>/workspace</code>, <code>/home/sandbox</code>, <code>/tmp</code>):</strong> all guest filesystem and working-directory paths (<code>GET/PUT .../files/</code>, <code>GET .../files/list/</code>, <code>exec</code> <code>cwd</code>, and <code>hipc sandbox cp</code> / <code>ls</code> / <code>exec --cwd</code>) are strictly confined to <code>/workspace</code>, <code>/home/sandbox</code>, and <code>/tmp</code>.</li>
   <li><strong>No privilege escalation paths:</strong> there is no <code>sudo</code>, no passwordless root escalation, and no SUID/SGID binaries in the measured squashfs root filesystem.</li>
   <li><strong>No workload access to <code>/dev/sev-guest</code>:</strong> the SEV-SNP guest device is restricted so untrusted code running under <code>uid 1000</code> cannot forge attestation reports carrying the sandbox daemon's domain separator or derive hardware keys belonging to the system daemon.</li>
   <li><strong>Crypto-erasure on teardown:</strong> the writable LUKS2 volume key resides exclusively in SEV-SNP encrypted RAM. When <code>DELETE</code> / <code>hipc sandbox kill</code> runs or <code>expires_at</code> passes, the VM powers off and the RAM key vanishes irrecoverably.</li>
