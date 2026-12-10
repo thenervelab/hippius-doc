@@ -3,6 +3,8 @@ id: overview
 title: Confidential Sandboxes (Beta)
 sidebar_label: Overview
 slug: /use/compute/sandboxes
+unlisted: true
+displayed_sidebar: docsSidebar
 description: Launch single-use hardware-isolated AMD SEV-SNP confidential virtual machines on demand via hipc or REST, execute commands and transfer files, and pay per second starting only after hardware attestation succeeds.
 ---
 
@@ -13,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 Confidential Sandboxes give every untrusted script, build, or isolated task its own single-use AMD SEV-SNP confidential virtual machine. Unlike container or user-space kernel sandboxes that share a host kernel across tenants, each Hippius sandbox boots one dedicated hardware-encrypted VM (`1` CVM per sandbox, zero multi-tenant colocation) with an immutable `dm-verity` root filesystem and an ephemeral LUKS2 disk whose key exists only in SEV-SNP encrypted guest RAM and is destroyed on teardown.
 
-:::info Private Beta (`SANDBOXES_BETA_MODE`)
+:::info Private Beta
 Confidential Sandboxes are currently in **Private Beta**. Launching a sandbox requires all three of the following on your account:
 
 1. **Private beta eligibility** — staff approval or membership in the beta access group on your Hippius account (contact [Support](/use/console/support) to request access).
@@ -111,7 +113,7 @@ All templates boot a read-only `dm-verity` verified squashfs root filesystem pai
 |---|---|---|---|---|
 | `small` *(default)* | 1 vCPU | 4 GiB | 6 GiB NVMe | 50 Mbit/s |
 | `medium` | 2 vCPUs | 8 GiB | 8 GiB NVMe | 100 Mbit/s |
-| `large` | 4 vCPUs | 16 GiB | 16 GiB NVMe | 250 Mbit/s |
+| `large` | 4 vCPUs | 16 GiB | 8 GiB NVMe | 250 Mbit/s |
 
 You can optionally pin placement to a two-letter ISO 3166-1 country code (such as `DE` or `FR`) via `--region` / `"region"`, or omit it to let the scheduler pick any available verified host.
 
@@ -139,11 +141,11 @@ Account-level limits protect your balance from runaway loops and enforce platfor
 
 | Limit | Default | Range / Ceiling | Behavior When Reached |
 |---|---|---|---|
-| **Concurrent active sandboxes** | `3` per account | `0..50` (configurable per account via [Support](/use/console/support)) | Refused with `429 concurrency_limit`. Setting `0` disables sandboxes on the account (`403 sandboxes_disabled_for_account`) and immediately terminates any active sandboxes. Active sandboxes also count against your account [compute quotas](/use/compute/billing#quotas). |
-| **Sandbox TTL (`ttl_seconds`)** | `900s` (15 min) | Min `60s`, max `86,400s` (24 hours) | Hard lifetime ceiling is anchored strictly to `created_at`: `extend` calls cannot push `expires_at` past `created_at + 86,400s` (or your account's configured `max_ttl_seconds`; `400 ttl_ceiling_exceeded`). |
+| **Concurrent active sandboxes** | `3` per account | `0..50` (configurable per account via [Support](/use/console/support)) | Refused with `429 concurrency_limit`. Setting `0` disables sandboxes on the account (`403 sandboxes_disabled_for_account`) and schedules teardown of active sandboxes. Active sandboxes also count against your account [compute quotas](/use/compute/billing#quotas). |
+| **Sandbox TTL (`ttl_seconds`)** | `900s` (15 min) | Min `60s`, max `86,400s` (24 hours) | Hard lifetime ceiling is anchored strictly to `created_at`: `extend` calls cannot push `expires_at` past `created_at + 86,400s` (or your account's configured `max_ttl_seconds`; `400 ttl_ceiling_exceeded`). TTL expiration teardown is enforced by a 1-minute periodic reconciler alongside heartbeat and incoming API request checks (while billing always caps at `expires_at`). |
 | **Daily sandbox spend limit** | `25` credits/day | Configurable via [Support](/use/console/support) | Refused on create or extend with `402 daily_spend_limit_reached` when UTC-day sandbox spend plus committed TTL cost exceeds the cap. Project spend budgets also apply (`402 project_budget_exceeded`). |
 | **Daily sandbox creations** | `50` / UTC day | `250` / UTC day for staff-approved accounts | Refused with `429 daily_creation_limit_reached`. |
-| **15-minute failure / churn circuit breaker** | `5` pre-ready failures or `10` teardowns `< 30s` | Sliding `900s` (15-minute) window | Refused with `429 sandbox_churn_blocked` to stop broken retry loops from hammering placement. Wait for the window to clear after fixing the cause. |
+| **15-minute rapid-churn circuit breaker** | `10` teardowns `< 30s` | Sliding `900s` (15-minute) window | Refused with `429 sandbox_churn_blocked` when `>= 10` sandboxes terminate within `30` seconds of creation in a 15-minute window (failed boots do not count toward churn). Wait for the window to clear before launching new sandboxes. |
 
 ### API Rate Limits and In-Flight RPC Bounds
 
@@ -164,7 +166,7 @@ Sandboxes are metered per second from your Hippius compute balance using the sam
 <Unordered>
   <li><strong>Billed strictly from <code>ready_at</code>.</strong> Billing never starts at <code>created_at</code> or during VM boot. The clock starts only at <code>ready_at</code>, after the AMD SEV-SNP hardware attestation report passes cryptographic verification.</li>
   <li><strong>Failed boots and failed attestations cost <code>0</code>.</strong> Any sandbox that fails placement, times out during boot, fails SEV-SNP attestation, or is destroyed before reaching <code>ready</code> records <code>billed_seconds: 0</code> and <code>0</code> cost.</li>
-  <li><strong>60-second minimum once ready.</strong> Once a sandbox reaches <code>ready</code>, usage is billed per whole second up to <code>teardown_requested_at</code> (when destroyed with <code>hipc sandbox kill</code> / <code>DELETE</code>) or <code>expires_at</code> (when its TTL elapses), with a <code>60-second</code> minimum charge (<code>MINIMUM_SECONDS = 60</code>).</li>
+  <li><strong>60-second minimum once ready.</strong> Once a sandbox reaches <code>ready</code>, usage is billed per whole second up to <code>teardown_requested_at</code> (when destroyed with <code>hipc sandbox kill</code> / <code>DELETE</code>) or <code>expires_at</code> (when its TTL elapses), with a <code>60-second</code> minimum charge.</li>
   <li><strong>Live pricing from the Compute PriceBook.</strong> Each sandbox size (<code>sandbox-small</code>, <code>sandbox-medium</code>, <code>sandbox-large</code>) is priced pro-rata per second at its active NVMe flavor rate in the Compute PriceBook. Because <code>sandbox-*</code> flavors are unlisted internal flavors, they are omitted from <code>/api/compute/flavors/</code> and <a href="/use/api-prices"><code>/api/compute/public-prices/</code></a>; read active rates via the authenticated PriceBook endpoint <code>GET /api/compute/prices/</code> (or directly from each sandbox's <code>estimated_cost</code> field and <a href="https://console.hippius.com/dashboard/billing/compute#prices">Compute Usage</a> in the console) rather than hardcoding rates in client code.</li>
   <li><strong>Real-time cost visibility.</strong> Every <code>GET /api/compute/sandboxes/&lt;id&gt;/</code> and <code>hipc sandbox get &lt;id&gt;</code> response reports both <code>billed_seconds</code> and <code>estimated_cost</code> in credits. Closed hours settle automatically against your account balance.</li>
 </Unordered>

@@ -3,6 +3,8 @@ id: cli-and-api
 title: Sandbox CLI and REST API Reference
 sidebar_label: CLI and REST API
 slug: /use/compute/sandboxes/cli-and-api
+unlisted: true
+displayed_sidebar: docsSidebar
 description: Authenticate with opt-in sandbox and sandbox:read personal access token scopes, manage confidential sandboxes with hipc sandbox, and integrate directly with the /api/compute/sandboxes/ v1 REST API.
 ---
 
@@ -92,7 +94,7 @@ hipc sandbox create \
 - `--region`: optional two-letter ISO 3166-1 country code (for example `DE` or `FR`).
 - `--env`: non-secret environment variable `KEY=VALUE` (`^[A-Za-z_][A-Za-z0-9_]{0,127}$`), repeatable up to `64` entries (`<= 16 KiB` total). Never pass secrets here.
 - `--no-wait`: return immediately after `201 Created` without polling for `ready`.
-- `--wait-timeout`: client poll deadline in seconds (`1..3600`, default `180`). Polling stops on `ready`, `failed`, `stopped`, or `stopping`; if polling times out or ends in `failed`, `stopped`, or `stopping`, `hipc` still preserves the last sandbox JSON document (`after_write`) so `sandbox_id` is never lost.
+- `--wait-timeout`: client poll deadline in seconds (`1..3600`, default `180`). Polling stops on `ready`, `failed`, `stopped`, or `stopping`; if polling times out or ends in `failed`, `stopped`, or `stopping`, `hipc` still preserves the last sandbox JSON document so `sandbox_id` is never lost.
 
 ### `hipc sandbox list`
 
@@ -117,7 +119,7 @@ hipc sandbox get <sandbox_id>
 
 ### `hipc sandbox exec`
 
-Execute a command inside a `ready` sandbox. Commands with `--timeout <= 30` (the default) return synchronously in a single `200 OK` response; commands with `--timeout > 30` are automatically dispatched asynchronously by the API (`202 Accepted`) and polled transparently by `hipc` until completion.
+Execute a command inside a `ready` sandbox. Commands with `--timeout <= 25` (the default) return synchronously in a single `200 OK` response; commands with `--timeout > 25` (`26..300`s) are automatically dispatched asynchronously by the API (`202 Accepted`) and polled transparently by `hipc` until completion.
 
 ```bash
 # Direct argv execution (recommended — no shell quoting or injection risks)
@@ -127,7 +129,7 @@ hipc sandbox exec <sandbox_id> \
   [--timeout <1..300>] \
   -- <PROG> [<ARGS>...]
 
-# Shell execution under /bin/bash -lc (timeout > 30s auto-dispatches 202 and polls transparently)
+# Shell execution under /bin/bash -lc (timeout > 25s auto-dispatches 202 and polls transparently)
 hipc sandbox exec <sandbox_id> \
   [--cwd /workspace] \
   [--timeout 120] \
@@ -136,7 +138,7 @@ hipc sandbox exec <sandbox_id> \
 
 - `--cwd`: working directory inside the guest (absolute normalized POSIX path without `..`, strictly confined to `/workspace`, `/home/sandbox`, or `/tmp`; default `/workspace`).
 - `--env`: per-command non-secret `KEY=VALUE` overrides (repeatable up to `64` entries, `<= 16 KiB`).
-- `--timeout`: execution timeout in seconds (`1..300`, server default `30`). When `--timeout > 30`, the server automatically returns `202 Accepted` and `hipc` polls `GET .../exec/<exec_id>/` transparently until the command finishes.
+- `--timeout`: execution timeout in seconds (`1..300`, server default `25`). When `--timeout > 25`, the server automatically returns `202 Accepted` and `hipc` polls `GET .../exec/<exec_id>/` transparently until the command finishes.
 - `--shell`: joins trailing arguments and runs them under `/bin/bash -lc` (`<= 64 KiB`). Without `--shell`, trailing arguments (`1..256` items, `<= 64 KiB`) execute directly as an `argv` vector without a shell.
 - **Output & exit status**: in text mode at a terminal, guest `stdout` writes directly to stdout, guest `stderr` lines are noted on stderr, and a non-zero exit code or timeout exits `1`. In JSON mode (`--json` or non-TTY), a command with `exit_code == 0` prints the exec JSON document (`exit_code`, `signal`, `timed_out`, `truncated`, `stdout`, `stderr`, `stdout_b64`, `stderr_b64`, `duration_ms`) on `stdout` and exits `0`; a non-zero exit code, terminating signal, or timeout leaves `stdout` empty, writes a structured error JSON object on `stderr` with the full exec document under `error.details`, and exits `1`. For `stdin` payloads, custom `max_output_bytes`, or manual async polling, use [`POST /api/compute/sandboxes/<id>/exec/`](#execute-a-command-sync-or-async).
 
@@ -276,12 +278,12 @@ Edge WAF rules block default language client headers such as `Python-urllib/3.x`
 | `cwd` | string | `"/workspace"` | Absolute POSIX path (`1..1024` chars, starting with `/`, no `..` segments), strictly confined to `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `env` | object | `{}` | Up to `64` per-command `KEY: "VALUE"` entries (`<= 16 KiB`). |
 | `stdin` / `stdin_b64` | string | `""` | Optional stdin payload (UTF-8 `stdin` or base64 `stdin_b64`, mutually exclusive, `<= 1 MiB` decoded; `413 stdin_too_large` above `1 MiB`). |
-| `timeout_s` | integer | `30` | `1..300` seconds. Runs synchronously (`200 OK`) when `timeout_s <= 30` and `async` is `false`; automatically dispatches asynchronously (`202 Accepted` + `poll_url`) whenever `timeout_s > 30`. Timed-out processes are terminated and return `timed_out: true`. |
+| `timeout_s` | integer | `25` | `1..300` seconds. Runs synchronously (`200 OK`) for `1..25` seconds when `async` is omitted or `false`; automatically dispatches asynchronously (`202 Accepted` + `poll_url`) for `26..300` seconds unless `"async": false` is explicitly passed (`400 async_required`). Timed-out processes are terminated and return `timed_out: true`. |
 | `max_output_bytes` | integer | `4194304` | `1024..4194304` (`1 KiB..4 MiB` combined `stdout + stderr` capture cap; excess sets `truncated: true`). |
-| `async` | boolean | `false` | Also accepted as `?async=true`. When `false` and `timeout_s <= 30`, blocks and returns `200 OK` with output. When `true` — or automatically when `timeout_s > 30` — dispatches immediately and returns `202 Accepted` with `exec_id` and `poll_url`. |
+| `async` | boolean | `false` | Also accepted as `?async=true`. When omitted or `false` with `timeout_s <= 25`, blocks and returns `200 OK` with output. Passing `"async": false` explicitly with `timeout_s > 25` is refused with `400 async_required`. When `true` — or when `async` is omitted and `timeout_s > 25` — dispatches immediately and returns `202 Accepted` with `exec_id` and `poll_url`. |
 
-:::info 30-second synchronous threshold & Phase 2 streaming
-Commands run synchronously (`200 OK`) up to `timeout_s <= 30`. Whenever `timeout_s > 30` or `"async": true` is set, the API automatically returns `202 Accepted` with a `poll_url` (`GET /api/compute/sandboxes/<id>/exec/<exec_id>/`) so HTTP workers are never held open beyond 30 seconds (`hipc sandbox exec` handles `202 Accepted` polling transparently). Passing `"stream": true` returns `400 streaming_not_supported` in v1 (scheduled for Phase 2).
+:::info 25-second synchronous threshold & Phase 2 streaming
+Commands run synchronously (`200 OK`) for `timeout_s` in `1..25`s. For `timeout_s` in `26..300`s (when `async` is omitted or `true`), or whenever `"async": true` is set, the API dispatches asynchronously and returns `202 Accepted` with a `poll_url` (`GET /api/compute/sandboxes/<id>/exec/<exec_id>/`) so HTTP workers are never held open beyond 25 seconds (`hipc sandbox exec` handles `202 Accepted` polling transparently; explicitly passing `"async": false` with `timeout_s > 25` returns `400 async_required`). Passing `"stream": true` returns `400 streaming_not_supported` in v1 (scheduled for Phase 2).
 :::
 
 <Tabs groupId="exec-mode">
@@ -296,7 +298,7 @@ curl -sS -X POST "https://api.hippius.com/api/compute/sandboxes/sbx_0123456789ab
     "cmd": ["python3", "-c", "import sys; print(sys.stdin.read().upper())"],
     "cwd": "/workspace",
     "stdin": "hello confidential world\n",
-    "timeout_s": 30,
+    "timeout_s": 25,
     "max_output_bytes": 65536
   }'
 ```
@@ -309,7 +311,7 @@ curl -sS -X POST "https://api.hippius.com/api/compute/sandboxes/sbx_0123456789ab
   "truncated": false,
   "stdout": "HELLO CONFIDENTIAL WORLD\n",
   "stderr": "",
-  "stdout_b64": "SEVMTE8gQ09ORklERU5USUFMIFFPUkxECg==",
+  "stdout_b64": "SEVMTE8gQ09ORklERU5USUFMIFdPUkxECg==",
   "stderr_b64": "",
   "duration_ms": 19
 }
@@ -373,7 +375,7 @@ All file routes require the **`sandbox`** PAT scope and an absolute POSIX `path`
 
 - **Max download size:** `4 MiB` (`4,194,304` bytes; files larger than `4 MiB` return `413 too_large`).
 - **Default response (`200 OK`):** raw file bytes as `application/octet-stream` with `X-Hippius-File-Size` and `X-Hippius-File-Mode` (octal string, e.g. `0644`) headers.
-- **JSON envelope (`?format=json`):** returns `{"ok": true, "path": "/workspace/output.bin", "size": 512, "mode": 420, "content_b64": "..."}`.
+- **JSON envelope (`?format=json`):** returns `{"ok": true, "path": "/workspace/output.bin", "size": 3, "mode": 420, "content_b64": "b2sK"}` (where `"b2sK"` decodes to the 3-byte payload `ok\n` and `420` is `0644` octal).
 
 #### List Directory (`GET .../files/list/`)
 
@@ -413,21 +415,27 @@ When called with an empty body (`{}`) on an attested `ready` sandbox, `POST .../
 
 | HTTP Status | `code` | Cause & Resolution |
 |---|---|---|
+| `400` | `async_required` | `"async": false` was passed explicitly with `timeout_s > 25`. Use `timeout_s <= 25` for synchronous `exec`, or omit `async` / pass `"async": true` for `26..300`s commands. |
 | `400` | `plaintext_secrets_refused` | Non-empty payload sent to `POST .../secrets/`. Send an empty body (`{}`). |
 | `400` | `ttl_ceiling_exceeded` / `invalid_ttl` | `ttl_seconds` outside `60..86400`, or `extend` would push `expires_at` past `created_at + max_ttl_seconds`. |
 | `400` | `streaming_not_supported` | `"stream": true` passed to `exec` in v1. Omit `stream` or use `"async": true`. |
 | `402` | `payment_history_required` | Account has no settled real-money credit purchase `>= $1.00`. Top up on [Billing](/use/console/billing). |
 | `402` | `compute_runway` / `compute_arrears` | Balance is below the 24-hour compute runway or has unpaid compute usage. Top up your balance. |
 | `402` | `daily_spend_limit_reached` | Account reached its UTC-day sandbox spend cap (`25` credits/day default). Contact support to raise it. |
+| `403` | `account_blocked` | Account or actor is deactivated, locked for deletion, or restricted by platform abuse enforcement. |
 | `403` | `sandbox_beta_access` | Account is not enrolled in the Confidential Sandboxes Private Beta yet. Contact support. |
 | `403` | `sandboxes_disabled_for_account` | Account sandbox concurrency limit is set to `0`. |
+| `409` | `billing_model` | Account is not configured for per-second metered compute billing. Contact support. |
 | `409` | `sandbox_not_ready` | `exec`, `files`, or `secrets` called while status is still `pending`, `booting`, or `attesting`. Wait for `ready`. |
+| `409` | `sandbox_not_attested` | `POST .../secrets/` called before hardware SEV-SNP attestation completed. |
 | `410` | `sandbox_expired` | Sandbox TTL elapsed and the VM was torn down. Launch a new sandbox. |
 | `413` | `file_chunk_too_large` / `too_large` | `PUT /files/` chunk exceeded `2 MiB` decoded (use `?append=true` chunks) or `GET /files/` target exceeded `4 MiB`. |
 | `429` | `concurrency_limit` | Active sandboxes reached account `max_concurrent` (`3` default). Kill finished sandboxes or request a higher limit. |
 | `429` | `daily_creation_limit_reached` | Reached `50` sandbox creations in the current UTC day (`250` for staff-approved accounts). |
-| `429` | `sandbox_churn_blocked` | `>= 5` pre-ready failures or `>= 10` sub-30s teardowns in 15 minutes. Fix the failing caller and wait 15 minutes. |
+| `429` | `sandbox_churn_blocked` | `>= 10` rapid teardowns (`< 30s` lifetime) within 15 minutes (`900s`); failed boots do not count. Wait for the 15-minute window to clear. |
 | `429` | `rate_limited` / `too_many_concurrent_*` | Per-minute request rate or in-flight RPC concurrency (`16`/account, `8`/sandbox) exceeded. Back off and retry. |
+| `503` | `sandboxes_disabled` | Confidential Sandboxes are currently turned off at the platform feature flag. |
+| `503` | `flavor_unavailable` | No active compute flavor is configured for the requested sandbox size. |
 
 ---
 
@@ -505,7 +513,7 @@ def main() -> None:
         result = api_request(
             "POST",
             f"/{sandbox_id}/exec/",
-            {"cmd": ["python3", "/workspace/task.py"], "cwd": "/workspace", "timeout_s": 30},
+            {"cmd": ["python3", "/workspace/task.py"], "cwd": "/workspace", "timeout_s": 25},
         )
         print("exit_code:", result["exit_code"], "stdout:", result["stdout"].strip())
 
