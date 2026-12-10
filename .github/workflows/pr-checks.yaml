@@ -16,6 +16,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  docs-secrets:
+    name: Docs credential lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Fails on real-looking credentials in docs/, blog/, static/ and
+      # examples/, and on examples that put a secret on a command line.
+      # Placeholders are listed in scripts/doc-secrets-allowlist.txt.
+      - name: Scan published text for credentials
+        run: bash scripts/check-doc-secrets.sh
+
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest

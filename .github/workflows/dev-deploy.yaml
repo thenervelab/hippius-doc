@@ -21,10 +21,6 @@ jobs:
       id: sha
       run: echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
 
-    - name: Get commit message
-      id: commit
-      run: echo "MSG=$(git log -1 --pretty=%s)" >> $GITHUB_OUTPUT
-
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v2
       with:
@@ -68,6 +64,7 @@ jobs:
         # `$`, which bash would expand if the value were pasted into the script.
         REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
         REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+        SHORT_SHA: ${{ steps.sha.outputs.SHORT_SHA }}
       run: |
         kubectl create namespace docs-dev || true
 
@@ -78,26 +75,38 @@ jobs:
           --docker-password="$REGISTRY_PASSWORD" \
           --dry-run=client -o yaml | kubectl apply -f -
 
-        sed -i "s|\${IMAGE}|registry.starkleytech.com/hippius/docs:dev-${{ steps.sha.outputs.SHORT_SHA }}|g" k8s/staging/manifests.yaml
+        sed -i "s|\${IMAGE}|registry.starkleytech.com/hippius/docs:dev-${SHORT_SHA}|g" k8s/staging/manifests.yaml
 
         kubectl apply -f k8s/staging/manifests.yaml --validate=false
 
         kubectl rollout status deployment/hippius-docs-dev -n docs-dev --timeout=180s
 
+    # The commit subject is text that whoever pushed the commit chose. Nothing
+    # from it, or from any other context value, is pasted into these scripts:
+    # values arrive through the environment and jq builds the JSON, so a quote,
+    # a backtick or a $( ) in a commit subject stays data.
     - name: Notify Mattermost (success)
       if: success()
+      env:
+        MATTERMOST_WEBHOOK_URL: ${{ secrets.MATTERMOST_WEBHOOK_URL }}
+        SHORT_SHA: ${{ steps.sha.outputs.SHORT_SHA }}
+        ACTOR: ${{ github.actor }}
       run: |
-        curl -s -X POST "${{ secrets.MATTERMOST_WEBHOOK_URL }}" \
-          -H "Content-Type: application/json" \
-          -d "{
-            \"text\": \"### 📝 docs-dev deployed\n**Commit:** \`${{ steps.sha.outputs.SHORT_SHA }}\` — ${{ steps.commit.outputs.MSG }}\n**Preview:** https://docs-dev.hippicode.com\n**Author:** ${{ github.actor }}\"
-          }"
+        subject="$(git log -1 --pretty=%s)"
+        text="$(printf '### 📝 docs-dev deployed\n**Commit:** `%s` — %s\n**Preview:** https://docs-dev.hippicode.com\n**Author:** %s' \
+          "$SHORT_SHA" "$subject" "$ACTOR")"
+        jq -n --arg text "$text" '{text: $text}' \
+          | curl -s -X POST "$MATTERMOST_WEBHOOK_URL" -H "Content-Type: application/json" --data-binary @-
 
     - name: Notify Mattermost (failure)
       if: failure()
+      env:
+        MATTERMOST_WEBHOOK_URL: ${{ secrets.MATTERMOST_WEBHOOK_URL }}
+        SHORT_SHA: ${{ steps.sha.outputs.SHORT_SHA }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       run: |
-        curl -s -X POST "${{ secrets.MATTERMOST_WEBHOOK_URL }}" \
-          -H "Content-Type: application/json" \
-          -d "{
-            \"text\": \"### ❌ docs-dev deploy failed\n**Commit:** \`${{ steps.sha.outputs.SHORT_SHA }}\` — ${{ steps.commit.outputs.MSG }}\n**Logs:** ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"
-          }"
+        subject="$(git log -1 --pretty=%s)"
+        text="$(printf '### ❌ docs-dev deploy failed\n**Commit:** `%s` — %s\n**Logs:** %s' \
+          "$SHORT_SHA" "$subject" "$RUN_URL")"
+        jq -n --arg text "$text" '{text: $text}' \
+          | curl -s -X POST "$MATTERMOST_WEBHOOK_URL" -H "Content-Type: application/json" --data-binary @-

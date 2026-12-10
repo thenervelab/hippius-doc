@@ -127,7 +127,8 @@ console.log("Uploaded successfully!");
 
 ```bash
 export AWS_ACCESS_KEY_ID="YOUR_ACCESS_KEY"
-export AWS_SECRET_ACCESS_KEY="YOUR_SECRET_KEY"
+# Paste your secret key and press Enter: read -rs keeps it off the screen and out of your shell history
+read -rs AWS_SECRET_ACCESS_KEY && export AWS_SECRET_ACCESS_KEY
 export AWS_DEFAULT_REGION="decentralized"
 
 aws s3 mb s3://my-first-bucket --endpoint-url https://s3.hippius.com

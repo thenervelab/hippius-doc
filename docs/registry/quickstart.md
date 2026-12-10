@@ -71,7 +71,8 @@ tokenizer = AutoTokenizer.from_pretrained("archive/Qwen3-0.6B")
 To push, make a Hub key in the console ([see below](#before-you-push-a-namespace-and-a-key)), set it as `HF_TOKEN`, and upload:
 
 ```bash
-export HF_TOKEN='<hub-key>'        # your Hub key, hip_<id>:<secret>
+# Paste your Hub key (hip_<id>:<secret>) and press Enter: read -rs keeps it out of your shell history
+read -rs HF_TOKEN && export HF_TOKEN
 hf upload my-namespace/my-model ./my-model
 ```
 
@@ -84,7 +85,8 @@ To use huggingface.co and Hippius Hub in the same program, leave `HF_ENDPOINT` u
 
 ```bash
 # 1. Log in as hippius, with your Hub key as the password, passed on stdin
-export HF_TOKEN='<hub-key>'
+# Paste your Hub key (hip_<id>:<secret>) and press Enter: read -rs keeps it out of your shell history
+read -rs HF_TOKEN && export HF_TOKEN
 printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin
 
 # 2. Tag and push an image into your namespace
