@@ -139,7 +139,7 @@ hipc sandbox exec <sandbox_id> \
 - `--env`: per-command non-secret `KEY=VALUE` overrides (repeatable up to `64` entries, `<= 16 KiB`).
 - `--timeout`: execution timeout in seconds (`1..300`, server default `25`). When `--timeout > 25`, the server automatically returns `202 Accepted` and `hipc` polls `GET .../exec/<exec_id>/` transparently until the command finishes.
 - `--shell`: joins trailing arguments and runs them under `/bin/bash -lc` (`<= 64 KiB`). Without `--shell`, trailing arguments (`1..256` items, `<= 64 KiB`) execute directly as an `argv` vector without a shell.
-- **Output & exit status**: in text mode at a terminal, guest `stdout` writes directly to stdout, guest `stderr` lines are noted on stderr, and a non-zero exit code or timeout exits `1`. In JSON mode (`--json` or non-TTY), a command with `exit_code == 0` prints the exec JSON document (`exit_code`, `signal`, `timed_out`, `truncated`, `stdout`, `stderr`, `stdout_b64`, `stderr_b64`, `duration_ms`) on `stdout` and exits `0`; a non-zero exit code, terminating signal, or timeout leaves `stdout` empty, writes a structured error JSON object on `stderr` with the full exec document under `error.details`, and exits `1`. Synchronous `exec` (`timeout <= 25s`) captures up to `4 MiB` of combined output, while asynchronous `exec` (`timeout > 25s`) is capped at `256 KiB` (with at most `8` retained async execs / `2 MiB` per account, `429 async_exec_budget_exceeded`). For `stdin` payloads, custom `max_output_bytes`, or manual async polling, use [`POST /api/compute/sandboxes/<id>/exec/`](#execute-a-command-sync-or-async).
+- **Output & exit status**: in text mode at a terminal, guest `stdout` writes directly to stdout, guest `stderr` lines are noted on stderr, and a non-zero exit code or timeout exits `1`. In JSON mode (`--json` or non-TTY), a command with `exit_code == 0` prints the exec JSON document (`exit_code`, `signal`, `timed_out`, `truncated`, `stdout`, `stderr`, `stdout_b64`, `stderr_b64`, `duration_ms`) on `stdout` and exits `0`; a non-zero exit code, terminating signal, or timeout leaves `stdout` empty, writes a structured error JSON object on `stderr` with the full exec document under `error.details`, and exits `1`. Synchronous `exec` (`timeout <= 25s`) captures up to `4 MiB` of combined output, while asynchronous `exec` (`timeout > 25s`) is capped at `256 KiB` with a per-account retention ceiling of `2 MiB` (reserved up front in base64-encoded size + `512` bytes, yielding `5` concurrent retained async execs at the default `256 KiB` cap, up to `8` when smaller `max_output_bytes` are requested; `429 async_exec_budget_exceeded`). For `stdin` payloads, custom `max_output_bytes`, or manual async polling, use [`POST /api/compute/sandboxes/<id>/exec/`](#execute-a-command-sync-or-async).
 
 ### `hipc sandbox cp`
 
@@ -155,7 +155,7 @@ hipc sandbox cp sbx_0123456789abcdef01234567:/workspace/result.json ./result.jso
 
 <Unordered>
   <li><strong>Chunked uploads (<code>&lt;= 512 MiB</code>):</strong> reads regular local files up to <code>512 MiB</code> and uploads raw <code>application/octet-stream</code> chunks of <code>1.5 MiB</code> (<code>1,572,864</code> bytes) each, sending <code>?append=false</code> on the first chunk and <code>?append=true</code> on subsequent chunks with <code>mkdirs=true</code> and optional octal <code>--mode</code> (<code>0000..7777</code>, default <code>0644</code>). Automatically paces and retries <code>429</code> responses across the 60-second RPC rate-limit window.</li>
-  <li><strong>Local &amp; guest file safety guards:</strong> locally, <code>hipc</code> walks parent directories with <code>O_DIRECTORY | O_NOFOLLOW</code> so symbolic links (including ancestor directory symlinks) are strictly rejected, and refuses local credential files (your <code>hipc</code> <code>config.toml</code> and AWS CLI credential/config files). Inside the guest, file operations run as unprivileged <code>uid 1000</code>, are confined to <code>/workspace</code>, <code>/home/sandbox</code>, and <code>/tmp</code>, and reject non-regular files and character/block devices.</li>
+  <li><strong>Local &amp; guest file safety guards:</strong> locally, <code>hipc</code> walks parent directories with <code>O_DIRECTORY | O_NOFOLLOW</code> so symbolic links (including ancestor directory symlinks) are strictly rejected, and refuses local credential files (your <code>hipc</code> <code>config.toml</code> and AWS CLI credential/config files). Inside the guest, file operations are confined to <code>/workspace</code>, <code>/home/sandbox</code>, and <code>/tmp</code> and reject non-regular files and character/block devices.</li>
   <li><strong>Safe downloads (<code>&lt;= 4 MiB</code>):</strong> fetches up to the API's <code>4 MiB</code> single-file download ceiling and creates the destination exclusively with permissions <code>0600</code>, refusing to overwrite an existing local file or follow a symlink.</li>
 </Unordered>
 
@@ -278,7 +278,7 @@ Always send an explicit `User-Agent` header (for example `my-runner/1.0`) on RES
 | `env` | object | `{}` | Up to `64` per-command `KEY: "VALUE"` entries (`<= 16 KiB`). |
 | `stdin` / `stdin_b64` | string | `""` | Optional stdin payload (UTF-8 `stdin` or base64 `stdin_b64`, mutually exclusive, `<= 1 MiB` decoded; `413 stdin_too_large` above `1 MiB`). |
 | `timeout_s` | integer | `25` | `1..300` seconds. Runs synchronously (`200 OK`) for `1..25` seconds when `async` is omitted or `false`; automatically dispatches asynchronously (`202 Accepted` + `poll_url`) for `26..300` seconds unless `"async": false` is explicitly passed (`400 async_required`). Timed-out processes are terminated and return `timed_out: true`. |
-| `max_output_bytes` | integer | `4194304` (sync) / `262144` (async) | `1024..4194304` (`1 KiB..4 MiB` combined `stdout + stderr`) for **synchronous** `exec` only. **Asynchronous** `exec` (`timeout_s > 25` or `"async": true`) is capped at **`256 KiB`** (`262,144` bytes), with at most **`8` retained async execs / `2 MiB` combined per account** (`429 async_exec_budget_exceeded`). Excess output sets `truncated: true`. |
+| `max_output_bytes` | integer | `4194304` (sync) / `262144` (async) | `1024..4194304` (`1 KiB..4 MiB` combined `stdout + stderr`) for **synchronous** `exec` only. **Asynchronous** `exec` (`timeout_s > 25` or `"async": true`) is capped at **`256 KiB`** (`262,144` bytes). The `2 MiB` per-account async retention budget is reserved up front in base64-encoded size + `512` bytes, yielding **`5` concurrent retained async execs** at the default `256 KiB` cap (up to `8` when smaller `max_output_bytes` are requested; `429 async_exec_budget_exceeded`). Excess output sets `truncated: true`. |
 | `async` | boolean | `false` | Also accepted as `?async=true`. When omitted or `false` with `timeout_s <= 25`, blocks and returns `200 OK` with output. Passing `"async": false` explicitly with `timeout_s > 25` is refused with `400 async_required`. When `true` — or when `async` is omitted and `timeout_s > 25` — dispatches immediately and returns `202 Accepted` with `exec_id` and `poll_url`. |
 
 :::info 25-second synchronous threshold & Phase 2 streaming
@@ -356,7 +356,7 @@ While running, the poll endpoint returns `200 OK` with `"status": "running"`. Wh
 
 ### Upload, Download, and List Files
 
-All file routes require the **`sandbox`** PAT scope and an absolute POSIX `path` (`1..1024` chars, starting with `/`, no `..` traversal segments) strictly confined to **`/workspace`**, **`/home/sandbox`**, or **`/tmp`**. Inside the guest, file operations execute as unprivileged `uid 1000` and reject non-regular files (such as FIFOs, sockets, or character and block devices).
+All file routes require the **`sandbox`** PAT scope and an absolute POSIX `path` (`1..1024` chars, starting with `/`, no `..` traversal segments) strictly confined to **`/workspace`**, **`/home/sandbox`**, or **`/tmp`**. Inside the guest, file operations reject non-regular files (such as FIFOs, sockets, or character and block devices).
 
 #### Upload File or Chunk (`PUT .../files/`)
 
@@ -415,6 +415,7 @@ When called with an empty body (`{}`) on an attested `ready` sandbox, `POST .../
 | HTTP Status | `code` | Cause & Resolution |
 |---|---|---|
 | `400` | `async_required` | `"async": false` was passed explicitly with `timeout_s > 25`. Use `timeout_s <= 25` for synchronous `exec`, or omit `async` / pass `"async": true` for `26..300`s commands. |
+| `400` | `invalid_status` / `invalid_limit` | Invalid `--status` / `?status=` filter value or `?limit=` outside `1..50`. |
 | `400` | `plaintext_secrets_refused` | Non-empty payload sent to `POST .../secrets/`. Send an empty body (`{}`). |
 | `400` | `ttl_ceiling_exceeded` / `invalid_ttl` | `ttl_seconds` outside `60..86400`, or `extend` would push `expires_at` past `created_at + max_ttl_seconds`. |
 | `400` | `streaming_not_supported` | `"stream": true` passed to `exec` in v1. Omit `stream` or use `"async": true`. |
@@ -436,10 +437,12 @@ When called with an empty body (`{}`) on an attested `ready` sandbox, `POST .../
 | `429` | `concurrency_limit` | Active sandboxes reached account `max_concurrent` (`3` default). Kill finished sandboxes or request a higher limit. |
 | `429` | `daily_creation_limit_reached` | Reached `50` sandbox creations in the current UTC day (`250` for staff-approved accounts). |
 | `429` | `sandbox_churn_blocked` | `>= 10` rapid teardowns (`< 30s` lifetime) within 15 minutes (`900s`); failed boots do not count. Wait for the 15-minute window to clear. |
-| `429` | `async_exec_budget_exceeded` | Account exceeded the retained async `exec` budget (max `8` retained async execs or `2 MiB` combined retained output per account). Poll and consume completed results before dispatching more. |
-| `429` | `rate_limited` / `too_many_concurrent_account_rpcs` / `too_many_concurrent_rpcs` / `too_many_concurrent_global_rpcs` | Per-minute request rate (half limit for `sandbox:read` tokens and non-owner actors) or in-flight RPC concurrency (`8`/account, `8`/sandbox, `64` global) exceeded. Back off and retry. |
+| `429` | `async_exec_budget_exceeded` | Account exceeded the retained async `exec` budget (`2 MiB` per account reserved up front in base64-encoded size + `512` bytes — yielding `5` concurrent retained async execs at the default `256 KiB` cap, up to `8` at smaller caps). Poll and consume completed results before dispatching more. |
+| `429` | `rate_limited` / `too_many_concurrent_account_rpcs` / `too_many_concurrent_rpcs` / `too_many_concurrent_global_rpcs` | Per-minute request rate (half limit for `sandbox:read` tokens and non-owner actors) or in-flight RPC concurrency (`8`/account, `8`/sandbox, `64` platform-wide for synchronous calls) exceeded. Back off and retry. |
+| `502` | `agent_disconnected` / `agent_protocol_error` | Guest agent disconnected mid-RPC or returned an invalid protocol frame. Retry once the sandbox is `ready`. |
 | `503` | `sandboxes_disabled` | Confidential Sandboxes are currently turned off at the platform feature flag. |
 | `503` | `flavor_unavailable` | No active compute flavor is configured for the requested sandbox size. |
+| `503` | `balance_unavailable` / `cache_unavailable` | Account balance verification or control-plane cache is temporarily unavailable (fail-closed). Retry shortly. |
 | `503` | `rate_limiter_unavailable` / `rpc_limiter_unavailable` | Rate-limiting or RPC concurrency-limiting subsystem is temporarily unavailable (fail-closed). Retry shortly. |
 | `504` | `agent_rpc_timeout` | The guest agent did not respond to the RPC before the gateway timeout. |
 

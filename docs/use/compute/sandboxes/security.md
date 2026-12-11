@@ -5,7 +5,7 @@ sidebar_label: Security and networking
 slug: /use/compute/sandboxes/security
 unlisted: true
 displayed_sidebar: docsSidebar
-description: Honest security guarantees and trust boundaries of Hippius Confidential Sandboxes v1 — AMD SEV-SNP hardware attestation, host isolation design, what traverses the Hippius control plane in v1, guest privilege isolation, zero inbound surface, and egress-only outbound networking.
+description: Honest security guarantees and trust boundaries of Hippius Confidential Sandboxes v1 — AMD SEV-SNP hardware attestation, host isolation design, what traverses the Hippius control plane in v1, guest isolation, zero inbound surface, and isolated VM networking.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -16,10 +16,10 @@ Confidential Sandboxes run on untrusted physical servers operated across the Hip
 
 | Threat / Question | Protected Against Physical Host / Hypervisor? | Protected Against Hippius Control Plane in v1? |
 |---|---|---|
-| **Guest RAM &amp; active runtime state** | **Yes (by design).** Designed so the physical host and hypervisor cannot read guest RAM, enforced by AMD EPYC SEV-SNP hardware memory encryption (`VMPL 0`, `policy.debug = 0`, `policy.migrate_ma = 0`) and verified by attestation before `ready`. | **No (v1 boundary).** Hippius does not hold the CPU's memory encryption key, but the Hippius control plane holds the live authenticated RPC channel to the in-guest daemon and can dispatch `exec` commands (`uid=1000`) while the sandbox is `ready`. |
+| **Guest RAM &amp; active runtime state** | **Yes (by design).** Designed so the physical host and hypervisor cannot read guest RAM, enforced by AMD EPYC SEV-SNP hardware memory encryption (`VMPL 0`, `policy.debug = 0`, `policy.migrate_ma = 0`) and verified by attestation before `ready`. | **No (v1 boundary).** Hippius does not hold the CPU's memory encryption key, but the Hippius control plane holds the live authenticated RPC channel to the in-guest daemon and can dispatch `exec` commands while the sandbox is `ready`. |
 | **Writable ephemeral disk (`/workspace`, `/home/sandbox`, `/tmp`)** | **Yes (by design).** Designed so the host cannot read the writable ephemeral volume, formatted with a LUKS2 key generated inside SEV-SNP encrypted guest RAM and destroyed on teardown, enforced by AMD SEV-SNP and verified by attestation before `ready`. | **No (v1 boundary).** All `/files/` transfers transit the Hippius control plane in plaintext over TLS, and the control plane can read or write `/workspace`, `/home/sandbox`, and `/tmp` over the active guest RPC channel. |
 | **Base root filesystem (`rootfs.img`) integrity** | **Yes** *(integrity; public base image is not secret)*. Public read-only squashfs `rootfs.img` verified block-by-block via `dm-verity` (root digest bound into the signed SEV-SNP launch measurement). | **Public image, hardware-measured** *(integrity, not secrecy)*. `rootfs.img` is not secret; any tampering alters the 48-byte AMD-signed `MEASUREMENT` digest returned in `snp_report_b64`, which you can verify offline against AMD's root keys. |
-| **`exec` commands, `stdin`, `stdout`, `stderr`, creation `env`** | **Yes (by design).** Customer commands, `env`, and files are never placed in host-visible launch data and travel over an outbound TLS 1.3 WebSocket from inside the encrypted CVM. Launch metadata (control-plane URL, one-time bootstrap token, attestation nonce) is not secret on its own and is cryptographically bound by attestation. | **No (v1 boundary).** `exec` commands, `stdin`, `stdout`, `stderr`, creation-time `env`, and `/files/` payloads traverse the Hippius control plane in transit. |
+| **`exec` commands, `stdin`, `stdout`, `stderr`, creation `env`** | **Yes (by design).** Customer commands, `env`, and files are never placed in host-visible launch data and travel over an outbound TLS 1.3 WebSocket from inside the encrypted CVM. Launch metadata visible to the host (control-plane URL, a per-sandbox bootstrap token valid until teardown, and an attestation nonce) does not by itself grant access: the control plane accepts the agent only after its SEV-SNP report verifies against that nonce and the expected measurement. | **No (v1 boundary).** `exec` commands, `stdin`, `stdout`, `stderr`, creation-time `env`, and `/files/` payloads traverse the Hippius control plane in transit. |
 | **Shared-kernel tenant isolation** | **Yes.** One dedicated confidential VM per sandbox, with no shared guest kernel. | **Dedicated VM per sandbox**, subject to trusting the Hippius control plane for account authentication and RPC session routing in v1. |
 
 ### What Hardware and Cryptography Guarantee
@@ -34,12 +34,12 @@ Before a sandbox can transition to `ready` — and before a single second of bil
   <li><strong>Independent offline auditability:</strong> <code>GET /api/compute/sandboxes/&lt;id&gt;/</code> (<code>hipc sandbox get &lt;id&gt;</code>) returns the raw base64 1184-byte <code>snp_report_b64</code>, <code>vcek_cert_b64</code>, <code>measurement</code>, <code>ratls_cert_b64</code>, <code>ratls_spki_sha256</code>, <code>secrets_kem_pk_b64</code>, and <code>agent_ed25519_pk</code> so your own tooling can audit the hardware proof independently.</li>
 </Unordered>
 
-### Guest Privilege Isolation
+### Guest Isolation
 
-Inside the CVM, user workloads run in a locked-down unprivileged execution context rather than as `root`:
+Inside the CVM, workloads run in an isolated guest environment:
 
 <Unordered>
-  <li><strong>Unprivileged user (<code>uid=1000</code>) with cgroup v2 isolation:</strong> every <code>exec</code> command and <code>files</code> operation runs as unprivileged <code>uid=1000</code> with <code>NoNewPrivileges</code> and cgroup v2 isolation enabled, rejecting non-regular files and character or block devices on file reads and writes.</li>
+  <li><strong>Guest process isolation:</strong> workloads execute in a confined guest process environment (exact guest isolation controls will be detailed once end-to-end verified), and file reads and writes reject non-regular files and character or block devices.</li>
   <li><strong>Strict guest path confinement (<code>/workspace</code>, <code>/home/sandbox</code>, <code>/tmp</code>):</strong> all guest filesystem and working-directory paths (<code>GET/PUT .../files/</code>, <code>GET .../files/list/</code>, <code>exec</code> <code>cwd</code>, and <code>hipc sandbox cp</code> / <code>ls</code> / <code>exec --cwd</code>) are strictly confined to <code>/workspace</code>, <code>/home/sandbox</code>, and <code>/tmp</code>.</li>
   <li><strong>Crypto-erasure on teardown:</strong> the writable LUKS2 volume key resides exclusively in SEV-SNP encrypted RAM. When <code>DELETE</code> / <code>hipc sandbox kill</code> runs or <code>expires_at</code> passes, the VM powers off and the RAM key vanishes irrecoverably.</li>
 </Unordered>
@@ -57,7 +57,7 @@ Never pass long-lived production credentials in `--env` or via `POST /api/comput
 
 ---
 
-## Network Topology and Egress-Only Policy
+## Network Topology
 
 Sandboxes are network-isolated by default so untrusted code cannot expose inbound network services or join your private compute mesh.
 
@@ -67,9 +67,9 @@ Sandboxes are network-isolated by default so untrusted code cannot expose inboun
   <li><strong>No public IPv4 or IPv6 address:</strong> sandboxes cannot be assigned a public IP and cannot publish ports or edge routes.</li>
   <li><strong>No SSH or console login:</strong> SSH keys are not accepted and VM terminal tickets are unavailable.</li>
   <li><strong>No NetBird mesh membership:</strong> a sandbox is never joined to your account's <a href="/use/compute/networking">private NetBird network</a>, so code inside a sandbox has no private-mesh route to your Virtual Machines, Managed Databases, or Kubernetes clusters.</li>
-  <li><strong>Dedicated isolated sandbox bridge:</strong> sandbox interfaces attach to a dedicated isolated sandbox bridge with an egress-only network policy.</li>
+  <li><strong>Isolated VM networking:</strong> sandboxes run with isolated VM networking and no inbound connectivity (specific network-policy details will be published once end-to-end verified).</li>
 </Unordered>
 
-### Outbound Internet Egress
+### Outbound Internet Access
 
-Sandboxes operate under an egress-only outbound policy so workloads can fetch packages and call external HTTPS APIs, while host-side outbound firewalling and traffic shaping on the dedicated sandbox bridge restrict access to private/internal networks and mitigate outbound abuse.
+Sandboxes initiate outbound network connections to reach the Hippius control plane and external Internet services; specific outbound network controls will be detailed once end-to-end verified.
