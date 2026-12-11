@@ -13,7 +13,7 @@ import Unordered from '@site/src/components/Unordered';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Confidential Sandboxes give every untrusted script, build, or isolated task its own single-use AMD SEV-SNP confidential virtual machine. Unlike container or user-space kernel sandboxes that share a host kernel across tenants, each Hippius sandbox boots one dedicated hardware-encrypted VM (`1` CVM per sandbox, zero multi-tenant colocation) with an immutable `dm-verity` root filesystem and an ephemeral LUKS2 disk whose key exists only in SEV-SNP encrypted guest RAM and is destroyed on teardown.
+Confidential Sandboxes give every untrusted script, build, or isolated task its own single-use AMD SEV-SNP confidential virtual machine. Unlike container or user-space kernel sandboxes that share a host kernel across tenants, each Hippius sandbox boots one dedicated confidential VM per sandbox with no shared guest kernel, an immutable `dm-verity` root filesystem, and an ephemeral LUKS2 disk whose key exists only in SEV-SNP encrypted guest RAM and is destroyed on teardown.
 
 :::info Private Beta
 Confidential Sandboxes are currently in **Private Beta**. Launching a sandbox requires all three of the following on your account:
@@ -24,7 +24,7 @@ Confidential Sandboxes are currently in **Private Beta**. Launching a sandbox re
 :::
 
 :::warning v1 Control-Plane Visibility
-The physical compute host and hypervisor **cannot** read guest memory or the writable ephemeral LUKS2 volume (`/workspace` and scratch directories); the public read-only base template image (`rootfs.img`) is not secret and is integrity-protected by `dm-verity`. However, in v1, `exec` commands, `stdin`/`stdout`/`stderr`, creation-time `env` variables, and `/files/` transfers traverse the Hippius API backend and Redis RPC relay over TLS 1.3. **Hippius Backend sees `exec` I/O and `/files/` payloads in transit**; never send high-value long-lived secrets through `env` or `POST /secrets/` (which rejects non-empty bodies with `400 plaintext_secrets_refused`). Read [Security and Networking](/use/compute/sandboxes/security) before handling sensitive data.
+Confidential Sandboxes are designed so the physical compute host and hypervisor cannot read guest memory or the writable ephemeral LUKS2 volume (`/workspace` and scratch directories), enforced by AMD SEV-SNP and verified by attestation before `ready`; the public read-only base template image (`rootfs.img`) is not secret and is integrity-protected by `dm-verity`. However, in v1, `exec` commands, `stdin`/`stdout`/`stderr`, creation-time `env` variables, and `/files/` transfers traverse the Hippius control plane over TLS 1.3. **The Hippius control plane sees `exec` I/O and `/files/` payloads in transit**; never send high-value long-lived secrets through `env` or `POST /secrets/` (which rejects non-empty bodies with `400 plaintext_secrets_refused`). Read [Security and Networking](/use/compute/sandboxes/security) before handling sensitive data.
 :::
 
 ## Quickstart: Launch, Execute, Copy, and Destroy
@@ -99,27 +99,27 @@ Every sandbox boots on NVMe storage from one of three measured guest templates a
 
 ### Templates
 
-| Template | Default | Pre-installed Runtime & Tooling |
+| Template | Default | Runtime Environment |
 |---|---|---|
-| `ubuntu-24.04` | Yes | Ubuntu 24.04 LTS (`x86_64`) minimal base userspace, standard POSIX utilities, `bash`, `curl`, `ca-certificates`, writable `/workspace`. |
-| `python-3.12` | No | Ubuntu 24.04 LTS + Python 3.12 and `uv` pre-installed for fast dependency resolution inside `/workspace`. |
-| `node-22` | No | Ubuntu 24.04 LTS + Node.js 22 LTS runtime and package tooling. |
+| `ubuntu-24.04` | Yes | Ubuntu 24.04 LTS (`x86_64`) minimal base environment with writable `/workspace`. |
+| `python-3.12` | No | Ubuntu 24.04 LTS + Python 3.12 runtime with writable `/workspace`. |
+| `node-22` | No | Ubuntu 24.04 LTS + Node.js 22 LTS runtime with writable `/workspace`. |
 
-All templates boot a read-only `dm-verity` verified squashfs root filesystem paired with an ephemeral writable LUKS2 volume mounted for `/workspace` and scratch directories. Commands execute as an unprivileged guest user (`uid 1000`) with `NoNewPrivileges` enabled and no `sudo` access.
+All templates boot a read-only `dm-verity` verified squashfs root filesystem paired with an ephemeral writable LUKS2 volume mounted for `/workspace` and scratch directories. Commands execute as an unprivileged guest user (`uid=1000`) with `NoNewPrivileges` and cgroup v2 isolation.
 
 ### Sizes
 
-| Size (`flavor`) | vCPUs | Memory | Ephemeral Disk | Outbound Egress Cap |
-|---|---|---|---|---|
-| `small` *(default)* | 1 vCPU | 4 GiB | 6 GiB NVMe | 50 Mbit/s |
-| `medium` | 2 vCPUs | 8 GiB | 8 GiB NVMe | 100 Mbit/s |
-| `large` | 4 vCPUs | 16 GiB | 8 GiB NVMe | 250 Mbit/s |
+| Size (`flavor`) | vCPUs | Memory | Ephemeral Disk |
+|---|---|---|---|
+| `small` *(default)* | 1 vCPU | 4 GiB | 6 GiB NVMe |
+| `medium` | 2 vCPUs | 8 GiB | 8 GiB NVMe |
+| `large` | 4 vCPUs | 16 GiB | 8 GiB NVMe |
 
 You can optionally pin placement to a two-letter ISO 3166-1 country code (such as `DE` or `FR`) via `--region` / `"region"`, or omit it to let the scheduler pick any available verified host.
 
 ## Lifecycle States and Boot Phases
 
-A sandbox moves monotonically through seven lifecycle states (`status`):
+A sandbox uses eight lifecycle states (`status`), with `ready` and `suspended` able to transition back and forth if the guest agent reconnects:
 
 | Status | Meaning | Billed? |
 |---|---|---|
@@ -127,9 +127,10 @@ A sandbox moves monotonically through seven lifecycle states (`status`):
 | `booting` | Dedicated SEV-SNP VM is launching on a verified compute host. | No |
 | `attesting` | Guest daemon connected; control plane is verifying the AMD SEV-SNP hardware report, VCEK certificate chain, TCB floors, and launch measurement. | No |
 | `ready` | Hardware attestation verified and in-RAM Ed25519 agent identity pinned. Ready for `exec` and `files` operations. | **Yes** (from `ready_at`) |
-| `stopping` | Teardown requested; VM termination and disk key destruction in progress. | No (stopped at `teardown_requested_at`) |
+| `suspended` | Guest agent heartbeat silent for `> 45s`; non-destructive transition from `ready` (VM is kept alive and returns to `ready` on reconnect/heartbeat). `exec` and `files` return `409 sandbox_not_ready`; `extend` returns `409 sandbox_suspended`. | **Yes** (remains billed until its end; no automatic refund or credit — contact [Support](/use/console/support) for manual credit review) |
+| `stopping` | Reserved / unused in v1 (`DELETE` / `hipc sandbox kill` transitions active sandboxes directly to `stopped`). | No (stopped at `teardown_requested_at`) |
 | `stopped` | VM destroyed and ephemeral LUKS2 key erased (via `kill` / `DELETE` or TTL expiration). Terminal state. | Finalized |
-| `failed` | Boot timeout, host placement refusal, failed SEV-SNP attestation, or lost agent heartbeat. Terminal state. | `0` if `ready_at` was never reached |
+| `failed` | Boot timeout, host placement refusal, or failed SEV-SNP attestation. Terminal state. | `0` if `ready_at` was never reached |
 
 Every `GET /api/compute/sandboxes/<id>/` (`hipc sandbox get <id>`) response includes timestamped `phases` and `phase_durations` so you can inspect placement, image/verity staging, SEV-SNP launch, attestation, and agent readiness latency per sandbox.
 
@@ -149,7 +150,7 @@ Account-level limits protect your balance from runaway loops and enforce platfor
 
 ### API Rate Limits and In-Flight RPC Bounds
 
-Rate limits apply per account across 60-second windows:
+Rate limits apply per account across 60-second windows (`sandbox:read` tokens and non-owner actors in shared accounts use a separate rate-limit bucket at **half** the standard limit):
 
 | Bucket | Operations Covered | Limit |
 |---|---|---|
@@ -157,7 +158,7 @@ Rate limits apply per account across 60-second windows:
 | **Read** | `GET /api/compute/sandboxes/`, `GET .../<id>/`, `GET .../<id>/exec/<exec_id>/` | `120 / min` |
 | **Lifecycle** | `DELETE .../<id>/`, `POST .../<id>/extend/`, `POST .../<id>/secrets/` | `60 / min` |
 | **RPC** | `POST .../<id>/exec/`, `GET .../<id>/files/`, `PUT .../<id>/files/`, `GET .../<id>/files/list/` | `180 / min` |
-| **Concurrent in-flight RPCs** | Active synchronous or asynchronous `exec` and `files` operations | Max `16` per account (`429 too_many_concurrent_account_rpcs`), max `8` per sandbox (`429 too_many_concurrent_rpcs`) |
+| **Concurrent in-flight RPCs** | Active synchronous or asynchronous `exec` and `files` operations | Max `8` per account (`429 too_many_concurrent_account_rpcs`), max `8` per sandbox (`429 too_many_concurrent_rpcs`), and `64` global (`429 too_many_concurrent_global_rpcs`) |
 
 ## Per-Second Billing
 
@@ -167,7 +168,8 @@ Sandboxes are metered per second from your Hippius compute balance using the sam
   <li><strong>Billed strictly from <code>ready_at</code>.</strong> Billing never starts at <code>created_at</code> or during VM boot. The clock starts only at <code>ready_at</code>, after the AMD SEV-SNP hardware attestation report passes cryptographic verification.</li>
   <li><strong>Failed boots and failed attestations cost <code>0</code>.</strong> Any sandbox that fails placement, times out during boot, fails SEV-SNP attestation, or is destroyed before reaching <code>ready</code> records <code>billed_seconds: 0</code> and <code>0</code> cost.</li>
   <li><strong>60-second minimum once ready.</strong> Once a sandbox reaches <code>ready</code>, usage is billed per whole second up to <code>teardown_requested_at</code> (when destroyed with <code>hipc sandbox kill</code> / <code>DELETE</code>) or <code>expires_at</code> (when its TTL elapses), with a <code>60-second</code> minimum charge.</li>
-  <li><strong>Live pricing from the Compute PriceBook.</strong> Each sandbox size (<code>sandbox-small</code>, <code>sandbox-medium</code>, <code>sandbox-large</code>) is priced pro-rata per second at its active NVMe flavor rate in the Compute PriceBook. Because <code>sandbox-*</code> flavors are unlisted internal flavors, they are omitted from <code>/api/compute/flavors/</code> and <a href="/use/api-prices"><code>/api/compute/public-prices/</code></a>; read active rates via the authenticated PriceBook endpoint <code>GET /api/compute/prices/</code> (or directly from each sandbox's <code>estimated_cost</code> field and <a href="https://console.hippius.com/dashboard/billing/compute#prices">Compute Usage</a> in the console) rather than hardcoding rates in client code.</li>
+  <li><strong>Suspended sandboxes remain billed.</strong> A suspended sandbox remains billed until its end; there is no automatic refund or credit; contact <a href="/use/console/support">Support</a> for manual credit review.</li>
+  <li><strong>Live per-second pricing.</strong> Each sandbox size (<code>sandbox-small</code>, <code>sandbox-medium</code>, <code>sandbox-large</code>) is priced pro-rata per second at its active NVMe sandbox rate. Read active rates via the authenticated endpoint <code>GET /api/compute/prices/</code> (or directly from each sandbox's <code>estimated_cost</code> field and <a href="https://console.hippius.com/dashboard/billing/compute#prices">Compute Usage</a> in the console) rather than hardcoding rates in client code.</li>
   <li><strong>Real-time cost visibility.</strong> Every <code>GET /api/compute/sandboxes/&lt;id&gt;/</code> and <code>hipc sandbox get &lt;id&gt;</code> response reports both <code>billed_seconds</code> and <code>estimated_cost</code> in credits. Closed hours settle automatically against your account balance.</li>
 </Unordered>
 
@@ -175,5 +177,5 @@ Sandboxes are metered per second from your Hippius compute balance using the sam
 
 <Unordered>
   <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, every <code>hipc sandbox</code> command, and full <code>/api/compute/sandboxes/</code> endpoints including async <code>exec</code> polling and chunked file transfers.</li>
-  <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware guarantees, v1 control-plane visibility boundaries, guest privilege isolation, zero inbound surface, and host-enforced outbound <code>nftables</code> egress filtering.</li>
+  <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware guarantees, v1 control-plane visibility boundaries, guest privilege isolation, zero inbound surface, and egress-only outbound networking.</li>
 </Unordered>
