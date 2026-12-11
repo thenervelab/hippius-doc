@@ -5,10 +5,9 @@ sidebar_label: Overview
 slug: /use/compute/sandboxes
 unlisted: true
 displayed_sidebar: docsSidebar
-description: Launch single-use hardware-isolated AMD SEV-SNP confidential virtual machines on demand via hipc or REST, execute commands and transfer files, and pay per second starting only after hardware attestation succeeds.
+description: Launch single-use hardware-isolated AMD SEV-SNP confidential virtual machines on demand via hipc or REST, connect directly over end-to-end encrypted NetBird mTLS, and pay per second starting only after hardware attestation succeeds.
 ---
 
-import Ordered from '@site/src/components/Ordered';
 import Unordered from '@site/src/components/Unordered';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
@@ -23,13 +22,18 @@ Confidential Sandboxes are currently in **Private Beta**. Launching a sandbox re
 3. **Positive compute credit runway** — your balance must satisfy the [24-hour balance requirement](/use/compute/billing#the-24-hour-balance-requirement) for active compute resources plus the sandbox being launched (`402 compute_runway`).
 :::
 
-:::warning v1 Control-Plane Visibility
-Confidential Sandboxes are designed so the physical compute host and hypervisor cannot read guest memory or the writable ephemeral LUKS2 volume (`/workspace` and scratch directories), enforced by AMD SEV-SNP and verified by attestation before `ready`; the public read-only base template image (`rootfs.img`) is not secret and is integrity-protected by `dm-verity`. However, in v1, `exec` commands, `stdin`/`stdout`/`stderr`, creation-time `env` variables, and `/files/` transfers traverse the Hippius control plane over TLS 1.3. **The Hippius control plane sees `exec` I/O and `/files/` payloads in transit**; never send high-value long-lived secrets through `env` or `POST /secrets/` (which rejects non-empty bodies with `400 plaintext_secrets_refused`). Read [Security and Networking](/use/compute/sandboxes/security) before handling sensitive data.
+:::tip Direct End-to-End Encrypted Data Plane (NetBird mTLS)
+Confidential Sandboxes are designed so neither the physical compute host nor the Hippius control plane can read your workload data:
+
+- **Control plane (`api.hippius.com`)** handles **only** lifecycle, billing, quotas, and attestation metadata. There are **no** `exec`, `files`, or `env` endpoints on `api.hippius.com`.
+- **Data plane (`https://<wt0_ip>:8443`)** runs directly between your machine (`hipc`) and the attested sandbox over **NetBird** using **TLS 1.3 mutual TLS (mTLS) with Ed25519 keys** pinned to the hardware SEV-SNP attestation report. Commands, outputs, `env` variables, secrets, and files never pass through the Hippius control plane.
+
+Read [Security and Networking](/use/compute/sandboxes/security) for the full trust model and honest boundaries.
 :::
 
 ## Quickstart: Launch, Execute, Copy, and Destroy
 
-Get from sign-in to running code inside an attested SEV-SNP sandbox in five steps.
+Get from sign-in to running code inside an attested SEV-SNP sandbox over direct NetBird mTLS in five steps.
 
 <Tabs groupId="sandbox-client">
 <TabItem value="cli" label="hipc CLI" default>
@@ -38,13 +42,15 @@ Get from sign-in to running code inside an attested SEV-SNP sandbox in five step
 # 1. Sign in and explicitly opt in to the "sandbox" PAT scope
 hipc auth login --web --scopes billing,compute,read,registry,storage,sandbox
 
-# 2. Launch a Python 3.12 confidential sandbox and wait until SEV-SNP attestation completes
+# 2. Launch a Python 3.12 confidential sandbox and wait for SEV-SNP attestation
+#    hipc automatically creates ~/.config/hippius/sandbox_owner.key (0600), registers its
+#    public key in the VM's measured launch parameters, and guides NetBird enrollment if needed
 hipc sandbox create --template python-3.12 --flavor small --ttl 900 --yes
 
-# 3. Run a command directly as an argv vector inside /workspace (replace with your sandbox_id)
+# 3. Run a command directly over NetBird mTLS (replace with your sandbox_id)
 hipc sandbox exec sbx_0123456789abcdef01234567 -- python3 -c "import platform; print(platform.node())"
 
-# 4. Upload a local file and inspect the output
+# 4. Upload a local file over direct mTLS and execute it
 printf 'print(6 * 7)\n' > job.py
 hipc sandbox cp job.py sbx_0123456789abcdef01234567:/workspace/job.py
 hipc sandbox exec sbx_0123456789abcdef01234567 -- python3 /workspace/job.py
@@ -54,33 +60,36 @@ hipc sandbox kill sbx_0123456789abcdef01234567 --yes
 ```
 
 </TabItem>
-<TabItem value="curl" label="REST API (curl)">
+<TabItem value="curl" label="Control-Plane REST API (curl)">
 
 ```bash
 export API="https://api.hippius.com/api/compute/sandboxes"
 export HIPPIUS_PAT="hipc_pat_YOUR_SCOPED_TOKEN"
+export OWNER_PK="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"  # 64-hex Ed25519 public key
 
-# 1. Launch and wait up to 30s on the initial request for hardware attestation
+# 1. Launch and wait up to 30s for hardware attestation (control plane only)
 curl -sS -X POST "$API/" \
   -H "Authorization: Token $HIPPIUS_PAT" \
   -H "User-Agent: hippius-sandbox-quickstart/1.0" \
   -H "Content-Type: application/json" \
-  -d '{
-    "template": "python-3.12",
-    "size": "small",
-    "ttl_seconds": 900,
-    "wait": true,
-    "wait_timeout_s": 30
-  }'
+  -d "{
+    \"template\": \"python-3.12\",
+    \"size\": \"small\",
+    \"ttl_seconds\": 900,
+    \"owner_ed25519_pk\": \"$OWNER_PK\",
+    \"wait\": true,
+    \"wait_timeout_s\": 30
+  }"
 
-# 2. Execute a command once status is "ready"
-curl -sS -X POST "$API/sbx_0123456789abcdef01234567/exec/" \
+# 2. Fetch full attestation bundle and wt0_ip once status is "ready"
+curl -sS "$API/sbx_0123456789abcdef01234567/" \
   -H "Authorization: Token $HIPPIUS_PAT" \
-  -H "User-Agent: hippius-sandbox-quickstart/1.0" \
-  -H "Content-Type: application/json" \
-  -d '{"cmd": ["python3", "-c", "print(6 * 7)"], "cwd": "/workspace"}'
+  -H "User-Agent: hippius-sandbox-quickstart/1.0"
 
-# 3. Destroy the sandbox immediately
+# 3. Verify SEV-SNP report + ratls_spki_sha256 locally, then talk directly to https://<wt0_ip>:8443
+#    (or use hipc sandbox exec / cp / ls / rm which handles verification and mTLS automatically)
+
+# 4. Destroy the sandbox immediately
 curl -sS -X DELETE "$API/sbx_0123456789abcdef01234567/" \
   -H "Authorization: Token $HIPPIUS_PAT" \
   -H "User-Agent: hippius-sandbox-quickstart/1.0"
@@ -92,6 +101,13 @@ curl -sS -X DELETE "$API/sbx_0123456789abcdef01234567/" \
 :::tip Opt-in PAT scope required
 `hipc auth login --web` does **not** request `sandbox` by default, and tokens with `compute` or `read` scopes are refused on `/api/compute/sandboxes/`. Always include `sandbox` (or `sandbox:read` for read-only status checks) in `--scopes`. See [Authentication and Opt-In PAT Scopes](/use/compute/sandboxes/cli-and-api#authentication-and-opt-in-pat-scopes).
 :::
+
+## How Control Plane and Data Plane Separate
+
+1. **Owner key generation (`hipc`):** on first use, `hipc` generates a local Ed25519 key pair at `~/.config/hippius/sandbox_owner.key` (`0600`) and sends only the 64-hex public key (`owner_ed25519_pk`) when calling `POST /api/compute/sandboxes/`.
+2. **Hardware-measured pinning:** `owner_ed25519_pk` is passed in the VM's measured kernel command line (`hippius.sandbox_owner_pk`) and covered by the AMD SEV-SNP launch measurement.
+3. **NetBird enrollment (one-time per client device):** if your machine is not yet enrolled in NetBird, `POST /api/compute/sandboxes/` returns a one-off client setup key (`Cache-Control: no-store`) ready before the VM finishes booting so `hipc` can guide `netbird up --setup-key ...`.
+4. **Local attestation verification & direct mTLS:** `hipc` fetches the sandbox's `wt0_ip` and full attestation bundle from `GET /api/compute/sandboxes/<id>/`, locally verifies the AMD SEV-SNP report (`ARK -> ASK -> VCEK`), launch measurement, and `ratls_spki_sha256`, and then connects directly to `https://<wt0_ip>:8443` over TLS 1.3 mTLS (Ed25519) for `exec`, `cp`, `ls`, `rm`, and `--env` (`POST /v1/secrets`).
 
 ## Templates and Sizes
 
@@ -105,7 +121,7 @@ Every sandbox boots on NVMe storage from one of three measured guest templates a
 | `python-3.12` | No | Ubuntu 24.04 LTS + Python 3.12 runtime with writable `/workspace`. |
 | `node-22` | No | Ubuntu 24.04 LTS + Node.js 22 LTS runtime with writable `/workspace`. |
 
-All templates boot a read-only `dm-verity` verified squashfs root filesystem paired with an ephemeral writable LUKS2 volume mounted for `/workspace` and scratch directories. Workloads run inside an isolated guest execution environment (detailed once end-to-end verified).
+All templates boot a read-only `dm-verity` verified squashfs root filesystem paired with an ephemeral writable LUKS2 volume mounted for `/workspace` and scratch directories.
 
 ### Sizes
 
@@ -126,8 +142,8 @@ A sandbox uses eight lifecycle states (`status`), with `ready` and `suspended` a
 | `pending` | Admission checks passed; placement and VM provisioning queued. | No |
 | `booting` | Dedicated SEV-SNP VM is launching on a verified compute host. | No |
 | `attesting` | Guest daemon connected; control plane is verifying the AMD SEV-SNP hardware report, VCEK certificate chain, TCB floors, and launch measurement. | No |
-| `ready` | Hardware attestation verified and in-RAM Ed25519 agent identity pinned. Ready for `exec` and `files` operations. | **Yes** (from `ready_at`) |
-| `suspended` | Guest agent heartbeat silent for more than `45s`, detected within about a minute; non-destructive transition from `ready` (VM is kept alive and returns to `ready` on reconnect/heartbeat). `exec` and `files` return `409 sandbox_not_ready`; `extend` returns `409 sandbox_suspended`. | **Yes** (remains billed until its end; no automatic refund or credit — contact [Support](/use/console/support) for manual credit review) |
+| `ready` | Hardware attestation verified, `wt0_ip` assigned, and in-RAM agent identity pinned. Ready for direct NetBird mTLS connections. | **Yes** (from `ready_at`) |
+| `suspended` | Guest agent heartbeat silent for more than `45s`, detected within about a minute; non-destructive transition from `ready` (VM is kept alive and returns to `ready` on reconnect/heartbeat). `extend` returns `409 sandbox_suspended`. | **Yes** (remains billed until its end; no automatic refund or credit — contact [Support](/use/console/support) for manual credit review) |
 | `stopping` | Reserved / unused in v1 (`DELETE` / `hipc sandbox kill` transitions active sandboxes directly to `stopped`). | No (stopped at `teardown_requested_at`) |
 | `stopped` | VM destroyed and ephemeral LUKS2 key erased (via `kill` / `DELETE` or TTL expiration). Terminal state. | Finalized |
 | `failed` | Boot timeout, host placement refusal, failed SEV-SNP attestation, or a confirmed VM failure after `ready`. Terminal state. | `0` if `ready_at` was never reached; time run before the failure is billed if `ready_at` was reached |
@@ -148,17 +164,17 @@ Account-level limits protect your balance from runaway loops and enforce platfor
 | **Daily sandbox creations** | `50` / UTC day | `250` / UTC day for staff-approved accounts | Refused with `429 daily_creation_limit_reached`. |
 | **15-minute rapid-churn circuit breaker** | `10` teardowns `< 30s` | Sliding `900s` (15-minute) window | Refused with `429 sandbox_churn_blocked` when `>= 10` sandboxes terminate within `30` seconds of creation in a 15-minute window (failed boots do not count toward churn). Wait for the window to clear before launching new sandboxes. |
 
-### API Rate Limits and In-Flight RPC Bounds
+### Control-Plane API Rate Limits
 
-Rate limits apply per account across 60-second windows (`sandbox:read` tokens and non-owner actors in shared accounts use a separate rate-limit bucket at **half** the standard limit):
+Rate limits apply per account across 60-second windows on `api.hippius.com` (`sandbox:read` tokens and non-owner actors in shared accounts use a separate rate-limit bucket at **half** the standard limit):
 
 | Bucket | Operations Covered | Limit |
 |---|---|---|
 | **Create** | `POST /api/compute/sandboxes/` | `30 / min` |
-| **Read** | `GET /api/compute/sandboxes/`, `GET .../<id>/`, `GET .../<id>/exec/<exec_id>/` | `120 / min` |
-| **Lifecycle** | `DELETE .../<id>/`, `POST .../<id>/extend/`, `POST .../<id>/secrets/` | `60 / min` |
-| **RPC** | `POST .../<id>/exec/`, `GET .../<id>/files/`, `PUT .../<id>/files/`, `GET .../<id>/files/list/` | `180 / min` |
-| **Concurrent in-flight RPCs** | Active synchronous or asynchronous `exec` and `files` operations | Max `8` per account (`429 too_many_concurrent_account_rpcs`), max `8` per sandbox (`429 too_many_concurrent_rpcs`), and `64` platform-wide for synchronous calls (`429 too_many_concurrent_global_rpcs`; async calls only consume per-account and per-sandbox slots) |
+| **Read** | `GET /api/compute/sandboxes/`, `GET /api/compute/sandboxes/<id>/` | `120 / min` |
+| **Lifecycle** | `DELETE /api/compute/sandboxes/<id>/`, `POST /api/compute/sandboxes/<id>/extend/` | `60 / min` |
+
+Direct data-plane calls (`exec`, `cp`, `ls`, `rm`, `/v1/secrets`) go straight to the sandbox over NetBird mTLS and do not consume `api.hippius.com` rate-limit buckets.
 
 ## Per-Second Billing
 
@@ -176,6 +192,6 @@ Sandboxes are metered per second from your Hippius compute balance using the sam
 ## Next Steps
 
 <Unordered>
-  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, every <code>hipc sandbox</code> command, and full <code>/api/compute/sandboxes/</code> endpoints including async <code>exec</code> polling and chunked file transfers.</li>
-  <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware guarantees, v1 control-plane visibility boundaries, guest isolation, zero inbound surface, and isolated VM networking.</li>
+  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, every <code>hipc sandbox</code> command, control-plane lifecycle endpoints, and direct NetBird mTLS data-plane usage.</li>
+  <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware guarantees, direct NetBird mTLS end-to-end encryption, two-layer one-way firewalling, client firewall hygiene, and honest trust boundaries.</li>
 </Unordered>
