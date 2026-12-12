@@ -27,7 +27,7 @@ Object Storage and Drive are separate: files in one never appear in the other.
 
 ## For your account, billing and compute
 
-Use `hipc`, the Hippius command line, from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, billing and plans, S3 buckets and keys, the Hub registry, VMs, managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN and support. It does not upload or download files: use an S3 client or `hippius-drive` for that.
+Use `hipc`, the Hippius command line (`0.22+`), from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, billing and plans, S3 buckets and keys, the Hub registry, VMs, App Engine, [Confidential Sandboxes](/use/compute/sandboxes) (`hipc sandbox`), managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN and support. Apart from direct sandbox files (`hipc sandbox cp`) and support attachments, it does not upload or download storage files: use an S3 client or `hippius-drive` for that.
 
 ```bash
 curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
