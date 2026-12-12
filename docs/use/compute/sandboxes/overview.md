@@ -1,9 +1,8 @@
 ---
 id: overview
-title: Confidential Sandboxes (Beta)
+title: Confidential Sandboxes
 sidebar_label: Overview
 slug: /use/compute/sandboxes
-unlisted: true
 displayed_sidebar: docsSidebar
 description: Launch single-use hardware-isolated AMD SEV-SNP confidential virtual machines on demand via hipc or REST, connect directly over end-to-end encrypted NetBird mTLS, and pay per second starting only after hardware attestation succeeds.
 ---
@@ -14,12 +13,11 @@ import TabItem from '@theme/TabItem';
 
 Confidential Sandboxes give every untrusted script, build, or isolated task its own single-use AMD SEV-SNP confidential virtual machine. Unlike container or user-space kernel sandboxes that share a host kernel across tenants, each Hippius sandbox boots one dedicated confidential VM per sandbox with no shared guest kernel, an immutable `dm-verity` root filesystem, and an ephemeral LUKS2 disk whose key exists only in SEV-SNP encrypted guest RAM and is destroyed on teardown.
 
-:::info Private Beta
-Confidential Sandboxes are currently in **Private Beta**. Launching a sandbox requires all three of the following on your account:
+:::info Account Requirements
+Confidential Sandboxes are open to every Hippius account that meets both billing requirements below (inspect active sandboxes in the console at [console.hippius.com/dashboard/sandboxes](https://console.hippius.com/dashboard/sandboxes) or manage them via [`hipc sandbox`](/use/compute/sandboxes/cli-and-api)):
 
-1. **Private beta eligibility** — staff approval or membership in the beta access group on your Hippius account (contact [Support](/use/console/support) to request access).
-2. **Settled real-money payment history (`>= $1.00`)** — at least `$1.00` equivalent in settled, non-disputed, non-refunded credit purchases (card, crypto, TAO, USDC, Bitcoin, Apple/Google Pay, BTCPay, x402, or Gamma). Promotional, gift, or free credits do not unlock sandbox creation (`402 payment_history_required`), unless explicitly overridden by staff approval.
-3. **Positive compute credit runway** — your balance must satisfy the [24-hour balance requirement](/use/compute/billing#the-24-hour-balance-requirement) for active compute resources plus the sandbox being launched (`402 compute_runway`).
+1. **Settled real-money payment history (`>= $1.00`)** — at least `$1.00` equivalent in settled, non-disputed, non-refunded credit purchases (card, crypto, TAO, USDC, Bitcoin, Apple/Google Pay, BTCPay, x402, or Gamma). Promotional, gift, or free credits do not unlock sandbox creation (`402 payment_history_required`), unless explicitly overridden by staff approval.
+2. **Positive compute credit runway** — your balance must satisfy the [24-hour balance requirement](/use/compute/billing#the-24-hour-balance-requirement) for active compute resources plus the sandbox being launched (`402 compute_runway`).
 :::
 
 :::tip Direct End-to-End Encrypted Data Plane (NetBird mTLS)

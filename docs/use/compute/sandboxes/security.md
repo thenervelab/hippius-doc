@@ -3,7 +3,6 @@ id: security
 title: Sandbox Security, SEV-SNP Trust Model, and Networking
 sidebar_label: Security and networking
 slug: /use/compute/sandboxes/security
-unlisted: true
 displayed_sidebar: docsSidebar
 description: Honest security guarantees and trust boundaries of Hippius Confidential Sandboxes — AMD SEV-SNP hardware attestation, direct NetBird TLS 1.3 mTLS end-to-end encryption, two-layer one-way firewalling, and what Hippius can and cannot see.
 ---
