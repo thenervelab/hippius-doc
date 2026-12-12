@@ -3,7 +3,6 @@ id: cli-and-api
 title: Sandbox CLI and REST API Reference
 sidebar_label: CLI and REST API
 slug: /use/compute/sandboxes/cli-and-api
-unlisted: true
 displayed_sidebar: docsSidebar
 description: Authenticate with opt-in sandbox and sandbox:read personal access token scopes, manage confidential sandboxes with hipc sandbox over direct NetBird mTLS, and integrate with the /api/compute/sandboxes/ control-plane REST API.
 ---
@@ -310,7 +309,7 @@ Accepts `{"add_seconds": <int >= 60>}` (or `{"ttl_seconds": <int >= 60>}`). Veri
 | `402` | `compute_runway` / `compute_arrears` | Balance is below the 24-hour compute runway or has unpaid compute usage. Top up your balance. |
 | `402` | `daily_spend_limit_reached` | Account reached its UTC-day sandbox spend cap (`25` credits/day default). Contact support to raise it. |
 | `403` | `account_blocked` | Account or actor is deactivated, locked for deletion, or restricted by platform abuse enforcement. |
-| `403` | `sandbox_beta_access` | Account is not enrolled in the Confidential Sandboxes Private Beta yet. Contact support. |
+| `403` | `sandbox_beta_access` | Returned only when platform beta gating is active and the account is not allowlisted (inactive during general availability). |
 | `403` | `sandboxes_disabled_for_account` | Account sandbox concurrency limit is set to `0`. |
 | `409` | `billing_model` | Account is not configured for per-second metered compute billing. Contact support. |
 | `409` | `billing_account_changed` | Account billing configuration changed incompatibly during the operation. Retry or contact support. |
