@@ -118,10 +118,18 @@ def page_in_checkout(url: str) -> bool:
     path = url.split("docs.hippius.com", 1)[1].split("#", 1)[0].strip("/")
     if not path:
         return False
-    return any(
+    if any(
         (DOCS / f"{path}{suffix}").is_file()
         for suffix in (".md", ".mdx", "/index.md", "/index.mdx")
-    )
+    ):
+        return True
+    for suffix in ("/overview.md", "/overview.mdx"):
+        candidate = DOCS / f"{path}{suffix}"
+        if candidate.is_file():
+            head = candidate.read_text(encoding="utf-8")[:1024]
+            if re.search(rf"^slug:\s*/?{re.escape(path)}\s*$", head, re.MULTILINE):
+                return True
+    return False
 
 
 def main() -> None:

@@ -80,6 +80,17 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "category",
+          label: "DNS",
+          collapsed: true,
+          items: [
+            "use/dns/overview",
+            "use/dns/quickstart",
+            "use/dns/proxy-and-targets",
+            "use/dns/cli-and-api",
+          ],
+        },
+        {
+          type: "category",
           label: "Hub",
           collapsed: true,
           items: [
