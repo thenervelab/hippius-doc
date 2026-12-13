@@ -27,15 +27,30 @@ Object Storage and Drive are separate: files in one never appear in the other.
 
 ## For your account, billing and compute
 
-Use `hipc`, the Hippius command line (`0.22+`), from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, billing and plans, S3 buckets and keys, the Hub registry, VMs, App Engine, [Confidential Sandboxes](/use/compute/sandboxes) (`hipc sandbox`), managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN and support. Apart from direct sandbox files (`hipc sandbox cp`) and support attachments, it does not upload or download storage files: use an S3 client or `hippius-drive` for that.
+Use `hipc`, the Hippius command line (`0.25+`), from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, billing and plans, S3 buckets and keys, the Hub registry, VMs, App Engine, [Confidential Sandboxes](/use/compute/sandboxes) (`hipc sandbox`), Authoritative DNS (`hipc dns`), managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN and support. Apart from direct sandbox files (`hipc sandbox cp`, up to `512 MiB` chunked) and support attachments, it does not upload or download storage files: use an S3 client or `hippius-drive` for that.
 
 ```bash
+# Release installer (verifies Sigstore cosign when installed, or HTTPS SHA256SUMS in minimal containers without cosign; set HIPC_INSTALL_REQUIRE_COSIGN=1 to require Sigstore)
 curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
+
+# Or via PyPI (note: install hippius-cli, never the unrelated hipc package on PyPI)
+pip install hippius-cli
+
+# Or via Homebrew
+brew trust thenervelab/tap && brew install thenervelab/tap/hipc
+
 hipc version
 hipc auth login
 ```
 
-With Homebrew, run `brew trust thenervelab/tap` and then `brew install thenervelab/tap/hipc`. `hipc auth login` asks for the API token from console [Settings](https://console.hippius.com/dashboard/settings).
+For programmatic [Confidential Sandboxes](/use/compute/sandboxes/sdk) workflows in Python or TypeScript, install the official typed SDKs alongside `hipc`:
+
+```bash
+pip install hippius-sandbox hippius-cli
+npm install @hippius/sandbox
+```
+
+`hipc auth login` signs in via browser device code (or `--paste` / `--token-file` for an API token from console [Settings](https://console.hippius.com/dashboard/settings)).
 
 ## For Miner Operations
 

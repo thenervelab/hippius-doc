@@ -4,7 +4,7 @@
 
 This file is the long reference for the whole product.
 The short index is https://docs.hippius.com/llms.txt
-The commands an agent can run are in Tools an agent can run (`hipc` `0.23+`, Confidential Sandboxes, Compute, App Engine, Hub, Drive, Bridge). Object Storage is written out in full after that, followed by Miner operations and the Management API (`btauth/1`, `btcli service key`, `x402` USDC on Base, and REST endpoints).
+The commands an agent can run are in Tools an agent can run (`hipc` `0.25+`, Confidential Sandboxes + Python/TypeScript SDKs, Compute, App Engine, Hub, Drive, Bridge). Object Storage is written out in full after that, followed by Miner operations and the Management API (`btauth/1`, `btcli service key`, `x402` USDC on Base, and REST endpoints).
 
 ## Table of Contents
 
@@ -73,9 +73,9 @@ Hippius is a distributed cloud. Run confidential workloads on AMD EPYC SEV-SNP v
 
 | Product | What an agent needs | Open |
 |---|---|---|
-| `hipc` CLI (`0.23+`) | Official CLI for Confidential Sandboxes (`hipc sandbox`), Authoritative DNS (`hipc dns`), Compute (`hipc compute`), S3 buckets/tokens (`hipc s3`), Hub keys (`hipc hub`), Drive plans (`hipc drive`), CDN (`hipc cdn`), Billing (`hipc billing`), Private Network (`hipc network`), and Support (`hipc support`). | https://raw.githubusercontent.com/thenervelab/hippius-cli/main/docs/agents.md |
+| `hipc` CLI (`0.25+`) | Official CLI (`install.sh` HTTPS `SHA256SUMS` fallback, `pip install hippius-cli`, Homebrew) for Confidential Sandboxes (`hipc sandbox`), Authoritative DNS (`hipc dns`), Compute (`hipc compute`), S3 buckets/tokens (`hipc s3`), Hub keys (`hipc hub`), Drive plans (`hipc drive`), CDN (`hipc cdn`), Billing (`hipc billing`), Private Network (`hipc network`), and Support (`hipc support`). | https://raw.githubusercontent.com/thenervelab/hippius-cli/main/docs/agents.md |
 | Authoritative DNS | Authoritative DNS on `hippiusdns.com` (`*.ns.hippiusdns.com` 64-pair anti-hijacking delegation, apex `ALIAS` flattening + GeoDNS, zero-secret edge POPs with offline ECDSA P-256 DNSSEC signing, 1-click Edge CDN + WAF or Direct Hardware-Attested RA-TLS for App Engine CVMs, `hipc dns` & `/api/dns/`). Free $0/mo (3 zones / 50 on credited accounts, 1st CDN custom domain free) or Pro $5/mo (free when CDN WAF is active). | https://docs.hippius.com/use/dns |
-| Confidential Sandboxes | Zero-install (`hipc 0.23+`) single-use hardware-isolated AMD EPYC SEV-SNP VMs (`ubuntu-24.04`, `python-3.12`, `node-22`; `small`, `medium`, `large`) with control plane on `/api/compute/sandboxes/` and end-to-end `:8443` TLS 1.3 mTLS Ed25519 over an encrypted L4 byte tunnel (`POST .../tunnel-ticket/` + `wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=...`, zero VPN install, zero inner TLS termination) or optional `--direct` isolated private network. Billed per second from attested `ready` (`60s` min, `$0` failed boot, `>= $1.00` settled purchase + 24h runway). | https://docs.hippius.com/use/compute/sandboxes |
+| Confidential Sandboxes | Zero-install (`hipc 0.25+`, Python `hippius-sandbox`, TypeScript `@hippius/sandbox`) single-use hardware-isolated AMD EPYC SEV-SNP VMs (`ubuntu-24.04`, `python-3.12`, `node-22`; `small` `$0.039/hr`, `medium` `$0.078/hr`, `large` `$0.155/hr` — ~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox) with control plane on `/api/compute/sandboxes/` and end-to-end `:8443` TLS 1.3 mTLS Ed25519 over an encrypted L4 byte tunnel (`512 MiB` chunked `cp`, background `jobs`, local port `forward`, offline SEV-SNP `verify-receipt`). Promo-Credit Trial (`small`, up to 1h) or Full GA with `>= $1.00` settled purchase + 24h runway. | https://docs.hippius.com/use/compute/sandboxes |
 | Compute | Confidential VMs (`hipc compute vms`), App Engine (`hipc compute app-engine`), managed PostgreSQL (`hipc compute databases`), managed Kubernetes (`hipc compute kubernetes`), and GitHub Actions Confidential Runners (`hipc compute runners`). Open to every account, billed hourly from the balance. | https://docs.hippius.com/use/compute |
 | App Engine (beta) | Deploy a digest-pinned `docker-compose.yaml` into a sealed AMD SEV-SNP VM whose launch measurement binds the compose SHA-256; verify remotely over RA-TLS (`:9443`) with `hipc compute app-engine verify`. | https://docs.hippius.com/use/compute/app-engine |
 | CDN & WAF | Global CDN fronting S3 buckets (`<zone>.c.hipcdn.net` or custom domains) with optional per-zone WAF (`hipc cdn`). | https://docs.hippius.com/use/cdn |
@@ -153,14 +153,20 @@ Open a support ticket with the account API token: POST https://api.hippius.com/a
 
 ## Tools an agent can run
 
-The IPFS-era `hipc` (0.0.x and 0.1.x, with `hipc storage pin`) and the storage commands in `pip install hippius` are deprecated. Do not use them. The current `hipc` (`0.23+`, 0.17 and later) manages the account, billing, Confidential Sandboxes (`hipc sandbox`), Compute (`hipc compute`), S3 buckets and keys (`hipc s3`), Hub keys (`hipc hub`), Drive subscriptions (`hipc drive`), CDN (`hipc cdn`), private networks (`hipc network`), and support (`hipc support`): https://raw.githubusercontent.com/thenervelab/hippius-cli/main/docs/agents.md Chain registration still uses `hippius`. Object Storage data uses any S3 client, and that manual starts at Object Storage — Quickstart.
+The IPFS-era `hipc` (0.0.x and 0.1.x, with `hipc storage pin`) and the storage commands in `pip install hippius` are deprecated. Do not use them. The current `hipc` (`0.25+`, 0.17 and later) manages the account, billing, Confidential Sandboxes (`hipc sandbox`), Authoritative DNS (`hipc dns`), Compute (`hipc compute`), S3 buckets and keys (`hipc s3`), Hub keys (`hipc hub`), Drive subscriptions (`hipc drive`), CDN (`hipc cdn`), private networks (`hipc network`), and support (`hipc support`): https://raw.githubusercontent.com/thenervelab/hippius-cli/main/docs/agents.md Chain registration still uses `hippius`. Object Storage data uses any S3 client, and that manual starts at Object Storage — Quickstart.
 
-### hipc CLI (0.23+)
+### hipc CLI (0.25+)
 
-Install on Linux or macOS (`~/.local/bin`):
+Install on Linux, macOS, or minimal containers (`~/.local/bin` or Python virtualenv):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/thenervelab/hippius-cli/main/scripts/install.sh | sh
+# Release installer (verifies Sigstore cosign when installed, or HTTPS SHA256SUMS automatically
+# in minimal containers without cosign; set HIPC_INSTALL_REQUIRE_COSIGN=1 to require Sigstore)
+curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
+
+# or via PyPI (WARNING: package name is hippius-cli — never install unrelated PyPI `hipc`):
+pip install hippius-cli
+
 # or via Homebrew:
 brew trust thenervelab/tap && brew install thenervelab/tap/hipc
 ```
@@ -168,11 +174,11 @@ brew trust thenervelab/tap && brew install thenervelab/tap/hipc
 Authentication and Personal Access Token (`hipc_pat_...`) scopes:
 
 ```bash
-# Browser device-code login (default scopes: billing,compute,read,registry,storage)
+# Browser device-code login (default scopes: billing,compute,dns,read,registry,storage)
 hipc auth login --web
 
 # Opt in to "sandbox" (or "sandbox:read") — required for /api/compute/sandboxes/
-hipc auth login --web --scopes billing,compute,read,registry,storage,sandbox
+hipc auth login --web --scopes billing,compute,dns,read,registry,storage,sandbox
 
 # Least-privilege headless or CI setup
 export HIPPIUS_TOKEN="hipc_pat_..."
@@ -182,55 +188,77 @@ hipc auth status
 Valid PAT scopes: `account`, `account:read`, `billing`, `billing:read`, `compute`, `compute:read`, `dns`, `dns:read`, `read`, `registry`, `registry:read`, `sandbox`, `sandbox:read`, `storage`, `storage:read`. `account` and `sandbox` are explicit opt-in (`compute` and `read` do **not** grant access to Confidential Sandboxes); `dns` is included in default `hipc auth login` scopes and can be minted standalone (`--scopes dns`) for least-privilege ACME DNS-01 automation.
 
 Agent conventions in `hipc`:
-- Emits JSON automatically when `stdout` is piped, `CI` is set, or `AI_AGENT=1` (or pass `--json`).
+- Emits JSON automatically when `stdout` is piped, `CI` is set, or `AI_AGENT=1` (or pass `--json` / `--output json`).
 - Inspect command schemas as JSON via `hipc schema <service> [<resource>]` or `--help`.
 - Pass `--dry-run` on writes to inspect requests without executing them; pass `--yes` on operations that spend money or delete resources.
 
 ### Confidential Sandboxes (LIVE GA)
 
-Single-use hardware-isolated AMD EPYC SEV-SNP virtual machines for AI agents, untrusted code execution, and isolated builds — **zero VPN or daemon installation required (`hipc 0.23+`)**.
+Single-use hardware-isolated AMD EPYC SEV-SNP virtual machines for AI agents, untrusted code execution, and isolated builds — **zero VPN or daemon installation required (`hipc 0.25+`, Python `hippius-sandbox`, TypeScript `@hippius/sandbox`)**.
 - Console: https://console.hippius.com/dashboard/sandboxes
 - Overview: https://docs.hippius.com/use/compute/sandboxes
 - CLI & REST API: https://docs.hippius.com/use/compute/sandboxes/cli-and-api
-- Security & SEV-SNP Trust Model: https://docs.hippius.com/use/compute/sandboxes/security
+- Python & TypeScript SDKs: https://docs.hippius.com/use/compute/sandboxes/sdk
+- Security, Receipts & SEV-SNP Trust Model: https://docs.hippius.com/use/compute/sandboxes/security
 
-Architecture:
+Architecture & Transparent Per-Second Pricing:
 - **Dedicated VM isolation:** one AMD EPYC SEV-SNP VM per sandbox (no shared guest kernel), read-only `dm-verity` verified squashfs rootfs, and writable ephemeral LUKS2 disk (`/workspace`, `/home/sandbox`, `/tmp`) whose key resides exclusively in SEV-SNP encrypted RAM and is crypto-erased on teardown.
 - **Templates:** `ubuntu-24.04` (default), `python-3.12`, `node-22`.
-- **Sizes (`--flavor` on CLI; `"size"` or `"flavor"` in REST):** `small` (`1 vCPU / 4 GiB RAM / 6 GiB NVMe`, default), `medium` (`2 vCPUs / 8 GiB RAM / 8 GiB NVMe`), `large` (`4 vCPUs / 16 GiB RAM / 8 GiB NVMe`). Optional 2-letter ISO 3166-1 `--region` (e.g. `DE`, `FR`); `--ttl` `60..86400s` (default `900s`, hard ceiling `created_at + 86,400s`).
+- **Sizes & Public Rates (`GET https://api.hippius.com/api/compute/public-prices/` `"sandboxes"` array, no auth):**
+  - `small` *(default)*: `1 vCPU / 4 GiB RAM / 6 GiB encrypted NVMe` — **`$0.039 / hr`** (`$0.0000108 / sec`)
+  - `medium`: `2 vCPUs / 8 GiB RAM / 8 GiB encrypted NVMe` — **`$0.078 / hr`** (`$0.0000217 / sec`)
+  - `large`: `4 vCPUs / 16 GiB RAM / 8 GiB encrypted NVMe` — **`$0.155 / hr`** (`$0.0000431 / sec`)
+  - ~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox (rather than shared-host containers or non-confidential microVMs). Optional 2-letter ISO 3166-1 `--region` (e.g. `DE`, `FR`); `--ttl` `60..86400s` (default `900s`, `<= 3600s` on promo trial).
+- **Promo-Credit Trial & Full GA Eligibility:**
+  - Uncredited `$0` accounts remain blocked (`403 active_account_required`).
+  - **Promo-Credit Trial (`is_promo_trial: true`):** while the runtime promo-trial switch is enabled, non-disputed, non-blocked accounts holding positive promotional/gifted credits covering >= 1h `small` (before a `$1+` real-money purchase) can launch under strict caps: `small` only (`403 trial_flavor_restricted`), `ttl_seconds <= 3600` total lifetime (`403 trial_ttl_restricted`), max `1` concurrent active sandbox (`429 trial_concurrency_limit`), max `3` launches/24h per account (`429 trial_daily_account_limit`), `/24` IPv4 or `/56` IPv6 hourly subnet limit (`429 trial_subnet_rate_limit`), and 24h global cap (`503 trial_global_cap_reached`).
+  - **Full GA:** unlocked when holding **`>= $1.00` in settled, non-disputed, non-refunded real-money purchases** (Stripe, Bitcoin/BTCPay, USDC/`x402`, TAO, hAlpha, Apple/Google Pay, or `>= 1.0` settled SN75 Gamma) plus 24-hour compute runway (`402 compute_runway`). Billed per second strictly from attested `ready_at` (`60s` minimum once ready; `0s` / `$0` billed on failed boot or failed attestation: `billed: false`, `failed_by: "platform"`).
 - **Control plane vs zero-install E2EE data plane:**
-  - Control plane (`https://api.hippius.com/api/compute/sandboxes/`) handles only lifecycle, billing, quotas, attestation metadata, and single-use `30s` L4 tunnel tickets. Requires opt-in `sandbox` PAT scope for write and `tunnel-ticket/` calls (`sandbox:read` is `GET`-only for list/detail), or hotkey-signed `btauth/1`. There are **no** `exec`, `files`, or `env` endpoints on `api.hippius.com` (`"env"` in `POST /api/compute/sandboxes/` is rejected with `400 env_not_supported_via_api`).
-  - **Zero-install encrypted L4 byte tunnel (default in `hipc 0.23+`):** works out of the box from any macOS, Linux, or Windows terminal, unprivileged Docker container, CI runner (GitHub Actions), serverless function, or autonomous AI agent with only `hipc`. `hipc` calls `POST /api/compute/sandboxes/<id>/tunnel-ticket/` (`sandbox` scope or `btauth/1` -> single-use `30s` `{ticket, ws_url, expires_in}`), opens an authenticated binary WebSocket L4 byte stream (`wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`), and completes an **inner end-to-end TLS 1.3 mTLS (Ed25519)** handshake directly with the guest `sandbox-agent` (`:8443`). Neither Cloudflare nor Hippius `sandbox-tunnel` / `sandbox-bridge` pods terminate the inner TLS 1.3 mTLS session or hold any keys — Hippius sees only connection metadata (user, target sandbox, timestamps) and encrypted TLS ciphertext byte volume/timing, never plaintext commands, outputs, environment variables, secrets, or files.
-  - **Local SEV-SNP verification before any data flows:** `hipc` generates `~/.config/hippius/sandbox_owner.key` (`0600`, or `--owner-key-file`), binds `owner_ed25519_pk` into `measured_cmdline` (`hippius.sandbox_owner_pk`), locally verifies the 1184-byte AMD SEV-SNP report (`ARK -> ASK -> VCEK`), 64-byte `REPORT_DATA` (`SHA-512("HIPPIUS_SANDBOX_AGENT_V1" || u16_be(len(vm_id)) || vm_id || agent_ed25519_pk || ratls_spki_sha256 || secrets_kem_pk || attest_nonce)`), `hippius.sandbox_owner_pk` in `measured_cmdline`, and launch `measurement`, and pins `ratls_spki_sha256` on TLS 1.3 mTLS before sending any command, `--env` secret (`POST /v1/secrets`), or file.
-  - **Optional `--direct` isolated private-network mode:** advanced users who prefer zero relay hop can enroll a workstation in their isolated private network (`--request-netbird-setup-key`) and pass `--direct` on `create`, `exec`, `cp`, `ls`, or `rm` to connect directly to `<wt0_ip>:8443` over WireGuard.
-- **Per-second billing & eligibility:** open to every account with **(1)** `>= $1.00` settled real-money credit purchase (Stripe, Bitcoin, USDC/`x402`, TAO, hAlpha, Apple/Google Pay, or `>= 1.0` settled Gamma; `402 payment_history_required` otherwise) and **(2)** 24-hour compute runway (`402 compute_runway`). Billed per second strictly from attested `ready_at` (`60s` minimum once ready; `$0` on failed boot or failed attestation). Live rates: `GET /api/compute/prices/` and https://console.hippius.com/dashboard/billing/compute#prices.
+  - Control plane (`https://api.hippius.com/api/compute/sandboxes/`) handles only lifecycle, `Idempotency-Key` (`24h` replay protection on `POST` and `DELETE`; `409 idempotency_conflict` on payload mismatch), billing, quotas, attestation metadata, and single-use `30s` L4 tunnel tickets. Requires opt-in `sandbox` PAT scope for write and `tunnel-ticket/` calls (`sandbox:read` is `GET`-only for list/detail), or hotkey-signed `btauth/1`. There are **no** `exec`, `files`, `forward`, or `env` endpoints on `api.hippius.com`.
+  - **Zero-install encrypted L4 byte tunnel (default in `hipc 0.25+`):** `hipc` calls `POST /api/compute/sandboxes/<id>/tunnel-ticket/` (`sandbox` scope or `btauth/1` -> single-use `30s` `{ticket, ws_url, expires_in}`), opens a binary WebSocket L4 byte stream (`wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`), verifies the 1184-byte AMD SEV-SNP report (`ARK -> ASK -> VCEK`), 64-byte `REPORT_DATA`, `hippius.sandbox_owner_pk` in `measured_cmdline`, and launch `measurement`, and runs an **inner end-to-end TLS 1.3 mTLS (Ed25519)** session directly to guest `:8443` pinned to `ratls_spki_sha256`. Neither Cloudflare nor Hippius `sandbox-tunnel` / `sandbox-bridge` pods terminate inner TLS or hold keys.
+  - **Optional `--direct` isolated private-network mode:** `GET /api/compute/sandboxes/<id>/` attempts non-blocking `t+0s` hydration of `wt0_ip` and `agent_endpoint` (`https://<wt0_ip>:8443`) when `ready` (leaving both `null` until peer resolution succeeds without conflict); pass `--direct` on `create`, `exec`, `jobs`, `cp`, `ls`, `rm`, or `forward` to connect straight over WireGuard.
 
-All 9 `hipc sandbox` commands (`hipc` `0.23+`):
+All `hipc sandbox` commands (`hipc` `0.25+`):
 
 ```bash
 hipc sandbox create [--template ubuntu-24.04|python-3.12|node-22] [--flavor small|medium|large] \
-  [--region CC] [--ttl 60..86400] [--env KEY=VALUE ...] [--owner-key-file PATH] \
-  [--direct] [--request-netbird-setup-key] [--wait | --no-wait] [--wait-timeout 1..3600] --yes
+  [--region CC] [--ttl 60..86400] [--env KEY=VALUE ...] [--idempotency-key KEY] \
+  [--owner-key-file PATH] [--direct] [--request-netbird-setup-key] \
+  [--wait | --no-wait] [--wait-timeout 1..3600] --yes
 hipc sandbox list [--status pending|booting|attesting|ready|suspended|stopped|failed] [--limit 1..50]
 hipc sandbox get <sandbox_id>
 hipc sandbox exec <sandbox_id> [--cwd /workspace] [--env KEY=VALUE ...] [--timeout 1..3600] \
-  [--owner-key-file PATH] [--direct] [--shell] -- <CMD>...
-hipc sandbox cp <SRC> <DST> [--mode 0000..7777] [--owner-key-file PATH] [--direct]
+  [--detach] [--receipt-out PATH] [--owner-key-file PATH] [--direct] [--shell] -- <CMD>...
+hipc sandbox jobs list <sandbox_id> [--owner-key-file PATH] [--direct]
+hipc sandbox jobs get <sandbox_id> <job_id> [--owner-key-file PATH] [--direct]
+hipc sandbox jobs logs <sandbox_id> <job_id> [--tail 1..100000] [--stderr] [--owner-key-file PATH] [--direct]
+hipc sandbox jobs kill <sandbox_id> <job_id> [--owner-key-file PATH] [--direct] --yes
+hipc sandbox forward <sandbox_id> [<LOCAL_PORT>:<REMOTE_PORT> | --local-port PORT --remote-port PORT] \
+  [--bind 127.0.0.1|::1] [--max-connections N] [--owner-key-file PATH] [--direct]
+hipc sandbox verify-receipt --receipt-file <PATH> [--expected-measurement <96_HEX>] [--expected-owner-pk <64_HEX>]
+hipc sandbox cp <SRC> <DST> [--mode 0000..7777] [--owner-key-file PATH] [--direct]   # up to 512 MiB (12 MiB chunks)
 hipc sandbox ls <sandbox_id> [<ABS_PATH>] [--owner-key-file PATH] [--direct]
 hipc sandbox rm <sandbox_id> <ABS_PATH> [--owner-key-file PATH] [--direct]
 hipc sandbox extend <sandbox_id> --ttl <60..86400> --yes
-hipc sandbox delete <sandbox_id> --yes   # destroys VM and crypto-erases LUKS2 key (never "kill")
+hipc sandbox delete <sandbox_id> [--idempotency-key KEY] --yes   # destroys VM and crypto-erases LUKS2 key (never "kill")
 ```
 
+Official Python & TypeScript SDKs (driving `hipc --output json --no-input`):
+- **Python (`pip install hippius-sandbox hippius-cli` — Python 3.10+, never PyPI `hipc`):**
+  `from hippius_sandbox import Sandbox` -> `with Sandbox.create(template="python-3.12", flavor="small", ttl=1800) as sbx:` supporting `.exec(cmd, *, cwd=..., env=..., timeout=..., shell=..., receipt_out=..., check=True) -> ExecResult`, `.exec_detach(cmd, ...) -> DetachedJob`, `.jobs()`, `.get_job(job_id)`, `.job_logs(job_id, *, tail=..., stderr=False) -> JobLog (.output)`, `.kill_job(job_id)`, `.upload(local, remote, *, mode=None)`, `.download(remote, local)`, `.list_files(path="/workspace")`, `.remove_file(path)`, `.extend(ttl_seconds)`, `.delete(*, idempotency_key=None)`, and `Sandbox.verify_receipt(receipt_file)`.
+- **TypeScript (`npm install @hippius/sandbox` — Node.js 22.6+, requires `hipc` on `PATH`):**
+  `import { Sandbox } from "@hippius/sandbox"` -> `const sbx = await Sandbox.create({ template: "node-22", flavor: "small", ttl: 1800 })` (also implements `[Symbol.asyncDispose]()`) supporting `.exec(cmd, opts) -> Promise<ExecResult> (.exit_code, .stdout)`, `.execDetach(cmd, opts) -> Promise<DetachedJob> (.job_id)`, `.jobs()`, `.getJob(jobId)`, `.jobLogs(jobId, opts) -> Promise<JobLog> (.output)`, `.killJob(jobId)`, `.upload(local, remote, mode?)`, `.download(remote, local)`, `.listFiles(path?)`, `.removeFile(path)`, `.extend(ttlSeconds)`, `.delete(idempotencyKey?)`, and `Sandbox.verifyReceipt(receiptFile, opts)`.
+
 Control-plane REST endpoints & GA rate limits:
-- `POST https://api.hippius.com/api/compute/sandboxes/` (`compute_sandboxes_create`, scope `sandbox`, `10/min`; optional `--direct` setup-key minting capped at `6/hour`)
+- `GET  https://api.hippius.com/api/compute/public-prices/` (no auth; includes `sandboxes[]` with `flavor`, `vcpus`, `memory_mb`, `disk_gb`, `hourly_usd`, `per_second_usd`, `unit_price_base_units_per_hour`)
+- `POST https://api.hippius.com/api/compute/sandboxes/` (`compute_sandboxes_create`, scope `sandbox`, `10/min`, optional `Idempotency-Key` `24h` replay; optional `--direct` setup-key minting capped at `6/hour`)
 - `GET  https://api.hippius.com/api/compute/sandboxes/` (`api_compute_sandboxes_list`, scope `sandbox:read` or `sandbox`, `120/min` shared read bucket)
-- `GET  /api/compute/sandboxes/<id>/` (`compute_sandboxes_retrieve`, scope `sandbox:read` or `sandbox`, `120/min`; returns `wt0_ip`, `agent_endpoint`, and full `attestation` including `verified`, `verdict`, `product`, `measurement`, `agent_ed25519_pk`, `ratls_spki_sha256`, `ratls_cert_b64`, `secrets_kem_pk_b64`, `snp_report_b64`, `vcek_cert_b64`, `attest_nonce`, `measured_cmdline`)
+- `GET  /api/compute/sandboxes/<id>/` (`compute_sandboxes_retrieve`, scope `sandbox:read` or `sandbox`, `120/min`; attempts non-blocking `t+0s` hydration of `wt0_ip` & `agent_endpoint` when `ready`; includes `billed`, `failed_by`, `is_promo_trial`, and full `attestation` bundle)
 - `POST /api/compute/sandboxes/<id>/tunnel-ticket/` (scope `sandbox` or `btauth/1`; returns single-use `30s` `{ticket, ws_url, expires_in}` for `wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`)
 - `POST /api/compute/sandboxes/<id>/extend/` (`compute_sandboxes_extend_create`, scope `sandbox`, `60/min` shared lifecycle bucket; body `{"add_seconds": 600}`)
-- `DELETE /api/compute/sandboxes/<id>/` (`compute_sandboxes_destroy`, scope `sandbox`, `60/min` shared lifecycle bucket)
+- `DELETE /api/compute/sandboxes/<id>/` (`compute_sandboxes_destroy`, scope `sandbox`, `60/min` shared lifecycle bucket; optional `Idempotency-Key`)
 
-Account defaults: `3` concurrent active sandboxes (`0..50`), `25` credits/UTC-day sandbox spend cap, `50` creations/UTC-day (`250` staff-approved), `10` short-lived (`< 30s` or pre-`ready`) teardowns per `15m` churn breaker.
+Account defaults (Full GA): `3` concurrent active sandboxes (`0..50`), `25` credits/UTC-day sandbox spend cap, `50` creations/UTC-day (`250` staff-approved), `10` short-lived (`< 30s` or pre-`ready`) teardowns per `15m` churn breaker. Promo-Credit Trial caps: `small` only, `<= 3600s` total lifetime, `1` concurrent sandbox, `3` launches/24h per account.
 
 ### Authoritative DNS (hippiusdns.com)
 
@@ -386,7 +414,7 @@ Compute capabilities & guides:
 - **Managed PostgreSQL 16/17/18 (`hipc compute databases`):** 1 or 3 HA instances, one-time credentials, TLS, backups to your Object Storage: https://docs.hippius.com/use/compute/databases
 - **Managed Kubernetes (`hipc compute kubernetes`):** RKE2 with 3 confidential control-plane nodes, worker pools, browser-generated cluster key, etcd/Velero backups to Object Storage: https://docs.hippius.com/use/compute/kubernetes · https://docs.hippius.com/use/compute/kubernetes-worker-pools · https://docs.hippius.com/use/compute/kubernetes-backups
 - **GitHub Actions Confidential Runners (`hipc compute runners`):** single-use SEV-SNP VMs (`runs-on: hippius-small|medium|large` and `-ssd`): https://docs.hippius.com/use/compute/runners
-- **Confidential Sandboxes (`hipc sandbox`, `0.23+`):** zero-install single-use SEV-SNP VMs with end-to-end `:8443` TLS 1.3 mTLS over an encrypted L4 byte tunnel (or optional `--direct` isolated private network): https://docs.hippius.com/use/compute/sandboxes
+- **Confidential Sandboxes (`hipc sandbox`, `0.25+`, `hippius-sandbox`, `@hippius/sandbox`):** single-use SEV-SNP VMs from `$0.039/hr` (`$0.0000108/sec`; Promo-Credit Trial on `small` up to 1h) with end-to-end `:8443` TLS 1.3 mTLS over an encrypted L4 byte tunnel (`512 MiB` chunked `cp`, background `jobs`, local port `forward`, offline `verify-receipt`): https://docs.hippius.com/use/compute/sandboxes · https://docs.hippius.com/use/compute/sandboxes/sdk
 
 CDN prices (`hipc cdn`), billed hourly from the balance like compute: data out $0.010 per GB billed in FR, $0.060 per GB billed in AU (each byte at the cheaper of the serving and the visitor's region), $0.002 per 10,000 requests, $1 per custom domain per month; the default hostname is included. Each zone has a monthly spend cap ($20 by default, $1 to $100,000): at the cap the zone is paused and answers 503 on every hostname, unbilled and with no fallback to the bucket, until the cap is raised or the next month (UTC) starts. Emails at 80%, at the cap and on resume. Details: https://docs.hippius.com/use/cdn
 
@@ -829,13 +857,13 @@ Scoped Personal Access Tokens (`hipc_pat_...`, also exposed in Gamma `service.js
     DELETE https://api.hippius.com/api/auth/tokens/{token_id}/      (operationId: userApiTokensRevoke)
     POST   https://api.hippius.com/api/auth/tokens/revoke-self/
 
-Confidential Sandboxes control plane (requires `sandbox` or `sandbox:read` PAT scope, or `btauth/1`; workload `exec`/files/`env` run over end-to-end `:8443` TLS 1.3 mTLS via the zero-install encrypted L4 byte tunnel or optional `--direct` isolated private network):
-    POST   https://api.hippius.com/api/compute/sandboxes/                    (operationId: compute_sandboxes_create, 10/min; optional --direct setup keys capped at 6/hour)
+Confidential Sandboxes control plane (requires `sandbox` or `sandbox:read` PAT scope, or `btauth/1`; `POST` & `DELETE` accept `Idempotency-Key` with `24h` replay protection; workload `exec`, `jobs`, `512 MiB` chunked `cp`, and `forward` run over end-to-end `:8443` TLS 1.3 mTLS via the zero-install encrypted L4 byte tunnel or optional `--direct` isolated private network):
+    POST   https://api.hippius.com/api/compute/sandboxes/                    (operationId: compute_sandboxes_create, 10/min, Idempotency-Key; optional --direct setup keys capped at 6/hour)
     GET    https://api.hippius.com/api/compute/sandboxes/                    (operationId: api_compute_sandboxes_list, 120/min)
-    GET    https://api.hippius.com/api/compute/sandboxes/{id}/               (operationId: compute_sandboxes_retrieve, 120/min; includes wt0_ip, agent_endpoint, attestation.attest_nonce)
+    GET    https://api.hippius.com/api/compute/sandboxes/{id}/               (operationId: compute_sandboxes_retrieve, 120/min; attempts non-blocking t+0s hydration of wt0_ip & agent_endpoint when ready; includes billed, failed_by, is_promo_trial, attestation.attest_nonce)
     POST   https://api.hippius.com/api/compute/sandboxes/{id}/tunnel-ticket/ (scope sandbox or btauth/1 -> single-use 30s {ticket, ws_url, expires_in} for wss://api.hippius.com/ws/compute/sandboxes/{id}/tunnel/?ticket=...)
     POST   https://api.hippius.com/api/compute/sandboxes/{id}/extend/        (operationId: compute_sandboxes_extend_create, 60/min)
-    DELETE https://api.hippius.com/api/compute/sandboxes/{id}/               (operationId: compute_sandboxes_destroy, 60/min)
+    DELETE https://api.hippius.com/api/compute/sandboxes/{id}/               (operationId: compute_sandboxes_destroy, 60/min, Idempotency-Key)
 
 Authoritative DNS (`hippiusdns.com`; PAT scope `dns` or `dns:read`, `btauth/1`, or shared-account `"dns"` role `viewer`/`operator`/`admin`):
     GET    https://api.hippius.com/api/dns/prices/                                  (public, no auth)
@@ -897,7 +925,7 @@ Support:
 ### Public prices (no auth)
 
 Docs: https://docs.hippius.com/use/api-prices
-    GET  https://api.hippius.com/api/compute/public-prices/   everything compute sells: os_disk_tiers[] (tier, disk_gb rate, max_flavor, flavors[]), dedicated_disks[] (size_class_gb, regions[] free stock per size), public_ip, backup_storage, managed_database, managed_kubernetes, runners[], runner_tiers[] (nvme, ssd), bandwidth_per_gb, bandwidth_by_region
+    GET  https://api.hippius.com/api/compute/public-prices/   everything compute sells: os_disk_tiers[] (tier, disk_gb rate, max_flavor, flavors[]), dedicated_disks[] (size_class_gb, regions[] free stock per size), public_ip, backup_storage, managed_database, managed_kubernetes, runners[], runner_tiers[] (nvme, ssd), sandboxes[] (flavor, vcpus, memory_mb, disk_gb, hourly_usd, per_second_usd, unit_price_base_units_per_hour), bandwidth_per_gb, bandwidth_by_region
     GET  https://api.hippius.com/api/compute/flavors/         VM sizes, price_credits_monthly (NVMe)
     GET  https://api.hippius.com/api/compute/prices/          authenticated active compute rates (including sandbox-small, sandbox-medium, sandbox-large)
     GET  https://api.hippius.com/api/cdn/prices/              base units (divide by 10^18 for credits)

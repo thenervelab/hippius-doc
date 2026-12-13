@@ -140,6 +140,7 @@ const sidebars: SidebarsConfig = {
               items: [
                 "use/compute/sandboxes/overview",
                 "use/compute/sandboxes/cli-and-api",
+                "use/compute/sandboxes/sdk",
                 "use/compute/sandboxes/security",
               ],
             },
