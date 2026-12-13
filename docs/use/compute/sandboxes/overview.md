@@ -26,7 +26,7 @@ Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://co
 :::tip Zero-Install End-to-End Encrypted Data Plane (`hipc 0.25+`)
 Confidential Sandboxes work out of the box from any macOS, Linux, or Windows terminal, minimal agent container, CI runner (GitHub Actions), serverless function, or autonomous AI agent — **only `hipc` (`0.25+`) is required, with zero VPN or root daemon installation**:
 
-- **Zero-`cosign`-blocker installation:** `install.sh` verifies Sigstore `cosign` signatures when `cosign` is installed, and falls back to HTTPS `SHA256SUMS` verification automatically in minimal containers without `cosign` (set `HIPC_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), alongside `brew install thenervelab/tap/hipc` and `pip install hippius-cli` *(note: install `hippius-cli`, never the unrelated `hipc` package on PyPI)*.
+- **Zero-`cosign`-blocker installation:** `install.sh` verifies Sigstore `cosign` signatures when `cosign` is installed, and falls back to HTTPS `SHA256SUMS` verification automatically in minimal containers without `cosign` (set `HIPC_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), alongside `brew install thenervelab/tap/hipc` *(note: `hipc` is distributed via `install.sh` and Homebrew, not PyPI — never run `pip install hipc`, which is an unrelated third-party HPC package on PyPI)*.
 - **Control plane (`api.hippius.com`)** handles **only** lifecycle, `Idempotency-Key` replay safety, billing, quotas, attestation metadata, and single-use `30s` L4 tunnel tickets (`POST /api/compute/sandboxes/<id>/tunnel-ticket/`). There are **no** `exec`, `files`, or `env` endpoints on `api.hippius.com`.
 - **Zero-install encrypted L4 byte tunnel (default)** opens an authenticated binary WebSocket byte stream (`wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`) and runs an **end-to-end TLS 1.3 mTLS (Ed25519)** session directly between `hipc` and the attested guest `sandbox-agent` (`:8443`), pinned to the AMD SEV-SNP hardware report — supporting foreground `exec`, detached background `jobs`, `512 MiB` chunked `cp`, encrypted local port `forward`, and offline-verifiable SEV-SNP execution receipts (`verify-receipt`). Neither Cloudflare nor Hippius relay pods (`sandbox-tunnel`, `sandbox-bridge`) terminate inner TLS or hold keys.
 - **Optional `--direct` mode** lets advanced users who want zero relay hop enroll a workstation in their **isolated private network** and pass `--direct` to connect directly to `https://<wt0_ip>:8443` over WireGuard.
@@ -42,8 +42,8 @@ Get from install to running code inside an attested SEV-SNP sandbox over end-to-
 <TabItem value="cli" label="hipc CLI (0.25+, Zero-Install)" default>
 
 ```bash
-# 1. Install hipc 0.25+ (works out of the box even without cosign via HTTPS SHA256SUMS,
-#    via Homebrew, or via `pip install hippius-cli` — never PyPI `hipc`)
+# 1. Install hipc 0.25+ (works out of the box without root or cosign via HTTPS SHA256SUMS,
+#    or via `brew install thenervelab/tap/hipc` — never `pip install hipc`, an unrelated PyPI package)
 curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
 # 2. Sign in and explicitly opt in to the "sandbox" PAT scope
@@ -60,9 +60,10 @@ hipc sandbox exec sbx_0123456789abcdef01234567 \
   -- python3 -c "import platform; print(platform.node())"
 hipc sandbox verify-receipt --receipt-file ./receipt.json
 
-# 5. Upload or download files up to 512 MiB (12 MiB chunks over pinned RA-TLS),
+# 5. Upload or download files up to 512 MiB (12 MiB chunks over pinned RA-TLS; download into
+#    a private local directory such as ./... or $HOME/..., never world-writable /tmp),
 #    launch detached background jobs, or forward a local port over mTLS
-printf 'print(6 * 7)\n' > job.py
+printf 'print(6 * 7)\n' > ./job.py
 hipc sandbox cp ./job.py sbx_0123456789abcdef01234567:/workspace/job.py
 hipc sandbox exec sbx_0123456789abcdef01234567 -- python3 /workspace/job.py
 
@@ -74,7 +75,8 @@ hipc sandbox delete sbx_0123456789abcdef01234567 --yes
 <TabItem value="python" label="Python SDK (hippius-sandbox)">
 
 ```python
-# pip install hippius-sandbox hippius-cli
+# Requires hipc 0.25+ on PATH (install.sh or `brew install thenervelab/tap/hipc`), then:
+# pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python"
 from hippius_sandbox import Sandbox
 
 with Sandbox.create(template="python-3.12", flavor="small", ttl=900) as sbx:
@@ -88,7 +90,8 @@ with Sandbox.create(template="python-3.12", flavor="small", ttl=900) as sbx:
 <TabItem value="typescript" label="TypeScript SDK (@hippius/sandbox)">
 
 ```ts
-// npm install @hippius/sandbox  (requires hipc 0.25+ on PATH)
+// Requires hipc 0.25+ on PATH (install.sh or `brew install thenervelab/tap/hipc`), then:
+// git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && npm install ./hippius-cli/sdk/typescript
 import { Sandbox } from "@hippius/sandbox";
 
 const sbx = await Sandbox.create({ template: "node-22", flavor: "small", ttl: 900 });
@@ -246,7 +249,7 @@ Sandboxes are metered per second from your Hippius compute balance using the sam
 ## Next Steps
 
 <Unordered>
-  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: zero-<code>cosign</code>-blocker install &amp; <code>pip install hippius-cli</code>, opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, <code>Idempotency-Key</code>, <code>512 MiB</code> chunked <code>cp</code>, detached background <code>jobs</code>, local port <code>forward</code>, and offline execution receipts (<code>verify-receipt</code>).</li>
+  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: zero-<code>cosign</code>-blocker <code>install.sh</code> &amp; Homebrew install, opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, <code>Idempotency-Key</code>, <code>512 MiB</code> chunked <code>cp</code>, detached background <code>jobs</code>, local port <code>forward</code>, and offline execution receipts (<code>verify-receipt</code>).</li>
   <li><a href="/use/compute/sandboxes/sdk">Python &amp; TypeScript SDKs</a>: typed <code>hippius-sandbox</code> (Python) and <code>@hippius/sandbox</code> (TypeScript) clients for agent loops, evals, and backend services.</li>
   <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware guarantees, offline-verifiable execution receipts, end-to-end TLS 1.3 mTLS over the zero-install L4 byte tunnel, two-layer one-way firewalling, and honest trust boundaries.</li>
 </Unordered>

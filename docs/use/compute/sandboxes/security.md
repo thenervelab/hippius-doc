@@ -54,10 +54,10 @@ Anyone can verify a receipt **completely offline (`auth: none`, zero network cal
 The AMD SEV-SNP hardware report cryptographically proves the **guest hardware environment, template `dm-verity` measurement, RA-TLS session key, and owner Ed25519 public key binding**. The `argv` and `stdin`/`stdout`/`stderr` SHA-256 digests are attested by the **sandbox owner's Ed25519 key** (`owner_public_key_hex`) that executed the command over that pinned RA-TLS mTLS channel — meaning a third party verifying the receipt trusts the AMD hardware root of trust for enclave isolation plus `owner_public_key_hex` for the transcript recorded over the owner-pinned mTLS session.
 :::
 
-## CLI Installer Supply-Chain Verification (`install.sh` & PyPI)
+## CLI Installer Supply-Chain Verification (`install.sh` & Homebrew)
 
 - **Default Sigstore verification + container-friendly `SHA256SUMS` fallback:** when `cosign` (`3+`) is present on `PATH`, `scripts/install.sh` verifies both the Sigstore keyless bundle on `SHA256SUMS` and the binary SHA-256 digest. In minimal agent or CI containers where `cosign` is not installed, `install.sh` prints an explicit warning to `stderr` and verifies the binary against `SHA256SUMS` fetched over TLS 1.2+ HTTPS. Set `HIPC_INSTALL_REQUIRE_COSIGN=1` to fail closed whenever `cosign` is missing.
-- **PyPI package hygiene:** the official Python CLI distribution is **`hippius-cli`** (`pip install hippius-cli`) and the official Python Sandbox SDK is **`hippius-sandbox`** (`pip install hippius-sandbox`). **Do not** run `pip install hipc` — the `hipc` name on PyPI belongs to an unrelated third-party project.
+- **Package registry hygiene:** `hipc` is distributed via the official GitHub Releases installer (`install.sh`) and Homebrew (`brew install thenervelab/tap/hipc`), and the official Sandbox SDKs are installed directly from `thenervelab/hippius-cli` on GitHub (`pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python"` and `git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && npm install ./hippius-cli/sdk/typescript`). **Do not** run `pip install hipc` — the `hipc` name on PyPI belongs to an unrelated third-party HPC project.
 
 ## What Remains in Your Trust Boundary (Honest Disclosure)
 

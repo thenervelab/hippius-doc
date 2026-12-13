@@ -4,7 +4,7 @@ title: Sandbox CLI and REST API Reference
 sidebar_label: CLI and REST API
 slug: /use/compute/sandboxes/cli-and-api
 displayed_sidebar: docsSidebar
-description: Install hipc 0.25+ without cosign blockers or via pip install hippius-cli, authenticate with opt-in sandbox PAT scopes, run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
+description: Install hipc 0.25+ without cosign blockers via install.sh or Homebrew, authenticate with opt-in sandbox PAT scopes, run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -13,25 +13,22 @@ Manage Confidential Sandboxes from any terminal, minimal agent container, CI run
 
 Confidential Sandboxes separate the **control plane** (`api.hippius.com` — lifecycle, `Idempotency-Key` replay safety, billing, quotas, attestation, and single-use `30s` L4 tunnel tickets) from the **data plane** (end-to-end `:8443` TLS 1.3 mTLS Ed25519 directly with the attested VM over the default **encrypted L4 byte tunnel** `wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`, or over an **isolated private network** at `https://<wt0_ip>:8443` when passing `--direct`). There are **no** `exec`, `files`, `forward`, or `env` endpoints on `api.hippius.com`.
 
-## Zero-Friction Installation (`install.sh`, Homebrew & `pip`)
+## Zero-Friction Installation (`install.sh` & Homebrew)
 
 Install `hipc` (`0.25+`) using whichever channel fits your workstation, CI workflow, or minimal container:
 
 ```bash
-# 1. Release installer (Linux / macOS / minimal agent containers)
+# 1. Release installer (Linux / macOS / CI / minimal agent containers — no root or cosign required)
 #    Verifies Sigstore cosign when installed; falls back to HTTPS SHA256SUMS verification
 #    with a stderr warning when cosign is absent. Set HIPC_INSTALL_REQUIRE_COSIGN=1 to require Sigstore.
 curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
-# 2. PyPI (Python virtualenvs, CI runners, and AI agent containers)
-pip install hippius-cli
-
-# 3. Homebrew (macOS and Linux)
-brew trust thenervelab/tap && brew install thenervelab/tap/hipc
+# 2. Homebrew (macOS and Linux)
+brew install thenervelab/tap/hipc
 ```
 
-:::warning PyPI package name is `hippius-cli` — never `hipc`
-Always run **`pip install hippius-cli`** (and **`pip install hippius-sandbox`** for the [Python SDK](/use/compute/sandboxes/sdk)). Do **not** run `pip install hipc` — the `hipc` package on PyPI is an unrelated third-party project.
+:::warning Do not run `pip install hipc`
+`hipc` is distributed via the official GitHub Releases installer script and Homebrew — not PyPI. Do **not** run `pip install hipc` (the `hipc` package on PyPI is an unrelated third-party HPC project). For programmatic Python or TypeScript workflows, install the [official Sandbox SDKs](/use/compute/sandboxes/sdk) directly from `thenervelab/hippius-cli` on GitHub.
 :::
 
 ---
@@ -285,7 +282,7 @@ hipc sandbox cp sbx_0123456789abcdef01234567:/workspace/model.bin ./model.bin \
 <Unordered>
   <li><strong>Single-attestation <code>12 MiB</code> streaming chunks:</strong> <code>hipc</code> verifies the AMD SEV-SNP <code>ARK -&gt; ASK -&gt; VCEK</code> chain and pins <code>ratls_spki_sha256</code> once at the start of <code>cp</code>, reusing the verified endpoint across all <code>12 MiB</code> upload or download chunks up to <code>512 MiB</code>.</li>
   <li><strong>Local &amp; guest file safety guards:</strong> locally, <code>hipc</code> walks parent directories with <code>O_DIRECTORY | O_NOFOLLOW</code> so symbolic links are strictly rejected, and refuses local credential files (<code>config.toml</code>, <code>sandbox_owner.key</code>, and AWS CLI credentials). Inside the guest, paths are confined to <code>/workspace</code>, <code>/home/sandbox</code>, and <code>/tmp</code> with symlink-escape and regular-file checks enforced before chunked reads.</li>
-  <li><strong>Atomic private downloads:</strong> writes downloaded bytes atomically to a new local file with mode <code>0600</code>, refusing to overwrite an existing file or follow a symlink.</li>
+  <li><strong>Atomic private downloads:</strong> writes downloaded bytes atomically to a new local file with mode <code>0600</code> inside a parent directory private to the current user (use <code>./&lt;file&gt;</code> or <code>$HOME/...</code>, never a world-writable <code>01777</code> directory such as <code>/tmp</code>), refusing to overwrite an existing file or follow a symlink.</li>
 </Unordered>
 
 ### `hipc sandbox ls`
