@@ -291,7 +291,7 @@ Request bodies on this endpoint are scrubbed from error telemetry (`SENSITIVE_BO
 }
 ```
 
-For `"provider": "route53"`, pass `"credentials": {"access_key_id": "...", "secret_access_key": "...", "session_token": "..."}` (and optional `"provider_zone_id"` / `"hosted_zone_id"`). Returns `{"records": [...], "created_count": 18, "skipped_count": 1}`.
+For `"provider": "route53"`, pass `"credentials": {"access_key_id": "...", "secret_access_key": "...", "session_token": "..."}` and optional top-level `"provider_zone_id"` for the Route 53 hosted zone ID. Returns `{"records": [...], "created_count": 18, "skipped_count": 1}`.
 
 ### 8. Toggle Offline-Signed DNSSEC — `POST /api/dns/zones/<zone_id>/dnssec/`
 
@@ -347,6 +347,7 @@ Record response object:
   "comment": "Primary API origin",
   "hippius_target": null,
   "failover": null,
+  "geo_Pool": null,
   "active_content": "203.0.113.10",
   "created_at": "2026-12-13T01:20:00Z",
   "updated_at": "2026-12-13T01:20:00Z"
@@ -384,7 +385,8 @@ RECORD_ID=$(
   | jq -r '.record_id'
 )
 
-printf '%s\n' "${RECORD_ID}" > "/tmp/certbot-hippius-${CERTBOT_DOMAIN}.id"
+# Append so multi-SAN runs (-d "*.example.com" -d "example.com") retain every challenge ID
+printf '%s\n' "${RECORD_ID}" >> "/tmp/certbot-hippius-${CERTBOT_DOMAIN}.ids"
 sleep 10
 ```
 
@@ -394,12 +396,14 @@ Cleanup hook (`hippius-dns01-cleanup.sh`):
 #!/usr/bin/env bash
 set -euo pipefail
 
-ID_FILE="/tmp/certbot-hippius-${CERTBOT_DOMAIN}.id"
+ID_FILE="/tmp/certbot-hippius-${CERTBOT_DOMAIN}.ids"
 if [[ -f "${ID_FILE}" ]]; then
-  RECORD_ID=$(cat "${ID_FILE}")
-  curl -fsSL -X DELETE "https://api.hippius.com/api/dns/zones/${HIPPIUS_DNS_ZONE_ID}/records/${RECORD_ID}/" \
-    -H "Authorization: Token ${HIPPIUS_DNS_PAT}" \
-    -H "User-Agent: certbot-hippius-dns01/1.0"
+  while IFS= read -r RECORD_ID; do
+    [[ -z "${RECORD_ID}" ]] && continue
+    curl -fsSL -X DELETE "https://api.hippius.com/api/dns/zones/${HIPPIUS_DNS_ZONE_ID}/records/${RECORD_ID}/" \
+      -H "Authorization: Token ${HIPPIUS_DNS_PAT}" \
+      -H "User-Agent: certbot-hippius-dns01/1.0"
+  done < "${ID_FILE}"
   rm -f "${ID_FILE}"
 fi
 ```

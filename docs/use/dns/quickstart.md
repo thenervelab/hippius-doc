@@ -72,8 +72,8 @@ curl -sS -X POST "https://api.hippius.com/api/dns/zones/$ZONE_ID/import/" \
 
 Pull your exact zone inventory directly from the Cloudflare or Amazon Route 53 API. Provider credentials are used strictly in memory for that single import call, scrubbed from error logs and telemetry, and **never stored** by Hippius.
 
-- **Cloudflare:** create a short-lived read-only Cloudflare API token with `Zone:DNS:Read` permission on the domain (pass `api_token`, plus optional `zone_id`).
-- **Amazon Route 53:** use a read-only IAM credential with `route53:ListHostedZonesByName` and `route53:ListResourceRecordSets` (pass `access_key_id` and `secret_access_key`, plus optional `session_token` and `hosted_zone_id`).
+- **Cloudflare:** create a short-lived read-only Cloudflare API token with `Zone:DNS:Read` permission on the domain (pass `credentials.api_token`, plus optional top-level `provider_zone_id`).
+- **Amazon Route 53:** use a read-only IAM credential with `route53:ListHostedZonesByName` and `route53:ListResourceRecordSets` (pass `credentials.access_key_id` and `credentials.secret_access_key`, optional `credentials.session_token`, and optional top-level `provider_zone_id`).
 
 ```bash
 # Preview records directly from Cloudflare before applying
