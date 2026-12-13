@@ -27,12 +27,16 @@ Instead of re-implementing SEV-SNP attestation and RA-TLS SPKI pinning in Python
 <TabItem value="python" label="Python (hippius-sandbox, Python 3.10+)" default>
 
 ```bash
-# Installs both the official typed Python SDK and the hipc CLI binary
-pip install hippius-sandbox hippius-cli
+# 1. Install hipc 0.25+ (Linux / macOS / CI / minimal containers — no root or cosign required)
+curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
+# (or on macOS / Linux via Homebrew: brew install thenervelab/tap/hipc)
+
+# 2. Install the official typed Python SDK directly from GitHub
+pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python"
 ```
 
-:::warning Install `hippius-cli`, never `hipc` on PyPI
-On PyPI, the Hippius CLI package is **`hippius-cli`** and the Sandbox SDK is **`hippius-sandbox`**. Do **not** run `pip install hipc` — the `hipc` package on PyPI is an unrelated third-party package.
+:::warning Do not run `pip install hipc`
+`hipc` is distributed via the official installer script and Homebrew (not PyPI), and the Sandbox SDKs are installed from `thenervelab/hippius-cli` on GitHub (not published on PyPI or npm yet). Do **not** run `pip install hipc` — the `hipc` package on PyPI is an unrelated third-party HPC package.
 :::
 
 </TabItem>
@@ -41,10 +45,11 @@ On PyPI, the Hippius CLI package is **`hippius-cli`** and the Sandbox SDK is **`
 ```bash
 # 1. Install hipc 0.25+ (verifies HTTPS SHA256SUMS out of the box even in minimal containers without cosign)
 curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
-# (or: brew install thenervelab/tap/hipc, or: pip install hippius-cli)
+# (or via Homebrew: brew install thenervelab/tap/hipc)
 
-# 2. Install the official TypeScript SDK
-npm install @hippius/sandbox
+# 2. Clone and install the official TypeScript SDK from GitHub
+git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && npm install ./hippius-cli/sdk/typescript
+# (or with pnpm: pnpm add ./hippius-cli/sdk/typescript)
 ```
 
 </TabItem>
@@ -141,7 +146,7 @@ print("verified measurement:", verdict.measurement, "stdout sha256:", verdict.st
 | `sbx.job_logs(job_id, *, tail=None, stderr=False)` | Reads captured `stdout.log` (or `stderr.log` when `stderr=True`) and returns `JobLog` (`output`, `output_b64`, `stream`, `bytes`). |
 | `sbx.kill_job(job_id)` | Terminates a running detached background job (`SIGTERM` -> `SIGKILL`). |
 | `sbx.upload(local_path, remote_path, *, mode=None)` | Uploads a local regular file up to `512 MiB` (`12 MiB` chunks) and returns `TransferResult` (`bytes`, `chunks`). |
-| `sbx.download(remote_path, local_path)` | Downloads a guest file up to `512 MiB` into a new mode-`0600` local file and returns `TransferResult`. |
+| `sbx.download(remote_path, local_path)` | Downloads a guest file up to `512 MiB` into a new mode-`0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`) and returns `TransferResult`. |
 | `sbx.list_files(path="/workspace")` / `sbx.remove_file(path)` | Lists directory entries (`list[DirectoryEntry]`) or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.extend(ttl_seconds)` / `sbx.delete(*, idempotency_key=None)` | Extends sandbox TTL or immediately destroys the sandbox VM and crypto-erases its LUKS2 disk key. |
 
@@ -207,7 +212,7 @@ console.log(verdict.verified, verdict.measurement);
 | `sbx.jobLogs(jobId, options?)` | Reads `stdout.log` (or `stderr.log` with `{ stderr: true, tail }`) and returns `JobLog` (`output`, `output_b64`, `stream`, `bytes`). |
 | `sbx.killJob(jobId)` | Terminates a detached background job (`hipc sandbox jobs kill --yes`). |
 | `sbx.upload(localPath, remotePath, mode?)` | Uploads a local file up to `512 MiB` (`12 MiB` chunks, optional octal `mode`) over pinned RA-TLS mTLS. |
-| `sbx.download(remotePath, localPath)` | Downloads a guest file up to `512 MiB` to a new `0600` local file. |
+| `sbx.download(remotePath, localPath)` | Downloads a guest file up to `512 MiB` to a new `0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`). |
 | `sbx.listFiles(path?)` / `sbx.removeFile(path)` | Lists directory entries or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.extend(ttlSeconds)` / `sbx.delete(idempotencyKey?)` | Extends sandbox TTL or destroys the sandbox VM (`hipc sandbox delete --yes`) and stops billing immediately. |
 
