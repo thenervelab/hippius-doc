@@ -98,7 +98,7 @@ By default in `hipc` (`0.25+`), all workload operations (`exec`, `jobs`, `cp`, `
 
 ### Optional: Direct Private-Network Mode (`--direct`) {#optional-direct-private-network-mode-direct}
 
-Advanced users who prefer zero relay hop can enroll their workstation in their **isolated private network** (WireGuard overlay) and pass `--direct` to `hipc sandbox create`, `exec`, `jobs`, `cp`, `ls`, `rm`, or `forward` to connect straight to `https://<wt0_ip>:8443` without calling `tunnel-ticket/`. As soon as a sandbox reaches `ready`, `GET /api/compute/sandboxes/<id>/` non-blockingly hydrates `wt0_ip` and `agent_endpoint` (`https://<wt0_ip>:8443`) at `t+0s`:
+Advanced users who prefer zero relay hop can enroll their workstation in their **isolated private network** (WireGuard overlay) and pass `--direct` to `hipc sandbox create`, `exec`, `jobs`, `cp`, `ls`, `rm`, or `forward` to connect straight to `https://<wt0_ip>:8443` without calling `tunnel-ticket/`. Once a sandbox reaches `ready`, `GET /api/compute/sandboxes/<id>/` attempts non-blocking `t+0s` hydration of `wt0_ip` and `agent_endpoint` (`https://<wt0_ip>:8443`), leaving both `null` until peer resolution succeeds without conflict:
 
 1. **Request a one-off setup key** when launching a sandbox (requires `compute` or `account` PAT scope alongside `sandbox`, capped at `6` setup keys/hour per account, returned in `netbird_setup` with `Cache-Control: no-store`):
    ```bash
@@ -328,7 +328,7 @@ All lifecycle endpoints live under `https://api.hippius.com/api/compute/sandboxe
 
 ### Read Public Sandbox Prices (No Auth)
 
-`GET https://api.hippius.com/api/compute/public-prices/` — anonymous (`Cache-Control: public, max-age=60`), includes the top-level `"sandboxes"` array computed dynamically from active `SandboxFlavor` and `ComputePrice` rows:
+`GET https://api.hippius.com/api/compute/public-prices/` — anonymous (`Cache-Control: public, max-age=60`), includes the top-level `"sandboxes"` array computed dynamically from active `ComputeFlavor` (`SANDBOX_SIZE_FLAVORS`) and `ComputePrice` (`sandbox:<size>` or NVMe VM rate) rows:
 
 ```json title="sandboxes[] in GET /api/compute/public-prices/"
 "sandboxes": [
@@ -451,14 +451,14 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
 ```
 
 Key billing and failure attribution fields on the serialized Sandbox object:
-- **`billed`** (`boolean`): `true` if and only if `billed_seconds > 0` (always `false` on unbilled platform boot or attestation failures).
-- **`failed_by`** (`"platform" | "client" | null`): `null` unless `status == "failed"`; `"platform"` for unbilled boot, placement, or attestation failures (`billed_seconds == 0`), and `"client"` for client-caused failures.
+- **`billed`** (`boolean`): `true` when `billed_seconds > 0` and the sandbox has not received a full suspension refund (always `false` on unbilled platform boot or attestation failures).
+- **`failed_by`** (`"platform" | "client" | null`): `null` unless `status == "failed"`; `"platform"` for unbilled boot, placement, or attestation failures (`billed_seconds == 0`) as well as post-`ready` host/VM failures, and `"client"` for client-caused failures.
 - **`is_promo_trial`** (`boolean`): `true` when launched under the Promo-Credit Trial tier (`small`, `<= 3600s` lifetime cap).
 
 ### List and Inspect Sandboxes
 
-- **`GET /api/compute/sandboxes/?status=ready&limit=50`** (`operationId: api_compute_sandboxes_list`, scope `sandbox:read` or `sandbox`): returns `{"sandboxes": [...]}` ordered newest-first (`limit`: `1..50`, default `50`; `status` accepts `pending`, `booting`, `attesting`, `ready`, `suspended`, `stopped`, `failed`). List items omit the full attestation evidence blobs.
-- **`GET /api/compute/sandboxes/<id>/`** (`operationId: compute_sandboxes_retrieve`, scope `sandbox:read` or `sandbox`): non-blockingly hydrates `wt0_ip` and `agent_endpoint` (`https://<wt0_ip>:8443`) at `t+0s` when `status == "ready"` and returns the complete `attestation` bundle (`ratls_cert_b64`, `secrets_kem_pk_b64`, `snp_report_b64`, `vcek_cert_b64`, `attest_nonce`, `measured_cmdline`).
+- **`GET /api/compute/sandboxes/?status=ready&limit=50`** (`operationId: api_compute_sandboxes_list`, scope `sandbox:read` or `sandbox`): returns `{"sandboxes": [...]}` ordered newest-first (`limit`: positive integer clamped to `50` max on REST, default `50`; `status` accepts `pending`, `booting`, `attesting`, `ready`, `suspended`, `stopped`, `failed`). List items omit the full attestation evidence blobs.
+- **`GET /api/compute/sandboxes/<id>/`** (`operationId: compute_sandboxes_retrieve`, scope `sandbox:read` or `sandbox`): attempts non-blocking `t+0s` hydration of `wt0_ip` and `agent_endpoint` (`https://<wt0_ip>:8443`) when `status == "ready"` (leaving them `null` if peer resolution is not yet available or conflicts) and returns the complete `attestation` bundle (`ratls_cert_b64`, `secrets_kem_pk_b64`, `snp_report_b64`, `vcek_cert_b64`, `attest_nonce`, `measured_cmdline`).
 
 ### Mint a Zero-Install L4 Tunnel Ticket
 
@@ -478,7 +478,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 
 | HTTP Status | `code` / `error` | Cause & Resolution |
 |---|---|---|
-| `400` | `invalid_status` / `invalid_limit` | Invalid `--status` / `?status=` filter value or `?limit=` outside `1..50`. |
+| `400` | `invalid_status` / `invalid_limit` | Invalid `--status` / `?status=` filter value, or non-numeric / `<= 0` `?limit=` query parameter (values `> 50` on REST are clamped to `50`; CLI `--limit` enforces `1..50`). |
 | `400` | `ttl_ceiling_exceeded` / `invalid_ttl` | `ttl_seconds` outside `60..86400`, or `extend` would push `expires_at` past `created_at + max_ttl_seconds`. |
 | `400` | `env_not_supported_via_api` | `"env"` was sent in `POST /api/compute/sandboxes/`; deliver environment variables and secrets directly over `:8443` mTLS (`hipc sandbox create --env ...` or `POST /v1/secrets`). |
 | `402` | `payment_history_required` | Account has no settled real-money purchase `>= $1.00` and does not qualify for Promo-Credit Trial. Top up `$1+` via [Billing](/use/console/billing), `x402` USDC, or [Gamma](/use/pay-with-gamma). |

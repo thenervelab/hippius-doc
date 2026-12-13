@@ -62,7 +62,7 @@ hipc auth login --web --scopes billing,compute,read,registry,storage,sandbox
 export HIPPIUS_TOKEN="hipc_pat_YOUR_SANDBOX_SCOPED_TOKEN"
 ```
 
-Accounts with promotional credits can immediately launch `small` Promo-Credit Trial sandboxes (up to `3,600s` TTL, `1` concurrent sandbox); accounts with any `$1.00+` settled top-up (`USDC x402`, `Stripe`, `BTCPay`, `TAO`, `hAlpha`, or `SN75 Gamma`) can launch all sizes (`small` `$0.039/hr`, `medium` `$0.078/hr`, `large` `$0.155/hr`) and concurrent sandboxes.
+While the platform promo-trial runtime switch is enabled, non-disputed accounts holding promotional or gifted credits covering at least 1 hour of `small` can launch `small` Promo-Credit Trial sandboxes (up to `3,600s` TTL, `1` concurrent sandbox); accounts with `>= $1.00` in settled, non-disputed real-money top-ups (`USDC x402`, `Stripe`, `BTCPay`, `TAO`, `hAlpha`, or `SN75 Gamma`) and positive 24-hour compute runway can launch all sizes (`small` `$0.039/hr`, `medium` `$0.078/hr`, `large` `$0.155/hr`) and concurrent sandboxes.
 
 ---
 
