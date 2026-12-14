@@ -573,7 +573,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 | `key_mode` | string | `"hippius"` | `"hippius"`, `"customer"`, or `"split"` (see [Sealed VMs](/use/compute/sealed-customer-keys)). |
 | `guardian_pubkey` | string | *required if `customer`/`split`* | 64-character lowercase hex Ed25519 guardian public key when `key_mode` is `"customer"` or `"split"`. |
 | `public_ip` | boolean | `false` | Attach a dedicated public IPv4 (`$0.005/hr`). Leave `false` for zero-install `hipc compute vms ssh <vm_id>`. |
-| `open_ssh` | boolean | `false` | Open TCP port `22` when `public_ip` is `true`. |
+| `open_ssh` | boolean | `false` (`true` if `public_ip` is `true`) | Defaults to `false` when `public_ip` is `false`, and defaults to `true` when `public_ip` is `true` (matching `POST /api/compute/vms/`, so `{"public_ip": true}` opens TCP port `22` on the public IP unless `"open_ssh": false` is passed). |
 | `backup_interval` | `string \| null` | `null` | Optional scheduled encrypted backup interval. |
 | `force_new` | boolean | `false` | Set `true` to provision another VM if `converted_vm_id` already points to an active non-failed VM (otherwise returns `409 already_converted`). |
 
