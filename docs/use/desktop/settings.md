@@ -329,7 +329,7 @@ Sync & Storage
 
     ### Emails about your links
 
-    <p>This card lets Hippius email you about your share links and their <a href="/use/captures/insights">Insights</a>: <strong>First views</strong> when a link is opened for the first time, <strong>New comments</strong> when people comment (the email says how many, since comments are encrypted), and a <strong>Summary</strong> of views and comments, daily, weekly or off. You can choose the same emails in the console. More in <a href="/use/captures/insights#emails-about-your-links">Emails about your links</a>.</p>
+    <p>This card lets Hippius email you about your share links and their <a href="/use/captures/insights">Insights</a>: <strong>First views</strong> when a link is opened for the first time, <strong>Return visits</strong> when people come back a day or more later, <strong>New comments</strong> when people comment (the email says how many, since comments are encrypted), <strong>NDA accepted</strong> when someone accepts the NDA on a link, <strong>Refused viewers</strong> when your allow list turns someone away, and a <strong>Summary</strong> of views and comments, weekly, daily or off. These switches cover your whole account, and the share dialog's <strong>Email me when any link is first opened</strong> is the same as First views. You can choose the same emails in the console. If you signed in with an access key, the card asks you to sign in with Google or Apple instead, because there is no email address to write to. More in <a href="/use/desktop/shared-links#link-emails">Get emails about your links</a>.</p>
 
     <Screenshot src="/img/desktop/captures/settings-link-emails.png" alt="Emails about your links with First views, New comments and a weekly Summary" dark raw />
 

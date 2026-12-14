@@ -92,7 +92,7 @@ The desktop reads your local file directly with no download required. For most f
 
 The link is live immediately. Anyone you send it to can download the file right away.
 
-When the link will count views, the dialog also offers **Email me when a link is first opened** under **Secure link**. It's one setting for your account, the same as First views in [emails about your links](/use/captures/insights#emails-about-your-links).
+When the link will count views, the dialog also offers **Email me when any link is first opened** under **Secure link**. It is one switch for your whole account, not just this link, and it is the same as First views in [Settings, Notifications](/use/desktop/settings#emails-about-your-links). See [Get emails about your links](#link-emails). Next to it, **Emails about this link** lets you choose the emails for just this link.
 
 ### Choosing an expiry
 
@@ -123,7 +123,7 @@ The same choices appear when you [share from Finder](/use/desktop/share-from-fin
 
 ### Sharing a folder
 
-Right click a **folder** instead of a file and choose <BgStyledText>Share via link</BgStyledText> to share the whole thing. Expiry and password work the same way.
+Right click a **folder** instead of a file and choose <BgStyledText>Share via link</BgStyledText> to share the whole thing. Expiry and password work the same way. Once the link exists you can also ask viewers for their email or have them accept an NDA (see [Control What People Can Do](#control-what-people-can-do)).
 
 :::info A folder link is live, not a snapshot
 Recipients always see the folder's **current** contents, so anything you add later becomes visible to everyone holding the link. Share files individually if you want a fixed set.
@@ -143,7 +143,7 @@ Sending a contract, a pitch deck or a draft that isn't final? A file link can do
 
 You'll find them in the **Share via link** dialog once the link is made, and later in the link's Insights, behind the gear at the top of the panel (**Link settings**). Each rule says whether it's on and what it does for this link. Click one to change it, and the back arrow takes you to the list again. Changes apply straight away and the link stays the same, so there's nothing to send again.
 
-Rules are for file links. A folder link has an expiry you can change from its menu (see [Change the expiry](#change-the-expiry)), and a password if you set one when you made it. The rules work the same way as in the console, which has [more about each one](/use/console/shared-links).
+Most rules are for file links. A folder link has an expiry you can change from its menu (see [Change the expiry](#change-the-expiry)), a password if you set one when you made it, and the rules for asking for an email, the allow list and an NDA, which you'll find behind the gear in its Insights. View only, the watermark and links per person are for file links. The rules work the same way as in the console, which has [more about each one](/use/console/shared-links).
 
 ### Choose the day a link ends {#choose-the-day-a-link-ends}
 
@@ -163,7 +163,7 @@ The **Watermark** rule writes each viewer's email and the date across every page
 
 Open the **NDA** rule, turn on **Ask to accept an NDA**, write or paste your terms and click <BgStyledText>Save</BgStyledText>. Anyone who opens the link then reads your text first, ticks that they agree, and can type their name as a signature before the file opens. You can change the text or turn the NDA off at any time.
 
-The NDA templates and the NDAs you've saved to your account are in the console for now. To use one, set the NDA up there, or copy its text from the console and paste it here.
+Wrote an NDA you'll use again? Under the text box, <BgStyledText>Save to my NDAs</BgStyledText> keeps it in your account, so every device you use can pick it. To fill the box from one, choose <BgStyledText>Choose a saved NDA</BgStyledText>. The same menu has <BgStyledText>Manage saved NDAs</BgStyledText>, where you can rename or delete them. Picking a saved NDA only fills in the box. The link keeps its own copy of the text, so changing or deleting a saved NDA later never changes a link that already uses it. NDA templates are in the console, so to use one, copy its text from there and paste it here.
 
 To see who accepted, open the link's Insights and choose the **NDA** tab. It lists each acceptance with the name the person typed (or the name they commented under) and when they accepted. An acceptance of text you've since changed says **Earlier text**.
 
@@ -176,9 +176,21 @@ The app asks where to save both, and makes them on this computer, so names and y
 
 Your text is end-to-end encrypted with the link's key, so Hippius can't read it. Agreeing needs no account, and a typed name isn't checked, so an acceptance shows that someone with the link agreed, not who they are. A link with a password can't have an NDA. The [console's Shared Links page](/use/console/shared-links) has more, including the templates and what viewers see.
 
+### Ask for an email {#ask-for-an-email}
+
+Turn on **Ask for email** and people must confirm an email address before the link opens. They type it, we mail them a code, and they enter it. That way you know who opened your link, and a PDF watermark shows their email. It works on file links and folder links. You need your Drive unlocked to turn it on.
+
+### Choose who can get in {#allow-list}
+
+The **Allow list** rule decides which email addresses may open the link. Add emails or whole domains to **Only allow**, and anyone else is turned away. Add some to **Block** to keep specific people out. A domain such as `company.com` covers everyone at that company. With nobody in **Only allow**, anyone who confirms an email can open the link. Saving the lists turns on Ask for email for you.
+
+### Give each person their own link {#links-per-person}
+
+Under a file's link, **Links per person** lets you type one or more names or emails, and each person gets a link of their own to the same file. You can copy one, copy them all, open one in your mail app, or revoke a single person's link while the others keep working. Hippius never sends these links, so you choose how to share them. Links already made stay listed on every plan, but making new ones needs a paid Drive plan.
+
 ### Plans
 
-Making links, setting a password and changing the expiry work on every plan. View only, the watermark and the NDA need a paid Drive plan. On the Free plan the rule shows an upgrade prompt instead, and you can always turn a rule off on any plan.
+Making links, setting a password and changing the expiry work on every plan. View only, the watermark, the NDA, asking for an email, the allow list and links per person need a paid Drive plan. On the Free plan the rule shows an upgrade prompt instead, and you can always turn a rule off on any plan.
 
 ## Active Shares
 
@@ -295,6 +307,23 @@ New views also appear under **Link activity** in the menu bar (tray) panel, the 
 
 Link notifications are on unless you turn them off: untick **Link activity** in [Settings, Notifications](/use/desktop/settings#notifications). When the app starts, it only notes where your counts stand, so you're not told again about views you've already had.
 
+### Get emails about your links {#link-emails}
+
+Notifications only reach you while the app is open. Emails reach you anywhere. You choose them in [Settings, Notifications](/use/desktop/settings#emails-about-your-links), under **Emails about your links**. They are the same emails as in the console, so a change in one place applies in the other.
+
+<Unordered>
+  <li><strong>First views</strong> sends an email when one of your links is opened for the first time.</li>
+  <li><strong>Return visits</strong> sends an email when people come back to a link a day or more later.</li>
+  <li><strong>New comments</strong> sends an email when people comment. Comments are encrypted, so it says how many, not what they say.</li>
+  <li><strong>NDA accepted</strong> sends an email when someone accepts the NDA on one of your links.</li>
+  <li><strong>Refused viewers</strong> sends an email when your allow list turns someone away, with a link to let them in.</li>
+  <li><strong>Summary</strong> is a round-up of views and comments across all your links: <strong>Weekly</strong>, <strong>Daily</strong> or <strong>Off</strong>.</li>
+</Unordered>
+
+These switches are for your whole account. To change the emails for one file link, use **Emails about this link** in the share dialog, or in the link's **Link settings** behind the gear in its Insights. Choose **Every visit**, **First visit** or **None**. **None** also stops that link's comment, return visit, NDA and refused viewer emails. Every visit and First visit need Insights on for the link and First views on in Settings.
+
+If you signed in with an access key, your account has no email address, so there is nowhere to send these. The app tells you to sign in with Google or Apple instead.
+
 ## Storage Usage
 
 Every file link stores a separate encrypted copy of your file on Hippius. That copy:
@@ -329,6 +358,7 @@ Every live file link uses storage. Revoke temporary links when you're done with 
 | **Copy link later**          | ✅ Yes, the app keeps or fetches the key             | ✅ Yes, after you unlock (some older links: no)              |
 | **Change expiry**            | ✅ File and folder links, link stays the same        | ✅ File and folder links, link stays the same                |
 | **Revoke**                   | ✅ Any device                                        | ✅ Any device                                                |
+| **Save and reuse NDAs**      | ✅ Saved NDAs; templates are in the console          | ✅ Templates and saved NDAs                                  |
 | **History**                  | ✅ Yes                                               | ✅ Yes                                                       |
 
 ## Where to next
