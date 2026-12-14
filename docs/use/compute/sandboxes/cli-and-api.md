@@ -4,7 +4,7 @@ title: Sandbox CLI and REST API Reference
 sidebar_label: CLI and REST API
 slug: /use/compute/sandboxes/cli-and-api
 displayed_sidebar: docsSidebar
-description: Install hipc 0.26+ without cosign blockers via install.sh or Homebrew, authenticate with opt-in sandbox PAT scopes, launch ephemeral or persistent (--persistent, stop/start) sandboxes, run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
+description: Install hipc 0.27+ without cosign blockers via install.sh or Homebrew, authenticate with opt-in sandbox PAT scopes, launch ephemeral or persistent (--persistent, stop/start) sandboxes, promote sandboxes to full Confidential VMs (convert-to-vm), run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -80,6 +80,7 @@ Authorization: Token hipc_pat_YOUR_SCOPED_TOKEN
 | `POST /api/compute/sandboxes/<id>/extend/` | `sandbox` | `vms` operator |
 | `POST /api/compute/sandboxes/<id>/stop/` | `sandbox` | `vms` operator |
 | `POST /api/compute/sandboxes/<id>/start/` | `sandbox` | `vms` operator |
+| `POST /api/compute/sandboxes/<id>/convert-to-vm/` | `sandbox` *and* `compute` | `vms` operator |
 | `DELETE /api/compute/sandboxes/<id>/` | `sandbox` | `vms` admin |
 
 ---
@@ -115,9 +116,9 @@ Advanced users who prefer zero relay hop can enroll their workstation in their *
 
 ---
 
-## `hipc sandbox` CLI Reference (`0.26+`)
+## `hipc sandbox` CLI Reference (`0.27+`)
 
-Commands that start, pause, resume, or extend billed compute (`create`, `stop`, `start`, `extend`), terminate a background job (`jobs kill`), or destroy a sandbox (`delete`) require `--yes` in non-interactive scripts. Add `--json` (`--output json`) to force machine-readable JSON output in interactive terminals (`hipc` switches to JSON automatically on pipes, in CI, or when `AI_AGENT` is set), or `--dry-run` to preview requests without sending them.
+Commands that start, pause, resume, promote, or extend billed compute (`create`, `stop`, `start`, `convert-to-vm`, `extend`), terminate a background job (`jobs kill`), or destroy a sandbox (`delete`) require `--yes` in non-interactive scripts. Add `--json` (`--output json`) to force machine-readable JSON output in interactive terminals (`hipc` switches to JSON automatically on pipes, in CI, or when `AI_AGENT` is set), or `--dry-run` to preview requests without sending them.
 
 ### `hipc sandbox create`
 
@@ -165,7 +166,7 @@ hipc sandbox list \
 
 ### `hipc sandbox get`
 
-Fetch full control-plane details for one sandbox, including `persistent`, `paused_at`, `wt0_ip`, `agent_endpoint` (`https://<wt0_ip>:8443`), `owner_ed25519_pk`, `billed`, `failed_by` (`"platform" | "client" | null`), `is_promo_trial`, timestamped `phases`, `phase_durations`, `billed_seconds`, `estimated_cost`, and the complete `attestation` bundle.
+Fetch full control-plane details for one sandbox, including `persistent`, `paused_at`, `converted_vm_id`, `converted_at`, `wt0_ip`, `agent_endpoint` (`https://<wt0_ip>:8443`), `owner_ed25519_pk`, `billed`, `failed_by` (`"platform" | "client" | null`), `is_promo_trial`, timestamped `phases`, `phase_durations`, `billed_seconds`, `estimated_cost`, and the complete `attestation` bundle.
 
 ```bash
 hipc sandbox get <sandbox_id>
@@ -332,6 +333,56 @@ Add `--ttl <60..86400>` seconds to an active sandbox's `expires_at` timestamp vi
 hipc sandbox extend <sandbox_id> --ttl <60..86400> --yes
 ```
 
+### `hipc sandbox convert-to-vm` (`0.27+`) {#hipc-sandbox-convert-to-vm}
+
+Promote a `ready` or `paused` sandbox into a full Ubuntu 24.04 LTS Confidential VM (`root`/`sudo`, OpenSSH, Web Terminal, scheduled encrypted backups, port exposure, and no 24h TTL) end-to-end without Hippius ever seeing plaintext files. Requires `--yes` in non-interactive runs (supports `--dry-run`), a PAT with both `sandbox` and `compute` scopes, and standard paid VM 24-hour compute runway.
+
+```bash
+hipc sandbox convert-to-vm <sandbox_id> \
+  [--name <NAME>] \
+  [--flavor <FLAVOR>] \
+  [--ssh-key-id <ID> ...] \
+  [--ssh-identity-file <PATH>] \
+  [--sealed] \
+  [--passphrase-stdin] \
+  [--keep-sandbox] \
+  [--skip-files] \
+  --yes
+```
+
+- `--name`: optional name (`<= 64` chars) for the created VM (defaults to `metadata.name` or `from-<sandbox_id_prefix>`).
+- `--flavor`: optional non-sandbox VM flavor (when omitted, automatically selects the best active public VM flavor matching or exceeding the sandbox's vCPU, memory, and disk in the same disk tier).
+- `--ssh-key-id` / `--ssh-identity-file`: saved account SSH key ID(s) or local OpenSSH private key path. When omitted, `hipc` uses (or auto-generates with mode `0600`) `~/.config/hippius/vm_ssh/id_ed25519` and passes its `.pub` key in `POST /api/compute/sandboxes/<sandbox_id>/convert-to-vm/` so conversion works with zero pre-uploaded SSH keys.
+- `--sealed` / `--passphrase-stdin`: launch the new VM in [Zero-KBS Customer-Held Key mode](/use/compute/sealed-customer-keys) (`key_mode="customer"`, `guardian_pubkey` from `~/.config/hippius/seal_vault.json`) and automatically run the 6-gate local SEV-SNP + anti-rollback HPKE unlock when the VM reaches `awaiting_guardian`.
+- `--keep-sandbox`: keep the source sandbox instead of calling `DELETE /api/compute/sandboxes/<sandbox_id>/` after file restoration completes.
+- `--skip-files`: provision the matching Confidential VM without exporting or restoring `/workspace` and `/home/sandbox`.
+
+Unless `--skip-files` is set, `hipc` automatically starts a `paused` sandbox, exports a deterministic `.tgz` archive of `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS (`:8443`), verifies the archive `SHA-256` locally inside a `0600` temp directory, deletes the temporary archive in the sandbox, waits for the new VM to reach `running`, streams the archive over end-to-end encrypted OpenSSH (`ProxyCommand="hipc compute vms ssh-proxy <vm_id>"` via single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/`), verifies `sha256sum` inside the new VM, extracts `/workspace` (`chown -R ubuntu:ubuntu /workspace`) and `/home/sandbox` into `/home/ubuntu` (preserving `/home/ubuntu/.ssh/authorized_keys`), checks `python-3.12` / `node-22` runtime availability, and outputs:
+
+```json title="Output — hipc sandbox convert-to-vm --output json"
+{
+  "sandbox_id": "sbx_0123456789abcdef01234567",
+  "vm_id": "hipc-12-9a8b7c6d",
+  "status": "running",
+  "files_migrated": true,
+  "archive_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+  "sandbox_deleted": true,
+  "ssh_command": "hipc compute vms ssh hipc-12-9a8b7c6d"
+}
+```
+
+Connect to the promoted VM (or any running Compute VM) with zero local VPN/private-overlay client and zero paid public IPv4 via **`hipc compute vms ssh`**:
+
+```bash
+hipc compute vms ssh <vm_id> \
+  [--user <LOGIN>] \
+  [--identity-file <PATH>] \
+  [--port-forward <SPEC> ...] \
+  [-- <REMOTE_CMD> ...]
+```
+
+`hipc compute vms ssh <vm_id>` invokes your system `ssh` client with `-o ProxyCommand="<hipc> compute vms ssh-proxy <vm_id>"` (minting a single-use 60-second HMAC-signed ticket from `POST /api/compute/vms/<vm_id>/ssh-ticket/` without exposing any token in `argv`), defaults to `ubuntu` and `~/.config/hippius/vm_ssh/id_ed25519` (`0600`) when present, and pins the VM's SSH host key (`host_key_fingerprint` or mode-`0600` `~/.config/hippius/vm_ssh/known_hosts`).
+
 ### `hipc sandbox delete`
 
 Immediately terminate the sandbox VM via the control plane, stop per-second billing, and destroy the in-RAM LUKS2 disk key. Supports optional `--idempotency-key` for safe deduplicated retries. Requires `--yes`.
@@ -396,7 +447,7 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
 | `SANDBOX_CREATE_RATE_PER_MIN` | `POST /api/compute/sandboxes/` | `10 / min` |
 | `SANDBOX_CLIENT_SETUP_KEY_MAX_PER_HOUR` | Optional `--direct` client setup-key issuance in `netbird_setup` (`POST /api/compute/sandboxes/`) | `6 / hour` |
 | `SANDBOX_READ_RATE_PER_MIN` | `GET /api/compute/sandboxes/`, `GET /api/compute/sandboxes/<id>/` | `120 / min` |
-| `SANDBOX_LIFECYCLE_RATE_PER_MIN` | `DELETE /api/compute/sandboxes/<id>/`, `POST /api/compute/sandboxes/<id>/extend/`, `POST /api/compute/sandboxes/<id>/stop/`, `POST /api/compute/sandboxes/<id>/start/`, `POST /api/compute/sandboxes/<id>/tunnel-ticket/` | `60 / min` |
+| `SANDBOX_LIFECYCLE_RATE_PER_MIN` | `DELETE /api/compute/sandboxes/<id>/`, `POST /api/compute/sandboxes/<id>/extend/`, `POST /api/compute/sandboxes/<id>/stop/`, `POST /api/compute/sandboxes/<id>/start/`, `POST /api/compute/sandboxes/<id>/convert-to-vm/`, `POST /api/compute/sandboxes/<id>/tunnel-ticket/` | `60 / min` |
 
 ### Create a Sandbox
 
@@ -429,6 +480,8 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
   "ttl_seconds": 900,
   "persistent": false,
   "paused_at": null,
+  "converted_vm_id": null,
+  "converted_at": null,
   "is_promo_trial": false,
   "billed": true,
   "failed_by": null,
@@ -477,6 +530,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 - **`billed`** (`boolean`): `true` when `billed_seconds > 0` and the sandbox has not received a full suspension refund (always `false` on unbilled platform boot or attestation failures).
 - **`failed_by`** (`"platform" | "client" | null`): `null` unless `status == "failed"`; `"platform"` for unbilled boot, placement, or attestation failures (`billed_seconds == 0`) as well as post-`ready` host/VM failures, and `"client"` for client-caused failures.
 - **`is_promo_trial`** (`boolean`): `true` when launched under the Promo-Credit Trial tier (`small`, `<= 3600s` lifetime cap).
+- **`converted_vm_id`** (`string | null`) & **`converted_at`** (`ISO-8601 | null`): populated once `POST /api/compute/sandboxes/<id>/convert-to-vm/` has provisioned a promoted Confidential VM from this sandbox.
 
 ### List and Inspect Sandboxes
 
@@ -503,6 +557,46 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 
 `DELETE /api/compute/sandboxes/<id>/` (`operationId: compute_sandboxes_destroy`) — requires `sandbox` scope (supports `Idempotency-Key`). Permanently destroys both ephemeral and persistent sandboxes (`ready` or `paused`), transitions the sandbox to `stopped`, freezes `billed_seconds` at `teardown_requested_at` (subject to the 60-second minimum if `ready_at` was reached), and destroys the VM and its LUKS2 disk.
 
+### Convert a Sandbox to a Full Confidential VM (`convert-to-vm`)
+
+`POST /api/compute/sandboxes/<id>/convert-to-vm/` — requires `sandbox` and `compute` PAT scopes (`vms` `operator` role in shared accounts) or hotkey-signed `btauth/1`. Provisions a standard non-sandbox Confidential VM matching the `ready` or `paused` sandbox (`teardown_requested_at` must be `null`), running all standard Compute VM admission gates (arrears, quotas, and 24-hour paid compute runway), records `converted_vm_id` and `converted_at` on the sandbox, and returns `202 Accepted`. Note that this control-plane endpoint provisions the target VM only; use [`hipc sandbox convert-to-vm`](#hipc-sandbox-convert-to-vm) (or `sbx.convert_to_vm(...)` / `await sbx.convertToVm(...)`) to perform the end-to-end RA-TLS archive export, `POST /api/compute/vms/<vm_id>/ssh-ticket/` OpenSSH restoration, `SHA-256` verification, and source sandbox teardown.
+
+| Field | Type | Default | Constraints |
+|---|---|---|---|
+| `name` | string | `metadata.name` or `"from-<id_prefix>"` | Optional VM name (`1..64` characters). |
+| `flavor` | string | *auto-matched* | Optional active public non-sandbox `ComputeFlavor` (defaults to the best active flavor with `vcpus`, `memory_mb`, and `disk_gb` `>=` the sandbox in `os_disk_tier`). |
+| `image` | string | `"ubuntu"` | Optional Linux distribution image (`"ubuntu"` — Ubuntu 24.04 LTS; `sandbox-*` images are rejected). |
+| `ssh_key_ids` | `integer[]` | `[]` | Optional IDs of saved `SSHKey` entries on the account (`GET /api/ssh-keys/`). At least one saved `ssh_key_ids` entry or `ssh_public_key` is required. |
+| `ssh_public_key` | string | *optional* | Single OpenSSH public key (for example `"ssh-ed25519 AAAA..."`), validated and registered cleanly when the account has no pre-saved `SSHKey` rows. |
+| `os_disk_tier` | string | `sbx.disk_tier` (`"nvme"`) | Optional OS disk tier (`"nvme"`, `"ssd"`, `"hdd"`). |
+| `region` | string | `sbx.region` | Optional 2-letter ISO 3166-1 country code. |
+| `key_mode` | string | `"hippius"` | `"hippius"`, `"customer"`, or `"split"` (see [Sealed VMs](/use/compute/sealed-customer-keys)). |
+| `guardian_pubkey` | string | *required if `customer`/`split`* | 64-character lowercase hex Ed25519 guardian public key when `key_mode` is `"customer"` or `"split"`. |
+| `public_ip` | boolean | `false` | Attach a dedicated public IPv4 (`$0.005/hr`). Leave `false` for zero-install `hipc compute vms ssh <vm_id>`. |
+| `open_ssh` | boolean | `false` | Open TCP port `22` when `public_ip` is `true`. |
+| `backup_interval` | `string \| null` | `null` | Optional scheduled encrypted backup interval. |
+| `force_new` | boolean | `false` | Set `true` to provision another VM if `converted_vm_id` already points to an active non-failed VM (otherwise returns `409 already_converted`). |
+
+```json title="202 Accepted — POST /api/compute/sandboxes/<id>/convert-to-vm/"
+{
+  "sandbox_id": "sbx_0123456789abcdef01234567",
+  "sandbox_template": "python-3.12",
+  "converted_at": "2026-12-14T15:00:00.000000+00:00",
+  "vm": {
+    "vm_id": "hipc-12-9a8b7c6d",
+    "name": "from-sbx_0123456789ab",
+    "status": "pending",
+    "flavor": "small",
+    "image": "ubuntu",
+    "key_mode": "hippius"
+  }
+}
+```
+
+### Mint a Single-Use VM SSH Relay Ticket (`ssh-ticket`)
+
+`POST /api/compute/vms/<vm_id>/ssh-ticket/` — requires `compute` PAT scope (`vms` `operator` role in shared accounts; rate-limited to `<= 30 / min` per user). Requires a user-owned standard VM in `status == "running"` (`power_state != "stopped"`, private overlay address ready; returns `409 vm_not_ready` while still booting or stopped, and `404` on managed databases, Kubernetes nodes, runners, App Engine, or sandbox VMs). Mints a single-use, 60-second HMAC-SHA256 signed ticket (`{ticket, ws_url, vm_id, default_user, host_key_fingerprint, expires_in}`) consumed by `hipc compute vms ssh-proxy <vm_id>` over `wss://api.hippius.com/ws/compute/vms/<vm_id>/terminal/?ticket=<ticket>`.
+
 ---
 
 ## Common Error and Refusal Codes
@@ -522,6 +616,8 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 | `403` | `account_blocked` / `sandboxes_disabled_for_account` | Account is restricted or sandbox concurrency is set to `0`. |
 | `409` | `idempotency_conflict` | `Idempotency-Key` was already used within the last `24h` with a different request payload. Generate a fresh key per distinct request. |
 | `409` | `sandbox_not_active` / `sandbox_suspended` | Operation requires an active `ready` sandbox (`extend` refused while `suspended` or terminal). |
+| `409` | `invalid_state` | `POST .../convert-to-vm/` called on a sandbox not in `ready` or `paused` (or already tearing down). |
+| `409` | `already_converted` | Sandbox was already promoted to an active non-failed VM (`converted_vm_id` returned in response); pass `"force_new": true` to launch another VM. |
 | `410` | `sandbox_expired` | Sandbox TTL elapsed and the VM was torn down. Launch a new sandbox. |
 | `429` | `trial_concurrency_limit` | Promo-Credit Trial accounts allow `1` concurrent active sandbox. Delete the active sandbox or top up `$1+` for multi-sandbox concurrency. |
 | `429` | `trial_daily_account_limit` / `trial_subnet_rate_limit` | Reached the Promo-Credit Trial rolling 24h account cap (`3` launches/24h) or rolling 1h `/24` IPv4 / `/56` IPv6 subnet cap (`5` launches/h). Top up `$1+` to unlock Full GA limits. |

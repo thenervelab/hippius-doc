@@ -109,7 +109,7 @@ These are optional. Each one is added to the price in the summary.
   <li><strong>Dedicated disks</strong>: whole physical HDD, SSD or NVMe disks for this VM only, up to 8, for bulk storage you make redundant yourself. They pin the VM to its server: no backups, no migration and no failover. Offered on plain VMs, within your dedicated-disk quota. See <a href="/use/compute/dedicated-disks">Dedicated disks</a>.</li>
 </Unordered>
 
-Without a public IPv4, the VM can't be reached from the internet. You can still open a shell from the browser, and you can attach an address later. See [Public IPv4 and firewall](/use/compute/networking).
+Without a public IPv4, the VM can't be reached from the internet. You can still connect from your terminal with zero-install OpenSSH (`hipc compute vms ssh <vm_id>`, `hipc 0.27+`) or open a shell from the browser, and you can attach an address later. See [Public IPv4 and firewall](/use/compute/networking).
 
 ### 7. Finalize details
 
@@ -137,9 +137,10 @@ If the launch fails, the VM's page says why and what to try, for example another
 
 ## Connect to your VM via SSH
 
-There are three ways in:
+There are four ways in:
 
 <Unordered>
+  <li><strong>Zero-install CLI SSH (<code>hipc compute vms ssh &lt;vm_id&gt;</code>, <code>hipc 0.27+</code>)</strong>, directly from your terminal using standard OpenSSH — with <strong>no paid public IPv4 and no local VPN or private-overlay client required</strong>.</li>
   <li><strong>Over SSH, through the VM's public IPv4</strong>, if you added one and port 22 is open.</li>
   <li><strong>From the browser</strong>, with the <strong>Console</strong> tab on the VM's page. This works without a public IP.</li>
   <li><strong>From your private network</strong>, for example from another of your VMs.</li>
@@ -161,6 +162,22 @@ Sign in as the image's default user, **not `root`**. It depends on the distribut
 | Arch Linux | `arch` |
 
 The browser terminal fills the right username in for you. The default user can use `sudo`.
+
+### Connect with zero-install CLI SSH (`hipc 0.27+`) {#connect-with-zero-install-cli-ssh}
+
+Once your VM is **Running** and enrolled on your private network, run [`hipc`](/cli/usage) (`0.27+`) from any macOS, Linux, or Windows terminal or CI runner — without buying a public IPv4 (`$0.005/hr`) and without installing any local VPN or private-overlay daemon:
+
+```bash
+# Interactive OpenSSH session (defaults to the VM's default user, e.g. ubuntu)
+hipc compute vms ssh <vm_id>
+
+# Specify a custom SSH private key, username, local port forward, or one-off remote command
+hipc compute vms ssh <vm_id> --identity-file ~/.ssh/id_ed25519 --user ubuntu
+hipc compute vms ssh <vm_id> --port-forward 8080:127.0.0.1:8000
+hipc compute vms ssh <vm_id> -- uname -a
+```
+
+`hipc compute vms ssh <vm_id>` mints a single-use 60-second signed ticket via `POST /api/compute/vms/<vm_id>/ssh-ticket/` and invokes your local system `ssh` client with `-o ProxyCommand="hipc compute vms ssh-proxy <vm_id>"` (passing zero API tokens in process `argv`). The OpenSSH handshake and session are encrypted end-to-end between your machine and `sshd` inside the enclave, with host-key pinning via `host_key_fingerprint` (or TOFU `~/.config/hippius/vm_ssh/known_hosts`, mode `0600`).
 
 ### Connect over the public IPv4
 
@@ -200,7 +217,7 @@ Every VM joins your account's private network when it first boots. The VM's page
 
 **Connection timed out.** Check that the VM is **Running**, that it has a public IPv4, and that a firewall rule allows port 22 from your address. See [Public IPv4 and firewall](/use/compute/networking).
 
-**No public IP.** Use the Console tab, or attach a public IPv4 from the VM's page.
+**No public IP.** Run `hipc compute vms ssh <vm_id>` (`hipc 0.27+`), use the Console tab in your browser, or attach a public IPv4 from the VM's page.
 
 ## Manage saved SSH keys
 
@@ -257,6 +274,7 @@ You can't delete a VM while it is being resized. Wait for the resize to finish.
 
 <Unordered>
   <li><a href="/use/compute/sealed-customer-keys">Sealed VMs (You Hold the Key)</a>: Zero-KBS disk self-custody (<code>--sealed</code>), 24/7 customer-side auto-unlock (<code>seal agent</code>), and offline encrypted backup decryption.</li>
+  <li><a href="/use/compute/sandboxes#converting-a-sandbox-to-a-vm">Confidential Sandboxes</a>: prototype in a sub-18s sandbox and promote it to a full Ubuntu 24.04 VM with <code>hipc sandbox convert-to-vm &lt;sandbox_id&gt;</code>.</li>
   <li><a href="/use/compute/networking">Public IPv4 and firewall</a>: open ports, publish a web service, restrict SSH.</li>
   <li><a href="/use/compute/resize">Resize a VM</a>: change its vCPUs and memory.</li>
   <li><a href="/use/compute/vm-backups">VM backups</a>: scheduled backups and restore.</li>

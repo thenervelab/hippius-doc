@@ -4,14 +4,15 @@ title: Confidential Sandboxes
 sidebar_label: Overview
 slug: /use/compute/sandboxes
 displayed_sidebar: docsSidebar
-description: Launch ephemeral or persistent (--persistent, stop/start) hardware-isolated AMD SEV-SNP confidential virtual machines on demand from $0.039/hr ($0.0000108/sec) via hipc 0.26+, Python (hippius-sandbox), TypeScript (@hippius/sandbox), or REST — try on promotional credits or unlock all sizes and persistence after any $1+ top-up.
+description: Launch ephemeral or persistent (--persistent, stop/start) hardware-isolated AMD SEV-SNP confidential virtual machines on demand from $0.039/hr ($0.0000108/sec) via hipc 0.27+, Python (hippius-sandbox), TypeScript (@hippius/sandbox), or REST — try on promotional credits, unlock all sizes and persistence after any $1+ top-up, or promote any sandbox to a full Confidential VM (convert-to-vm).
 ---
 
+import Ordered from '@site/src/components/Ordered';
 import Unordered from '@site/src/components/Unordered';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Confidential Sandboxes give every untrusted script, build, AI agent tool call, or multi-turn coding session its own hardware-isolated AMD SEV-SNP confidential virtual machine. Starting at **`$0.039 / hr` (`$0.0000108 / sec`)**, Confidential Sandboxes are **~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox** — rather than shared-host containers or non-confidential microVMs. Launch **ephemeral** single-use sandboxes whose LUKS2 disk key exists strictly in SEV-SNP RAM and vanishes on teardown, or pass **`--persistent`** (`hipc 0.26+`, Full GA) so you can **`stop`** (pause CPU compute billing while retaining the encrypted `/workspace` volume) and **`start`** across multi-hour or multi-day agent workflows.
+Confidential Sandboxes give every untrusted script, build, AI agent tool call, or multi-turn coding session its own hardware-isolated AMD SEV-SNP confidential virtual machine. Starting at **`$0.039 / hr` (`$0.0000108 / sec`)**, Confidential Sandboxes are **~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox** — rather than shared-host containers or non-confidential microVMs. Launch **ephemeral** single-use sandboxes whose LUKS2 disk key exists strictly in SEV-SNP RAM and vanishes on teardown, pass **`--persistent`** (`hipc 0.26+`, Full GA) so you can **`stop`** (pause CPU compute billing while retaining the encrypted `/workspace` volume) and **`start`** across multi-hour or multi-day agent workflows, or promote any `ready` or `paused` sandbox to a full Ubuntu 24.04 LTS Confidential VM with **`hipc sandbox convert-to-vm`** (`hipc 0.27+`).
 
 :::info Account Eligibility: Promo-Credit Trial & Full GA
 Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://console.hippius.com/dashboard/sandboxes), drive them via [`hipc sandbox`](/use/compute/sandboxes/cli-and-api), or integrate with the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk). Uncredited `$0` accounts cannot launch sandboxes (`403 active_account_required`):
@@ -205,7 +206,7 @@ A sandbox exposes its lifecycle state in `status` (`ready` and `suspended` can t
 | `stopped` | VM permanently destroyed and LUKS2 disk key erased (via `hipc sandbox delete` / `DELETE`, or TTL expiration on non-persistent sandboxes). Terminal state. | Finalized (`billed: true` when `billed_seconds > 0` and not fully refunded) |
 | `failed` | Boot timeout, host placement refusal, failed SEV-SNP attestation, or a confirmed VM failure after `ready`. Exposes `failed_by` (`"platform"` or `"client"`). Terminal state. | `0` (`billed: false`, `failed_by: "platform"`) if `ready_at` was never reached; time run before the failure is billed if `ready_at` was reached (with `failed_by: "platform"` on host/VM failure or `"client"` on client-caused failure) |
 
-Every `GET /api/compute/sandboxes/<id>/` (`hipc sandbox get <id>`) response includes `persistent` (`bool`), `paused_at` (`ISO-8601 | null`), `billed`, `failed_by` (`"platform" | "client" | null`), `is_promo_trial`, and timestamped `phases` and `phase_durations` so you can inspect placement, image/verity staging, SEV-SNP launch, attestation, and agent readiness latency per sandbox.
+Every `GET /api/compute/sandboxes/<id>/` (`hipc sandbox get <id>`) response includes `persistent` (`bool`), `paused_at` (`ISO-8601 | null`), `converted_vm_id` (`string | null`), `converted_at` (`ISO-8601 | null`), `billed`, `failed_by` (`"platform" | "client" | null`), `is_promo_trial`, and timestamped `phases` and `phase_durations` so you can inspect placement, image/verity staging, SEV-SNP launch, attestation, and agent readiness latency per sandbox.
 
 ### Persistent Sandboxes (`--persistent`, `stop` & `start`) {#persistent-sandboxes}
 
@@ -233,6 +234,102 @@ hipc sandbox delete sbx_0123456789abcdef01234567 --yes
   <li><strong>Console controls:</strong> persistent sandboxes display a <strong>Persistent</strong> badge on <a href="https://console.hippius.com/dashboard/sandboxes">console.hippius.com/dashboard/sandboxes</a> with one-click <strong>Pause</strong> and <strong>Start</strong> actions.</li>
 </Unordered>
 
+## Converting a Sandbox to a Full Confidential VM (`hipc 0.27+`) {#converting-a-sandbox-to-a-vm}
+
+Start fast in a sandbox when an AI agent or developer is prototyping untrusted code, then promote the workspace into a long-lived server once the project outgrows a locked-down sandbox.
+
+| Capability | Confidential Sandbox | Full Confidential VM ([Virtual Machines](/use/virtual-machines)) |
+|---|---|---|
+| **Cold boot &amp; root filesystem** | **`< 18s`** from a read-only `dm-verity` verified squashfs rootfs + 6–8 GiB writable LUKS2 volume (`/workspace`, `/home/sandbox`, `/tmp`). | Full writable LUKS2 root disk (40 GiB+ by size) booting Ubuntu 24.04 LTS (`~2–4 min` initial provisioning). |
+| **Privileges &amp; system packages** | Locked-down unprivileged user — **no `root`, no `sudo`, no `sshd`**, immutable system binaries. | Full **`root` / `sudo`** (`apt`, systemd services, [Docker &amp; Compose](/use/compute/docker), custom daemons). |
+| **Interactive access** | `hipc sandbox exec`, `jobs`, `cp`, and loopback `forward` over `:8443` RA-TLS mTLS. | Full **OpenSSH** (zero-install `hipc compute vms ssh <vm_id>` or public/private IP) and browser **Web Terminal**. |
+| **Lifetime, backups &amp; networking** | Active window up to `24h` (`86,400s`; pauses CPU billing on `--persistent` `stop`); no public IP or published ports. | **No 24-hour TTL**, scheduled encrypted [VM backups](/use/compute/vm-backups) &amp; [failover](/use/compute/vm-failover), optional public IPv4 &amp; firewall, published HTTPS ports, and optional [Zero-KBS Sealed customer-held disk keys (`--sealed`)](/use/compute/sealed-customer-keys). |
+
+`hipc sandbox convert-to-vm <sandbox_id>` (`hipc 0.27+`) promotes any `ready` or `paused` sandbox into a matching Ubuntu 24.04 LTS Confidential VM **end-to-end without Hippius ever seeing your plaintext files**:
+
+<Ordered>
+  <li><strong>Hardware-attested archive export (<code>SHA-256</code> verified):</strong> if the sandbox is <code>paused</code>, <code>hipc</code> automatically resumes it (<code>POST /api/compute/sandboxes/&lt;sandbox_id&gt;/start/</code>) and waits for <code>ready</code>. It then opens the hardware-attested RA-TLS mTLS (<code>:8443</code>) session using your local <code>owner_ed25519</code> key, streams a deterministic <code>.tgz</code> archive of <code>/workspace</code> and <code>/home/sandbox</code> into a mode-<code>0600</code> local temporary directory, deletes the temporary staging archive inside the sandbox, and verifies that the local <code>SHA-256</code> digest matches the enclave's <code>sha256sum</code>.</li>
+  <li><strong>Confidential VM provisioning (<code>POST /api/compute/sandboxes/&lt;sandbox_id&gt;/convert-to-vm/</code>):</strong> <code>hipc</code> ensures an OpenSSH key for the new VM (using <code>--ssh-key-id</code>, reading <code>--ssh-identity-file</code>, or auto-generating <code>~/.config/hippius/vm_ssh/id_ed25519</code> with mode <code>0600</code> when absent) and provisions an active non-sandbox Ubuntu 24.04 LTS Confidential VM matching or exceeding the sandbox's vCPU, RAM, disk, and region. When <code>--sealed</code> is passed, <code>hipc</code> binds the VM to your local 24-word BIP-39 vault (<a href="/use/compute/sealed-customer-keys"><code>key_mode="customer"</code></a>, <code>guardian_pubkey</code>) and automatically executes all 6 local SEV-SNP + anti-rollback verification gates to unlock the LUKS2 disk over HPKE on first boot.</li>
+  <li><strong>End-to-end encrypted OpenSSH restore &amp; cleanup:</strong> once the new VM reaches <code>running</code>, <code>hipc</code> mints a single-use 60-second SSH relay ticket via <code>POST /api/compute/vms/&lt;vm_id&gt;/ssh-ticket/</code> (<code>hipc compute vms ssh-proxy</code>), streams the archive over end-to-end encrypted OpenSSH, verifies the archive <code>SHA-256</code> inside the new VM, restores <code>/workspace</code> (owned by <code>ubuntu:ubuntu</code>) and <code>/home/sandbox</code> into <code>/home/ubuntu</code> (preserving <code>/home/ubuntu/.ssh/authorized_keys</code>), runs a best-effort runtime check for <code>python-3.12</code> or <code>node-22</code> templates, and tears down the source sandbox (<code>DELETE /api/compute/sandboxes/&lt;sandbox_id&gt;/</code>) so you are not double-billed — unless <code>--keep-sandbox</code> is passed.</li>
+</Ordered>
+
+<Tabs groupId="sandbox-convert-client">
+<TabItem value="cli" label="hipc CLI (0.27+)" default>
+
+```bash
+# Requires a PAT with both "sandbox" and "compute" scopes, plus 24-hour VM compute runway:
+# hipc auth login --web --scopes billing,compute,dns,read,registry,storage,sandbox
+
+# 1. Promote a ready or paused sandbox to a full Ubuntu 24.04 Confidential VM
+#    (exports /workspace & /home/sandbox over RA-TLS, boots VM, restores over E2EE SSH, deletes source sandbox)
+hipc sandbox convert-to-vm sbx_0123456789abcdef01234567 --yes
+
+# 2. Zero-KBS Customer-Held Key mode ("You Hold the Key" — Hippius KBS holds zero disk KEK;
+#    requires an initialized local vault from `hipc compute seal init`)
+hipc sandbox convert-to-vm sbx_0123456789abcdef01234567 --sealed --yes
+
+# 3. Keep the original sandbox alive (or paused) instead of tearing it down after file migration
+hipc sandbox convert-to-vm sbx_0123456789abcdef01234567 --keep-sandbox --yes
+
+# 4. Connect to the promoted VM immediately via zero-install OpenSSH
+#    (no paid public IPv4 and no local VPN or private-overlay client required)
+hipc compute vms ssh <vm_id>
+
+# Run a single remote command or forward a local port over zero-install SSH
+hipc compute vms ssh <vm_id> -- ls -la /workspace
+hipc compute vms ssh <vm_id> --port-forward 8080:127.0.0.1:8000
+```
+
+</TabItem>
+<TabItem value="python" label="Python SDK (hippius-sandbox)">
+
+```python
+from hippius_sandbox import Sandbox
+
+# Attach to an existing ready or paused sandbox (requires hipc 0.27+ and sandbox + compute token scopes)
+sbx = Sandbox.get("sbx_0123456789abcdef01234567")
+
+# Promote to a full Ubuntu 24.04 Confidential VM (pass sealed=True for customer-held LUKS2 key,
+# or keep_sandbox=True to retain the original sandbox after migration)
+promoted = sbx.convert_to_vm(
+    name="agent-prod-vm",
+    sealed=False,
+    keep_sandbox=False,
+)
+print("New VM:", promoted["vm_id"])
+print("Verified archive SHA-256:", promoted["archive_sha256"])
+print("Connect with:", promoted["ssh_command"])  # hipc compute vms ssh <vm_id>
+```
+
+</TabItem>
+<TabItem value="typescript" label="TypeScript SDK (@hippius/sandbox)">
+
+```ts
+import { Sandbox } from "@hippius/sandbox";
+
+// Attach to an existing ready or paused sandbox (requires hipc 0.27+ and sandbox + compute token scopes)
+const sbx = await Sandbox.get("sbx_0123456789abcdef01234567");
+
+// Promote to a full Ubuntu 24.04 Confidential VM (pass sealed: true for customer-held LUKS2 key,
+// or keepSandbox: true to retain the original sandbox after migration)
+const promoted = await sbx.convertToVm({
+  name: "agent-prod-vm",
+  sealed: false,
+  keepSandbox: false,
+});
+console.log("New VM:", promoted.vm_id);
+console.log("Verified archive SHA-256:", promoted.archive_sha256);
+console.log("Connect with:", promoted.ssh_command); // hipc compute vms ssh <vm_id>
+```
+
+</TabItem>
+</Tabs>
+
+:::info Scopes, billing runway & Console provenance
+- **Scopes & paid VM runway:** because converting launches a standard Compute VM, your token must carry both `sandbox` and `compute` scopes (`vms` `operator` role in shared accounts), and your balance must satisfy the standard [24-hour compute balance requirement](/use/compute/billing#the-24-hour-balance-requirement) (promo-credit trial accounts without settled balance/runway are refused with `402`). Remember that once launched, a full Compute VM remains billed while stopped until deleted.
+- **Console provenance:** on [console.hippius.com/dashboard/sandboxes](https://console.hippius.com/dashboard/sandboxes), any `ready` or `paused` sandbox offers a **Convert to VM** drawer with toggles for **You Hold the Key (`--sealed`)** and **Keep original sandbox (`--keep-sandbox`)**, and promoted sandboxes display a clickable **`Converted → <vm_id>`** badge linking directly to `/dashboard/vms/<vm_id>`.
+:::
+
 ## Limits, Rate Limits, and Anti-Abuse Protections
 
 Account-level limits protect your balance from runaway loops and enforce platform abuse controls.
@@ -258,7 +355,7 @@ Rate limits apply per account on `api.hippius.com` (`sandbox:read` tokens and no
 | **Create** | `POST /api/compute/sandboxes/` | `10 / min` |
 | **Client setup key** | Optional `--direct` client setup-key issuance in `netbird_setup` (`POST /api/compute/sandboxes/` with `request_netbird_setup_key=true`) | `6 / hour` |
 | **Read** | `GET /api/compute/sandboxes/`, `GET /api/compute/sandboxes/<id>/` | `120 / min` |
-| **Lifecycle & tunnel ticket** | `DELETE /api/compute/sandboxes/<id>/`, `POST /api/compute/sandboxes/<id>/extend/`, `POST /api/compute/sandboxes/<id>/stop/`, `POST /api/compute/sandboxes/<id>/start/`, `POST /api/compute/sandboxes/<id>/tunnel-ticket/` | `60 / min` (lifecycle) |
+| **Lifecycle & tunnel ticket** | `DELETE /api/compute/sandboxes/<id>/`, `POST /api/compute/sandboxes/<id>/extend/`, `POST /api/compute/sandboxes/<id>/stop/`, `POST /api/compute/sandboxes/<id>/start/`, `POST /api/compute/sandboxes/<id>/convert-to-vm/`, `POST /api/compute/sandboxes/<id>/tunnel-ticket/` | `60 / min` (lifecycle) |
 
 Once an end-to-end TLS 1.3 mTLS session (`:8443`) is open — over the default encrypted L4 byte tunnel or over `--direct` isolated private-network mode — workload streams (`exec`, detached `jobs`, `512 MiB` chunked `cp`, `ls`, `rm`, local `forward`, `/v1/secrets`) talk directly to the guest `sandbox-agent`.
 
@@ -278,7 +375,8 @@ Sandboxes are metered per second from your Hippius compute balance using the sam
 ## Next Steps
 
 <Unordered>
-  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: zero-<code>cosign</code>-blocker <code>install.sh</code> &amp; Homebrew install, opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, <code>Idempotency-Key</code>, <code>512 MiB</code> chunked <code>cp</code>, detached background <code>jobs</code>, local port <code>forward</code>, and offline execution receipts (<code>verify-receipt</code>).</li>
-  <li><a href="/use/compute/sandboxes/sdk">Python &amp; TypeScript SDKs</a>: typed <code>hippius-sandbox</code> (Python) and <code>@hippius/sandbox</code> (TypeScript) clients for agent loops, evals, and backend services.</li>
+  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: zero-<code>cosign</code>-blocker <code>install.sh</code> &amp; Homebrew install, opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, <code>Idempotency-Key</code>, <code>512 MiB</code> chunked <code>cp</code>, detached background <code>jobs</code>, local port <code>forward</code>, zero-knowledge promotion (<code>hipc sandbox convert-to-vm</code>), and offline execution receipts (<code>verify-receipt</code>).</li>
+  <li><a href="/use/compute/sandboxes/sdk">Python &amp; TypeScript SDKs</a>: typed <code>hippius-sandbox</code> (Python) and <code>@hippius/sandbox</code> (TypeScript) clients for agent loops, evals, VM promotion (<code>convert_to_vm</code> / <code>convertToVm</code>), and backend services.</li>
   <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware guarantees, offline-verifiable execution receipts, end-to-end TLS 1.3 mTLS over the zero-install L4 byte tunnel, two-layer one-way firewalling, and honest trust boundaries.</li>
+  <li><a href="/use/compute/sealed-customer-keys">Sealed VMs — You Hold the Key</a>: promote a sandbox with <code>--sealed</code> into a Zero-KBS Confidential VM whose LUKS2 disk key is derived exclusively from your local 24-word BIP-39 vault, and connect via zero-install <code>hipc compute vms ssh &lt;vm_id&gt;</code>.</li>
 </Unordered>
