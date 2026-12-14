@@ -4,7 +4,7 @@ title: Python and TypeScript Sandbox SDKs
 sidebar_label: Python & TypeScript SDKs
 slug: /use/compute/sandboxes/sdk
 displayed_sidebar: docsSidebar
-description: Drive hardware-attested AMD SEV-SNP Confidential Sandboxes programmatically with the official Python (hippius-sandbox) and TypeScript (@hippius/sandbox) SDKs — typed ephemeral and persistent (persistent=True, stop/start) lifecycle, 512 MiB chunked file transfers, detached background jobs, and execution receipts.
+description: Drive hardware-attested AMD SEV-SNP Confidential Sandboxes programmatically with the official Python (hippius-sandbox) and TypeScript (@hippius/sandbox) SDKs — typed ephemeral and persistent (persistent=True, stop/start) lifecycle, zero-knowledge VM promotion (convert_to_vm / convertToVm), 512 MiB chunked file transfers, detached background jobs, and execution receipts.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -21,13 +21,13 @@ Instead of re-implementing SEV-SNP attestation and RA-TLS SPKI pinning in Python
 
 ## Installation and Authentication
 
-### 1. Install `hipc` (`0.26+`) and Your SDK
+### 1. Install `hipc` (`0.27+`) and Your SDK
 
 <Tabs groupId="sandbox-sdk-install">
 <TabItem value="python" label="Python (hippius-sandbox, Python 3.10+)" default>
 
 ```bash
-# 1. Install hipc 0.26+ (Linux / macOS / CI / minimal containers — no root or cosign required)
+# 1. Install hipc 0.27+ (Linux / macOS / CI / minimal containers — no root or cosign required)
 curl -fsSL https://raw.githubusercontent.com/thenervelab/hippius-cli/main/scripts/install.sh | sh
 # (or on macOS / Linux via Homebrew: brew install thenervelab/tap/hipc)
 
@@ -44,7 +44,7 @@ git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && pip instal
 <TabItem value="typescript" label="TypeScript (@hippius/sandbox, Node.js 22.6+)">
 
 ```bash
-# 1. Install hipc 0.26+ (verifies HTTPS SHA256SUMS out of the box even in minimal containers without cosign)
+# 1. Install hipc 0.27+ (verifies HTTPS SHA256SUMS out of the box even in minimal containers without cosign)
 curl -fsSL https://raw.githubusercontent.com/thenervelab/hippius-cli/main/scripts/install.sh | sh
 # (or via Homebrew: brew install thenervelab/tap/hipc)
 
@@ -162,6 +162,23 @@ print(res.stdout)
 sbx.delete()
 ```
 
+### Promoting a Sandbox to a Full Confidential VM in Python (`sbx.convert_to_vm`, `hipc 0.27+`)
+
+When an AI agent or prototype outgrows a sandbox (needing `root`/`sudo`, OpenSSH, Web Terminal, scheduled backups, port exposure, or no 24-hour TTL), call `sbx.convert_to_vm(...)`. Under the hood, `hipc` (`0.27+`) exports and `SHA-256`-verifies `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS, provisions a matching Ubuntu 24.04 LTS Confidential VM (`POST /api/compute/sandboxes/<id>/convert-to-vm/`, optionally in [Zero-KBS Sealed mode](/use/compute/sealed-customer-keys) with `sealed=True`), restores your files over end-to-end encrypted OpenSSH (`POST /api/compute/vms/<vm_id>/ssh-ticket/`), and deletes the source sandbox unless `keep_sandbox=True` (requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
+
+```python
+from hippius_sandbox import Sandbox
+
+sbx = Sandbox.get("sbx_0123456789abcdef01234567")
+promoted = sbx.convert_to_vm(
+    name="agent-prod-vm",
+    sealed=False,
+    keep_sandbox=False,
+)
+print("Promoted VM ID:", promoted["vm_id"])
+print("SSH command:", promoted["ssh_command"])  # hipc compute vms ssh <vm_id>
+```
+
 ### Python `Sandbox` API Summary
 
 | Method | Description |
@@ -178,6 +195,7 @@ sbx.delete()
 | `sbx.download(remote_path, local_path)` | Downloads a guest file up to `512 MiB` into a new mode-`0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`) and returns `TransferResult`. |
 | `sbx.list_files(path="/workspace")` / `sbx.remove_file(path)` | Lists directory entries (`list[DirectoryEntry]`) or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.stop()` / `sbx.start(*, wait=True, wait_timeout=None)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
+| `sbx.convert_to_vm(*, name=None, flavor=None, ssh_key_ids=None, ssh_identity_file=None, sealed=False, keep_sandbox=False, skip_files=False)` | Promotes a `ready` or `paused` sandbox (`hipc 0.27+`, requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM, transferring & `SHA-256`-verifying `/workspace` and `/home/sandbox` end-to-end encrypted (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
 | `sbx.extend(ttl_seconds)` / `sbx.delete(*, idempotency_key=None)` | Extends sandbox TTL or permanently destroys the sandbox VM and crypto-erases its LUKS2 disk. |
 
 ---
@@ -255,6 +273,23 @@ console.log(out.stdout);
 await resumed.delete();
 ```
 
+### Promoting a Sandbox to a Full Confidential VM in TypeScript (`await sbx.convertToVm`, `hipc 0.27+`)
+
+Promote any `ready` or `paused` sandbox into a full Ubuntu 24.04 LTS Confidential VM without Hippius ever seeing plaintext files (`hipc 0.27+`, requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
+
+```ts
+import { Sandbox } from "@hippius/sandbox";
+
+const sbx = await Sandbox.get("sbx_0123456789abcdef01234567");
+const promoted = await sbx.convertToVm({
+  name: "agent-prod-vm",
+  sealed: false,      // set true to bind customer-held LUKS2 disk key from local 24-word vault
+  keepSandbox: false, // set true to keep the original sandbox after migration
+});
+console.log("Promoted VM ID:", promoted.vm_id);
+console.log("SSH command:", promoted.ssh_command); // hipc compute vms ssh <vm_id>
+```
+
 ### TypeScript `Sandbox` API Summary
 
 | Method | Description |
@@ -271,12 +306,14 @@ await resumed.delete();
 | `sbx.download(remotePath, localPath)` | Downloads a guest file up to `512 MiB` to a new `0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`). |
 | `sbx.listFiles(path?)` / `sbx.removeFile(path)` | Lists directory entries or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.stop()` / `sbx.start(options?)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
+| `sbx.convertToVm(options?)` | Promotes a `ready` or `paused` sandbox (`hipc 0.27+`, `name`, `flavor`, `sshKeyIds`, `sshIdentityFile`, `sealed`, `keepSandbox`, `skipFiles`; requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
 | `sbx.extend(ttlSeconds)` / `sbx.delete(idempotencyKey?)` | Extends sandbox TTL or permanently destroys the sandbox VM (`hipc sandbox delete --yes`) and stops billing immediately. |
 
 ## Related Guides
 
 <Unordered>
-  <li><a href="/use/compute/sandboxes">Confidential Sandboxes Overview</a>: per-second pricing (<code>$0.039/hr</code> <code>small</code>, <code>$0.078/hr</code> <code>medium</code>, <code>$0.155/hr</code> <code>large</code>), Promo-Credit Trial tier rules, templates, and quotas.</li>
+  <li><a href="/use/compute/sandboxes">Confidential Sandboxes Overview</a>: per-second pricing (<code>$0.039/hr</code> <code>small</code>, <code>$0.078/hr</code> <code>medium</code>, <code>$0.155/hr</code> <code>large</code>), Promo-Credit Trial tier rules, templates, quotas, and <a href="/use/compute/sandboxes#converting-a-sandbox-to-a-vm">converting a sandbox to a full Confidential VM</a>.</li>
   <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: complete <code>hipc sandbox</code> command flags, local port forwarding (<code>hipc sandbox forward</code>), offline receipt verification (<code>hipc sandbox verify-receipt</code>), and REST schemas.</li>
   <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware attestation, execution receipt guarantees, and honest trust boundaries.</li>
+  <li><a href="/use/compute/sealed-customer-keys">Sealed VMs — You Hold the Key</a>: customer-held Zero-KBS LUKS2 disk keys (<code>--sealed</code>) and zero-install SSH (<code>hipc compute vms ssh &lt;vm_id&gt;</code>).</li>
 </Unordered>

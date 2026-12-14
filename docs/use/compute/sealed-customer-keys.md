@@ -115,10 +115,23 @@ hipc compute vms create \
   <li><strong>Custom direct guardian endpoint (optional):</strong> omit <code>--guardian-endpoint</code> to use Hippius's zero-secret WebSocket rendezvous relay automatically, or pass <code>--guardian-endpoint &lt;HOST:PORT&gt;</code> to point the VM directly at your own reachable guardian listener.</li>
 </Unordered>
 
-Once `boot_phase` reaches `running` (and `network_ready` is `true` when using `--public-ip`), connect over SSH as usual:
+Once `boot_phase` reaches `running`, connect immediately over zero-install OpenSSH (`hipc 0.27+` — requires **no paid `--public-ip` and no local VPN or private-overlay client**), or connect directly to a public/private IP when configured:
 
 ```bash
+# Zero-install end-to-end OpenSSH via single-use POST /api/compute/vms/<vm_id>/ssh-ticket/ (hipc 0.27+)
+hipc compute vms ssh <vm_id> --identity-file ~/.ssh/id_ed25519
+
+# Or direct OpenSSH when --public-ip / --open-ssh (or a private-overlay peer) is used
 ssh -i ~/.ssh/id_ed25519 ubuntu@<PUBLIC_OR_OVERLAY_IP>
+```
+
+#### Promote a Confidential Sandbox Directly into a Sealed VM (`hipc 0.27+`)
+
+If you started prototyping inside a [Confidential Sandbox](/use/compute/sandboxes#converting-a-sandbox-to-a-vm), you can promote it straight into a Zero-KBS Sealed VM in one command — exporting & `SHA-256`-verifying `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS, launching an Ubuntu 24.04 LTS VM bound to your local 24-word vault (`key_mode="customer"`, `guardian_pubkey`), auto-unlocking first boot through all 6 local SEV-SNP gates, and restoring your files over end-to-end encrypted OpenSSH without Hippius ever seeing plaintext files or holding your disk key:
+
+```bash
+hipc sandbox convert-to-vm <sandbox_id> --sealed --yes
+hipc compute vms ssh <vm_id>
 ```
 
 ---
@@ -134,7 +147,7 @@ hipc compute vms unlock <vm_id>
 ```
 
 <Unordered>
-  <li><code>hipc</code> mints a single-use 60-second rendezvous ticket (<code>POST /api/compute/vms/&lt;vm_id&gt;/unlock-ticket/</code>), attaches over <code>wss://api.hippius.com/ws/compute/vms/&lt;vm_id&gt;/unlock/?ticket=&lt;ticket&gt;</code>, verifies the fresh SEV-SNP attestation report and your local anti-rollback stamp for <code>&lt;vm_id&gt;</code>, and releases <code>share_C</code> over HPKE.</li>
+  <li><code>hipc</code> mints a single-use 60-second rendezvous ticket (<code>POST /api/compute/vms/&lt;vm_id&gt;/unlock-ticket/</code>), attaches over <code>wss://api.hippius.com/ws/compute/unlock/vms/&lt;vm_id&gt;/?ticket=&lt;ticket&gt;</code>, verifies the fresh SEV-SNP attestation report and your local anti-rollback stamp for <code>&lt;vm_id&gt;</code>, and releases <code>share_C</code> over HPKE.</li>
   <li>Pass <code>--timeout &lt;SECONDS&gt;</code> to adjust the client wait deadline or <code>--passphrase-stdin</code> for scripted unlocks.</li>
   <li><strong>15-minute un-unlocked boot timeout:</strong> if a VM remains in <code>awaiting_guardian</code> for more than <strong>15 minutes (<code>900s</code>)</strong> without receiving a valid guardian unlock, the platform stops/fails the boot attempt cleanly so an unattended boot loop does not hang indefinitely. Remember that like any <a href="/use/compute/billing">Hippius VM</a>, once a VM has run its reserved server capacity remains billed while stopped until the VM is deleted.</li>
 </Unordered>
@@ -263,6 +276,8 @@ Your vault (`~/.config/hippius/seal_vault.json`, mode `0600`) uses only standard
 | `hipc compute seal agent [--interval <SECONDS>] [--once] [--passphrase-stdin]` | Run a continuous (or single-pass `--once`) customer-side watcher that attests and auto-unlocks your Sealed VMs in `awaiting_guardian`. |
 | `hipc compute vms create --sealed [--guardian-endpoint <HOST:PORT>] [--passphrase-stdin] ... --yes` | Create a `key_mode="customer"` VM bound to your vault's `guardian_pubkey` (and auto-unlock first boot when `--wait` is active). |
 | `hipc compute vms unlock <vm_id> [--timeout <SECONDS>] [--passphrase-stdin]` | Verify all 6 local SEV-SNP + anti-rollback gates and release `share_C` over HPKE to a Sealed VM waiting in `awaiting_guardian`. |
+| `hipc compute vms ssh <vm_id> [--user <LOGIN>] [--identity-file <PATH>] [--port-forward <SPEC>...] [-- <CMD>...]` | Zero-install end-to-end OpenSSH into any running Sealed or Managed VM via single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/` (`hipc 0.27+`; no public IP or local private-overlay client required). |
+| `hipc sandbox convert-to-vm <sandbox_id> --sealed [--keep-sandbox] [--passphrase-stdin] --yes` | Promote a `ready` or `paused` Confidential Sandbox into a Zero-KBS Sealed VM (`hipc 0.27+`), migrating & `SHA-256`-verifying `/workspace` and `/home/sandbox` end-to-end encrypted. |
 | `hipc compute backups export <vm_id> <run_id> --out-dir <DIR> [--reconstruct-luks-image <PATH>]` | Export encrypted backup artifacts (`full.raw`, `inc.qcow2`, `manifest.json`), verify SHA-256 digests, and optionally reconstruct a raw LUKS2 disk image locally. |
 
 ---
@@ -315,12 +330,12 @@ Serialized VM objects (`GET /api/compute/vms/` and `GET /api/compute/vms/<vm_id>
 
 ### Mint an Unlock Rendezvous Ticket (`POST /api/compute/vms/<vm_id>/unlock-ticket/`)
 
-Requires compute write permission on `<vm_id>`. Mints a single-use 60-second ticket for `wss://api.hippius.com/ws/compute/vms/<vm_id>/unlock/?ticket=<ticket>`:
+Requires compute write permission on `<vm_id>`. Mints a single-use 60-second ticket for `wss://api.hippius.com/ws/compute/unlock/vms/<vm_id>/?ticket=<ticket>` (both `/ws/compute/unlock/vms/<vm_id>/` and `/ws/compute/vms/<vm_id>/unlock/` are served by the `guardian-tunnel` relay):
 
 ```json title="200 OK — POST /api/compute/vms/<vm_id>/unlock-ticket/"
 {
   "ticket": "<single-use-opaque-ticket>",
-  "ws_url": "wss://api.hippius.com/ws/compute/vms/hipc-12-1a2b3c4d/unlock/",
+  "ws_url": "wss://api.hippius.com/ws/compute/unlock/vms/hipc-12-1a2b3c4d/",
   "vm_id": "hipc-12-1a2b3c4d",
   "key_mode": "customer",
   "guardian_pubkey": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
@@ -329,7 +344,7 @@ Requires compute write permission on `<vm_id>`. Mints a single-use 60-second tic
 }
 ```
 
-WebSocket JSON text frames exchanged over `wss://api.hippius.com/ws/compute/vms/<vm_id>/unlock/?ticket=<ticket>`:
+WebSocket JSON text frames exchanged over `ws_url` (`?ticket=<ticket>`):
 1. Server confirmation: `{"type": "ready", "vm_id": "<vm_id>"}`
 2. Forwarded canonical CBOR request (`path` in `/v1/guardian/nonce`, `/v1/guardian/release`, `/v1/guardian/stamp/confirm`):
    `{"type": "guardian_request", "req_id": "<hex>", "path": "/v1/guardian/release", "body_b64": "<base64>"}`
@@ -378,7 +393,7 @@ Requires compute write permission on `<vm_id>` and a `"succeeded"` backup `<run_
 ## Related Guides
 
 <Unordered>
-  <li><a href="/use/virtual-machines">Create and connect to a Virtual Machine</a>: standard VM creation, SSH keys, browser console, and power controls.</li>
+  <li><a href="/use/virtual-machines">Create and connect to a Virtual Machine</a>: standard VM creation, SSH keys, zero-install <code>hipc compute vms ssh &lt;vm_id&gt;</code>, browser console, and power controls.</li>
   <li><a href="/use/compute/vm-backups">VM Backups</a>: backup intervals, boot chains, in-place restore, and storage pricing.</li>
-  <li><a href="/use/compute/sandboxes">Confidential Sandboxes</a>: on-demand ephemeral and persistent (<code>--persistent</code>, <code>stop</code> / <code>start</code>) SEV-SNP sandboxes for AI agents and code execution.</li>
+  <li><a href="/use/compute/sandboxes">Confidential Sandboxes</a>: on-demand ephemeral and persistent (<code>--persistent</code>, <code>stop</code> / <code>start</code>) SEV-SNP sandboxes, plus zero-knowledge promotion into a Sealed VM via <a href="/use/compute/sandboxes#converting-a-sandbox-to-a-vm"><code>hipc sandbox convert-to-vm &lt;sandbox_id&gt; --sealed</code></a>.</li>
 </Unordered>
