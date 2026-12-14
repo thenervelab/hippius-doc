@@ -127,7 +127,7 @@ Click <BgStyledText>Create VM</BgStyledText>. The console says **Virtual machine
 
 ## Follow the boot
 
-The VM's status starts at **Pending**, then moves to **Provisioning** and **Running**. The **Boot Phase** goes from **Booting** to **Disk unsealed** (the VM passed attestation and its encrypted disk was unlocked) and then to **Running**. A first boot usually takes a few minutes.
+The VM's status starts at **Pending**, then moves to **Provisioning** and **Running**. The **Boot Phase** goes from **Booting** to **Disk unsealed** (the VM passed attestation and its encrypted disk was unlocked) and then to **Running** (or, on a [Sealed VM](/use/compute/sealed-customer-keys) where you hold the disk key, pauses at **Waiting for your key** / `awaiting_guardian` until unlocked via `hipc compute vms unlock <vm_id>` or `hipc compute seal agent`). A first boot usually takes a few minutes.
 
 **Running** doesn't mean SSH answers yet. With a public IPv4, the path from the internet opens up to about a minute later. Through the API, wait until `network_ready` is `true` on `GET /api/compute/vms/VM_ID/` (it is `null` without a public IPv4): from then on, the ports your firewall opens are reachable as soon as something listens on them. The SSH server can take a few more seconds after a boot, so retry for a little while.
 
@@ -256,6 +256,7 @@ You can't delete a VM while it is being resized. Wait for the resize to finish.
 ## Where to next
 
 <Unordered>
+  <li><a href="/use/compute/sealed-customer-keys">Sealed VMs (You Hold the Key)</a>: Zero-KBS disk self-custody (<code>--sealed</code>), 24/7 customer-side auto-unlock (<code>seal agent</code>), and offline encrypted backup decryption.</li>
   <li><a href="/use/compute/networking">Public IPv4 and firewall</a>: open ports, publish a web service, restrict SSH.</li>
   <li><a href="/use/compute/resize">Resize a VM</a>: change its vCPUs and memory.</li>
   <li><a href="/use/compute/vm-backups">VM backups</a>: scheduled backups and restore.</li>

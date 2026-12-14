@@ -84,6 +84,10 @@ Only one restore can run on a VM at a time, and you can't restore while the VM i
 
 Backups taken before the VM's last reboot are marked **Earlier boot**. Restoring them rolls the VM back across a reboot, which needs a VM created from a recent image. The console tells you if your VM can't do it. When it can, the dialog asks you to confirm the rollback, and you get an email when it is done. A VM can be rolled back at most once every 30 minutes.
 
+### Offline encrypted backup export (`hipc compute backups export`)
+
+For independent disaster recovery — especially on [Sealed VMs (`--sealed`)](/use/compute/sealed-customer-keys) where Hippius holds zero disk key — you can export a succeeded restore point's encrypted artifacts (`full.raw`, `inc.qcow2`, and `manifest.json`), verify their SHA-256 checksums, reconstruct a raw LUKS2 disk image locally, derive your 32-byte LUKS2 key offline, and mount the volume on any Linux machine with `sudo cryptsetup open` without Hippius. See [Offline Encrypted Backup Export & Linux `cryptsetup open` Recovery](/use/compute/sealed-customer-keys#step-5-offline-encrypted-backup-export--linux-cryptsetup-open-recovery).
+
 ## Failover
 
 If the server running your VM dies, the VM can be restarted on another server in the same region from its newest backup of the current boot, manually by support or automatically if you turn on **Automatic failover** when you create the VM, or later **Automatically restart on another server if this server goes down** in the **Backups** panel. Automatic failover is offered in France only for now, and no failover ever moves a VM to another region. Data written after that backup is lost, and a VM without backups can't be failed over. See [VM failover and high availability](/use/compute/vm-failover).

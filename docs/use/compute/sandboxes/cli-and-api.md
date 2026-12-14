@@ -4,7 +4,7 @@ title: Sandbox CLI and REST API Reference
 sidebar_label: CLI and REST API
 slug: /use/compute/sandboxes/cli-and-api
 displayed_sidebar: docsSidebar
-description: Install hipc 0.25+ without cosign blockers via install.sh or Homebrew, authenticate with opt-in sandbox PAT scopes, run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
+description: Install hipc 0.26+ without cosign blockers via install.sh or Homebrew, authenticate with opt-in sandbox PAT scopes, launch ephemeral or persistent (--persistent, stop/start) sandboxes, run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -78,6 +78,8 @@ Authorization: Token hipc_pat_YOUR_SCOPED_TOKEN
 | `POST /api/compute/sandboxes/` | `sandbox` *(plus `compute` or `account` only if requesting a `--direct` client device setup key)* | `vms` admin |
 | `POST /api/compute/sandboxes/<id>/tunnel-ticket/` | `sandbox` | `vms` operator |
 | `POST /api/compute/sandboxes/<id>/extend/` | `sandbox` | `vms` operator |
+| `POST /api/compute/sandboxes/<id>/stop/` | `sandbox` | `vms` operator |
+| `POST /api/compute/sandboxes/<id>/start/` | `sandbox` | `vms` operator |
 | `DELETE /api/compute/sandboxes/<id>/` | `sandbox` | `vms` admin |
 
 ---
@@ -113,13 +115,13 @@ Advanced users who prefer zero relay hop can enroll their workstation in their *
 
 ---
 
-## `hipc sandbox` CLI Reference (`0.25+`)
+## `hipc sandbox` CLI Reference (`0.26+`)
 
-Commands that start or extend billed compute (`create`, `extend`), terminate a background job (`jobs kill`), or destroy a sandbox (`delete`) require `--yes` in non-interactive scripts. Add `--json` (`--output json`) to force machine-readable JSON output in interactive terminals (`hipc` switches to JSON automatically on pipes, in CI, or when `AI_AGENT` is set), or `--dry-run` to preview requests without sending them.
+Commands that start, pause, resume, or extend billed compute (`create`, `stop`, `start`, `extend`), terminate a background job (`jobs kill`), or destroy a sandbox (`delete`) require `--yes` in non-interactive scripts. Add `--json` (`--output json`) to force machine-readable JSON output in interactive terminals (`hipc` switches to JSON automatically on pipes, in CI, or when `AI_AGENT` is set), or `--dry-run` to preview requests without sending them.
 
 ### `hipc sandbox create`
 
-Launch a dedicated AMD SEV-SNP sandbox VM, register your local `owner_ed25519_pk`, poll `GET /api/compute/sandboxes/<id>/` every `1.5s` until `status` reaches `ready` (stopping immediately if `status` enters `failed` or `stopped`), verify the SEV-SNP attestation report locally, and — if `--env` flags are provided — deliver them directly to the guest over end-to-end TLS 1.3 mTLS (`POST /v1/secrets`).
+Launch a dedicated AMD SEV-SNP sandbox VM (ephemeral by default, or resumable with `--persistent`), register your local `owner_ed25519_pk`, poll `GET /api/compute/sandboxes/<id>/` every `1.5s` until `status` reaches `ready` (stopping immediately if `status` enters `failed` or `stopped`), verify the SEV-SNP attestation report locally, and — if `--env` flags are provided — deliver them directly to the guest over end-to-end TLS 1.3 mTLS (`POST /v1/secrets`).
 
 ```bash
 hipc sandbox create \
@@ -127,6 +129,7 @@ hipc sandbox create \
   [--flavor small|medium|large] \
   [--region <CC>] \
   [--ttl <60..86400>] \
+  [--persistent] \
   [--env KEY=VALUE ...] \
   [--idempotency-key <KEY>] \
   [--owner-key-file <PATH>] \
@@ -140,7 +143,8 @@ hipc sandbox create \
 - `--template`: guest template (`ubuntu-24.04` default, `python-3.12`, or `node-22`).
 - `--flavor`: sandbox size (`small` default `$0.039/hr`, `medium` `$0.078/hr`, or `large` `$0.155/hr`). Promo-credit trial accounts are restricted to `small` (`<= 3600s` TTL).
 - `--region`: optional two-letter ISO 3166-1 country code (for example `DE` or `FR`).
-- `--ttl`: lifetime in seconds from creation (`60..86400`, server default `900`; capped at `3600` on promo-trial sandboxes).
+- `--ttl`: active runtime window in seconds (`60..86400`, server default `900`; capped at `3600` on promo-trial sandboxes). On `--persistent` sandboxes, reaching `expires_at` auto-pauses (`stop`) the sandbox instead of deleting its VM and disk.
+- `--persistent`: create a persistent sandbox (`hipc 0.26+`, Full GA accounts; refused on promo-trial accounts with `403 trial_persistent_restricted`) that supports `hipc sandbox stop` (pausing CPU billing while retaining the encrypted disk) and `hipc sandbox start`.
 - `--env`: environment variable or secret `KEY=VALUE` (repeatable up to `64` entries / `16 KiB` total; conflicts with `--no-wait`), delivered end-to-end encrypted to the attested guest's `:8443` (`/v1/secrets`) over TLS 1.3 mTLS — never sent in plaintext to `api.hippius.com`.
 - `--idempotency-key`: client idempotency key (`1..128` printable non-space ASCII `0x21..0x7e`) sent as `Idempotency-Key` (`24h` replay window) so a retried `create` replays the stored `201` response instead of launching twice.
 - `--owner-key-file`: path to a mode-`0600` Ed25519 owner key file (default `~/.config/hippius/sandbox_owner.key`, auto-generated after confirmation if missing).
@@ -155,13 +159,13 @@ List your account's sandboxes via the control plane, ordered newest first.
 
 ```bash
 hipc sandbox list \
-  [--status pending|booting|attesting|ready|suspended|stopped|failed] \
+  [--status pending|booting|attesting|ready|paused|suspended|stopped|failed] \
   [--limit <1..50>]
 ```
 
 ### `hipc sandbox get`
 
-Fetch full control-plane details for one sandbox, including `wt0_ip`, `agent_endpoint` (`https://<wt0_ip>:8443`), `owner_ed25519_pk`, `billed`, `failed_by` (`"platform" | "client" | null`), `is_promo_trial`, timestamped `phases`, `phase_durations`, `billed_seconds`, `estimated_cost`, and the complete `attestation` bundle.
+Fetch full control-plane details for one sandbox, including `persistent`, `paused_at`, `wt0_ip`, `agent_endpoint` (`https://<wt0_ip>:8443`), `owner_ed25519_pk`, `billed`, `failed_by` (`"platform" | "client" | null`), `is_promo_trial`, timestamped `phases`, `phase_durations`, `billed_seconds`, `estimated_cost`, and the complete `attestation` bundle.
 
 ```bash
 hipc sandbox get <sandbox_id>
@@ -301,6 +305,25 @@ Delete a file inside `/workspace`, `/home/sandbox`, or `/tmp` over end-to-end TL
 hipc sandbox rm <sandbox_id> <ABS_PATH> [--owner-key-file <PATH>] [--direct]
 ```
 
+### `hipc sandbox stop`
+
+Pause a `ready` persistent sandbox (`--persistent` / `persistent: true`) via `POST /api/compute/sandboxes/<sandbox_id>/stop/`. Powers off the underlying SEV-SNP VM, closes the active compute billing interval (**pausing CPU compute billing while retaining the encrypted disk**), sets `status` to `"paused"` and `paused_at` to the current timestamp, and clears `expires_at` (`null`). Requires `--yes` in non-interactive runs.
+
+```bash
+hipc sandbox stop <sandbox_id> --yes
+```
+
+### `hipc sandbox start`
+
+Resume a `paused` persistent sandbox via `POST /api/compute/sandboxes/<sandbox_id>/start/`. Checks account balance and compute runway, boots the SEV-SNP VM back up, waits for the guest agent to reconnect and re-attest (`status` reaching `"ready"`, unless `--no-wait` is passed), and sets a fresh active window `expires_at = now + ttl_seconds`. Per-second compute billing resumes once `status` reaches `"ready"`. Requires `--yes` in non-interactive runs.
+
+```bash
+hipc sandbox start <sandbox_id> \
+  [--wait | --no-wait] \
+  [--wait-timeout <1..3600>] \
+  --yes
+```
+
 ### `hipc sandbox extend`
 
 Add `--ttl <60..86400>` seconds to an active sandbox's `expires_at` timestamp via the control plane, up to the account's total lifetime ceiling (`<= 86,400s` from `created_at` on Full GA accounts, or `<= 3,600s` total lifetime on promo-trial sandboxes). Requires `--yes`.
@@ -373,7 +396,7 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
 | `SANDBOX_CREATE_RATE_PER_MIN` | `POST /api/compute/sandboxes/` | `10 / min` |
 | `SANDBOX_CLIENT_SETUP_KEY_MAX_PER_HOUR` | Optional `--direct` client setup-key issuance in `netbird_setup` (`POST /api/compute/sandboxes/`) | `6 / hour` |
 | `SANDBOX_READ_RATE_PER_MIN` | `GET /api/compute/sandboxes/`, `GET /api/compute/sandboxes/<id>/` | `120 / min` |
-| `SANDBOX_LIFECYCLE_RATE_PER_MIN` | `DELETE /api/compute/sandboxes/<id>/`, `POST /api/compute/sandboxes/<id>/extend/`, `POST /api/compute/sandboxes/<id>/tunnel-ticket/` | `60 / min` |
+| `SANDBOX_LIFECYCLE_RATE_PER_MIN` | `DELETE /api/compute/sandboxes/<id>/`, `POST /api/compute/sandboxes/<id>/extend/`, `POST /api/compute/sandboxes/<id>/stop/`, `POST /api/compute/sandboxes/<id>/start/`, `POST /api/compute/sandboxes/<id>/tunnel-ticket/` | `60 / min` |
 
 ### Create a Sandbox
 
@@ -385,7 +408,8 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
 | `template` | string | `"ubuntu-24.04"` | `"ubuntu-24.04"`, `"python-3.12"`, or `"node-22"`. |
 | `size` *(or `flavor`)* | string | `"small"` | `"small"`, `"medium"`, or `"large"` (promo-trial accounts restricted to `"small"`). If both are sent, they must match. |
 | `region` | string | `""` *(any)* | Optional 2-letter ISO 3166-1 country code (`"DE"`, `"FR"`, ...). |
-| `ttl_seconds` | integer | `900` | `60..86400` (`60..3600` on promo-trial accounts). |
+| `ttl_seconds` | integer | `900` | `60..86400` (`60..3600` on promo-trial accounts). On `persistent: true` sandboxes, reaching `expires_at` auto-pauses (`stop`) the sandbox instead of deleting its VM. |
+| `persistent` | boolean | `false` | Optional (`hipc 0.26+`, Full GA accounts only; refused with `403 trial_persistent_restricted` on promo-trial accounts). Enables `POST .../stop/` (pausing CPU billing while retaining the encrypted disk) and `POST .../start/`. |
 | `request_netbird_setup_key` | boolean | `false` | Optional (`--direct` mode only): mint a fresh one-off `600s` client device setup key in `netbird_setup` (requires `network:admin` authority and `compute` or `account` PAT scope; capped at `6 / hour`). Leave `false` for default zero-install L4 tunnel usage. |
 | `metadata` | object | `{}` | Map of up to `32` keys (`1..64` chars) to finite scalar JSON values (`str`, `int`, `float`, `bool`, `null`), `<= 8 KiB` serialized. Non-secret organizational labels only (`"env"` is rejected with `400 env_not_supported_via_api`). |
 | `wait` | boolean | `false` | Also accepted as query parameter `?wait=true`. Holds the HTTP request up to `wait_timeout_s` waiting for `ready`, `failed`, or `stopped`. |
@@ -403,6 +427,8 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
   "disk_tier": "nvme",
   "region": "DE",
   "ttl_seconds": 900,
+  "persistent": false,
+  "paused_at": null,
   "is_promo_trial": false,
   "billed": true,
   "failed_by": null,
@@ -454,7 +480,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 
 ### List and Inspect Sandboxes
 
-- **`GET /api/compute/sandboxes/?status=ready&limit=50`** (`operationId: api_compute_sandboxes_list`, scope `sandbox:read` or `sandbox`): returns `{"sandboxes": [...]}` ordered newest-first (`limit`: positive integer clamped to `50` max on REST, default `50`; `status` accepts `pending`, `booting`, `attesting`, `ready`, `suspended`, `stopped`, `failed`). List items omit the full attestation evidence blobs.
+- **`GET /api/compute/sandboxes/?status=ready&limit=50`** (`operationId: api_compute_sandboxes_list`, scope `sandbox:read` or `sandbox`): returns `{"sandboxes": [...]}` ordered newest-first (`limit`: positive integer clamped to `50` max on REST, default `50`; `status` accepts `pending`, `booting`, `attesting`, `ready`, `paused`, `suspended`, `stopped`, `failed`). List items omit the full attestation evidence blobs.
 - **`GET /api/compute/sandboxes/<id>/`** (`operationId: compute_sandboxes_retrieve`, scope `sandbox:read` or `sandbox`): attempts non-blocking `t+0s` hydration of `wt0_ip` and `agent_endpoint` (`https://<wt0_ip>:8443`) when `status == "ready"` (leaving them `null` if peer resolution is not yet available or conflicts) and returns the complete `attestation` bundle (`ratls_cert_b64`, `secrets_kem_pk_b64`, `snp_report_b64`, `vcek_cert_b64`, `attest_nonce`, `measured_cmdline`).
 
 ### Mint a Zero-Install L4 Tunnel Ticket
@@ -465,9 +491,17 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 
 `POST /api/compute/sandboxes/<id>/extend/` (`operationId: compute_sandboxes_extend_create`) — requires `sandbox` scope. Accepts `{"add_seconds": <int >= 60>}` (or `{"ttl_seconds": <int >= 60>}`, not both). Refuses extending `is_promo_trial` sandboxes past `3,600s` total lifetime (`403 trial_ttl_restricted`), Full GA sandboxes past `created_at + 86,400s` (`400 ttl_ceiling_exceeded`), or `suspended` sandboxes (`409 sandbox_suspended`).
 
+### Pause a Persistent Sandbox (`stop`)
+
+`POST /api/compute/sandboxes/<id>/stop/` — requires `sandbox` scope (`vms` operator role in shared accounts), `persistent == true`, and `status == "ready"`. Powers off the underlying VM, closes the current compute billing interval (**CPU billing paused while the encrypted disk is retained**), sets `status = "paused"`, `paused_at = <now>`, and `expires_at = null`, and returns `200 OK` with the serialized sandbox. When a `persistent == true` sandbox in `ready` passes `expires_at`, the TTL expiry reaper performs this same auto-pause rather than deleting the VM.
+
+### Resume a Persistent Sandbox (`start`)
+
+`POST /api/compute/sandboxes/<id>/start/` — requires `sandbox` scope (`vms` operator role in shared accounts), `persistent == true`, and `status == "paused"`. Verifies account compute balance/runway, boots the underlying SEV-SNP VM (`status` transitions back to `"ready"` once the guest agent reconnects and re-attests), refreshes `expires_at = now + ttl_seconds`, and returns `200 OK` with the serialized sandbox.
+
 ### Destroy a Sandbox
 
-`DELETE /api/compute/sandboxes/<id>/` (`operationId: compute_sandboxes_destroy`) — requires `sandbox` scope (supports `Idempotency-Key`). Transitions active sandboxes directly to `stopped`, freezes `billed_seconds` at `teardown_requested_at` (subject to the 60-second minimum if `ready_at` was reached), and destroys the VM and its in-RAM LUKS2 disk key.
+`DELETE /api/compute/sandboxes/<id>/` (`operationId: compute_sandboxes_destroy`) — requires `sandbox` scope (supports `Idempotency-Key`). Permanently destroys both ephemeral and persistent sandboxes (`ready` or `paused`), transitions the sandbox to `stopped`, freezes `billed_seconds` at `teardown_requested_at` (subject to the 60-second minimum if `ready_at` was reached), and destroys the VM and its LUKS2 disk.
 
 ---
 
@@ -484,6 +518,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 | `403` | `active_account_required` | Uncredited `$0` account blocked by the platform active-account gate. Add credits to activate compute access. |
 | `403` | `trial_flavor_restricted` | Promo-Credit Trial account requested `medium` or `large` (`small` only during trial; top up `$1+` to unlock all sizes). |
 | `403` | `trial_ttl_restricted` | Promo-Credit Trial `ttl_seconds > 3600` or `extend` would exceed `3,600s` (1 hour) total lifetime. |
+| `403` | `trial_persistent_restricted` | Promo-Credit Trial account requested `persistent: true` (`--persistent`). Promo trials are ephemeral only; top up `$1+` to unlock Persistent Sandboxes (`stop` / `start`). |
 | `403` | `account_blocked` / `sandboxes_disabled_for_account` | Account is restricted or sandbox concurrency is set to `0`. |
 | `409` | `idempotency_conflict` | `Idempotency-Key` was already used within the last `24h` with a different request payload. Generate a fresh key per distinct request. |
 | `409` | `sandbox_not_active` / `sandbox_suspended` | Operation requires an active `ready` sandbox (`extend` refused while `suspended` or terminal). |

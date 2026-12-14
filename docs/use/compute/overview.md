@@ -20,11 +20,11 @@ Everything lives in the console under **Confidential Computing** in the sidebar.
 
 | Product | What it is | Guide |
 |---|---|---|
-| **Virtual Machines** | Linux VMs you reach over SSH, from a list of distributions or ready-made applications. | [Virtual machines](/use/virtual-machines) |
+| **Virtual Machines** | Linux VMs you reach over SSH, from a list of distributions or ready-made applications — with managed hardware seal or Zero-KBS customer-held disk keys (`--sealed`). | [Virtual machines](/use/virtual-machines) · [Sealed VMs](/use/compute/sealed-customer-keys) |
 | **Databases** | Managed PostgreSQL 16, 17 or 18, on one or three instances, backed up to your own Object Storage. | [Managed PostgreSQL](/use/compute/databases) |
 | **Kubernetes** | Managed Kubernetes (RKE2) with three confidential control-plane nodes and worker pools. | [Managed Kubernetes](/use/compute/kubernetes) |
 | **Runners** | Single-use VMs for your GitHub Actions jobs. | [GitHub Actions runners](/use/compute/runners) |
-| **Confidential Sandboxes** | On-demand single-use SEV-SNP VMs for AI agents and untrusted code over an isolated private network with end-to-end TLS 1.3 mTLS (requires a settled `>= $1.00` credit purchase and active balance). | [Confidential Sandboxes](/use/compute/sandboxes) |
+| **Confidential Sandboxes** | On-demand ephemeral or persistent (`--persistent`, `stop`/`start`) SEV-SNP VMs for AI agents and untrusted code over an isolated private network with end-to-end TLS 1.3 mTLS (requires a settled `>= $1.00` credit purchase and active balance, or Promo-Credit Trial for ephemeral `small`). | [Confidential Sandboxes](/use/compute/sandboxes) |
 | **Compute Usage** | What your compute costs, hour by hour, and the current price list. | [Billing and quotas](/use/compute/billing) |
 
 ## What makes a VM confidential
@@ -41,6 +41,7 @@ Some secrets are generated for you and handed over once, so that only you hold t
   <li><strong>SSH keys.</strong> You only give us the public half. The browser terminal runs the SSH handshake in your browser, so your private key never reaches us.</li>
   <li><strong>Database credentials.</strong> The password, TLS certificates and backup key are shown once, at creation. We can't show them again or reset them.</li>
   <li><strong>The Kubernetes cluster key.</strong> It is generated in your browser, and we only ever see its public half. It is the only way to open your kubeconfig and your backups.</li>
+  <li><strong>Customer-held VM disk keys (optional Sealed mode).</strong> With <a href="/use/compute/sealed-customer-keys">Sealed VMs (<code>--sealed</code>)</a>, Hippius's KBS holds zero disk key: your local 24-word BIP-39 vault verifies six AMD SEV-SNP and anti-rollback gates locally and seals the disk key share directly to guest SEV-SNP RAM over HPKE.</li>
 </Unordered>
 
 :::warning "Not recorded" is not "not confidential"
