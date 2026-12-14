@@ -264,7 +264,7 @@ Control-plane REST endpoints & GA rate limits:
 - `POST /api/compute/sandboxes/<id>/tunnel-ticket/` (scope `sandbox` or `btauth/1`; returns single-use `30s` `{ticket, ws_url, expires_in}` for `wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`)
 - `POST /api/compute/sandboxes/<id>/stop/` (scope `sandbox`, `60/min` shared lifecycle bucket; requires `persistent == true` and `status == "ready"` -> pauses CPU billing, retains encrypted disk, sets `status = "paused"`, `paused_at`, `expires_at = null`)
 - `POST /api/compute/sandboxes/<id>/start/` (scope `sandbox`, `60/min` shared lifecycle bucket; requires `persistent == true` and `status == "paused"` -> resumes VM & refreshes `expires_at`)
-- `POST /api/compute/sandboxes/{sandbox_id}/convert-to-vm/` (scopes `sandbox` + `compute`, `60/min` shared lifecycle bucket; requires `status in ("ready", "paused")` and standard paid VM 24h runway -> `202 Accepted` `{sandbox_id, sandbox_template, converted_at, vm}`)
+- `POST /api/compute/sandboxes/{sandbox_id}/convert-to-vm/` (scopes `sandbox` + `compute`, `vms` `admin` in shared accounts, `60/min` shared lifecycle bucket; requires `status in ("ready", "paused")` and standard paid VM 24h runway -> `202 Accepted` `{sandbox_id, sandbox_template, converted_at, vm}`)
 - `POST /api/compute/sandboxes/<id>/extend/` (`compute_sandboxes_extend_create`, scope `sandbox`, `60/min` shared lifecycle bucket; body `{"add_seconds": 600}`)
 - `DELETE /api/compute/sandboxes/<id>/` (`compute_sandboxes_destroy`, scope `sandbox`, `60/min` shared lifecycle bucket; optional `Idempotency-Key`)
 

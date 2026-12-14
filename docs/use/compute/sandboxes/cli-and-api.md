@@ -80,7 +80,7 @@ Authorization: Token hipc_pat_YOUR_SCOPED_TOKEN
 | `POST /api/compute/sandboxes/<id>/extend/` | `sandbox` | `vms` operator |
 | `POST /api/compute/sandboxes/<id>/stop/` | `sandbox` | `vms` operator |
 | `POST /api/compute/sandboxes/<id>/start/` | `sandbox` | `vms` operator |
-| `POST /api/compute/sandboxes/<id>/convert-to-vm/` | `sandbox` *and* `compute` | `vms` operator |
+| `POST /api/compute/sandboxes/<id>/convert-to-vm/` | `sandbox` *and* `compute` | `vms` admin |
 | `DELETE /api/compute/sandboxes/<id>/` | `sandbox` | `vms` admin |
 
 ---
@@ -559,7 +559,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 
 ### Convert a Sandbox to a Full Confidential VM (`convert-to-vm`)
 
-`POST /api/compute/sandboxes/<id>/convert-to-vm/` — requires `sandbox` and `compute` PAT scopes (`vms` `operator` role in shared accounts) or hotkey-signed `btauth/1`. Provisions a standard non-sandbox Confidential VM matching the `ready` or `paused` sandbox (`teardown_requested_at` must be `null`), running all standard Compute VM admission gates (arrears, quotas, and 24-hour paid compute runway), records `converted_vm_id` and `converted_at` on the sandbox, and returns `202 Accepted`. Note that this control-plane endpoint provisions the target VM only; use [`hipc sandbox convert-to-vm`](#hipc-sandbox-convert-to-vm) (or `sbx.convert_to_vm(...)` / `await sbx.convertToVm(...)`) to perform the end-to-end RA-TLS archive export, `POST /api/compute/vms/<vm_id>/ssh-ticket/` OpenSSH restoration, `SHA-256` verification, and source sandbox teardown.
+`POST /api/compute/sandboxes/<id>/convert-to-vm/` — requires `sandbox` and `compute` PAT scopes (`vms` `admin` role in shared accounts) or hotkey-signed `btauth/1`. Provisions a standard non-sandbox Confidential VM matching the `ready` or `paused` sandbox (`teardown_requested_at` must be `null`), running all standard Compute VM admission gates (arrears, quotas, and 24-hour paid compute runway), records `converted_vm_id` and `converted_at` on the sandbox, and returns `202 Accepted`. Note that this control-plane endpoint provisions the target VM only; use [`hipc sandbox convert-to-vm`](#hipc-sandbox-convert-to-vm) (or `sbx.convert_to_vm(...)` / `await sbx.convertToVm(...)`) to perform the end-to-end RA-TLS archive export, `POST /api/compute/vms/<vm_id>/ssh-ticket/` OpenSSH restoration, `SHA-256` verification, and source sandbox teardown.
 
 | Field | Type | Default | Constraints |
 |---|---|---|---|

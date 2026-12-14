@@ -326,7 +326,7 @@ console.log("Connect with:", promoted.ssh_command); // hipc compute vms ssh <vm_
 </Tabs>
 
 :::info Scopes, billing runway & Console provenance
-- **Scopes & paid VM runway:** because converting launches a standard Compute VM, your token must carry both `sandbox` and `compute` scopes (`vms` `operator` role in shared accounts), and your balance must satisfy the standard [24-hour compute balance requirement](/use/compute/billing#the-24-hour-balance-requirement) (promo-credit trial accounts without settled balance/runway are refused with `402`). Remember that once launched, a full Compute VM remains billed while stopped until deleted.
+- **Scopes & paid VM runway:** because converting launches a standard Compute VM, your token must carry both `sandbox` and `compute` scopes (`vms` `admin` role in shared accounts), and your balance must satisfy the standard [24-hour compute balance requirement](/use/compute/billing#the-24-hour-balance-requirement) (promo-credit trial accounts without settled balance/runway are refused with `402`). Remember that once launched, a full Compute VM remains billed while stopped until deleted.
 - **Console provenance:** on [console.hippius.com/dashboard/sandboxes](https://console.hippius.com/dashboard/sandboxes), any `ready` or `paused` sandbox offers a **Convert to VM** drawer with toggles for **You Hold the Key (`--sealed`)** and **Keep original sandbox (`--keep-sandbox`)**, and promoted sandboxes display a clickable **`Converted → <vm_id>`** badge linking directly to `/dashboard/vms/<vm_id>`.
 :::
 
