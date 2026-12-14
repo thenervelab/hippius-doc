@@ -4,14 +4,14 @@ title: Confidential Sandboxes
 sidebar_label: Overview
 slug: /use/compute/sandboxes
 displayed_sidebar: docsSidebar
-description: Launch single-use hardware-isolated AMD SEV-SNP confidential virtual machines on demand from $0.039/hr ($0.0000108/sec) via hipc 0.25+, Python (hippius-sandbox), TypeScript (@hippius/sandbox), or REST — try on promotional credits or unlock all sizes after any $1+ top-up.
+description: Launch ephemeral or persistent (--persistent, stop/start) hardware-isolated AMD SEV-SNP confidential virtual machines on demand from $0.039/hr ($0.0000108/sec) via hipc 0.26+, Python (hippius-sandbox), TypeScript (@hippius/sandbox), or REST — try on promotional credits or unlock all sizes and persistence after any $1+ top-up.
 ---
 
 import Unordered from '@site/src/components/Unordered';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Confidential Sandboxes give every untrusted script, build, AI agent tool call, or isolated benchmark its own single-use AMD SEV-SNP confidential virtual machine. Starting at **`$0.039 / hr` (`$0.0000108 / sec`)**, Confidential Sandboxes are **~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox** — rather than shared-host containers or non-confidential microVMs. Each sandbox boots an immutable `dm-verity` root filesystem and an ephemeral LUKS2 disk whose key exists only in SEV-SNP encrypted guest RAM and is destroyed on teardown.
+Confidential Sandboxes give every untrusted script, build, AI agent tool call, or multi-turn coding session its own hardware-isolated AMD SEV-SNP confidential virtual machine. Starting at **`$0.039 / hr` (`$0.0000108 / sec`)**, Confidential Sandboxes are **~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox** — rather than shared-host containers or non-confidential microVMs. Launch **ephemeral** single-use sandboxes whose LUKS2 disk key exists strictly in SEV-SNP RAM and vanishes on teardown, or pass **`--persistent`** (`hipc 0.26+`, Full GA) so you can **`stop`** (pause CPU compute billing while retaining the encrypted `/workspace` volume) and **`start`** across multi-hour or multi-day agent workflows.
 
 :::info Account Eligibility: Promo-Credit Trial & Full GA
 Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://console.hippius.com/dashboard/sandboxes), drive them via [`hipc sandbox`](/use/compute/sandboxes/cli-and-api), or integrate with the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk). Uncredited `$0` accounts cannot launch sandboxes (`403 active_account_required`):
@@ -19,8 +19,9 @@ Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://co
 1. **Promo-Credit Trial Tier (`is_promo_trial: true`)** — while the platform promo-trial runtime switch is enabled, non-disputed, non-blocked accounts holding positive promotional or gifted credits covering at least a 1-hour `small` run (before making a `$1.00+` settled real-money payment) can launch under strict trial caps:
    - **`small` size only** (`1 vCPU · 4 GiB RAM · 6 GiB encrypted NVMe disk`; `403 trial_flavor_restricted` on `medium` or `large`)
    - **Up to 1 hour (`ttl_seconds <= 3600`)** total lifetime (`403 trial_ttl_restricted`; `extend` cannot push a promo-trial sandbox past `3,600s` total lifetime)
+   - **Ephemeral only** (`--persistent` / `"persistent": true` is refused with `403 trial_persistent_restricted` so promo trials stay single-use)
    - **Max `1` concurrent active sandbox** per account (`429 trial_concurrency_limit`) and **max `3` promo-trial launches per rolling 24 hours** (`429 trial_daily_account_limit`), plus per-subnet hourly rate limits (`429 trial_subnet_rate_limit`) and a global daily circuit breaker (`503 trial_global_cap_reached`).
-2. **Full GA Tier (all sizes & concurrency)** — unlocked when your account holds **`>= $1.00` in settled, non-disputed, non-refunded real-money credit purchases** (USDC `x402` on Base, Stripe card, Apple/Google Pay, BTCPay Bitcoin, TAO, hAlpha, or `>= 1.0` settled Bittensor SN75 Gamma) combined with positive [24-hour compute credit runway](/use/compute/billing#the-24-hour-balance-requirement) (`402 compute_runway`).
+2. **Full GA Tier (all sizes, concurrency & persistent `stop`/`start`)** — unlocked when your account holds **`>= $1.00` in settled, non-disputed, non-refunded real-money credit purchases** (USDC `x402` on Base, Stripe card, Apple/Google Pay, BTCPay Bitcoin, TAO, hAlpha, or `>= 1.0` settled Bittensor SN75 Gamma) combined with positive [24-hour compute credit runway](/use/compute/billing#the-24-hour-balance-requirement) (`402 compute_runway`).
 :::
 
 :::tip Zero-Install End-to-End Encrypted Data Plane (`hipc 0.25+`)
@@ -188,22 +189,49 @@ All templates boot a read-only `dm-verity` verified squashfs root filesystem pai
 - **Public machine-readable pricing (`GET /api/compute/public-prices/`, no auth):** returns the active `"sandboxes"` array (`flavor`, `vcpus`, `memory_mb`, `disk_gb`, `hourly_usd`, `per_second_usd`, `unit_price_base_units_per_hour`) computed dynamically from active `ComputeFlavor` (`SANDBOX_SIZE_FLAVORS`) and `ComputePrice` (`sandbox:<size>` or NVMe VM rate) rows (see [Public Price API](/use/api-prices)).
 - **Region pinning:** optionally pin placement to a two-letter ISO 3166-1 country code (such as `DE` or `FR`) via `--region` / `"region"`, or omit it to let the scheduler pick any available verified host.
 
-## Lifecycle States and Boot Phases
+## Lifecycle States, Boot Phases, and Persistent Sandboxes
 
-A sandbox uses eight lifecycle states (`status`), with `ready` and `suspended` able to transition back and forth if the guest agent reconnects:
+A sandbox exposes its lifecycle state in `status` (`ready` and `suspended` can transition back and forth on heartbeat recovery, while `persistent: true` sandboxes can transition between `ready` and `paused` via `stop` and `start`):
 
 | Status | Meaning | Billed? |
 |---|---|---|
 | `pending` | Admission checks passed; placement and VM provisioning queued. | No (`billed: false`) |
-| `booting` | Dedicated SEV-SNP VM is launching on a verified compute host. | No (`billed: false`) |
-| `attesting` | Guest daemon connected; control plane is verifying the AMD SEV-SNP hardware report, VCEK certificate chain, TCB floors, and launch measurement. | No (`billed: false`) |
+| `booting` | Dedicated SEV-SNP VM is launching (or resuming after `start`) on a verified compute host. | No (`billed: false` during boot/resume) |
+| `attesting` | Guest daemon connected; control plane is verifying the AMD SEV-SNP hardware report, VCEK certificate chain, TCB floors, and launch measurement. | No (`billed: false` until `ready`) |
 | `ready` | Hardware attestation verified and in-RAM agent identity pinned (`GET` attempts non-blocking `t+0s` hydration of `wt0_ip` / `agent_endpoint`). Ready for end-to-end TLS 1.3 mTLS connections over the encrypted L4 byte tunnel (or optional `--direct` isolated private network once `wt0_ip` resolves). | **Yes** (from `ready_at`; `billed: true` unless cleared by a full suspension refund) |
+| `paused` | **Persistent sandboxes only (`persistent: true`):** VM powered off via `hipc sandbox stop` (`POST .../stop/`) or TTL auto-pause; encrypted disk is retained and `paused_at` is set (`expires_at: null`). Non-terminal — resume with `hipc sandbox start` (`POST .../start/`) or destroy permanently with `hipc sandbox delete` (`DELETE`). | **No CPU compute billing while `paused`** (current compute billing interval closes on `stop` and resumes only when a subsequent `start` reaches `ready`) |
 | `suspended` | Guest agent heartbeat silent for more than `45s`, detected within about a minute; non-destructive transition from `ready` (VM is kept alive and returns to `ready` on reconnect/heartbeat). `extend` returns `409 sandbox_suspended`. | **Yes** (remains billed until its end; no automatic refund or credit — contact [Support](/use/console/support) for manual credit review) |
-| `stopping` | Reserved / unused in v1 (`DELETE` / `hipc sandbox delete` transitions active sandboxes directly to `stopped`). | No (stopped at `teardown_requested_at`) |
-| `stopped` | VM destroyed and ephemeral LUKS2 key erased (via `hipc sandbox delete` / `DELETE` or TTL expiration). Terminal state. | Finalized (`billed: true` when `billed_seconds > 0` and not fully refunded) |
+| `stopping` | Reserved / transitional power-down state (`DELETE` / `hipc sandbox delete` transitions active sandboxes directly to `stopped`). | No (stopped at `teardown_requested_at`) |
+| `stopped` | VM permanently destroyed and LUKS2 disk key erased (via `hipc sandbox delete` / `DELETE`, or TTL expiration on non-persistent sandboxes). Terminal state. | Finalized (`billed: true` when `billed_seconds > 0` and not fully refunded) |
 | `failed` | Boot timeout, host placement refusal, failed SEV-SNP attestation, or a confirmed VM failure after `ready`. Exposes `failed_by` (`"platform"` or `"client"`). Terminal state. | `0` (`billed: false`, `failed_by: "platform"`) if `ready_at` was never reached; time run before the failure is billed if `ready_at` was reached (with `failed_by: "platform"` on host/VM failure or `"client"` on client-caused failure) |
 
-Every `GET /api/compute/sandboxes/<id>/` (`hipc sandbox get <id>`) response includes `billed`, `failed_by` (`"platform" | "client" | null`), `is_promo_trial`, and timestamped `phases` and `phase_durations` so you can inspect placement, image/verity staging, SEV-SNP launch, attestation, and agent readiness latency per sandbox.
+Every `GET /api/compute/sandboxes/<id>/` (`hipc sandbox get <id>`) response includes `persistent` (`bool`), `paused_at` (`ISO-8601 | null`), `billed`, `failed_by` (`"platform" | "client" | null`), `is_promo_trial`, and timestamped `phases` and `phase_durations` so you can inspect placement, image/verity staging, SEV-SNP launch, attestation, and agent readiness latency per sandbox.
+
+### Persistent Sandboxes (`--persistent`, `stop` & `start`) {#persistent-sandboxes}
+
+For multi-step coding agents, interactive notebooks, or stateful build caches that idle between user turns, launch a **Persistent Sandbox** (`hipc 0.26+`, Full GA tier):
+
+```bash
+# 1. Create a persistent sandbox (Full GA accounts; refused on promo trials with 403 trial_persistent_restricted)
+hipc sandbox create --template python-3.12 --flavor small --ttl 1800 --persistent --yes
+
+# 2. Install packages or write state under /workspace, then pause CPU billing when idle
+hipc sandbox exec sbx_0123456789abcdef01234567 -- python3 -c "open('/workspace/state.txt', 'w').write('turn-1\n')"
+hipc sandbox stop sbx_0123456789abcdef01234567 --yes
+
+# 3. Resume later — VM boots, re-attests SEV-SNP, restores /workspace, and refreshes expires_at
+hipc sandbox start sbx_0123456789abcdef01234567 --yes
+hipc sandbox exec sbx_0123456789abcdef01234567 -- cat /workspace/state.txt
+
+# 4. Permanently delete VM and crypto-erase the disk when the session is finished
+hipc sandbox delete sbx_0123456789abcdef01234567 --yes
+```
+
+<Unordered>
+  <li><strong>Pauses CPU billing on <code>stop</code>:</strong> unlike standard <a href="/use/virtual-machines#start-stop-and-reboot">Virtual Machines</a> (which remain billed at their full rate while stopped), calling <code>hipc sandbox stop &lt;id&gt;</code> (<code>POST /api/compute/sandboxes/&lt;id&gt;/stop/</code>) closes the active compute billing interval, sets <code>status: "paused"</code> and <code>expires_at: null</code>, and retains your encrypted disk across turns.</li>
+  <li><strong>Auto-pause on TTL expiry:</strong> if a <code>persistent: true</code> sandbox in <code>ready</code> reaches <code>expires_at</code>, the platform reaper automatically pauses it (<code>status: "paused"</code>) rather than deleting your workspace. Only <code>hipc sandbox delete &lt;id&gt; --yes</code> (<code>DELETE /api/compute/sandboxes/&lt;id&gt;/</code>) permanently destroys a persistent sandbox and its disk.</li>
+  <li><strong>Console controls:</strong> persistent sandboxes display a <strong>Persistent</strong> badge on <a href="https://console.hippius.com/dashboard/sandboxes">console.hippius.com/dashboard/sandboxes</a> with one-click <strong>Pause</strong> and <strong>Start</strong> actions.</li>
+</Unordered>
 
 ## Limits, Rate Limits, and Anti-Abuse Protections
 
@@ -214,6 +242,7 @@ Account-level limits protect your balance from runaway loops and enforce platfor
 | Limit | Promo-Credit Trial (`is_promo_trial: true`) | Full GA (`>= $1.00` settled top-up) | Behavior When Reached |
 |---|---|---|---|
 | **Allowed sizes (`flavor`)** | `small` only | `small`, `medium`, `large` | Trial non-`small` refused with `403 trial_flavor_restricted`. |
+| **Persistent mode (`--persistent`)** | Ephemeral only (`false`) | Supported (`stop` / `start` with disk retained & CPU billing paused) | Trial `persistent: true` refused with `403 trial_persistent_restricted`. |
 | **Concurrent active sandboxes** | `1` per account | `3` default (`0..50`, configurable via [Support](/use/console/support)) | Trial refused with `429 trial_concurrency_limit`; Full GA refused with `429 concurrency_limit` (`0` disables sandboxes with `403 sandboxes_disabled_for_account`). Active sandboxes also count against account [compute quotas](/use/compute/billing#quotas). |
 | **Sandbox TTL (`ttl_seconds`)** | Min `60s`, max **`3,600s` (1 hour)** total lifetime | Default `900s`, min `60s`, max **`86,400s` (24 hours)** | Trial `create` or `extend` past `3,600s` total lifetime is refused with `403 trial_ttl_restricted`; Full GA ceiling is anchored to `created_at + 86,400s` (`400 ttl_ceiling_exceeded`). |
 | **Daily sandbox creations** | `3` / rolling 24h per account (plus `/24` IPv4 or `/56` IPv6 hourly subnet cap & global daily cap) | `50` / UTC day (`250` / UTC day for staff-approved accounts) | Trial refused with `429 trial_daily_account_limit`, `429 trial_subnet_rate_limit`, or `503 trial_global_cap_reached`; Full GA refused with `429 daily_creation_limit_reached`. |
@@ -229,7 +258,7 @@ Rate limits apply per account on `api.hippius.com` (`sandbox:read` tokens and no
 | **Create** | `POST /api/compute/sandboxes/` | `10 / min` |
 | **Client setup key** | Optional `--direct` client setup-key issuance in `netbird_setup` (`POST /api/compute/sandboxes/` with `request_netbird_setup_key=true`) | `6 / hour` |
 | **Read** | `GET /api/compute/sandboxes/`, `GET /api/compute/sandboxes/<id>/` | `120 / min` |
-| **Lifecycle & tunnel ticket** | `DELETE /api/compute/sandboxes/<id>/`, `POST /api/compute/sandboxes/<id>/extend/`, `POST /api/compute/sandboxes/<id>/tunnel-ticket/` | `60 / min` (lifecycle) |
+| **Lifecycle & tunnel ticket** | `DELETE /api/compute/sandboxes/<id>/`, `POST /api/compute/sandboxes/<id>/extend/`, `POST /api/compute/sandboxes/<id>/stop/`, `POST /api/compute/sandboxes/<id>/start/`, `POST /api/compute/sandboxes/<id>/tunnel-ticket/` | `60 / min` (lifecycle) |
 
 Once an end-to-end TLS 1.3 mTLS session (`:8443`) is open — over the default encrypted L4 byte tunnel or over `--direct` isolated private-network mode — workload streams (`exec`, detached `jobs`, `512 MiB` chunked `cp`, `ls`, `rm`, local `forward`, `/v1/secrets`) talk directly to the guest `sandbox-agent`.
 
@@ -240,7 +269,7 @@ Sandboxes are metered per second from your Hippius compute balance using the sam
 <Unordered>
   <li><strong>Billed strictly from <code>ready_at</code>.</strong> Billing never starts at <code>created_at</code> or during VM boot. The clock starts only at <code>ready_at</code>, after the AMD SEV-SNP hardware attestation report passes cryptographic verification.</li>
   <li><strong>Failed boots and failed attestations cost <code>0</code> (<code>billed: false</code>, <code>failed_by: "platform"</code>).</strong> Any sandbox that fails placement, times out during boot, fails SEV-SNP attestation, or is destroyed before reaching <code>ready</code> records <code>billed_seconds: 0</code>, <code>billed: false</code>, and <code>$0</code> cost.</li>
-  <li><strong>60-second minimum once ready.</strong> Once a sandbox reaches <code>ready</code>, usage is billed per whole second up to <code>teardown_requested_at</code> (when destroyed with <code>hipc sandbox delete</code> / <code>DELETE</code>) or <code>expires_at</code> (when its TTL elapses), with a <code>60-second</code> minimum charge.</li>
+  <li><strong>60-second minimum once ready, and paused CPU billing on persistent <code>stop</code>.</strong> Once a sandbox reaches <code>ready</code>, usage is billed per whole second up to <code>teardown_requested_at</code> (when destroyed with <code>hipc sandbox delete</code> / <code>DELETE</code>), <code>paused_at</code> (when a <code>persistent: true</code> sandbox is paused via <code>hipc sandbox stop</code> / <code>POST .../stop/</code> or TTL auto-pause), or <code>expires_at</code> (when an ephemeral sandbox's TTL elapses), with a <code>60-second</code> minimum charge. While a persistent sandbox is in <code>status: "paused"</code>, CPU compute billing is paused and resumes only when a subsequent <code>hipc sandbox start</code> reaches <code>ready</code>.</li>
   <li><strong>Suspended sandboxes remain billed.</strong> A suspended sandbox remains billed until its end; there is no automatic refund or credit; contact <a href="/use/console/support">Support</a> for manual credit review.</li>
   <li><strong>Public &amp; authenticated pricing endpoints.</strong> Read live per-size rates (<code>$0.039/hr</code> <code>small</code>, <code>$0.078/hr</code> <code>medium</code>, <code>$0.155/hr</code> <code>large</code>) without authentication via <code>GET /api/compute/public-prices/</code> (under <code>"sandboxes"</code>), via authenticated <code>GET /api/compute/prices/</code>, or on <a href="https://hippius.com/sandboxes#pricing">hippius.com/sandboxes</a> and <a href="https://console.hippius.com/dashboard/billing/compute#prices">Compute Usage</a> in the console.</li>
   <li><strong>Real-time cost visibility.</strong> Every <code>GET /api/compute/sandboxes/&lt;id&gt;/</code> and <code>hipc sandbox get &lt;id&gt;</code> response reports <code>billed</code>, <code>billed_seconds</code>, and <code>estimated_cost</code> in credits. Closed hours settle automatically against your account balance.</li>

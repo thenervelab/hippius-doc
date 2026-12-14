@@ -4,7 +4,7 @@ title: Python and TypeScript Sandbox SDKs
 sidebar_label: Python & TypeScript SDKs
 slug: /use/compute/sandboxes/sdk
 displayed_sidebar: docsSidebar
-description: Drive hardware-attested AMD SEV-SNP Confidential Sandboxes programmatically with the official Python (hippius-sandbox) and TypeScript (@hippius/sandbox) SDKs — typed lifecycle, 512 MiB chunked file transfers, detached background jobs, and execution receipts.
+description: Drive hardware-attested AMD SEV-SNP Confidential Sandboxes programmatically with the official Python (hippius-sandbox) and TypeScript (@hippius/sandbox) SDKs — typed ephemeral and persistent (persistent=True, stop/start) lifecycle, 512 MiB chunked file transfers, detached background jobs, and execution receipts.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -21,18 +21,19 @@ Instead of re-implementing SEV-SNP attestation and RA-TLS SPKI pinning in Python
 
 ## Installation and Authentication
 
-### 1. Install `hipc` (`0.25+`) and Your SDK
+### 1. Install `hipc` (`0.26+`) and Your SDK
 
 <Tabs groupId="sandbox-sdk-install">
 <TabItem value="python" label="Python (hippius-sandbox, Python 3.10+)" default>
 
 ```bash
-# 1. Install hipc 0.25+ (Linux / macOS / CI / minimal containers — no root or cosign required)
-curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
+# 1. Install hipc 0.26+ (Linux / macOS / CI / minimal containers — no root or cosign required)
+curl -fsSL https://raw.githubusercontent.com/thenervelab/hippius-cli/main/scripts/install.sh | sh
 # (or on macOS / Linux via Homebrew: brew install thenervelab/tap/hipc)
 
-# 2. Install the official typed Python SDK directly from GitHub
-pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python"
+# 2. Install the official typed Python SDK from a thenervelab/hippius-cli checkout (or git+https)
+git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && pip install ./hippius-cli/sdk/python
+# (or directly: pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python")
 ```
 
 :::warning Do not run `pip install hipc`
@@ -43,8 +44,8 @@ pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk
 <TabItem value="typescript" label="TypeScript (@hippius/sandbox, Node.js 22.6+)">
 
 ```bash
-# 1. Install hipc 0.25+ (verifies HTTPS SHA256SUMS out of the box even in minimal containers without cosign)
-curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
+# 1. Install hipc 0.26+ (verifies HTTPS SHA256SUMS out of the box even in minimal containers without cosign)
+curl -fsSL https://raw.githubusercontent.com/thenervelab/hippius-cli/main/scripts/install.sh | sh
 # (or via Homebrew: brew install thenervelab/tap/hipc)
 
 # 2. Clone and install the official TypeScript SDK from GitHub
@@ -133,12 +134,40 @@ assert verdict.verified is True
 print("verified measurement:", verdict.measurement, "stdout sha256:", verdict.stdout_sha256)
 ```
 
+### Persistent Multi-Turn Sandboxes in Python (`persistent=True`, `.stop()` & `.start()`)
+
+For multi-turn AI coding agents that pause between user prompts, pass `persistent=True` (Full GA tier; omit the `with` context manager so exiting the turn does not call `.delete()`), call `sbx.stop()` to pause CPU billing while keeping `/workspace`, and call `sbx.start()` on the next turn:
+
+```python
+from hippius_sandbox import Sandbox
+
+# Turn 1: create a persistent sandbox, write state to /workspace, then pause CPU billing
+sbx = Sandbox.create(
+    template="python-3.12",
+    flavor="small",
+    ttl=1800,
+    persistent=True,
+)
+sandbox_id = sbx.sandbox_id
+sbx.exec(["python3", "-c", "open('/workspace/session.txt', 'w').write('turn-1-complete\n')"])
+sbx.stop()  # status -> "paused", CPU compute billing paused, encrypted disk retained
+
+# Turn 2 (minutes or hours later): re-attach, resume & re-attest SEV-SNP, and continue
+sbx = Sandbox.get(sandbox_id)
+sbx.start()  # boots VM, waits for "ready", refreshes expires_at
+res = sbx.exec(["cat", "/workspace/session.txt"])
+print(res.stdout)
+
+# End of session: permanently destroy VM and crypto-erase the disk
+sbx.delete()
+```
+
 ### Python `Sandbox` API Summary
 
 | Method | Description |
 |---|---|
-| `Sandbox.create(*, template="python-3.12", flavor="small", region=None, ttl=None, env=None, idempotency_key=None, wait=True, wait_timeout=None, ...)` | Provisions and locally attests a new SEV-SNP sandbox VM; supports `with Sandbox.create(...) as sbx:` automatic teardown. |
-| `Sandbox.get(sandbox_id, ...)` / `Sandbox.list(*, status=None, limit=None, ...)` | Fetches an existing sandbox or lists sandboxes on the account. |
+| `Sandbox.create(*, template="python-3.12", flavor="small", region=None, ttl=None, persistent=False, env=None, idempotency_key=None, wait=True, wait_timeout=None, ...)` | Provisions and locally attests a new SEV-SNP sandbox VM (`persistent=True` enables `.stop()` / `.start()` on Full GA accounts); supports `with Sandbox.create(...) as sbx:` automatic teardown on exit. |
+| `Sandbox.get(sandbox_id, ...)` / `Sandbox.list(*, status=None, limit=None, ...)` | Fetches an existing sandbox or lists sandboxes on the account (`status` includes `"paused"`). |
 | `Sandbox.verify_receipt(receipt_file, *, expected_measurement=None, expected_owner_pk=None)` | Offline verification (`auth: none`) of a `hippius.sandbox-exec-receipt.v1` JSON file; returns `ReceiptVerification`. |
 | `sbx.exec(cmd, *, cwd=None, env=None, timeout=None, shell=False, receipt_out=None, check=True)` | Runs a foreground command over end-to-end `:8443` RA-TLS mTLS and returns `ExecResult` (`exit_code`, `stdout`, `stderr`, `duration_ms`, `timed_out`, `truncated`, `signal`). Pass `check=False` to return non-zero exit results without raising `HipcError`. |
 | `sbx.exec_detach(cmd, *, cwd=None, env=None, shell=False)` | Launches a detached background job inside `/tmp/.hippius-jobs/` and returns `DetachedJob` (`job_id`, `sandbox_id`, `pid`, `status`). |
@@ -148,7 +177,8 @@ print("verified measurement:", verdict.measurement, "stdout sha256:", verdict.st
 | `sbx.upload(local_path, remote_path, *, mode=None)` | Uploads a local regular file up to `512 MiB` (`12 MiB` chunks) and returns `TransferResult` (`bytes`, `chunks`). |
 | `sbx.download(remote_path, local_path)` | Downloads a guest file up to `512 MiB` into a new mode-`0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`) and returns `TransferResult`. |
 | `sbx.list_files(path="/workspace")` / `sbx.remove_file(path)` | Lists directory entries (`list[DirectoryEntry]`) or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
-| `sbx.extend(ttl_seconds)` / `sbx.delete(*, idempotency_key=None)` | Extends sandbox TTL or immediately destroys the sandbox VM and crypto-erases its LUKS2 disk key. |
+| `sbx.stop()` / `sbx.start(*, wait=True, wait_timeout=None)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
+| `sbx.extend(ttl_seconds)` / `sbx.delete(*, idempotency_key=None)` | Extends sandbox TTL or permanently destroys the sandbox VM and crypto-erases its LUKS2 disk. |
 
 ---
 
@@ -199,11 +229,37 @@ const verdict = await Sandbox.verifyReceipt("./receipt.json");
 console.log(verdict.verified, verdict.measurement);
 ```
 
+### Persistent Multi-Turn Sandboxes in TypeScript (`persistent: true`, `.stop()` & `.start()`)
+
+```ts
+import { Sandbox } from "@hippius/sandbox";
+
+// Turn 1: launch a persistent sandbox, store workspace artifacts, then pause CPU billing
+const sbx = await Sandbox.create({
+  template: "node-22",
+  flavor: "small",
+  ttl: 1800,
+  persistent: true,
+});
+const sandboxId = sbx.sandboxId;
+await sbx.exec(["node", "-e", "require('node:fs').writeFileSync('/workspace/state.json', '{\"turn\":1}')"]);
+await sbx.stop(); // status -> "paused", CPU compute billing paused, encrypted disk retained
+
+// Turn 2: re-attach, resume back to "ready", and inspect preserved /workspace
+const resumed = await Sandbox.get(sandboxId);
+await resumed.start();
+const out = await resumed.exec(["cat", "/workspace/state.json"]);
+console.log(out.stdout);
+
+// End of session: permanently destroy VM & disk
+await resumed.delete();
+```
+
 ### TypeScript `Sandbox` API Summary
 
 | Method | Description |
 |---|---|
-| `Sandbox.create(options?)` | Provisions and attests a new SEV-SNP sandbox (`template`, `flavor`, `region`, `ttl`, `env`, `idempotencyKey`, `wait`, `waitTimeout`). Implements `[Symbol.asyncDispose]()` for `await using`. |
+| `Sandbox.create(options?)` | Provisions and attests a new SEV-SNP sandbox (`template`, `flavor`, `region`, `ttl`, `persistent`, `env`, `idempotencyKey`, `wait`, `waitTimeout`). Implements `[Symbol.asyncDispose]()` for `await using`. |
 | `Sandbox.get(sandboxId, options?)` / `Sandbox.list(options?)` | Fetches an existing sandbox or lists sandboxes (`status`, `limit`). |
 | `Sandbox.verifyReceipt(receiptFile, options?)` | Offline verification (`auth: none`) of a `hippius.sandbox-exec-receipt.v1` JSON file (`expectedMeasurement`, `expectedOwnerPk`). |
 | `sbx.exec(cmd, options?)` | Executes `cmd` (`readonly string[] \| string`) in the foreground over `:8443` mTLS (`cwd`, `env`, `timeout`, `shell`, `receiptOut`, `check`) and returns `ExecResult` (`exit_code`, `stdout`, `stderr`, `duration_ms`). |
@@ -214,7 +270,8 @@ console.log(verdict.verified, verdict.measurement);
 | `sbx.upload(localPath, remotePath, mode?)` | Uploads a local file up to `512 MiB` (`12 MiB` chunks, optional octal `mode`) over pinned RA-TLS mTLS. |
 | `sbx.download(remotePath, localPath)` | Downloads a guest file up to `512 MiB` to a new `0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`). |
 | `sbx.listFiles(path?)` / `sbx.removeFile(path)` | Lists directory entries or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
-| `sbx.extend(ttlSeconds)` / `sbx.delete(idempotencyKey?)` | Extends sandbox TTL or destroys the sandbox VM (`hipc sandbox delete --yes`) and stops billing immediately. |
+| `sbx.stop()` / `sbx.start(options?)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
+| `sbx.extend(ttlSeconds)` / `sbx.delete(idempotencyKey?)` | Extends sandbox TTL or permanently destroys the sandbox VM (`hipc sandbox delete --yes`) and stops billing immediately. |
 
 ## Related Guides
 

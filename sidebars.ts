@@ -113,6 +113,7 @@ const sidebars: SidebarsConfig = {
               collapsed: true,
               items: [
                 "use/compute/virtual-machines",
+                "use/compute/sealed-customer-keys",
                 "use/compute/networking",
                 "use/compute/docker",
                 "use/compute/resize",
