@@ -49,7 +49,7 @@ const sidebars: SidebarsConfig = {
           type: "category",
           label: "Drive",
           collapsed: true,
-          items: ["use/drive/quickstart", "use/drive/choose-your-app"],
+          items: ["use/drive/quickstart", "use/drive/choose-your-app", "use/drive/agents"],
         },
         {
           type: "category",
@@ -80,12 +80,24 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "category",
+          label: "DNS",
+          collapsed: true,
+          items: [
+            "use/dns/overview",
+            "use/dns/quickstart",
+            "use/dns/proxy-and-targets",
+            "use/dns/cli-and-api",
+          ],
+        },
+        {
+          type: "category",
           label: "Hub",
           collapsed: true,
           items: [
             "registry/quickstart",
             "registry/pull",
             "registry/push",
+            "registry/mirror",
             "registry/cli",
           ],
         },
@@ -102,6 +114,7 @@ const sidebars: SidebarsConfig = {
               items: [
                 "use/compute/virtual-machines",
                 "use/compute/networking",
+                "use/compute/docker",
                 "use/compute/resize",
                 "use/compute/vm-backups",
                 "use/compute/vm-failover",
@@ -120,6 +133,17 @@ const sidebars: SidebarsConfig = {
               ],
             },
             "use/compute/runners",
+            {
+              type: "category",
+              label: "Confidential Sandboxes",
+              collapsed: true,
+              items: [
+                "use/compute/sandboxes/overview",
+                "use/compute/sandboxes/cli-and-api",
+                "use/compute/sandboxes/sdk",
+                "use/compute/sandboxes/security",
+              ],
+            },
             // ⚠️ App engine (beta) pages are `unlisted: true` until the beta
             // opens: reachable by direct link (the console links to
             // /use/compute/app-engine/verify), not indexed, not in the sidebar.
@@ -207,6 +231,7 @@ const sidebars: SidebarsConfig = {
             "use/mobile/mobile-app",
             "use/mobile/drive",
             "use/mobile/shared-links",
+            "use/mobile/shared-drives",
             "use/mobile/camera-uploads",
             "use/mobile/permissions",
             "use/mobile/plans",

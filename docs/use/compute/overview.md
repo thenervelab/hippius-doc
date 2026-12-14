@@ -3,7 +3,7 @@ id: overview
 title: Hippius Compute
 sidebar_label: Overview
 slug: /use/compute
-description: What Hippius Compute is, what it costs, and how quotas, the 24-hour balance requirement and per-second billing work for virtual machines, managed PostgreSQL, managed Kubernetes and GitHub Actions runners.
+description: What Hippius Compute is, what it costs, and how quotas, the 24-hour balance requirement and per-second billing work for virtual machines, managed PostgreSQL, managed Kubernetes, GitHub Actions runners and Confidential Sandboxes.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -24,6 +24,7 @@ Everything lives in the console under **Confidential Computing** in the sidebar.
 | **Databases** | Managed PostgreSQL 16, 17 or 18, on one or three instances, backed up to your own Object Storage. | [Managed PostgreSQL](/use/compute/databases) |
 | **Kubernetes** | Managed Kubernetes (RKE2) with three confidential control-plane nodes and worker pools. | [Managed Kubernetes](/use/compute/kubernetes) |
 | **Runners** | Single-use VMs for your GitHub Actions jobs. | [GitHub Actions runners](/use/compute/runners) |
+| **Confidential Sandboxes** | On-demand single-use SEV-SNP VMs for AI agents and untrusted code over an isolated private network with end-to-end TLS 1.3 mTLS (requires a settled `>= $1.00` credit purchase and active balance). | [Confidential Sandboxes](/use/compute/sandboxes) |
 | **Compute Usage** | What your compute costs, hour by hour, and the current price list. | [Billing and quotas](/use/compute/billing) |
 
 ## What makes a VM confidential
@@ -92,5 +93,6 @@ The details, including examples and what happens if your balance runs out, are i
   <li><a href="/use/virtual-machines">Create your first virtual machine</a> and connect to it over SSH.</li>
   <li><a href="/use/compute/databases">Launch a managed PostgreSQL database</a>.</li>
   <li><a href="/use/compute/kubernetes">Create a Kubernetes cluster</a>.</li>
+  <li><a href="/use/compute/sandboxes">Launch a Confidential Sandbox</a> over a dedicated private network with end-to-end mTLS.</li>
   <li><a href="/use/compute/troubleshooting">Troubleshooting</a>: what each refusal means and what to do.</li>
 </Unordered>

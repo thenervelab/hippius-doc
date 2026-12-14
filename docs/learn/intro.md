@@ -17,7 +17,7 @@ Hippius is a distributed cloud. It gives you **Drive**, encrypted file storage f
 | **Drive** | Your files, encrypted on your device before upload. Sync folders, back up your phone's photos, share by link, and share whole drives with a team. Free plan of 10 GB. | [Drive quickstart](/use/drive) |
 | **Object Storage** | An S3-compatible API at `s3.hippius.com`. Works with the AWS CLI, rclone, boto3 and any S3 tool. Pay as you go at $6 per TB per month, no egress fees. One-click migration from any S3 provider. | [Object Storage quickstart](/use/quickstart) |
 | **CDN** | Serves the files in your Hippius Object Storage buckets from edge locations in France and Australia, over HTTPS. Custom domains, cache rules, purge, static website mode and a monthly spend cap per zone. Pay as you go: $0.010 per GB billed in France, $0.060 per GB billed in Australia, $0.002 per 10,000 requests, $1 per custom domain per month. Other web servers as origins aren't supported yet. | [CDN guide](/use/cdn) |
-| **Hub** | Push and pull AI models and container images with `hippius-hub`, docker or oras. A drop-in for the Hugging Face Hub. Free plan with 25 GB of private storage. | [Hub quickstart](/registry) |
+| **Hub** | Push and pull AI models with the Hugging Face tools (`hf`, `huggingface_hub`, `transformers`) and container images with docker. Serves the Hugging Face Hub API. Free plan with 25 GB of private storage. | [Hub quickstart](/registry) |
 | **Confidential Compute** | Virtual machines, managed PostgreSQL, managed Kubernetes and GitHub Actions runners that run in hardware-encrypted memory on AMD SEV-SNP. The machine's owner can't read your data, and the console shows each VM's attestation status. Metered per second, charged hourly. | [Confidential Compute guide](/use/compute) |
 
 ## Where you use them
@@ -28,13 +28,13 @@ Hippius is a distributed cloud. It gives you **Drive**, encrypted file storage f
 | **Desktop app** | Drive on Mac, Windows and Linux: sync folders, share from Finder, notifications. | [Desktop guide](/use/desktop/getting-started) |
 | **Mobile app** | Drive on your phone: photo and video backup, browse, preview and share. On iPhone and Android. | [Mobile guide](/use/mobile/getting-started) |
 | **Browser extension** | Screenshots and screen recording from the toolbar of Chrome or Edge, saved encrypted to your Drive with a share link copied for you. | [Extension guide](/use/browser-extension) |
-| **Command line and code** | Any S3 client for Object Storage, `hippius-hub` for the Hub, the Management API for your account, the HCFS API for Drive. | [API reference](/use/api) |
+| **Command line and code** | Any S3 client for Object Storage, the Hugging Face tools and docker for the Hub, the Management API for your account, the HCFS API for Drive. | [API reference](/use/api) |
 
 ## Signing in and paying
 
 Sign in with Google, GitHub or Apple at [console.hippius.com](https://console.hippius.com). A 12-word access key also signs in; an account created that way has no email address and no free Drive plan, so it needs a plan before its first upload. There is no email and password sign-in.
 
-Everything is paid from one balance. Top up by card, TAO, Bitcoin or USDC. Drive, Object Storage and Hub have plans; Object Storage can also be pay as you go, and CDN and Confidential Compute are pay as you go. [How paying works](/use/console/billing).
+Everything is paid from one balance. Top up by card, Bitcoin, USDC, TAO, hAlpha or [gamma](/use/pay-with-gamma). Drive, Object Storage and Hub have plans; Object Storage can also be pay as you go, and CDN and Confidential Compute are pay as you go. [How paying works](/use/console/billing).
 
 ## How your data is stored
 

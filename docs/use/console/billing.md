@@ -3,7 +3,7 @@ id: billing
 title: Billing
 sidebar_label: Billing
 slug: /use/console/billing
-description: How paying for Hippius works. Add money to your balance by card, Bitcoin, USDC, TAO or Hippius tokens (hAlpha), choose a plan for Drive, Object Storage and Hub, and keep track of what you are charged.
+description: How paying for Hippius works. Add money to your balance by card, Bitcoin, USDC, TAO, Hippius tokens (hAlpha) or gamma, choose a plan for Drive, Object Storage and Hub, and keep track of what you are charged.
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -26,7 +26,7 @@ You'll find all of this under <BgStyledIconWithText text="Billing" icon="Billing
 
 ## Add money to your balance
 
-You can top up by card, with Bitcoin, with USDC, with TAO, or with Hippius tokens (hAlpha). Whichever you pick, the money lands on your balance and stays there until a plan, Object Storage usage or compute usage draws on it.
+You can top up by card, with Bitcoin, with USDC, with TAO, with Hippius tokens (hAlpha), or with gamma from Bittensor subnet 75. Whichever you pick, the money lands on your balance and stays there until a plan, Object Storage usage or compute usage draws on it.
 
 ### By card
 
@@ -121,6 +121,18 @@ A conversion is an on-chain transaction. Once it is final it can't be reversed, 
 :::
 
 If the Top up dialog has no **Hippius** tab, buying with hAlpha is paused for now. The other ways to pay still work.
+
+### With gamma {#with-gamma}
+
+Gamma is a subnet's prepaid credit on Bittensor, minted by burning that subnet's alpha. One gamma is worth one US dollar, and Hippius accepts the gamma of subnet 75.
+
+You don't pay with gamma in the Top up dialog. A Bittensor hotkey spends it at the Hippius service hotkey, for example with `btcli`, and Hippius adds one dollar per gamma to that hotkey's Hippius account, usually within about two minutes. It is the same account you reach by signing in with that hotkey's 12 words as your access key. The payment appears on the account's invoices.
+
+[Pay with Gamma](/use/pay-with-gamma) covers minting, spending, reading the balance and calling the API with requests signed by the hotkey.
+
+:::warning Gamma can't be refunded
+Once spent at Hippius, gamma becomes balance on the hotkey's account and can't be refunded or turned back into alpha.
+:::
 
 ## Choose a plan
 
@@ -243,7 +255,7 @@ Billing shows every product side by side, with the plan you're on, what it costs
 
 ### Invoices
 
-An invoice is issued for each payment, a few minutes after the money comes in: card top-ups, Monthly reload and auto-reload, plans paid or renewed by card, Bitcoin, USDC and TAO. We email you when it is ready, and you download the PDF from the **Invoices** tab. There is no monthly invoice. Conversions from hAlpha aren't invoiced. Plans paid from your balance aren't either: the payment that added the money was.
+An invoice is issued for each payment, a few minutes after the money comes in: card top-ups, Monthly reload and auto-reload, plans paid or renewed by card, Bitcoin, USDC, TAO and gamma. We email you when it is ready, and you download the PDF from the **Invoices** tab. There is no monthly invoice. Conversions from hAlpha aren't invoiced. Plans paid from your balance aren't either: the payment that added the money was.
 
 ## If your balance runs out
 

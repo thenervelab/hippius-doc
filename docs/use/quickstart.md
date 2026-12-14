@@ -24,8 +24,10 @@ Object Storage starts on **pay as you go**: $6 per TB per month, charged hourly 
 
 <Ordered>
   <li>In the console, go to <BgStyledText>Billing</BgStyledText>.</li>
-  <li>Click <BgStyledText>+ Top up</BgStyledText> and pay by <strong>card</strong> (min $10), <strong>Bitcoin</strong> (min $20), <strong>USDC</strong> on Base (min $5) or <strong>TAO</strong> (min $20).</li>
+  <li>Click <BgStyledText>+ Top up</BgStyledText> and pay by <strong>card</strong> (min $10), <strong>Bitcoin</strong> (min $20), <strong>USDC</strong> on Base (min $5), <strong>TAO</strong> (min $20) or <strong>hAlpha</strong>, on the <strong>Hippius</strong> tab.</li>
 </Ordered>
+
+You can also pay with **gamma** from Bittensor subnet 75. A hotkey spends it outside the console, and it lands on that hotkey's Hippius account. See [Pay with Gamma](/use/pay-with-gamma).
 
 Storing a lot? A monthly Object Storage plan covers a block of storage for a flat price, up to 22% cheaper per TB. See [Object Storage plans and pay as you go](/use/console/billing#s3-plans-and-pay-as-you-go).
 
