@@ -17,7 +17,7 @@ Everything here is on the VM's page, on the **Dashboard** tab, in the **Public I
 ## How a VM is reached
 
 <Unordered>
-  <li><strong>Zero-install CLI SSH (<code>hippius compute vms ssh &lt;vm_id&gt;</code>, CLI <code>0.27+</code>).</strong> Runs standard OpenSSH end-to-end from your terminal without a public IPv4 or a local VPN/private-overlay client. See <a href="/use/virtual-machines#connect-with-zero-install-cli-ssh">Connect with zero-install CLI SSH</a>.</li>
+  <li><strong>Zero-install CLI SSH (<code>hippius compute vms ssh &lt;vm_id&gt;</code>, CLI <code>0.29+</code>).</strong> Runs standard OpenSSH end-to-end from your terminal without a public IPv4 or a local VPN/private-overlay client. See <a href="/use/virtual-machines#connect-with-zero-install-cli-ssh">Connect with zero-install CLI SSH</a>.</li>
   <li><strong>Private network.</strong> Every VM joins your account's private network at first boot. Your VMs and managed services reach each other there.</li>
   <li><strong>Public IPv4.</strong> An optional, dedicated address for one VM. Inbound traffic to it is blocked except what your firewall rules allow.</li>
   <li><strong>Published ports.</strong> An HTTPS address on a Hippius domain that forwards to one port of your VM. Useful for a web service when you don't need a whole public address.</li>

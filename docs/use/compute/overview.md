@@ -24,7 +24,7 @@ Everything lives in the console under **Confidential Computing** in the sidebar.
 | **Databases** | Managed PostgreSQL 16, 17 or 18, on one or three instances, backed up to your own Object Storage. | [Managed PostgreSQL](/use/compute/databases) |
 | **Kubernetes** | Managed Kubernetes (RKE2) with three confidential control-plane nodes and worker pools. | [Managed Kubernetes](/use/compute/kubernetes) |
 | **Runners** | Single-use VMs for your GitHub Actions jobs. | [GitHub Actions runners](/use/compute/runners) |
-| **Confidential Sandboxes** | On-demand ephemeral or persistent (`--persistent`, `stop`/`start`) SEV-SNP VMs for AI agents and untrusted code with end-to-end TLS 1.3 mTLS and zero-knowledge promotion to a full VM (`hippius sandbox convert-to-vm`, `0.27+`). | [Confidential Sandboxes](/use/compute/sandboxes) |
+| **Confidential Sandboxes** | On-demand ephemeral or persistent (`--persistent`, `stop`/`start`) SEV-SNP VMs for AI agents and untrusted code with end-to-end TLS 1.3 mTLS and zero-knowledge promotion to a full VM (`hippius sandbox convert-to-vm`, `0.29+`). | [Confidential Sandboxes](/use/compute/sandboxes) |
 | **Compute Usage** | What your compute costs, hour by hour, and the current price list. | [Billing and quotas](/use/compute/billing) |
 
 ## What makes a VM confidential

@@ -14,7 +14,7 @@ import TabItem from '@theme/TabItem';
 
 Confidential Sandboxes give every untrusted script, build, AI agent tool call, or multi-turn coding session its own hardware-isolated AMD SEV-SNP confidential virtual machine. Accounts with **`>= $1` paid in the last 365 days** (or real credit balance `>= $1`, 1 allowance per payer) get **`10 hours / month` of `nano` (`1 vCPU / 2 GiB RAM / 4 GiB encrypted NVMe`) free** as part of the monthly [Free Starter Allowance](/use/console/billing#free-starter-allowance) (and **Hippius Pro `$10/mo`** includes a `$5/mo` compute & sandboxes envelope). Beyond the free allowance, **`nano`** starts at **`$0.020 / hr` (`$0.0000054 / sec`, `$14.30 / mo`)** — half the price of **`small`** at `$0.039 / hr` — and Confidential Sandboxes are **~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox** rather than shared-host containers or non-confidential microVMs.
 
-Every sandbox is a **fresh confidential VM booted specifically for you**, with your Ed25519 owner key bound in the measured launch (`hippius.sandbox_owner_pk`) — Hippius never hands out pre-booted warm-pool machines. Cold boot happens **once** when the sandbox is created, and after that **each `hippius sandbox exec` command takes `0.3–0.7 s`**. Pass **`--persistent`** (CLI `0.26+`, Full GA) so you can **`stop`** (pause CPU compute billing while retaining the encrypted `/workspace` volume) and **`start`** across multi-hour or multi-day agent workflows, or promote any `ready` or `paused` sandbox to a full Ubuntu 24.04 LTS Confidential VM with **`hippius sandbox convert-to-vm`** (CLI `0.27+`).
+Every sandbox is a **fresh confidential VM booted specifically for you**, with your Ed25519 owner key bound in the measured launch (`hippius.sandbox_owner_pk`) — Hippius never hands out pre-booted warm-pool machines. Cold boot happens **once** when the sandbox is created, and after that **each `hippius sandbox exec` command takes `0.3–0.7 s`**. Pass **`--persistent`** (CLI `0.29+`, Full GA) so you can **`stop`** (pause CPU compute billing while retaining the encrypted `/workspace` volume) and **`start`** across multi-hour or multi-day agent workflows, or promote any `ready` or `paused` sandbox to a full Ubuntu 24.04 LTS Confidential VM with **`hippius sandbox convert-to-vm`** (CLI `0.29+`).
 
 :::info Account Eligibility: 10 h/month Free Starter Allowance, First-Run Protection & Full GA
 Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://console.hippius.com/dashboard/sandboxes), drive them via [`hippius sandbox`](/use/compute/sandboxes/cli-and-api) or the [Hippius MCP Server (`hippius mcp`)](/cli/mcp), or integrate with the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk). Uncredited `$0` accounts receive `403 active_account_required` with `how_to_activate` (`min_usd: 1`, `rails: ["x402", "gamma", "tao", "halpha", "card"]`):
@@ -32,9 +32,9 @@ Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://co
 :::
 
 :::tip Zero-Install End-to-End Encrypted Data Plane (CLI `0.29+` & `hippius mcp`)
-Confidential Sandboxes work out of the box from any macOS or Linux terminal, minimal agent container, CI runner (GitHub Actions), serverless function, or autonomous AI coding agent — **only the Hippius CLI (`0.25+`) is required, with zero VPN or root daemon installation**:
+Confidential Sandboxes work out of the box from any macOS or Linux terminal, minimal agent container, CI runner (GitHub Actions), serverless function, or autonomous AI coding agent — **only the Hippius CLI (`0.29+`) is required, with zero VPN or root daemon installation**:
 
-- **Zero-`cosign`-blocker installation & MCP Server:** install via `pip install --upgrade hippius` (`uv tool install hippius` / `pipx install hippius` — native macOS `arm64`/`x86_64` and static `musl` Linux `x86_64`/`aarch64` wheels), `install.sh` (verifies Sigstore `cosign` signatures when `cosign` is installed, or HTTPS `SHA256SUMS` automatically in minimal containers without `cosign`; set `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), or Homebrew (`brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`). Connect Claude Code, Cursor, Claude Desktop, Windsurf, or Codex CLI in one command via `claude mcp add hippius -- uvx --from hippius hippius mcp` (see [Hippius MCP Server](/cli/mcp)).
+- **Zero-`cosign`-blocker installation & MCP Server:** install via `pip install --upgrade hippius` (`uv tool install hippius` / `pipx install hippius` — native macOS `arm64`/`x86_64` and static `musl` Linux `x86_64`/`aarch64` wheels), `install.sh` (verifies Sigstore `cosign` signatures when `cosign` is installed, or HTTPS `SHA256SUMS` automatically in minimal containers without `cosign`; set `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), or Homebrew (`brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`; if it can't find the formula yet, use pip or the installer). Connect Claude Code, Cursor, Claude Desktop, Windsurf, or Codex CLI in one command via `claude mcp add hippius -- uvx --from hippius hippius mcp` (see [Hippius MCP Server](/cli/mcp)).
 - **Control plane (`api.hippius.com`)** handles **only** lifecycle, `Idempotency-Key` replay safety, billing, quotas, attestation metadata, and single-use `30s` L4 tunnel tickets (`POST /api/compute/sandboxes/<id>/tunnel-ticket/`). There are **no** `exec`, `files`, or `env` endpoints on `api.hippius.com`.
 - **Zero-install encrypted L4 byte tunnel (default)** opens an authenticated binary WebSocket byte stream (`wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`) and runs an **end-to-end TLS 1.3 mTLS (Ed25519)** session directly between `hippius` and the attested guest `sandbox-agent` (`:8443`), pinned to the AMD SEV-SNP hardware report — supporting foreground `exec`, detached background `jobs`, `512 MiB` chunked `cp`, encrypted local port `forward`, and offline-verifiable SEV-SNP execution receipts (`verify-receipt`). Neither Cloudflare nor Hippius relay pods (`sandbox-tunnel`, `sandbox-bridge`) terminate inner TLS or hold keys.
 - **Optional `--direct` mode** lets advanced users who want zero relay hop enroll a workstation in their **isolated private network** and pass `--direct` to connect directly to `https://<wt0_ip>:8443` over WireGuard.
@@ -47,7 +47,7 @@ Read [Security and Networking](/use/compute/sandboxes/security) for the full tru
 Get from install to running code inside an attested SEV-SNP sandbox over end-to-end TLS 1.3 mTLS (`:8443`) in minutes — no VPN client installation or network daemon setup required.
 
 <Tabs groupId="sandbox-client">
-<TabItem value="cli" label="hippius CLI (0.25+, Zero-Install)" default>
+<TabItem value="cli" label="hippius CLI (0.29+, Zero-Install)" default>
 
 ```bash
 # 1. Install the Hippius CLI (or use install.sh or Homebrew)
@@ -82,7 +82,7 @@ hippius sandbox delete sbx_0123456789abcdef01234567 --yes
 <TabItem value="python" label="Python SDK (hippius-sandbox)">
 
 ```python
-# Requires Hippius CLI 0.25+ on PATH (pip install hippius, install.sh, or Homebrew), then:
+# Requires Hippius CLI 0.29+ on PATH (pip install hippius, install.sh, or Homebrew), then:
 # pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python"
 from hippius_sandbox import Sandbox
 
@@ -97,7 +97,7 @@ with Sandbox.create(template="python-3.12", flavor="small", ttl=900) as sbx:
 <TabItem value="typescript" label="TypeScript SDK (@hippius/sandbox)">
 
 ```ts
-// Requires Hippius CLI 0.25+ on PATH (pip install hippius, install.sh, or Homebrew), then:
+// Requires Hippius CLI 0.29+ on PATH (pip install hippius, install.sh, or Homebrew), then:
 // git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && npm install ./hippius-cli/sdk/typescript
 import { Sandbox } from "@hippius/sandbox";
 
@@ -159,7 +159,7 @@ curl -sS -X DELETE "$API/sbx_0123456789abcdef01234567/" \
 </Tabs>
 
 :::tip Opt-in PAT scope required
-`hippius auth login --web` does **not** request `sandbox` by default, and tokens with `compute` or `read` scopes are refused on `/api/compute/sandboxes/`. Always include `sandbox` (or `sandbox:read` for read-only status checks) in `--scopes`. With zero-install mode (CLI `0.25+`), a least-privilege token carrying **only** `--scopes sandbox` is sufficient for full lifecycle and workload execution. See [Authentication and Opt-In PAT Scopes](/use/compute/sandboxes/cli-and-api#authentication-and-opt-in-pat-scopes).
+`hippius auth login --web` does **not** request `sandbox` by default, and tokens with `compute` or `read` scopes are refused on `/api/compute/sandboxes/`. Always include `sandbox` (or `sandbox:read` for read-only status checks) in `--scopes`. With zero-install mode (CLI `0.29+`), a least-privilege token carrying **only** `--scopes sandbox` is sufficient for full lifecycle and workload execution. See [Authentication and Opt-In PAT Scopes](/use/compute/sandboxes/cli-and-api#authentication-and-opt-in-pat-scopes).
 :::
 
 ## How Control Plane and Data Plane Separate
@@ -216,7 +216,7 @@ Every `GET /api/compute/sandboxes/<id>/` (`hippius sandbox get <id>`) response i
 
 ### Persistent Sandboxes (`--persistent`, `stop` & `start`) {#persistent-sandboxes}
 
-For multi-step coding agents, interactive notebooks, or stateful build caches that idle between user turns, launch a **Persistent Sandbox** (CLI `0.26+`, Full GA tier):
+For multi-step coding agents, interactive notebooks, or stateful build caches that idle between user turns, launch a **Persistent Sandbox** (CLI `0.29+`, Full GA tier):
 
 ```bash
 # 1. Create a persistent sandbox (Full GA accounts; refused on promo trials with 403 trial_persistent_restricted)
@@ -240,7 +240,7 @@ hippius sandbox delete sbx_0123456789abcdef01234567 --yes
   <li><strong>Console controls:</strong> persistent sandboxes display a <strong>Persistent</strong> badge on <a href="https://console.hippius.com/dashboard/sandboxes">console.hippius.com/dashboard/sandboxes</a> with one-click <strong>Pause</strong> and <strong>Start</strong> actions.</li>
 </Unordered>
 
-## Converting a Sandbox to a Full Confidential VM (CLI `0.27+`) {#converting-a-sandbox-to-a-vm}
+## Converting a Sandbox to a Full Confidential VM (CLI `0.29+`) {#converting-a-sandbox-to-a-vm}
 
 Start fast in a sandbox when an AI agent or developer is prototyping untrusted code, then promote the workspace into a long-lived server once the project outgrows a locked-down sandbox.
 
@@ -251,7 +251,7 @@ Start fast in a sandbox when an AI agent or developer is prototyping untrusted c
 | **Interactive access** | `hippius sandbox exec`, `jobs`, `cp`, and loopback `forward` over `:8443` RA-TLS mTLS. | Full **OpenSSH** (zero-install `hippius compute vms ssh <vm_id>` or public/private IP) and browser **Web Terminal**. |
 | **Lifetime, backups &amp; networking** | Active window up to `24h` (`86,400s`; pauses CPU billing on `--persistent` `stop`); no public IP or published ports. | **No 24-hour TTL**, scheduled encrypted [VM backups](/use/compute/vm-backups) &amp; [failover](/use/compute/vm-failover), optional public IPv4 &amp; firewall, published HTTPS ports, and optional [Zero-KBS Sealed customer-held disk keys (`--sealed`)](/use/compute/sealed-customer-keys). |
 
-`hippius sandbox convert-to-vm <sandbox_id>` (CLI `0.27+`) promotes any `ready` or `paused` sandbox into a matching Ubuntu 24.04 LTS Confidential VM **end-to-end without Hippius ever seeing your plaintext files**:
+`hippius sandbox convert-to-vm <sandbox_id>` (CLI `0.29+`) promotes any `ready` or `paused` sandbox into a matching Ubuntu 24.04 LTS Confidential VM **end-to-end without Hippius ever seeing your plaintext files**:
 
 <Ordered>
   <li><strong>Hardware-attested archive export (<code>SHA-256</code> verified):</strong> if the sandbox is <code>paused</code>, <code>hippius</code> automatically resumes it (<code>POST /api/compute/sandboxes/&lt;sandbox_id&gt;/start/</code>) and waits for <code>ready</code>. It then opens the hardware-attested RA-TLS mTLS (<code>:8443</code>) session using your local <code>owner_ed25519</code> key, streams a deterministic <code>.tgz</code> archive of <code>/workspace</code> and <code>/home/sandbox</code> into a mode-<code>0600</code> local temporary directory, deletes the temporary staging archive inside the sandbox, and verifies that the local <code>SHA-256</code> digest matches the enclave's <code>sha256sum</code>.</li>
@@ -260,7 +260,7 @@ Start fast in a sandbox when an AI agent or developer is prototyping untrusted c
 </Ordered>
 
 <Tabs groupId="sandbox-convert-client">
-<TabItem value="cli" label="hippius CLI (0.27+)" default>
+<TabItem value="cli" label="hippius CLI (0.29+)" default>
 
 ```bash
 # Requires a PAT with both "sandbox" and "compute" scopes, plus 24-hour VM compute runway:
@@ -292,7 +292,7 @@ hippius compute vms ssh <vm_id> --port-forward 8080:127.0.0.1:8000
 ```python
 from hippius_sandbox import Sandbox
 
-# Attach to an existing ready or paused sandbox (requires Hippius CLI 0.27+ and sandbox + compute token scopes)
+# Attach to an existing ready or paused sandbox (requires Hippius CLI 0.29+ and sandbox + compute token scopes)
 sbx = Sandbox.get("sbx_0123456789abcdef01234567")
 
 # Promote to a full Ubuntu 24.04 Confidential VM (pass sealed=True for customer-held LUKS2 key,
@@ -313,7 +313,7 @@ print("Connect with:", promoted["ssh_command"])  # hippius compute vms ssh <vm_i
 ```ts
 import { Sandbox } from "@hippius/sandbox";
 
-// Attach to an existing ready or paused sandbox (requires Hippius CLI 0.27+ and sandbox + compute token scopes)
+// Attach to an existing ready or paused sandbox (requires Hippius CLI 0.29+ and sandbox + compute token scopes)
 const sbx = await Sandbox.get("sbx_0123456789abcdef01234567");
 
 // Promote to a full Ubuntu 24.04 Confidential VM (pass sealed: true for customer-held LUKS2 key,

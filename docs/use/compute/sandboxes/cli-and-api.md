@@ -31,7 +31,7 @@ claude mcp add hippius -- uvx --from hippius hippius mcp
 #    with a stderr warning when cosign is absent. Set HIPPIUS_INSTALL_REQUIRE_COSIGN=1 to require Sigstore.
 curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
-# 4. Homebrew (macOS and Linux)
+# 4. Homebrew (macOS and Linux; if it can't find the formula yet, use pip or the installer)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 ```
@@ -94,7 +94,7 @@ Authorization: Token hipc_pat_YOUR_SCOPED_TOKEN
 
 ## Sandbox Data Plane: Zero-Install L4 mTLS Tunnel {#sandbox-data-plane-zero-install-l4-mtls-tunnel}
 
-By default in the Hippius CLI (`0.25+`), all workload operations (`exec`, `jobs`, `cp`, `ls`, `rm`, `forward`, and `create --env` / `POST /v1/secrets`) run over an **encrypted L4 byte tunnel** carrying **end-to-end TLS 1.3 mTLS (Ed25519)** directly to the guest `sandbox-agent` (`:8443`) — with **zero VPN daemon, kernel TUN device, or root access required**:
+By default in the Hippius CLI (`0.29+`), all workload operations (`exec`, `jobs`, `cp`, `ls`, `rm`, `forward`, and `create --env` / `POST /v1/secrets`) run over an **encrypted L4 byte tunnel** carrying **end-to-end TLS 1.3 mTLS (Ed25519)** directly to the guest `sandbox-agent` (`:8443`) — with **zero VPN daemon, kernel TUN device, or root access required**:
 
 <Unordered>
   <li><strong>Automatic owner key management:</strong> <code>hippius</code> generates an Ed25519 owner key pair at <code>~/.config/hippius/sandbox_owner.key</code> (permissions <code>0600</code>, overridable via <code>--owner-key-file &lt;PATH&gt;</code>) and passes its 64-hex public key (<code>owner_ed25519_pk</code>) in <code>POST /api/compute/sandboxes/</code>. That public key is measured into the VM's kernel command line (<code>hippius.sandbox_owner_pk</code>) and bound by AMD SEV-SNP attestation.</li>
@@ -123,7 +123,7 @@ Advanced users who prefer zero relay hop can enroll their workstation in their *
 
 ---
 
-## `hippius sandbox` CLI Reference (`0.27+`)
+## `hippius sandbox` CLI Reference (`0.29+`)
 
 Commands that start, pause, resume, promote, or extend billed compute (`create`, `stop`, `start`, `convert-to-vm`, `extend`), terminate a background job (`jobs kill`), or destroy a sandbox (`delete`) require `--yes` in non-interactive scripts. Add `--json` (`--output json`) to force machine-readable JSON output in interactive terminals (`hippius` switches to JSON automatically on pipes, in CI, or when `AI_AGENT` is set), or `--dry-run` to preview requests without sending them.
 
@@ -152,7 +152,7 @@ hippius sandbox create \
 - `--flavor`: sandbox size (`nano` `$0.020/hr` · `$0.0000054/sec`, `small` default `$0.039/hr` · `$0.0000108/sec`, `medium` `$0.078/hr` · `$0.0000217/sec`, or `large` `$0.155/hr` · `$0.0000431/sec`). Promo-credit trial accounts can launch `nano` or `small` (`<= 3600s` TTL).
 - `--region`: optional two-letter ISO 3166-1 country code (for example `DE` or `FR`).
 - `--ttl`: active runtime window in seconds (`60..86400`, server default `900`; capped at `3600` on promo-trial sandboxes). On `--persistent` sandboxes, reaching `expires_at` auto-pauses (`stop`) the sandbox instead of deleting its VM and disk.
-- `--persistent`: create a persistent sandbox (CLI `0.26+`, Full GA accounts; refused on promo-trial accounts with `403 trial_persistent_restricted`) that supports `hippius sandbox stop` (pausing CPU billing while retaining the encrypted disk) and `hippius sandbox start`.
+- `--persistent`: create a persistent sandbox (CLI `0.29+`, Full GA accounts; refused on promo-trial accounts with `403 trial_persistent_restricted`) that supports `hippius sandbox stop` (pausing CPU billing while retaining the encrypted disk) and `hippius sandbox start`.
 - `--env`: environment variable or secret `KEY=VALUE` (repeatable up to `64` entries / `16 KiB` total; conflicts with `--no-wait`), delivered end-to-end encrypted to the attested guest's `:8443` (`/v1/secrets`) over TLS 1.3 mTLS — never sent in plaintext to `api.hippius.com`.
 - `--idempotency-key`: client idempotency key (`1..128` printable non-space ASCII `0x21..0x7e`) sent as `Idempotency-Key` (`24h` replay window) so a retried `create` replays the stored `201` response instead of launching twice.
 - `--owner-key-file`: path to a mode-`0600` Ed25519 owner key file (default `~/.config/hippius/sandbox_owner.key`, auto-generated after confirmation if missing).
@@ -340,7 +340,7 @@ Add `--ttl <60..86400>` seconds to an active sandbox's `expires_at` timestamp vi
 hippius sandbox extend <sandbox_id> --ttl <60..86400> --yes
 ```
 
-### `hippius sandbox convert-to-vm` (`0.27+`) {#hippius-sandbox-convert-to-vm}
+### `hippius sandbox convert-to-vm` (`0.29+`) {#hippius-sandbox-convert-to-vm}
 
 Promote a `ready` or `paused` sandbox into a full Ubuntu 24.04 LTS Confidential VM (`root`/`sudo`, OpenSSH, Web Terminal, scheduled encrypted backups, port exposure, and no 24h TTL) end-to-end without Hippius ever seeing plaintext files. Requires `--yes` in non-interactive runs (supports `--dry-run`), a PAT with both `sandbox` and `compute` scopes, and standard paid VM 24-hour compute runway.
 
@@ -476,7 +476,7 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
 | `size` *(or `flavor`)* | string | `"small"` | `"nano"`, `"small"`, `"medium"`, or `"large"` (promo-trial accounts allowed `"nano"` or `"small"`). If both are sent, they must match. |
 | `region` | string | `""` *(any)* | Optional 2-letter ISO 3166-1 country code (`"DE"`, `"FR"`, ...). |
 | `ttl_seconds` | integer | `900` | `60..86400` (`60..3600` on promo-trial accounts). On `persistent: true` sandboxes, reaching `expires_at` auto-pauses (`stop`) the sandbox instead of deleting its VM. |
-| `persistent` | boolean | `false` | Optional (CLI `0.26+`, Full GA accounts only; refused with `403 trial_persistent_restricted` on promo-trial accounts). Enables `POST .../stop/` (pausing CPU billing while retaining the encrypted disk) and `POST .../start/`. |
+| `persistent` | boolean | `false` | Optional (CLI `0.29+`, Full GA accounts only; refused with `403 trial_persistent_restricted` on promo-trial accounts). Enables `POST .../stop/` (pausing CPU billing while retaining the encrypted disk) and `POST .../start/`. |
 | `request_netbird_setup_key` | boolean | `false` | Optional (`--direct` mode only): mint a fresh one-off `600s` client device setup key in `netbird_setup` (requires `network:admin` authority and `compute` or `account` PAT scope; capped at `6 / hour`). Leave `false` for default zero-install L4 tunnel usage. |
 | `metadata` | object | `{}` | Map of up to `32` keys (`1..64` chars) to finite scalar JSON values (`str`, `int`, `float`, `bool`, `null`), `<= 8 KiB` serialized. Non-secret organizational labels only (`"env"` is rejected with `400 env_not_supported_via_api`). |
 | `wait` | boolean | `false` | Also accepted as query parameter `?wait=true`. Holds the HTTP request up to `wait_timeout_s` waiting for `ready`, `failed`, or `stopped`. |
