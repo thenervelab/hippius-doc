@@ -13,6 +13,7 @@ Hippius is a **transparent, distributed, anonymous cloud storage platform** buil
 
 - **Learn**: Understand Hippius and web3 basics in our [Learn section](/learn/intro).
 - **Use**: Get started storing files with our [Quickstart guide](/use/quickstart).
+- **Hippo**: Run confidential AI agents in a dedicated Confidential VM with [Hippo](/use/hippo/overview).
 - **Earn**: Run miners to contribute and earn rewards in our [Earn section](/earn/storage-miner).
 - **Develop**: Build on Hippius with our [Develop section](/blockchain/intro) and [API](https://api.hippius.com/).
 

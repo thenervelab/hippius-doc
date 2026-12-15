@@ -53,6 +53,21 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "category",
+          label: "Hippo",
+          collapsed: true,
+          items: [
+            "use/hippo/overview",
+            "use/hippo/getting-started",
+            "use/hippo/bots-and-squads",
+            "use/hippo/kanban-workflows",
+            "use/hippo/screen-and-coding-vms",
+            "use/hippo/approvals-and-autonomy",
+            "use/hippo/team-chat-and-multiplayer",
+            "use/hippo/usage-and-companion-apps",
+          ],
+        },
+        {
+          type: "category",
           label: "Object Storage",
           collapsed: true,
           items: [

@@ -233,6 +233,10 @@ Encryption covers what is inside your files. File names, folder paths, sizes and
 
 Scoped agent keys, which limit an agent to what you allow and can be turned off on their own, and an MCP server for Drive are on the way. Until then, a separate account invited to one folder is the way to limit what an agent can reach.
 
+## Run agents in a Confidential VM
+
+To run managed bots with their own isolated browser, approvals, and Kanban workflows inside a dedicated AMD SEV-SNP Confidential VM, see [Hippo](/use/hippo/overview).
+
 ## Where to next
 
 <Unordered>
