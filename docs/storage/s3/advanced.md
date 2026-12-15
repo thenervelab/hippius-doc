@@ -92,6 +92,10 @@ Do not append extra query parameters to a presigned URL — they invalidate the 
 
 ## Make a bucket or object public {#make-a-bucket-or-object-public}
 
+:::info Public exposure gate (`public_exposure_locked`)
+Making an S3 bucket or prefix publicly readable (or fronting it with a custom CDN domain or public Hub repo) requires **`$5` in total real payments**, OR **`$1` in real payments plus at least `7 days` of account age**. Before that gate passes, enabling public bucket access returns `403 public_exposure_locked` with `how_to_activate`. Time-limited [presigned URLs](#share-a-time-limited-download) work immediately on private buckets.
+:::
+
 Public objects are readable at:
 
 ```
