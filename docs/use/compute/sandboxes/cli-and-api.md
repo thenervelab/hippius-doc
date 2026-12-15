@@ -4,18 +4,18 @@ title: Sandbox CLI and REST API Reference
 sidebar_label: CLI and REST API
 slug: /use/compute/sandboxes/cli-and-api
 displayed_sidebar: docsSidebar
-description: Install hipc 0.28+ via pip install hippius, install.sh, or Homebrew (or connect coding agents via hipc mcp), authenticate with opt-in sandbox PAT scopes, launch ephemeral or persistent (--persistent, stop/start) sandboxes from $0.020/hr (nano), promote sandboxes to full Confidential VMs (convert-to-vm), run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
+description: Install Hippius CLI 0.28+ via pip install hippius, install.sh, or Homebrew (or connect coding agents via hippius mcp), authenticate with opt-in sandbox PAT scopes, launch ephemeral or persistent (--persistent, stop/start) sandboxes from $0.020/hr (nano), promote sandboxes to full Confidential VMs (convert-to-vm), run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
 ---
 
 import Unordered from '@site/src/components/Unordered';
 
-Manage Confidential Sandboxes from any terminal, minimal agent container, CI runner, or autonomous agent with [`hipc`](/cli/usage) (`0.28+`) — with **zero VPN or daemon installation required** — connect coding agents in one line via the [Hippius MCP Server (`hipc mcp`)](/cli/mcp), drive them programmatically via the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk), or integrate directly with the control-plane REST API at `https://api.hippius.com/api/compute/sandboxes/`.
+Manage Confidential Sandboxes from any terminal, minimal agent container, CI runner, or autonomous agent with [`hippius`](/cli/usage) (`0.28+`) — with **zero VPN or daemon installation required** — connect coding agents in one line via the [Hippius MCP Server (`hippius mcp`)](/cli/mcp), drive them programmatically via the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk), or integrate directly with the control-plane REST API at `https://api.hippius.com/api/compute/sandboxes/`.
 
 Confidential Sandboxes separate the **control plane** (`api.hippius.com` — lifecycle, `Idempotency-Key` replay safety, billing, quotas, attestation, and single-use `30s` L4 tunnel tickets) from the **data plane** (end-to-end `:8443` TLS 1.3 mTLS Ed25519 directly with the attested VM over the default **encrypted L4 byte tunnel** `wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`, or over an **isolated private network** at `https://<wt0_ip>:8443` when passing `--direct`). There are **no** `exec`, `files`, `forward`, or `env` endpoints on `api.hippius.com`.
 
 ## Zero-Friction Installation (PyPI, MCP, `install.sh` & Homebrew)
 
-Install `hipc` (`0.28+`) using whichever channel fits your workstation, CI workflow, coding agent, or minimal container:
+Install the Hippius CLI (`0.28+`) using whichever channel fits your workstation, CI workflow, coding agent, or minimal container:
 
 ```bash
 # 1. PyPI native binary wheel (macOS arm64/x86_64 and static musl Linux x86_64/aarch64 — zero Python deps)
@@ -28,16 +28,15 @@ claude mcp add hippius -- uvx --from hippius hipc mcp
 
 # 3. Release installer (Linux / macOS / CI / minimal agent containers — no root or cosign required)
 #    Verifies Sigstore cosign when installed; falls back to HTTPS SHA256SUMS verification
-#    with a stderr warning when cosign is absent. Set HIPC_INSTALL_REQUIRE_COSIGN=1 to require Sigstore.
-curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
+#    with a stderr warning when cosign is absent. Set HIPPIUS_INSTALL_REQUIRE_COSIGN=1 to require Sigstore.
+curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
 # 4. Homebrew (macOS and Linux)
-brew install thenervelab/tap/hipc
+brew trust thenervelab/tap
+brew install thenervelab/tap/hippius
 ```
 
-:::warning Install `hippius` on PyPI, never `pip install hipc`
-On PyPI, `hipc` (`0.28+`) is published under the **`hippius`** package (`pip install --upgrade hippius`, `uv tool install hippius`, or `pipx install hippius`), superseding the retired `0.2.x` IPFS Python SDK (`hippius==0.2.77`). Do **not** run `pip install hipc` (the `hipc` package on PyPI is an unrelated third-party HPC project). For coding agents, see [Hippius MCP Server (`hipc mcp`)](/cli/mcp); for programmatic Python or TypeScript workflows, install the [official Sandbox SDKs](/use/compute/sandboxes/sdk) from `thenervelab/hippius-cli` on GitHub.
-:::
+For coding agents, see [Hippius MCP Server (`hippius mcp`)](/cli/mcp); for programmatic Python or TypeScript workflows, install the [official Sandbox SDKs](/use/compute/sandboxes/sdk) from `thenervelab/hippius-cli` on GitHub.
 
 ---
 
@@ -46,26 +45,26 @@ On PyPI, `hipc` (`0.28+`) is published under the **`hippius`** package (`pip ins
 Confidential Sandboxes enforce dedicated **explicit opt-in** Personal Access Token (`hipc_pat_...`) scopes: `"sandbox"` and `"sandbox:read"`. Headless Bittensor agents can also authenticate directly with hotkey-signed `btauth/1` requests or mint a `sandbox`-scoped PAT via `btcli service key create --netuid 75` (see [Pay with Gamma](/use/pay-with-gamma)).
 
 :::warning Explicit opt-in required — not covered by `compute` or `read`
-- `hipc auth login --web` requests `billing,compute,dns,read,registry,storage` by default and **does not** include `sandbox` or `sandbox:read`.
+- `hippius auth login --web` requests `billing,compute,dns,read,registry,storage` by default and **does not** include `sandbox` or `sandbox:read`.
 - A scoped PAT carrying `"compute"` or `"read"` does **not** grant access to `/api/compute/sandboxes/` and is refused with `403 Forbidden` (`required_scope: "sandbox"` or `"sandbox:read"`).
 :::
 
 ### Sign In with Sandbox Scopes
 
-Include `sandbox` (or `sandbox:read` for read-only inventory tokens) when signing in with `hipc`:
+Include `sandbox` (or `sandbox:read` for read-only inventory tokens) when signing in with `hippius`:
 
 ```bash
 # Full everyday CLI profile plus sandbox access
-hipc auth login --web --scopes billing,compute,read,registry,storage,sandbox
+hippius auth login --web --scopes billing,compute,read,registry,storage,sandbox
 
 # Least-privilege token dedicated strictly to sandbox lifecycle + zero-install L4 tunnel (ideal for CI, containers, and AI agents)
-hipc auth login --no-browser --scopes sandbox --label sandbox-worker
+hippius auth login --no-browser --scopes sandbox --label sandbox-worker
 
 # Read-only monitoring token (list and inspect sandbox lifecycle/attestation only)
-hipc auth login --no-browser --scopes sandbox:read --label sandbox-monitor
+hippius auth login --no-browser --scopes sandbox:read --label sandbox-monitor
 
 # Verify active token ID, label, and granted scopes
-hipc auth status
+hippius auth status
 ```
 
 For headless or REST integrations, pass the token in the `Authorization` header (and add `X-Hippius-Account: acct_...` when acting in a [shared account](/use/console/team)):
@@ -95,22 +94,22 @@ Authorization: Token hipc_pat_YOUR_SCOPED_TOKEN
 
 ## Sandbox Data Plane: Zero-Install L4 mTLS Tunnel {#sandbox-data-plane-zero-install-l4-mtls-tunnel}
 
-By default in `hipc` (`0.25+`), all workload operations (`exec`, `jobs`, `cp`, `ls`, `rm`, `forward`, and `create --env` / `POST /v1/secrets`) run over an **encrypted L4 byte tunnel** carrying **end-to-end TLS 1.3 mTLS (Ed25519)** directly to the guest `sandbox-agent` (`:8443`) — with **zero VPN daemon, kernel TUN device, or root access required**:
+By default in the Hippius CLI (`0.25+`), all workload operations (`exec`, `jobs`, `cp`, `ls`, `rm`, `forward`, and `create --env` / `POST /v1/secrets`) run over an **encrypted L4 byte tunnel** carrying **end-to-end TLS 1.3 mTLS (Ed25519)** directly to the guest `sandbox-agent` (`:8443`) — with **zero VPN daemon, kernel TUN device, or root access required**:
 
 <Unordered>
-  <li><strong>Automatic owner key management:</strong> <code>hipc</code> generates an Ed25519 owner key pair at <code>~/.config/hippius/sandbox_owner.key</code> (permissions <code>0600</code>, overridable via <code>--owner-key-file &lt;PATH&gt;</code>) and passes its 64-hex public key (<code>owner_ed25519_pk</code>) in <code>POST /api/compute/sandboxes/</code>. That public key is measured into the VM's kernel command line (<code>hippius.sandbox_owner_pk</code>) and bound by AMD SEV-SNP attestation.</li>
-  <li><strong>Single-use 30-second L4 tunnel tickets:</strong> for each data-plane connection, <code>hipc</code> calls <code>POST /api/compute/sandboxes/&lt;id&gt;/tunnel-ticket/</code> (authenticated with your <code>sandbox</code> PAT or <code>btauth/1</code>) to mint a single-use <code>30s</code> <code>&#123;ticket, ws_url, expires_in&#125;</code> and opens an authenticated binary WebSocket L4 byte tunnel to <code>wss://api.hippius.com/ws/compute/sandboxes/&lt;id&gt;/tunnel/?ticket=&lt;ticket&gt;</code>.</li>
-  <li><strong>Local hardware verification before any data flows:</strong> before sending a single command, secret, port-forward request, or file byte, <code>hipc</code> locally verifies the sandbox's 1184-byte AMD SEV-SNP report against pinned AMD <code>ARK -&gt; ASK -&gt; VCEK</code> certificates, recomputes the 64-byte <code>REPORT_DATA</code> digest (<code>SHA-512("HIPPIUS_SANDBOX_AGENT_V1" || u16_be(len(vm_id)) || vm_id || agent_ed25519_pk || ratls_spki_sha256 || secrets_kem_pk || attest_nonce)</code>), checks the launch measurement and <code>hippius.sandbox_owner_pk</code> in <code>measured_cmdline</code>, and completes an <strong>inner end-to-end TLS 1.3 mTLS (Ed25519)</strong> handshake inside the raw L4 byte stream pinned to <code>ratls_spki_sha256</code>.</li>
+  <li><strong>Automatic owner key management:</strong> <code>hippius</code> generates an Ed25519 owner key pair at <code>~/.config/hippius/sandbox_owner.key</code> (permissions <code>0600</code>, overridable via <code>--owner-key-file &lt;PATH&gt;</code>) and passes its 64-hex public key (<code>owner_ed25519_pk</code>) in <code>POST /api/compute/sandboxes/</code>. That public key is measured into the VM's kernel command line (<code>hippius.sandbox_owner_pk</code>) and bound by AMD SEV-SNP attestation.</li>
+  <li><strong>Single-use 30-second L4 tunnel tickets:</strong> for each data-plane connection, <code>hippius</code> calls <code>POST /api/compute/sandboxes/&lt;id&gt;/tunnel-ticket/</code> (authenticated with your <code>sandbox</code> PAT or <code>btauth/1</code>) to mint a single-use <code>30s</code> <code>&#123;ticket, ws_url, expires_in&#125;</code> and opens an authenticated binary WebSocket L4 byte tunnel to <code>wss://api.hippius.com/ws/compute/sandboxes/&lt;id&gt;/tunnel/?ticket=&lt;ticket&gt;</code>.</li>
+  <li><strong>Local hardware verification before any data flows:</strong> before sending a single command, secret, port-forward request, or file byte, <code>hippius</code> locally verifies the sandbox's 1184-byte AMD SEV-SNP report against pinned AMD <code>ARK -&gt; ASK -&gt; VCEK</code> certificates, recomputes the 64-byte <code>REPORT_DATA</code> digest (<code>SHA-512("HIPPIUS_SANDBOX_AGENT_V1" || u16_be(len(vm_id)) || vm_id || agent_ed25519_pk || ratls_spki_sha256 || secrets_kem_pk || attest_nonce)</code>), checks the launch measurement and <code>hippius.sandbox_owner_pk</code> in <code>measured_cmdline</code>, and completes an <strong>inner end-to-end TLS 1.3 mTLS (Ed25519)</strong> handshake inside the raw L4 byte stream pinned to <code>ratls_spki_sha256</code>.</li>
   <li><strong>Zero inner TLS termination &amp; zero plaintext visibility:</strong> neither Cloudflare, nor the isolated <code>sandbox-tunnel</code> gateway, nor <code>sandbox-bridge</code> terminates the inner TLS 1.3 mTLS session or holds any keys. Hippius sees only connection metadata (authenticated user, target sandbox, open/close timestamps) and encrypted TLS ciphertext byte volume/timing — never plaintext commands, <code>stdin</code>/<code>stdout</code>/<code>stderr</code>, environment variables, secrets, port-forwarded HTTP traffic, or files.</li>
 </Unordered>
 
 ### Optional: Direct Private-Network Mode (`--direct`) {#optional-direct-private-network-mode-direct}
 
-Advanced users who prefer zero relay hop can enroll their workstation in their **isolated private network** (WireGuard overlay) and pass `--direct` to `hipc sandbox create`, `exec`, `jobs`, `cp`, `ls`, `rm`, or `forward` to connect straight to `https://<wt0_ip>:8443` without calling `tunnel-ticket/`. Once a sandbox reaches `ready`, `GET /api/compute/sandboxes/<id>/` attempts non-blocking `t+0s` hydration of `wt0_ip` and `agent_endpoint` (`https://<wt0_ip>:8443`), leaving both `null` until peer resolution succeeds without conflict:
+Advanced users who prefer zero relay hop can enroll their workstation in their **isolated private network** (WireGuard overlay) and pass `--direct` to `hippius sandbox create`, `exec`, `jobs`, `cp`, `ls`, `rm`, or `forward` to connect straight to `https://<wt0_ip>:8443` without calling `tunnel-ticket/`. Once a sandbox reaches `ready`, `GET /api/compute/sandboxes/<id>/` attempts non-blocking `t+0s` hydration of `wt0_ip` and `agent_endpoint` (`https://<wt0_ip>:8443`), leaving both `null` until peer resolution succeeds without conflict:
 
 1. **Request a one-off setup key** when launching a sandbox (requires `compute` or `account` PAT scope alongside `sandbox`, capped at `6` setup keys/hour per account, returned in `netbird_setup` with `Cache-Control: no-store`):
    ```bash
-   hipc sandbox create --template python-3.12 --request-netbird-setup-key --yes
+   hippius sandbox create --template python-3.12 --request-netbird-setup-key --yes
    ```
 2. **Enroll your workstation once** using the `netbird_setup` key returned in the `201 Created` response:
    ```bash
@@ -118,22 +117,22 @@ Advanced users who prefer zero relay hop can enroll their workstation in their *
    ```
 3. **Pass `--direct`** on data-plane commands to connect directly to `https://<wt0_ip>:8443` over WireGuard using the exact same local SEV-SNP verification and end-to-end TLS 1.3 mTLS Ed25519 handshake:
    ```bash
-   hipc sandbox exec <sandbox_id> --direct -- python3 -c "print('direct WireGuard mTLS')"
-   hipc sandbox cp ./job.py <sandbox_id>:/workspace/job.py --direct
+   hippius sandbox exec <sandbox_id> --direct -- python3 -c "print('direct WireGuard mTLS')"
+   hippius sandbox cp ./job.py <sandbox_id>:/workspace/job.py --direct
    ```
 
 ---
 
-## `hipc sandbox` CLI Reference (`0.27+`)
+## `hippius sandbox` CLI Reference (`0.27+`)
 
-Commands that start, pause, resume, promote, or extend billed compute (`create`, `stop`, `start`, `convert-to-vm`, `extend`), terminate a background job (`jobs kill`), or destroy a sandbox (`delete`) require `--yes` in non-interactive scripts. Add `--json` (`--output json`) to force machine-readable JSON output in interactive terminals (`hipc` switches to JSON automatically on pipes, in CI, or when `AI_AGENT` is set), or `--dry-run` to preview requests without sending them.
+Commands that start, pause, resume, promote, or extend billed compute (`create`, `stop`, `start`, `convert-to-vm`, `extend`), terminate a background job (`jobs kill`), or destroy a sandbox (`delete`) require `--yes` in non-interactive scripts. Add `--json` (`--output json`) to force machine-readable JSON output in interactive terminals (`hippius` switches to JSON automatically on pipes, in CI, or when `AI_AGENT` is set), or `--dry-run` to preview requests without sending them.
 
-### `hipc sandbox create`
+### `hippius sandbox create`
 
 Launch a dedicated AMD SEV-SNP sandbox VM (ephemeral by default, or resumable with `--persistent`), register your local `owner_ed25519_pk`, poll `GET /api/compute/sandboxes/<id>/` every `1.5s` until `status` reaches `ready` (stopping immediately if `status` enters `failed` or `stopped`), verify the SEV-SNP attestation report locally, and — if `--env` flags are provided — deliver them directly to the guest over end-to-end TLS 1.3 mTLS (`POST /v1/secrets`).
 
 ```bash
-hipc sandbox create \
+hippius sandbox create \
   [--template ubuntu-24.04|python-3.12|node-22] \
   [--flavor nano|small|medium|large] \
   [--region <CC>] \
@@ -153,7 +152,7 @@ hipc sandbox create \
 - `--flavor`: sandbox size (`nano` `$0.020/hr` · `$0.0000054/sec`, `small` default `$0.039/hr` · `$0.0000108/sec`, `medium` `$0.078/hr` · `$0.0000217/sec`, or `large` `$0.155/hr` · `$0.0000431/sec`). Promo-credit trial accounts can launch `nano` or `small` (`<= 3600s` TTL).
 - `--region`: optional two-letter ISO 3166-1 country code (for example `DE` or `FR`).
 - `--ttl`: active runtime window in seconds (`60..86400`, server default `900`; capped at `3600` on promo-trial sandboxes). On `--persistent` sandboxes, reaching `expires_at` auto-pauses (`stop`) the sandbox instead of deleting its VM and disk.
-- `--persistent`: create a persistent sandbox (`hipc 0.26+`, Full GA accounts; refused on promo-trial accounts with `403 trial_persistent_restricted`) that supports `hipc sandbox stop` (pausing CPU billing while retaining the encrypted disk) and `hipc sandbox start`.
+- `--persistent`: create a persistent sandbox (CLI `0.26+`, Full GA accounts; refused on promo-trial accounts with `403 trial_persistent_restricted`) that supports `hippius sandbox stop` (pausing CPU billing while retaining the encrypted disk) and `hippius sandbox start`.
 - `--env`: environment variable or secret `KEY=VALUE` (repeatable up to `64` entries / `16 KiB` total; conflicts with `--no-wait`), delivered end-to-end encrypted to the attested guest's `:8443` (`/v1/secrets`) over TLS 1.3 mTLS — never sent in plaintext to `api.hippius.com`.
 - `--idempotency-key`: client idempotency key (`1..128` printable non-space ASCII `0x21..0x7e`) sent as `Idempotency-Key` (`24h` replay window) so a retried `create` replays the stored `201` response instead of launching twice.
 - `--owner-key-file`: path to a mode-`0600` Ed25519 owner key file (default `~/.config/hippius/sandbox_owner.key`, auto-generated after confirmation if missing).
@@ -162,31 +161,31 @@ hipc sandbox create \
 - `--wait` / `--no-wait`: wait until `status` is `ready` (default) or return immediately after `201 Created` without polling (`--no-wait` conflicts with `--env` and `--wait-timeout`).
 - `--wait-timeout`: client poll deadline in seconds (`1..3600`, default `180`).
 
-### `hipc sandbox list`
+### `hippius sandbox list`
 
 List your account's sandboxes via the control plane, ordered newest first.
 
 ```bash
-hipc sandbox list \
+hippius sandbox list \
   [--status pending|booting|attesting|ready|paused|suspended|stopped|failed] \
   [--limit <1..50>]
 ```
 
-### `hipc sandbox get`
+### `hippius sandbox get`
 
 Fetch full control-plane details for one sandbox, including `persistent`, `paused_at`, `converted_vm_id`, `converted_at`, `wt0_ip`, `agent_endpoint` (`https://<wt0_ip>:8443`), `owner_ed25519_pk`, `billed`, `failed_by` (`"platform" | "client" | null`), `is_promo_trial`, timestamped `phases`, `phase_durations`, `billed_seconds`, `estimated_cost`, and the complete `attestation` bundle.
 
 ```bash
-hipc sandbox get <sandbox_id>
+hippius sandbox get <sandbox_id>
 ```
 
-### `hipc sandbox exec`
+### `hippius sandbox exec`
 
 Execute a command inside a `ready` sandbox over end-to-end TLS 1.3 mTLS (`:8443`) — in the foreground, detached in the background (`--detach`), or with an offline-verifiable hardware-attested execution receipt (`--receipt-out`).
 
 ```bash
 # Foreground direct argv execution (recommended — no shell quoting or injection risks)
-hipc sandbox exec <sandbox_id> \
+hippius sandbox exec <sandbox_id> \
   [--cwd <ABS_PATH>] \
   [--env KEY=VALUE ...] \
   [--timeout <1..3600>] \
@@ -196,7 +195,7 @@ hipc sandbox exec <sandbox_id> \
   -- <PROG> [<ARGS>...]
 
 # Detached background job (returns job_id & pid immediately)
-hipc sandbox exec <sandbox_id> \
+hippius sandbox exec <sandbox_id> \
   --detach \
   [--cwd <ABS_PATH>] \
   [--env KEY=VALUE ...] \
@@ -214,42 +213,42 @@ hipc sandbox exec <sandbox_id> \
 - `--receipt-out` *(alias `--receipt-file`)*: writes a mode-`0600` Ed25519-signed `hippius.sandbox-exec-receipt.v1` JSON receipt to a new local path (exclusive create, refuses existing files and symlinks; conflicts with `--detach`).
 - `--owner-key-file` / `--direct`: Ed25519 owner key path and optional direct private-network transport.
 
-### `hipc sandbox jobs` (`list` | `get` | `logs` | `kill`)
+### `hippius sandbox jobs` (`list` | `get` | `logs` | `kill`)
 
-Manage detached background jobs started with `hipc sandbox exec <sandbox_id> --detach` inside `/tmp/.hippius-jobs/` over end-to-end TLS 1.3 mTLS:
+Manage detached background jobs started with `hippius sandbox exec <sandbox_id> --detach` inside `/tmp/.hippius-jobs/` over end-to-end TLS 1.3 mTLS:
 
 ```bash
 # List all detached jobs in the sandbox (job_id, pid, status, exit_code, cmd, cwd, started_at, log byte sizes)
-hipc sandbox jobs list <sandbox_id> [--owner-key-file <PATH>] [--direct]
+hippius sandbox jobs list <sandbox_id> [--owner-key-file <PATH>] [--direct]
 
 # Inspect live status (running | succeeded | failed | killed) and exit_code of one job
-hipc sandbox jobs get <sandbox_id> <job_id> [--owner-key-file <PATH>] [--direct]
+hippius sandbox jobs get <sandbox_id> <job_id> [--owner-key-file <PATH>] [--direct]
 
 # Read captured stdout.log (or stderr.log with --stderr), optionally limited to the last N lines
-hipc sandbox jobs logs <sandbox_id> <job_id> \
+hippius sandbox jobs logs <sandbox_id> <job_id> \
   [--tail <1..100000>] \
   [--stderr] \
   [--owner-key-file <PATH>] \
   [--direct]
 
 # Terminate a running background job's process group (SIGTERM -> SIGKILL; alias `cancel`, requires --yes)
-hipc sandbox jobs kill <sandbox_id> <job_id> [--owner-key-file <PATH>] [--direct] --yes
+hippius sandbox jobs kill <sandbox_id> <job_id> [--owner-key-file <PATH>] [--direct] --yes
 ```
 
-### `hipc sandbox forward`
+### `hippius sandbox forward`
 
 Bind a local loopback listener (`127.0.0.1` or `::1`) and tunnel traffic over your verified end-to-end `:8443` RA-TLS mTLS connection to `127.0.0.1:<remote_port>` inside the guest CVM — with **zero public IP or inbound port exposed on the sandbox**.
 
 ```bash
 # Shorthand LOCAL_PORT:REMOTE_PORT mapping
-hipc sandbox forward <sandbox_id> 8080:8000 \
+hippius sandbox forward <sandbox_id> 8080:8000 \
   [--bind 127.0.0.1] \
   [--max-connections <1..1000000>] \
   [--owner-key-file <PATH>] \
   [--direct]
 
 # Explicit flags (--local-port 0 lets the OS assign a free local loopback port; --guest-port aliases --remote-port; --max-requests aliases --max-connections)
-hipc sandbox forward <sandbox_id> \
+hippius sandbox forward <sandbox_id> \
   --local-port 0 \
   --remote-port 8000 \
   [--max-requests 10]
@@ -259,12 +258,12 @@ hipc sandbox forward <sandbox_id> \
 - `--bind`: local loopback IP address (`127.0.0.1` default, or `::1`; non-loopback addresses are refused so forwarded services are never exposed to your LAN).
 - `--max-connections` *(alias `--max-requests`)*: stop cleanly and exit `0` after forwarding `N` local connections (`1..1,000,000`), ideal for automated tests and agent health probes.
 
-### `hipc sandbox verify-receipt`
+### `hippius sandbox verify-receipt`
 
 Verify a `hippius.sandbox-exec-receipt.v1` JSON receipt **completely offline (`auth: none`, zero network requests, no API token required)**:
 
 ```bash
-hipc sandbox verify-receipt \
+hippius sandbox verify-receipt \
   --receipt-file ./receipt.json \
   [--expected-measurement <96_LOWERCASE_HEX>] \
   [--expected-owner-pk <64_LOWERCASE_HEX>]
@@ -275,78 +274,78 @@ hipc sandbox verify-receipt \
 - Recomputes the 64-byte `REPORT_DATA` binding to `ratls_spki_sha256` and `vm_id`, checks `hippius.sandbox_owner_pk` and `hippius.vm_id` in `measured_cmdline`, and verifies the owner's Ed25519 `HIPPIUS_SANDBOX_EXEC_RECEIPT_V1` signature over `argv`, `stdin_sha256`, `stdout_sha256`, `stderr_sha256`, `exit_code`, `duration_ms`, and `executed_at`.
 - Pass `--expected-measurement` and/or `--expected-owner-pk` in CI or third-party audit pipelines to pin exact expected values. Exits `0` when valid and `1` on any tamper or mismatch.
 
-### `hipc sandbox cp` (`512 MiB` Chunked Uploads & Downloads)
+### `hippius sandbox cp` (`512 MiB` Chunked Uploads & Downloads)
 
 Copy regular files up to **`512 MiB`** in either direction between your local machine and a `ready` sandbox over end-to-end TLS 1.3 mTLS (`:8443`). Exactly one side must be `<sandbox_id>:/abs/path` (strictly confined to `/workspace`, `/home/sandbox`, or `/tmp`) and the other a local file path (prefix local filenames containing `:` with `./`).
 
 ```bash
 # Upload a local file (up to 512 MiB, streamed in 12 MiB chunks over a single verified RA-TLS pin)
-hipc sandbox cp ./dataset.parquet sbx_0123456789abcdef01234567:/workspace/dataset.parquet \
+hippius sandbox cp ./dataset.parquet sbx_0123456789abcdef01234567:/workspace/dataset.parquet \
   [--mode <0000..7777>] \
   [--owner-key-file <PATH>] \
   [--direct]
 
 # Download a remote file up to 512 MiB (<= 16 MiB single read, automatic 12 MiB chunked fallback up to 512 MiB)
-hipc sandbox cp sbx_0123456789abcdef01234567:/workspace/model.bin ./model.bin \
+hippius sandbox cp sbx_0123456789abcdef01234567:/workspace/model.bin ./model.bin \
   [--owner-key-file <PATH>] \
   [--direct]
 ```
 
 <Unordered>
-  <li><strong>Single-attestation <code>12 MiB</code> streaming chunks:</strong> <code>hipc</code> verifies the AMD SEV-SNP <code>ARK -&gt; ASK -&gt; VCEK</code> chain and pins <code>ratls_spki_sha256</code> once at the start of <code>cp</code>, reusing the verified endpoint across all <code>12 MiB</code> upload or download chunks up to <code>512 MiB</code>.</li>
-  <li><strong>Local &amp; guest file safety guards:</strong> locally, <code>hipc</code> walks parent directories with <code>O_DIRECTORY | O_NOFOLLOW</code> so symbolic links are strictly rejected, and refuses local credential files (<code>config.toml</code>, <code>sandbox_owner.key</code>, and AWS CLI credentials). Inside the guest, paths are confined to <code>/workspace</code>, <code>/home/sandbox</code>, and <code>/tmp</code> with symlink-escape and regular-file checks enforced before chunked reads.</li>
+  <li><strong>Single-attestation <code>12 MiB</code> streaming chunks:</strong> <code>hippius</code> verifies the AMD SEV-SNP <code>ARK -&gt; ASK -&gt; VCEK</code> chain and pins <code>ratls_spki_sha256</code> once at the start of <code>cp</code>, reusing the verified endpoint across all <code>12 MiB</code> upload or download chunks up to <code>512 MiB</code>.</li>
+  <li><strong>Local &amp; guest file safety guards:</strong> locally, <code>hippius</code> walks parent directories with <code>O_DIRECTORY | O_NOFOLLOW</code> so symbolic links are strictly rejected, and refuses local credential files (<code>config.toml</code>, <code>sandbox_owner.key</code>, and AWS CLI credentials). Inside the guest, paths are confined to <code>/workspace</code>, <code>/home/sandbox</code>, and <code>/tmp</code> with symlink-escape and regular-file checks enforced before chunked reads.</li>
   <li><strong>Atomic private downloads:</strong> writes downloaded bytes atomically to a new local file with mode <code>0600</code> inside a parent directory private to the current user (use <code>./&lt;file&gt;</code> or <code>$HOME/...</code>, never a world-writable <code>01777</code> directory such as <code>/tmp</code>), refusing to overwrite an existing file or follow a symlink.</li>
 </Unordered>
 
-### `hipc sandbox ls`
+### `hippius sandbox ls`
 
 List entries (`name`, `type`, `size`, `mode`, `mtime`) inside a guest directory confined to `/workspace`, `/home/sandbox`, or `/tmp` (default `/workspace`) over end-to-end TLS 1.3 mTLS.
 
 ```bash
-hipc sandbox ls <sandbox_id> [<ABS_PATH>] [--owner-key-file <PATH>] [--direct]
+hippius sandbox ls <sandbox_id> [<ABS_PATH>] [--owner-key-file <PATH>] [--direct]
 ```
 
-### `hipc sandbox rm`
+### `hippius sandbox rm`
 
 Delete a file inside `/workspace`, `/home/sandbox`, or `/tmp` over end-to-end TLS 1.3 mTLS.
 
 ```bash
-hipc sandbox rm <sandbox_id> <ABS_PATH> [--owner-key-file <PATH>] [--direct]
+hippius sandbox rm <sandbox_id> <ABS_PATH> [--owner-key-file <PATH>] [--direct]
 ```
 
-### `hipc sandbox stop`
+### `hippius sandbox stop`
 
 Pause a `ready` persistent sandbox (`--persistent` / `persistent: true`) via `POST /api/compute/sandboxes/<sandbox_id>/stop/`. Powers off the underlying SEV-SNP VM, closes the active compute billing interval (**pausing CPU compute billing while retaining the encrypted disk**), sets `status` to `"paused"` and `paused_at` to the current timestamp, and clears `expires_at` (`null`). Requires `--yes` in non-interactive runs.
 
 ```bash
-hipc sandbox stop <sandbox_id> --yes
+hippius sandbox stop <sandbox_id> --yes
 ```
 
-### `hipc sandbox start`
+### `hippius sandbox start`
 
 Resume a `paused` persistent sandbox via `POST /api/compute/sandboxes/<sandbox_id>/start/`. Checks account balance and compute runway, boots the SEV-SNP VM back up, waits for the guest agent to reconnect and re-attest (`status` reaching `"ready"`, unless `--no-wait` is passed), and sets a fresh active window `expires_at = now + ttl_seconds`. Per-second compute billing resumes once `status` reaches `"ready"`. Requires `--yes` in non-interactive runs.
 
 ```bash
-hipc sandbox start <sandbox_id> \
+hippius sandbox start <sandbox_id> \
   [--wait | --no-wait] \
   [--wait-timeout <1..3600>] \
   --yes
 ```
 
-### `hipc sandbox extend`
+### `hippius sandbox extend`
 
 Add `--ttl <60..86400>` seconds to an active sandbox's `expires_at` timestamp via the control plane, up to the account's total lifetime ceiling (`<= 86,400s` from `created_at` on Full GA accounts, or `<= 3,600s` total lifetime on promo-trial sandboxes). Requires `--yes`.
 
 ```bash
-hipc sandbox extend <sandbox_id> --ttl <60..86400> --yes
+hippius sandbox extend <sandbox_id> --ttl <60..86400> --yes
 ```
 
-### `hipc sandbox convert-to-vm` (`0.27+`) {#hipc-sandbox-convert-to-vm}
+### `hippius sandbox convert-to-vm` (`0.27+`) {#hippius-sandbox-convert-to-vm}
 
 Promote a `ready` or `paused` sandbox into a full Ubuntu 24.04 LTS Confidential VM (`root`/`sudo`, OpenSSH, Web Terminal, scheduled encrypted backups, port exposure, and no 24h TTL) end-to-end without Hippius ever seeing plaintext files. Requires `--yes` in non-interactive runs (supports `--dry-run`), a PAT with both `sandbox` and `compute` scopes, and standard paid VM 24-hour compute runway.
 
 ```bash
-hipc sandbox convert-to-vm <sandbox_id> \
+hippius sandbox convert-to-vm <sandbox_id> \
   [--name <NAME>] \
   [--flavor <FLAVOR>] \
   [--ssh-key-id <ID> ...] \
@@ -360,14 +359,14 @@ hipc sandbox convert-to-vm <sandbox_id> \
 
 - `--name`: optional name (`<= 64` chars) for the created VM (defaults to `metadata.name` or `from-<sandbox_id_prefix>`).
 - `--flavor`: optional non-sandbox VM flavor (when omitted, automatically selects the best active public VM flavor matching or exceeding the sandbox's vCPU, memory, and disk in the same disk tier — a `nano` sandbox promotes to a `small` Confidential VM, `1 vCPU / 4 GiB / 40 GiB`, by default).
-- `--ssh-key-id` / `--ssh-identity-file`: saved account SSH key ID(s) or local OpenSSH private key path. When omitted, `hipc` uses (or auto-generates with mode `0600`) `~/.config/hippius/vm_ssh/id_ed25519` and passes its `.pub` key in `POST /api/compute/sandboxes/<sandbox_id>/convert-to-vm/` so conversion works with zero pre-uploaded SSH keys.
+- `--ssh-key-id` / `--ssh-identity-file`: saved account SSH key ID(s) or local OpenSSH private key path. When omitted, `hippius` uses (or auto-generates with mode `0600`) `~/.config/hippius/vm_ssh/id_ed25519` and passes its `.pub` key in `POST /api/compute/sandboxes/<sandbox_id>/convert-to-vm/` so conversion works with zero pre-uploaded SSH keys.
 - `--sealed` / `--passphrase-stdin`: launch the new VM in [Zero-KBS Customer-Held Key mode](/use/compute/sealed-customer-keys) (`key_mode="customer"`, `guardian_pubkey` from `~/.config/hippius/seal_vault.json`) and automatically run the 6-gate local SEV-SNP + anti-rollback HPKE unlock when the VM reaches `awaiting_guardian`.
 - `--keep-sandbox`: keep the source sandbox instead of calling `DELETE /api/compute/sandboxes/<sandbox_id>/` after file restoration completes.
 - `--skip-files`: provision the matching Confidential VM without exporting or restoring `/workspace` and `/home/sandbox`.
 
-Unless `--skip-files` is set, `hipc` automatically starts a `paused` sandbox, exports a deterministic `.tgz` archive of `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS (`:8443`), verifies the archive `SHA-256` locally inside a `0600` temp directory, deletes the temporary archive in the sandbox, waits for the new VM to reach `running`, streams the archive over end-to-end encrypted OpenSSH (`ProxyCommand="hipc compute vms ssh-proxy <vm_id>"` via single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/`), verifies `sha256sum` inside the new VM, extracts `/workspace` (`chown -R ubuntu:ubuntu /workspace`) and `/home/sandbox` into `/home/ubuntu` (preserving `/home/ubuntu/.ssh/authorized_keys`), checks `python-3.12` / `node-22` runtime availability, and outputs:
+Unless `--skip-files` is set, `hippius` automatically starts a `paused` sandbox, exports a deterministic `.tgz` archive of `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS (`:8443`), verifies the archive `SHA-256` locally inside a `0600` temp directory, deletes the temporary archive in the sandbox, waits for the new VM to reach `running`, streams the archive over end-to-end encrypted OpenSSH (`ProxyCommand="hippius compute vms ssh-proxy <vm_id>"` via single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/`), verifies `sha256sum` inside the new VM, extracts `/workspace` (`chown -R ubuntu:ubuntu /workspace`) and `/home/sandbox` into `/home/ubuntu` (preserving `/home/ubuntu/.ssh/authorized_keys`), checks `python-3.12` / `node-22` runtime availability, and outputs:
 
-```json title="Output — hipc sandbox convert-to-vm --output json"
+```json title="Output — hippius sandbox convert-to-vm --output json"
 {
   "sandbox_id": "sbx_0123456789abcdef01234567",
   "vm_id": "hipc-12-9a8b7c6d",
@@ -375,28 +374,28 @@ Unless `--skip-files` is set, `hipc` automatically starts a `paused` sandbox, ex
   "files_migrated": true,
   "archive_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
   "sandbox_deleted": true,
-  "ssh_command": "hipc compute vms ssh hipc-12-9a8b7c6d"
+  "ssh_command": "hippius compute vms ssh hipc-12-9a8b7c6d"
 }
 ```
 
-Connect to the promoted VM (or any running Compute VM) with zero local VPN/private-overlay client and zero paid public IPv4 via **`hipc compute vms ssh`**:
+Connect to the promoted VM (or any running Compute VM) with zero local VPN/private-overlay client and zero paid public IPv4 via **`hippius compute vms ssh`**:
 
 ```bash
-hipc compute vms ssh <vm_id> \
+hippius compute vms ssh <vm_id> \
   [--user <LOGIN>] \
   [--identity-file <PATH>] \
   [--port-forward <SPEC> ...] \
   [-- <REMOTE_CMD> ...]
 ```
 
-`hipc compute vms ssh <vm_id>` invokes your system `ssh` client with `-o ProxyCommand="<hipc> compute vms ssh-proxy <vm_id>"` (minting a single-use 60-second HMAC-signed ticket from `POST /api/compute/vms/<vm_id>/ssh-ticket/` without exposing any token in `argv`), defaults to `ubuntu` and `~/.config/hippius/vm_ssh/id_ed25519` (`0600`) when present, and pins the VM's SSH host key (`host_key_fingerprint` or mode-`0600` `~/.config/hippius/vm_ssh/known_hosts`).
+`hippius compute vms ssh <vm_id>` invokes your system `ssh` client with `-o ProxyCommand="<hippius> compute vms ssh-proxy <vm_id>"` (minting a single-use 60-second HMAC-signed ticket from `POST /api/compute/vms/<vm_id>/ssh-ticket/` without exposing any token in `argv`), defaults to `ubuntu` and `~/.config/hippius/vm_ssh/id_ed25519` (`0600`) when present, and pins the VM's SSH host key (`host_key_fingerprint` or mode-`0600` `~/.config/hippius/vm_ssh/known_hosts`).
 
-### `hipc sandbox delete`
+### `hippius sandbox delete`
 
 Immediately terminate the sandbox VM via the control plane, stop per-second billing, and destroy the in-RAM LUKS2 disk key. Supports optional `--idempotency-key` for safe deduplicated retries. Requires `--yes`.
 
 ```bash
-hipc sandbox delete <sandbox_id> [--idempotency-key <KEY>] --yes
+hippius sandbox delete <sandbox_id> [--idempotency-key <KEY>] --yes
 ```
 
 ---
@@ -477,7 +476,7 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
 | `size` *(or `flavor`)* | string | `"small"` | `"nano"`, `"small"`, `"medium"`, or `"large"` (promo-trial accounts allowed `"nano"` or `"small"`). If both are sent, they must match. |
 | `region` | string | `""` *(any)* | Optional 2-letter ISO 3166-1 country code (`"DE"`, `"FR"`, ...). |
 | `ttl_seconds` | integer | `900` | `60..86400` (`60..3600` on promo-trial accounts). On `persistent: true` sandboxes, reaching `expires_at` auto-pauses (`stop`) the sandbox instead of deleting its VM. |
-| `persistent` | boolean | `false` | Optional (`hipc 0.26+`, Full GA accounts only; refused with `403 trial_persistent_restricted` on promo-trial accounts). Enables `POST .../stop/` (pausing CPU billing while retaining the encrypted disk) and `POST .../start/`. |
+| `persistent` | boolean | `false` | Optional (CLI `0.26+`, Full GA accounts only; refused with `403 trial_persistent_restricted` on promo-trial accounts). Enables `POST .../stop/` (pausing CPU billing while retaining the encrypted disk) and `POST .../start/`. |
 | `request_netbird_setup_key` | boolean | `false` | Optional (`--direct` mode only): mint a fresh one-off `600s` client device setup key in `netbird_setup` (requires `network:admin` authority and `compute` or `account` PAT scope; capped at `6 / hour`). Leave `false` for default zero-install L4 tunnel usage. |
 | `metadata` | object | `{}` | Map of up to `32` keys (`1..64` chars) to finite scalar JSON values (`str`, `int`, `float`, `bool`, `null`), `<= 8 KiB` serialized. Non-secret organizational labels only (`"env"` is rejected with `400 env_not_supported_via_api`). |
 | `wait` | boolean | `false` | Also accepted as query parameter `?wait=true`. Holds the HTTP request up to `wait_timeout_s` waiting for `ready`, `failed`, or `stopped`. |
@@ -576,7 +575,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 
 ### Convert a Sandbox to a Full Confidential VM (`convert-to-vm`)
 
-`POST /api/compute/sandboxes/<id>/convert-to-vm/` — requires `sandbox` and `compute` PAT scopes (`vms` `admin` role in shared accounts) or hotkey-signed `btauth/1`. Provisions a standard non-sandbox Confidential VM matching the `ready` or `paused` sandbox (`teardown_requested_at` must be `null`), running all standard Compute VM admission gates (arrears, quotas, and 24-hour paid compute runway), records `converted_vm_id` and `converted_at` on the sandbox, and returns `202 Accepted`. Note that this control-plane endpoint provisions the target VM only; use [`hipc sandbox convert-to-vm`](#hipc-sandbox-convert-to-vm) (or `sbx.convert_to_vm(...)` / `await sbx.convertToVm(...)`) to perform the end-to-end RA-TLS archive export, `POST /api/compute/vms/<vm_id>/ssh-ticket/` OpenSSH restoration, `SHA-256` verification, and source sandbox teardown.
+`POST /api/compute/sandboxes/<id>/convert-to-vm/` — requires `sandbox` and `compute` PAT scopes (`vms` `admin` role in shared accounts) or hotkey-signed `btauth/1`. Provisions a standard non-sandbox Confidential VM matching the `ready` or `paused` sandbox (`teardown_requested_at` must be `null`), running all standard Compute VM admission gates (arrears, quotas, and 24-hour paid compute runway), records `converted_vm_id` and `converted_at` on the sandbox, and returns `202 Accepted`. Note that this control-plane endpoint provisions the target VM only; use [`hippius sandbox convert-to-vm`](#hippius-sandbox-convert-to-vm) (or `sbx.convert_to_vm(...)` / `await sbx.convertToVm(...)`) to perform the end-to-end RA-TLS archive export, `POST /api/compute/vms/<vm_id>/ssh-ticket/` OpenSSH restoration, `SHA-256` verification, and source sandbox teardown.
 
 | Field | Type | Default | Constraints |
 |---|---|---|---|
@@ -589,7 +588,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 | `region` | string | `sbx.region` | Optional 2-letter ISO 3166-1 country code. |
 | `key_mode` | string | `"hippius"` | `"hippius"`, `"customer"`, or `"split"` (see [Sealed VMs](/use/compute/sealed-customer-keys)). |
 | `guardian_pubkey` | string | *required if `customer`/`split`* | 64-character lowercase hex Ed25519 guardian public key when `key_mode` is `"customer"` or `"split"`. |
-| `public_ip` | boolean | `false` | Attach a dedicated public IPv4 (`$0.005/hr`). Leave `false` for zero-install `hipc compute vms ssh <vm_id>`. |
+| `public_ip` | boolean | `false` | Attach a dedicated public IPv4 (`$0.005/hr`). Leave `false` for zero-install `hippius compute vms ssh <vm_id>`. |
 | `open_ssh` | boolean | `false` (`true` if `public_ip` is `true`) | Defaults to `false` when `public_ip` is `false`, and defaults to `true` when `public_ip` is `true` (matching `POST /api/compute/vms/`, so `{"public_ip": true}` opens TCP port `22` on the public IP unless `"open_ssh": false` is passed). |
 | `backup_interval` | `string \| null` | `null` | Optional scheduled encrypted backup interval. |
 | `force_new` | boolean | `false` | Set `true` to provision another VM if `converted_vm_id` already points to an active non-failed VM (otherwise returns `409 already_converted`). |
@@ -612,7 +611,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 
 ### Mint a Single-Use VM SSH Relay Ticket (`ssh-ticket`)
 
-`POST /api/compute/vms/<vm_id>/ssh-ticket/` — requires `compute` PAT scope (`vms` `operator` role in shared accounts; rate-limited to `<= 30 / min` per user). Requires a user-owned standard VM in `status == "running"` (`power_state != "stopped"`, private overlay address ready; returns `409 vm_not_ready` while still booting or stopped, and `404` on managed databases, Kubernetes nodes, runners, App Engine, or sandbox VMs). Mints a single-use, 60-second HMAC-SHA256 signed ticket (`{ticket, ws_url, vm_id, default_user, host_key_fingerprint, expires_in}`) consumed by `hipc compute vms ssh-proxy <vm_id>` over `wss://api.hippius.com/ws/compute/vms/<vm_id>/terminal/?ticket=<ticket>`.
+`POST /api/compute/vms/<vm_id>/ssh-ticket/` — requires `compute` PAT scope (`vms` `operator` role in shared accounts; rate-limited to `<= 30 / min` per user). Requires a user-owned standard VM in `status == "running"` (`power_state != "stopped"`, private overlay address ready; returns `409 vm_not_ready` while still booting or stopped, and `404` on managed databases, Kubernetes nodes, runners, App Engine, or sandbox VMs). Mints a single-use, 60-second HMAC-SHA256 signed ticket (`{ticket, ws_url, vm_id, default_user, host_key_fingerprint, expires_in}`) consumed by `hippius compute vms ssh-proxy <vm_id>` over `wss://api.hippius.com/ws/compute/vms/<vm_id>/terminal/?ticket=<ticket>`.
 
 ---
 
@@ -622,7 +621,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 |---|---|---|
 | `400` | `invalid_status` / `invalid_limit` | Invalid `--status` / `?status=` filter value, or non-numeric / `<= 0` `?limit=` query parameter (values `> 50` on REST are clamped to `50`; CLI `--limit` enforces `1..50`). |
 | `400` | `ttl_ceiling_exceeded` / `invalid_ttl` | `ttl_seconds` outside `60..86400`, or `extend` would push `expires_at` past `created_at + max_ttl_seconds`. |
-| `400` | `env_not_supported_via_api` | `"env"` was sent in `POST /api/compute/sandboxes/`; deliver environment variables and secrets directly over `:8443` mTLS (`hipc sandbox create --env ...` or `POST /v1/secrets`). |
+| `400` | `env_not_supported_via_api` | `"env"` was sent in `POST /api/compute/sandboxes/`; deliver environment variables and secrets directly over `:8443` mTLS (`hippius sandbox create --env ...` or `POST /v1/secrets`). |
 | `402` | `payment_history_required` | Account has no settled real-money purchase `>= $1.00` and does not qualify for Promo-Credit Trial. Top up `$1+` via [Billing](/use/console/billing), `x402` USDC, or [Gamma](/use/pay-with-gamma). |
 | `402` | `compute_runway` / `compute_arrears` | Balance is below the 24-hour compute runway (or 1h `nano`/`small` promo-trial minimum) or has unpaid compute usage. Top up your balance. |
 | `402` | `daily_spend_limit_reached` | Account reached its UTC-day sandbox spend cap (`25` credits/day default). Contact support to raise it. |

@@ -101,7 +101,7 @@ These are managed in the console, not with `hf`:
 
 - **Namespaces:** create one, and make all its repos public or private at once, on the [Hub console page](/use/console/hub).
 - **Plans:** compare and subscribe on the same page, or at [hippius.com/hippius-hub](https://hippius.com/hippius-hub). Plans are paid from your [account balance](/use/console/billing).
-- **From a terminal:** [`hipc`](/cli/usage) manages the account, billing and Hub plans.
+- **From a terminal:** [`hippius`](/cli/usage) manages the account, billing and Hub plans.
 
 ---
 

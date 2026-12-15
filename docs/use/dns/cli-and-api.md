@@ -4,10 +4,10 @@ title: DNS CLI & REST API Reference
 sidebar_label: CLI & REST API
 slug: /use/dns/cli-and-api
 displayed_sidebar: docsSidebar
-description: Manage authoritative DNS zones, records, offline-signed DNSSEC, BIND zonefiles, Cloudflare/Route 53 imports, and least-privilege ACME DNS-01 / Certbot automation with hipc dns and the /api/dns/ REST API.
+description: Manage authoritative DNS zones, records, offline-signed DNSSEC, BIND zonefiles, Cloudflare/Route 53 imports, and least-privilege ACME DNS-01 / Certbot automation with hippius dns and the /api/dns/ REST API.
 ---
 
-Automate every Hippius Authoritative DNS operation from your terminal, CI/CD pipelines, Terraform scripts, ACME `DNS-01` renewal hooks, or autonomous AI agents via [`hipc dns`](/cli/usage) or the Management REST API under `https://api.hippius.com/api/dns/`.
+Automate every Hippius Authoritative DNS operation from your terminal, CI/CD pipelines, Terraform scripts, ACME `DNS-01` renewal hooks, or autonomous AI agents via [`hippius dns`](/cli/usage) or the Management REST API under `https://api.hippius.com/api/dns/`.
 
 ---
 
@@ -15,7 +15,7 @@ Automate every Hippius Authoritative DNS operation from your terminal, CI/CD pip
 
 Hippius Authoritative DNS enforces dedicated Personal Access Token (`hipc_pat_...`) scopes — **`dns`** (read and write) and **`dns:read`** (read-only) — alongside project-level [shared-account](/use/console/team) permissions (`"dns"` scope with `viewer`, `operator`, and `admin` roles).
 
-- **Included in default CLI login:** `dns` is included in the default `hipc auth login` scope set alongside `billing`, `compute`, `read`, `registry`, and `storage`.
+- **Included in default CLI login:** `dns` is included in the default `hippius auth login` scope set alongside `billing`, `compute`, `read`, `registry`, and `storage`.
 - **Least-privilege ACME `DNS-01` / Certbot tokens:** mint a narrow token carrying **only** `["dns"]` so TLS renewal hosts, Kubernetes `cert-manager` pods, or `ExternalDNS` controllers can create and delete `_acme-challenge` `TXT` records with **zero** access to Compute VMs, Confidential Sandboxes, Object Storage buckets, or Billing.
 - **Bittensor hotkey authentication:** autonomous agents can also sign any `/api/dns/` request directly with `btauth/1` headers or mint a scoped `hipc_pat_...` via `btcli service key create --netuid 75` (see [Pay with Gamma](/use/pay-with-gamma)).
 - **Shared accounts & projects:** pass `X-Hippius-Account: acct_...` to manage DNS zones inside an account or project shared with you.
@@ -23,11 +23,11 @@ Hippius Authoritative DNS enforces dedicated Personal Access Token (`hipc_pat_..
 ### Mint a Least-Privilege `dns` Token
 
 ```bash
-# Option A: Mint a dns-only PAT via hipc (ideal for Certbot, acme.sh, cert-manager, ExternalDNS)
-hipc auth login --no-browser --scopes dns --label acme-dns01-bot
+# Option A: Mint a dns-only PAT via hippius (ideal for Certbot, acme.sh, cert-manager, ExternalDNS)
+hippius auth login --no-browser --scopes dns --label acme-dns01-bot
 
 # Option B: Mint a read-only inventory & monitoring token
-hipc auth login --no-browser --scopes dns:read --label dns-audit-readonly
+hippius auth login --no-browser --scopes dns:read --label dns-audit-readonly
 
 # Option C: Programmatically mint a 90-day dns-only PAT via REST
 curl -sS -X POST "https://api.hippius.com/api/auth/tokens/" \
@@ -65,58 +65,58 @@ curl -sS -X POST "https://api.hippius.com/api/auth/tokens/" \
 
 ---
 
-## `hipc dns` CLI Reference
+## `hippius dns` CLI Reference
 
-`hipc` emits structured JSON automatically when `stdout` is piped, in CI (`CI=1`), or when `AI_AGENT=1` or `--json` is set. Every write command supports `--dry-run`; commands that incur charges or delete resources require `--yes` outside an interactive terminal.
+`hippius` emits structured JSON automatically when `stdout` is piped, in CI (`CI=1`), or when `AI_AGENT=1` or `--json` is set. Every write command supports `--dry-run`; commands that incur charges or delete resources require `--yes` outside an interactive terminal.
 
 ### Zones, Delegation & Analytics
 
 ```bash
 # Public DNS Free vs Pro pricing catalog (requires no token)
-hipc dns prices
+hippius dns prices
 
 # List attachable Hippius S3 buckets, Compute VMs, and App Engine CVMs
-hipc dns targets
+hippius dns targets
 
 # List zones and free-zone quota usage
-hipc dns zones list
+hippius dns zones list
 
 # Claim a zone (auto-scans existing public DNS records by default; pass --no-scan to skip)
-hipc dns zones create example.com --yes
-hipc dns zones create example.com --tier pro --no-scan --yes
+hippius dns zones create example.com --yes
+hippius dns zones create example.com --tier pro --no-scan --yes
 
 # Inspect a zone (assigned *.ns.hippiusdns.com pair, parent DS check, DNSSEC state)
-hipc dns zones get dz_a1b2c3d4e5f6a7b8
+hippius dns zones get dz_a1b2c3d4e5f6a7b8
 
 # Preview or apply auto-scanned public DNS records on an existing zone
-hipc dns zones scan dz_a1b2c3d4e5f6a7b8
-hipc dns zones scan dz_a1b2c3d4e5f6a7b8 --apply --yes
+hippius dns zones scan dz_a1b2c3d4e5f6a7b8
+hippius dns zones scan dz_a1b2c3d4e5f6a7b8 --apply --yes
 
 # Verify registrar NS delegation (transitions pending_ns -> active)
-hipc dns zones verify dz_a1b2c3d4e5f6a7b8
+hippius dns zones verify dz_a1b2c3d4e5f6a7b8
 
 # Upgrade or downgrade zone tier (free | pro; Pro is $0/mo when CDN WAF is active)
-hipc dns zones update dz_a1b2c3d4e5f6a7b8 --tier pro --yes
+hippius dns zones update dz_a1b2c3d4e5f6a7b8 --tier pro --yes
 
 # Query 24h, 7d, or 30d authoritative analytics (totals, regional breakdown, QTYPEs)
-hipc dns zones analytics dz_a1b2c3d4e5f6a7b8 --window 24h
+hippius dns zones analytics dz_a1b2c3d4e5f6a7b8 --window 24h
 
 # Delete a zone
-hipc dns zones delete dz_a1b2c3d4e5f6a7b8 --yes
+hippius dns zones delete dz_a1b2c3d4e5f6a7b8 --yes
 ```
 
 ### Records & Hippius Native Targets
 
 ```bash
 # List all records in a zone (or filter by --record-type and --query)
-hipc dns records list dz_a1b2c3d4e5f6a7b8
-hipc dns records list dz_a1b2c3d4e5f6a7b8 --record-type TXT --query _acme-challenge
+hippius dns records list dz_a1b2c3d4e5f6a7b8
+hippius dns records list dz_a1b2c3d4e5f6a7b8 --record-type TXT --query _acme-challenge
 
 # Read one record
-hipc dns records get dz_a1b2c3d4e5f6a7b8 dr_1a2b3c4d5e6f7a8b
+hippius dns records get dz_a1b2c3d4e5f6a7b8 dr_1a2b3c4d5e6f7a8b
 
 # Bind @ apex directly to a Hippius S3 bucket proxied through Hippius Edge CDN + WAF
-hipc dns records create dz_a1b2c3d4e5f6a7b8 \
+hippius dns records create dz_a1b2c3d4e5f6a7b8 \
   --record-type ALIAS \
   --name @ \
   --target-s3-bucket marketing-site \
@@ -124,7 +124,7 @@ hipc dns records create dz_a1b2c3d4e5f6a7b8 \
   --proxied
 
 # Bind a subdomain directly to an App Engine CVM with Direct Hardware-Attested RA-TLS
-hipc dns records create dz_a1b2c3d4e5f6a7b8 \
+hippius dns records create dz_a1b2c3d4e5f6a7b8 \
   --record-type A \
   --name enclave \
   --target-app app-4e5f6a7b \
@@ -132,45 +132,45 @@ hipc dns records create dz_a1b2c3d4e5f6a7b8 \
   --ttl 60
 
 # Publish a DANE TLSA record pinning the enclave's RA-TLS SPKI SHA-256
-hipc dns records create dz_a1b2c3d4e5f6a7b8 \
+hippius dns records create dz_a1b2c3d4e5f6a7b8 \
   --record-type TLSA \
   --name _443._tcp.enclave \
   --content "3 1 1 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" \
   --ttl 300
 
 # Create an MX or TXT record
-hipc dns records create dz_a1b2c3d4e5f6a7b8 --record-type MX --name @ --content mail.example.com --priority 10 --ttl 300
-hipc dns records create dz_a1b2c3d4e5f6a7b8 --record-type TXT --name @ --content "v=spf1 include:_spf.example.net ~all" --ttl 300
+hippius dns records create dz_a1b2c3d4e5f6a7b8 --record-type MX --name @ --content mail.example.com --priority 10 --ttl 300
+hippius dns records create dz_a1b2c3d4e5f6a7b8 --record-type TXT --name @ --content "v=spf1 include:_spf.example.net ~all" --ttl 300
 
 # Update or delete a record (pass --proxied or --no-proxied to toggle Edge CDN + WAF)
-hipc dns records update dz_a1b2c3d4e5f6a7b8 dr_1a2b3c4d5e6f7a8b --ttl 120 --proxied
-hipc dns records delete dz_a1b2c3d4e5f6a7b8 dr_1a2b3c4d5e6f7a8b --yes
+hippius dns records update dz_a1b2c3d4e5f6a7b8 dr_1a2b3c4d5e6f7a8b --ttl 120 --proxied
+hippius dns records delete dz_a1b2c3d4e5f6a7b8 dr_1a2b3c4d5e6f7a8b --yes
 ```
 
 ### Offline-Signed DNSSEC (`ECDSAP256SHA256`)
 
 ```bash
 # Inspect current DNSSEC state and parent registrar DS record
-hipc dns zones dnssec get dz_a1b2c3d4e5f6a7b8
+hippius dns zones dnssec get dz_a1b2c3d4e5f6a7b8
 
 # Enable 1-click offline-signed DNSSEC and print the registrar DS record (alg 13, SHA-256)
-hipc dns zones dnssec update dz_a1b2c3d4e5f6a7b8 --enable --yes
+hippius dns zones dnssec update dz_a1b2c3d4e5f6a7b8 --enable --yes
 
 # Disable DNSSEC (remove the DS record at your registrar first and wait for DS TTL expiry!)
-hipc dns zones dnssec update dz_a1b2c3d4e5f6a7b8 --disable --yes
+hippius dns zones dnssec update dz_a1b2c3d4e5f6a7b8 --disable --yes
 ```
 
 ### BIND Zonefile Import & Export
 
 ```bash
 # Preview parsed BIND zonefile records without changing the zone (default preview mode)
-hipc dns zones import dz_a1b2c3d4e5f6a7b8 --file ./example.com.zone
+hippius dns zones import dz_a1b2c3d4e5f6a7b8 --file ./example.com.zone
 
 # Apply the BIND zonefile import (add --replace-existing to overwrite matching records)
-hipc dns zones import dz_a1b2c3d4e5f6a7b8 --file ./example.com.zone --apply --yes
+hippius dns zones import dz_a1b2c3d4e5f6a7b8 --file ./example.com.zone --apply --yes
 
 # Export a zone as an RFC 1035 BIND zonefile (prints JSON/text or writes a new mode-0600 file)
-hipc dns zones export dz_a1b2c3d4e5f6a7b8 --output-file ./exported.zone
+hippius dns zones export dz_a1b2c3d4e5f6a7b8 --output-file ./exported.zone
 ```
 
 For 1-click **Cloudflare** or **Amazon Route 53** API migration, use the Console migration wizard or `POST /api/dns/zones/<zone_id>/import-provider/` below.

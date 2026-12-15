@@ -134,6 +134,26 @@ You don't pay with gamma in the Top up dialog. A Bittensor hotkey spends it at t
 Once spent at Hippius, gamma becomes balance on the hotkey's account and can't be refunded or turned back into alpha.
 :::
 
+### From the command line
+
+[`hippius`](/cli) starts a card or Bitcoin top-up and prints its checkout URL. Nothing is paid until a person pays at that URL; `hippius billing balance` then shows the new balance:
+
+```bash
+hippius billing balance
+hippius billing top-up --amount 50 --method card --yes       # $10 to $10,000
+hippius billing top-up --amount 50 --method bitcoin --yes    # $20 to $100,000, on-chain or Lightning
+hippius billing auto-reload get
+```
+
+It can also convert hAlpha into credits, when the API signs the account's buys (`custodial` is true in `hippius billing native-quote`):
+
+```bash
+hippius billing native-quote                                 # price, min_alpha, native_balance, custodial
+hippius billing top-up --method halpha --alpha 1.5 --yes      # at least 0.01 hAlpha
+```
+
+The question names the credits the quote gives and the minimum it accepts, 1% less; a price that falls further makes the chain refuse the buy. 0.01 hAlpha is kept for the fee. A conversion is final and can't be undone. An account that signs its own buys (`custodial` false, such as an access-key account) still converts in the console, as above. USDC and TAO top-ups have no `hippius` command. USDC also works over HTTP without a browser: see `x402` in the [agent reference](https://docs.hippius.com/llms-full.txt).
+
 ## Choose a plan
 
 Each product has its own plans page. You can get there from the product's card on Billing, or from the Upgrade and Subscribe buttons around the console.

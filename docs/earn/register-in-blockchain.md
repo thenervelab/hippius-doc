@@ -1,6 +1,6 @@
 # Registering in the Hippius Blockchain
 
-After setting up your validator or storage miner node, you need to register it in the Hippius blockchain to start participating in the network and earning rewards. This guide walks you through the updated registration process using the new Hippius CLI Python tool, which is now the primary method for node registration. The old Polkadot.js Apps method is still available but has been deprecated in favor of this streamlined CLI approach.
+After setting up your validator or storage miner node, you need to register it in the Hippius blockchain to start participating in the network and earning rewards. This guide walks you through the updated registration process using the Hippius registration tool (`hippius==0.2.77`), which is now the primary method for node registration. The old Polkadot.js Apps method is still available but has been deprecated in favor of this tool.
 
 ## Prerequisites
 
@@ -9,17 +9,17 @@ Before registering, ensure you have:
 - A running validator or storage miner node
 - Node keys properly configured (see [Installing Validator](installing-validator.md) or [Storage Miner](storage-miner.md) guides)
 - Python 3.7+ installed on your system
-- Access to the legacy Hippius blockchain Python CLI (`pip install "hippius==0.2.77"`; note that unpinned `hippius >= 0.28.0` on PyPI now installs `hipc`)
+- The Hippius registration tool: the legacy Python package `hippius` pinned to 0.2.77 (`pip install "hippius==0.2.77"`). Without the pin, `pip install hippius` installs the current [Hippius command line](/cli), a different program
 - Alpha tokens for registration fees and staking
 - Arion miner set up and configured (if applicable)
 
 ---
 
-## Updated Registration Process Using Hippius CLI (Python)
+## Updated Registration Process Using the Registration Tool
 
 ### 1: Create and Activate Python Virtual Environment
 
-It is recommended to create a clean Python environment for the Hippius CLI tool.
+Install the registration tool in its own Python environment. It and the current [Hippius command line](/cli) are both called `hippius`, so on one `PATH` one would hide the other.
 
 ```bash
 python3 -m venv hippius-env
@@ -32,9 +32,10 @@ On Windows use:
 hippius-env\Scripts\activate
 ```
 
-### 2: Install and login to Hippius CLI
+### 2: Install and log in to the registration tool
 
 ```bash
+# pin the chain registration tool to version 0.2.77
 pip install "hippius==0.2.77"
 
 # Give your account a name, have your seed phrase handy, encrypt it and don't forget the password

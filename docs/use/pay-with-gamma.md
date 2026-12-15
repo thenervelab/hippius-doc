@@ -83,7 +83,7 @@ A request signed by the hotkey acts as the hotkey's account on every route of th
 
 btauth/1 is accepted by the REST API only. It is one more way to sign in, next to the API token, OAuth and the 12-word access key, and it replaces none of them:
 
-- **Confidential Sandboxes:** a hotkey with at least **`1.0` gamma** in settled spend satisfies the `$1.00` payment-history requirement for [Confidential Sandboxes](/use/compute/sandboxes) (plus the active compute runway) and can drive the full control-plane lifecycle (`compute_sandboxes_create`, `api_compute_sandboxes_list`, `compute_sandboxes_retrieve`, `compute_sandboxes_extend_create`, `compute_sandboxes_destroy`) either directly via `btauth/1` or through `hipc sandbox` using a token minted with `btcli service key create` (step 5).
+- **Confidential Sandboxes:** a hotkey with at least **`1.0` gamma** in settled spend satisfies the `$1.00` payment-history requirement for [Confidential Sandboxes](/use/compute/sandboxes) (plus the active compute runway) and can drive the full control-plane lifecycle (`compute_sandboxes_create`, `api_compute_sandboxes_list`, `compute_sandboxes_retrieve`, `compute_sandboxes_extend_create`, `compute_sandboxes_destroy`) either directly via `btauth/1` or through `hippius sandbox` using a token minted with `btcli service key create` (step 5).
 - **Object Storage (S3):** the S3 endpoint keeps using S3 access keys. An agent creates its access key through the REST API, signed with btauth/1 (`POST https://api.hippius.com/api/objectstore/master-tokens/` with `{"name": "my-agent"}`; the secret is shown once). It then uses that key with `https://s3.hippius.com` as usual.
 - **Drive, Hub keys, service tokens, OAuth and API tokens** work as they did. Hub robot logins also work, until they end on 15 December 2026.
 - The per-request fee below applies to REST API calls signed with btauth/1 only. Calls authenticated with a `hipc_pat_...` token minted via `btcli service key create`, as well as S3, Drive and direct sandbox mTLS data-plane traffic, carry no per-request btauth/1 fee and are billed as usual.
@@ -196,12 +196,12 @@ btcli --json service key list --netuid 75 -H <hotkey>
 btcli --json service key revoke --netuid 75 -H <hotkey> --token-id tok_...
 ```
 
-`btcli service key create --netuid 75 -H <hotkey>` issues a scoped Hippius Personal Access Token (`hipc_pat_...`) carrying `["billing", "compute", "read", "registry", "sandbox", "storage"]` without requiring browser sign-in or email. You can pass the returned `access_token` directly as `Authorization: Token <access_token>` on REST calls or export it as `HIPPIUS_TOKEN` for [`hipc`](/cli/usage) (`hipc sandbox`, `hipc compute`, `hipc s3`, `hipc hub`, `hipc drive`, `hipc billing`) and [`hippius-drive`](/use/drive/agents):
+`btcli service key create --netuid 75 -H <hotkey>` issues a scoped Hippius Personal Access Token (`hipc_pat_...`) carrying `["billing", "compute", "read", "registry", "sandbox", "storage"]` without requiring browser sign-in or email. You can pass the returned `access_token` directly as `Authorization: Token <access_token>` on REST calls or export it as `HIPPIUS_TOKEN` for [`hippius`](/cli/usage) (`hippius sandbox`, `hippius compute`, `hippius s3`, `hippius hub`, `hippius drive`, `hippius billing`) and [`hippius-drive`](/use/drive/agents):
 
 ```bash
 export HIPPIUS_TOKEN="hipc_pat_..."
-hipc auth status
-hipc sandbox create --template python-3.12 --flavor small --ttl 900 --yes
+hippius auth status
+hippius sandbox create --template python-3.12 --flavor small --ttl 900 --yes
 ```
 
 ## 6. What a signed request costs

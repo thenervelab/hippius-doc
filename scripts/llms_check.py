@@ -19,6 +19,12 @@ ROOT = Path(__file__).resolve().parents[1] / "static" / "llms.txt"
 URL_RE = re.compile(r"https://[^\s)>\]]+")
 
 ROOT_FACTS = (
+    "(https://docs.hippius.com/cli)",
+    "## Instructions for agents",
+    "hippius auth login",
+    "https://docs.hippius.com/cli/agents",
+    "hippius --help",
+    "hippius schema",
     "https://s3.hippius.com",
     "hip_",
     "balance of at least $10",
@@ -43,7 +49,37 @@ ROOT_FACTS = (
     "https://www.linkedin.com/company/hippius",
 )
 
-ROOT_FORBIDDEN = ("eu-central-1", "us-east-1.hippius.com")
+# CLI 0.16.0 removed the access-key login, and the command is `hippius`: the index must not
+# send an agent to a removed flag or an old command name.
+ROOT_FORBIDDEN = (
+    "eu-central-1",
+    "us-east-1.hippius.com",
+    "--access-key",
+    "--new-account",
+    "hipc auth",
+    "hipc schema",
+    "hipc --help",
+    "tap/hipc",
+    "pip install hipc",
+)
+
+# An agent's fetch tool often cuts a page (llms_agent_eval.py cuts at 12,000 characters), so
+# what every agent must know has to come before that, and the index has to stay small.
+CONTRACT_CHARS = 12_000
+CONTRACT_FACTS = (
+    "You can run commands (a shell):",
+    "You cannot run commands (no shell):",
+    "https://docs.hippius.com/cli/agents",
+    "https://docs.hippius.com/cli/mcp",
+    "pip install --upgrade hippius",
+    "brew trust thenervelab/tap",
+    "hippius auth login",
+    "--dry-run",
+    "--yes",
+    "--secret-file",
+    "Never ask for an API token",
+)
+MAX_INDEX_BYTES = 20_480
 
 # Facts that must stay in the leaf file once it is on the default branch.
 LEAF_FACTS = {
@@ -149,6 +185,13 @@ def main() -> None:
     for banned in ROOT_FORBIDDEN:
         if banned in text:
             failures.append(f"root llms.txt advertises {banned}")
+
+    for fact in CONTRACT_FACTS:
+        if fact not in text[:CONTRACT_CHARS]:
+            failures.append(f"root llms.txt lacks {fact!r} in its first {CONTRACT_CHARS} characters")
+    size = len(text.encode("utf-8"))
+    if size > MAX_INDEX_BYTES:
+        failures.append(f"root llms.txt is {size} bytes, over {MAX_INDEX_BYTES}")
 
     for url in urls_in(text):
         code, content_type, body = curl(url)

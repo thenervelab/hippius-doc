@@ -88,4 +88,5 @@ The console automatically follows your system's dark or light mode. If you'd pre
   <li><a href="/use/console/billing">Billing</a>: pick a plan and top up your balance. Accounts signed in with an access key need a Drive plan before they can upload.</li>
   <li><a href="/use/console/drive">Drive</a>: upload and manage your personal encrypted files.</li>
   <li><a href="/use/console/s3">Object Storage</a>: set up S3 compatible storage and manage access tokens.</li>
+  <li><a href="/cli">Command line</a>: install <code>hippius</code>, sign in once through the browser with <code>hippius auth login</code>, and drive the whole account from a terminal or a coding agent.</li>
 </Unordered>

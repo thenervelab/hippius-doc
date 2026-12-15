@@ -11,42 +11,38 @@ import Unordered from '@site/src/components/Unordered';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Hippius provides official typed **Python (`hippius-sandbox`)** and **TypeScript (`@hippius/sandbox`)** SDKs for driving Confidential Sandboxes from AI agent loops, evaluation harnesses, CI pipelines, and backend services. For interactive coding agents in Claude Code, Cursor, Claude Desktop, Windsurf, or OpenAI Codex CLI, you can also attach the built-in [Hippius MCP Server (`hipc mcp`)](/cli/mcp) with zero SDK code (`claude mcp add hippius -- uvx --from hippius hipc mcp`).
+Hippius provides official typed **Python (`hippius-sandbox`)** and **TypeScript (`@hippius/sandbox`)** SDKs for driving Confidential Sandboxes from AI agent loops, evaluation harnesses, CI pipelines, and backend services. For interactive coding agents in Claude Code, Cursor, Claude Desktop, Windsurf, or OpenAI Codex CLI, you can also attach the built-in [Hippius MCP Server (`hippius mcp`)](/cli/mcp) with zero SDK code (`claude mcp add hippius -- uvx --from hippius hipc mcp`).
 
-## Why Both SDKs Drive `hipc` (`0.25+`)
+## Why Both SDKs Drive the Hippius CLI (`0.25+`)
 
 Every workload operation on a Confidential Sandbox requires local cryptographic verification of the 1184-byte AMD SEV-SNP hardware report (`ARK -> ASK -> VCEK`), 64-byte `REPORT_DATA` binding, `measured_cmdline` owner-key pinning, and an inner end-to-end **TLS 1.3 mTLS (Ed25519)** handshake over the zero-install encrypted L4 byte tunnel (or `--direct` WireGuard).
 
-Instead of re-implementing SEV-SNP attestation and RA-TLS SPKI pinning in Python or Node.js userland, both official SDKs invoke `hipc --output json --no-input` under the hood (`hipc 0.25+`), passing tokens exclusively via environment variables (never process `argv`) and preserving the exact same hardware root-of-trust verification, symlink-safe `0600` file guards, `12 MiB` chunked transfers (up to `512 MiB`), and offline execution receipt signing as the Rust CLI.
+Instead of re-implementing SEV-SNP attestation and RA-TLS SPKI pinning in Python or Node.js userland, both official SDKs invoke `hippius --output json --no-input` under the hood (CLI `0.25+`), passing tokens exclusively via environment variables (never process `argv`) and preserving the exact same hardware root-of-trust verification, symlink-safe `0600` file guards, `12 MiB` chunked transfers (up to `512 MiB`), and offline execution receipt signing as the Rust CLI.
 
 ## Installation and Authentication
 
-### 1. Install `hipc` (`0.27+`) and Your SDK
+### 1. Install the Hippius CLI (`0.27+`) and Your SDK
 
 <Tabs groupId="sandbox-sdk-install">
 <TabItem value="python" label="Python (hippius-sandbox, Python 3.10+)" default>
 
 ```bash
-# 1. Install hipc 0.27+ (PyPI native binary wheel, Homebrew, or signed installer)
+# 1. Install Hippius CLI 0.27+ (PyPI native binary wheel, Homebrew, or signed installer)
 pip install --upgrade hippius
-# (or via Homebrew: brew install thenervelab/tap/hipc, or install.sh)
+# (or via Homebrew or install.sh: https://docs.hippius.com/cli)
 
 # 2. Install the official typed Python SDK from a thenervelab/hippius-cli checkout (or git+https)
 git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && pip install ./hippius-cli/sdk/python
 # (or directly: pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python")
 ```
 
-:::warning Install `hippius` on PyPI, never `pip install hipc`
-On PyPI, `hipc` is published under **`hippius`** (`pip install --upgrade hippius`), and the Sandbox SDKs are installed from `thenervelab/hippius-cli` on GitHub. Do **not** run `pip install hipc` — the `hipc` package on PyPI is an unrelated third-party HPC package.
-:::
-
 </TabItem>
 <TabItem value="typescript" label="TypeScript (@hippius/sandbox, Node.js 22.6+)">
 
 ```bash
-# 1. Install hipc 0.27+ (from PyPI as `hippius`, via Homebrew, or via install.sh)
+# 1. Install Hippius CLI 0.27+ (from PyPI as `hippius`, via Homebrew, or via install.sh)
 pip install --upgrade hippius
-# (or via Homebrew: brew install thenervelab/tap/hipc, or curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh)
+# (or via Homebrew or install.sh: https://docs.hippius.com/cli)
 
 # 2. Clone and install the official TypeScript SDK from GitHub
 git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && npm install ./hippius-cli/sdk/typescript
@@ -62,7 +58,7 @@ Authenticate once locally via browser device code, or inject `HIPPIUS_TOKEN` in 
 
 ```bash
 # Interactive workstation login (explicit opt-in to "sandbox" scope)
-hipc auth login --web --scopes billing,compute,read,registry,storage,sandbox
+hippius auth login --web --scopes billing,compute,read,registry,storage,sandbox
 
 # Headless container / CI / AI agent worker
 export HIPPIUS_TOKEN="hipc_pat_YOUR_SANDBOX_SCOPED_TOKEN"
@@ -76,7 +72,7 @@ While the platform promo-trial runtime switch is enabled, non-disputed accounts 
 
 ### Quickstart with Context Manager
 
-Using `Sandbox.create(...)` as a context manager ensures the sandbox VM is destroyed (`hipc sandbox delete --yes`) and its in-RAM LUKS2 disk key is crypto-erased automatically when the `with` block exits — even if your code raises an exception.
+Using `Sandbox.create(...)` as a context manager ensures the sandbox VM is destroyed (`hippius sandbox delete --yes`) and its in-RAM LUKS2 disk key is crypto-erased automatically when the `with` block exits — even if your code raises an exception.
 
 ```python
 from hippius_sandbox import Sandbox
@@ -162,9 +158,9 @@ print(res.stdout)
 sbx.delete()
 ```
 
-### Promoting a Sandbox to a Full Confidential VM in Python (`sbx.convert_to_vm`, `hipc 0.27+`)
+### Promoting a Sandbox to a Full Confidential VM in Python (`sbx.convert_to_vm`, CLI `0.27+`)
 
-When an AI agent or prototype outgrows a sandbox (needing `root`/`sudo`, OpenSSH, Web Terminal, scheduled backups, port exposure, or no 24-hour TTL), call `sbx.convert_to_vm(...)`. Under the hood, `hipc` (`0.27+`) exports and `SHA-256`-verifies `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS, provisions a matching Ubuntu 24.04 LTS Confidential VM (`POST /api/compute/sandboxes/<id>/convert-to-vm/`, optionally in [Zero-KBS Sealed mode](/use/compute/sealed-customer-keys) with `sealed=True`), restores your files over end-to-end encrypted OpenSSH (`POST /api/compute/vms/<vm_id>/ssh-ticket/`), and deletes the source sandbox unless `keep_sandbox=True` (requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
+When an AI agent or prototype outgrows a sandbox (needing `root`/`sudo`, OpenSSH, Web Terminal, scheduled backups, port exposure, or no 24-hour TTL), call `sbx.convert_to_vm(...)`. Under the hood, the Hippius CLI (`0.27+`) exports and `SHA-256`-verifies `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS, provisions a matching Ubuntu 24.04 LTS Confidential VM (`POST /api/compute/sandboxes/<id>/convert-to-vm/`, optionally in [Zero-KBS Sealed mode](/use/compute/sealed-customer-keys) with `sealed=True`), restores your files over end-to-end encrypted OpenSSH (`POST /api/compute/vms/<vm_id>/ssh-ticket/`), and deletes the source sandbox unless `keep_sandbox=True` (requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
 
 ```python
 from hippius_sandbox import Sandbox
@@ -176,7 +172,7 @@ promoted = sbx.convert_to_vm(
     keep_sandbox=False,
 )
 print("Promoted VM ID:", promoted["vm_id"])
-print("SSH command:", promoted["ssh_command"])  # hipc compute vms ssh <vm_id>
+print("SSH command:", promoted["ssh_command"])  # hippius compute vms ssh <vm_id>
 ```
 
 ### Python `Sandbox` API Summary
@@ -186,7 +182,7 @@ print("SSH command:", promoted["ssh_command"])  # hipc compute vms ssh <vm_id>
 | `Sandbox.create(*, template="python-3.12", flavor="small", region=None, ttl=None, persistent=False, env=None, idempotency_key=None, wait=True, wait_timeout=None, ...)` | Provisions and locally attests a new SEV-SNP sandbox VM (`persistent=True` enables `.stop()` / `.start()` on Full GA accounts); supports `with Sandbox.create(...) as sbx:` automatic teardown on exit. |
 | `Sandbox.get(sandbox_id, ...)` / `Sandbox.list(*, status=None, limit=None, ...)` | Fetches an existing sandbox or lists sandboxes on the account (`status` includes `"paused"`). |
 | `Sandbox.verify_receipt(receipt_file, *, expected_measurement=None, expected_owner_pk=None)` | Offline verification (`auth: none`) of a `hippius.sandbox-exec-receipt.v1` JSON file; returns `ReceiptVerification`. |
-| `sbx.exec(cmd, *, cwd=None, env=None, timeout=None, shell=False, receipt_out=None, check=True)` | Runs a foreground command over end-to-end `:8443` RA-TLS mTLS and returns `ExecResult` (`exit_code`, `stdout`, `stderr`, `duration_ms`, `timed_out`, `truncated`, `signal`). Pass `check=False` to return non-zero exit results without raising `HipcError`. |
+| `sbx.exec(cmd, *, cwd=None, env=None, timeout=None, shell=False, receipt_out=None, check=True)` | Runs a foreground command over end-to-end `:8443` RA-TLS mTLS and returns `ExecResult` (`exit_code`, `stdout`, `stderr`, `duration_ms`, `timed_out`, `truncated`, `signal`). Pass `check=False` to return non-zero exit results without raising `HippiusError`. |
 | `sbx.exec_detach(cmd, *, cwd=None, env=None, shell=False)` | Launches a detached background job inside `/tmp/.hippius-jobs/` and returns `DetachedJob` (`job_id`, `sandbox_id`, `pid`, `status`). |
 | `sbx.jobs()` / `sbx.get_job(job_id)` | Lists all detached background jobs (`list[DetachedJob]`) or inspects a single job's live status and `exit_code`. |
 | `sbx.job_logs(job_id, *, tail=None, stderr=False)` | Reads captured `stdout.log` (or `stderr.log` when `stderr=True`) and returns `JobLog` (`output`, `output_b64`, `stream`, `bytes`). |
@@ -195,7 +191,7 @@ print("SSH command:", promoted["ssh_command"])  # hipc compute vms ssh <vm_id>
 | `sbx.download(remote_path, local_path)` | Downloads a guest file up to `512 MiB` into a new mode-`0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`) and returns `TransferResult`. |
 | `sbx.list_files(path="/workspace")` / `sbx.remove_file(path)` | Lists directory entries (`list[DirectoryEntry]`) or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.stop()` / `sbx.start(*, wait=True, wait_timeout=None)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
-| `sbx.convert_to_vm(*, name=None, flavor=None, ssh_key_ids=None, ssh_identity_file=None, sealed=False, keep_sandbox=False, skip_files=False)` | Promotes a `ready` or `paused` sandbox (`hipc 0.27+`, requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM, transferring & `SHA-256`-verifying `/workspace` and `/home/sandbox` end-to-end encrypted (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
+| `sbx.convert_to_vm(*, name=None, flavor=None, ssh_key_ids=None, ssh_identity_file=None, sealed=False, keep_sandbox=False, skip_files=False)` | Promotes a `ready` or `paused` sandbox (CLI `0.27+`, requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM, transferring & `SHA-256`-verifying `/workspace` and `/home/sandbox` end-to-end encrypted (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
 | `sbx.extend(ttl_seconds)` / `sbx.delete(*, idempotency_key=None)` | Extends sandbox TTL or permanently destroys the sandbox VM and crypto-erases its LUKS2 disk. |
 
 ---
@@ -204,7 +200,7 @@ print("SSH command:", promoted["ssh_command"])  # hipc compute vms ssh <vm_id>
 
 ### Async Quickstart
 
-`@hippius/sandbox` provides strictly typed async methods (zero `any`, plus `[Symbol.asyncDispose]()` support for `await using`) for Node.js 22.6+ and TypeScript 5+ services and agent frameworks. Wire documents returned by `exec`, `execDetach`, `jobLogs`, and `verifyReceipt` preserve `hipc --output json` field names (`exit_code`, `job_id`, `output`, `stdout_sha256`):
+`@hippius/sandbox` provides strictly typed async methods (zero `any`, plus `[Symbol.asyncDispose]()` support for `await using`) for Node.js 22.6+ and TypeScript 5+ services and agent frameworks. Wire documents returned by `exec`, `execDetach`, `jobLogs`, and `verifyReceipt` preserve `hippius --output json` field names (`exit_code`, `job_id`, `output`, `stdout_sha256`):
 
 ```ts
 import { Sandbox } from "@hippius/sandbox";
@@ -273,9 +269,9 @@ console.log(out.stdout);
 await resumed.delete();
 ```
 
-### Promoting a Sandbox to a Full Confidential VM in TypeScript (`await sbx.convertToVm`, `hipc 0.27+`)
+### Promoting a Sandbox to a Full Confidential VM in TypeScript (`await sbx.convertToVm`, CLI `0.27+`)
 
-Promote any `ready` or `paused` sandbox into a full Ubuntu 24.04 LTS Confidential VM without Hippius ever seeing plaintext files (`hipc 0.27+`, requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
+Promote any `ready` or `paused` sandbox into a full Ubuntu 24.04 LTS Confidential VM without Hippius ever seeing plaintext files (CLI `0.27+`, requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
 
 ```ts
 import { Sandbox } from "@hippius/sandbox";
@@ -287,7 +283,7 @@ const promoted = await sbx.convertToVm({
   keepSandbox: false, // set true to keep the original sandbox after migration
 });
 console.log("Promoted VM ID:", promoted.vm_id);
-console.log("SSH command:", promoted.ssh_command); // hipc compute vms ssh <vm_id>
+console.log("SSH command:", promoted.ssh_command); // hippius compute vms ssh <vm_id>
 ```
 
 ### TypeScript `Sandbox` API Summary
@@ -301,20 +297,20 @@ console.log("SSH command:", promoted.ssh_command); // hipc compute vms ssh <vm_i
 | `sbx.execDetach(cmd, options?)` | Starts a detached background job inside `/tmp/.hippius-jobs/` and returns `DetachedJob` (`job_id`, `sandbox_id`, `pid`, `status`). |
 | `sbx.jobs()` / `sbx.getJob(jobId)` | Lists detached background jobs (`DetachedJob[]`) or fetches one job's live status. |
 | `sbx.jobLogs(jobId, options?)` | Reads `stdout.log` (or `stderr.log` with `{ stderr: true, tail }`) and returns `JobLog` (`output`, `output_b64`, `stream`, `bytes`). |
-| `sbx.killJob(jobId)` | Terminates a detached background job (`hipc sandbox jobs kill --yes`). |
+| `sbx.killJob(jobId)` | Terminates a detached background job (`hippius sandbox jobs kill --yes`). |
 | `sbx.upload(localPath, remotePath, mode?)` | Uploads a local file up to `512 MiB` (`12 MiB` chunks, optional octal `mode`) over pinned RA-TLS mTLS. |
 | `sbx.download(remotePath, localPath)` | Downloads a guest file up to `512 MiB` to a new `0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`). |
 | `sbx.listFiles(path?)` / `sbx.removeFile(path)` | Lists directory entries or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.stop()` / `sbx.start(options?)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
-| `sbx.convertToVm(options?)` | Promotes a `ready` or `paused` sandbox (`hipc 0.27+`, `name`, `flavor`, `sshKeyIds`, `sshIdentityFile`, `sealed`, `keepSandbox`, `skipFiles`; requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
-| `sbx.extend(ttlSeconds)` / `sbx.delete(idempotencyKey?)` | Extends sandbox TTL or permanently destroys the sandbox VM (`hipc sandbox delete --yes`) and stops billing immediately. |
+| `sbx.convertToVm(options?)` | Promotes a `ready` or `paused` sandbox (CLI `0.27+`, `name`, `flavor`, `sshKeyIds`, `sshIdentityFile`, `sealed`, `keepSandbox`, `skipFiles`; requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
+| `sbx.extend(ttlSeconds)` / `sbx.delete(idempotencyKey?)` | Extends sandbox TTL or permanently destroys the sandbox VM (`hippius sandbox delete --yes`) and stops billing immediately. |
 
 ## Related Guides
 
 <Unordered>
-  <li><a href="/cli/mcp">Hippius MCP Server (<code>hipc mcp</code>)</a>: one-line MCP integration for Claude Code, Cursor, Claude Desktop, Windsurf, and Codex CLI.</li>
+  <li><a href="/cli/mcp">Hippius MCP Server (<code>hippius mcp</code>)</a>: one-line MCP integration for Claude Code, Cursor, Claude Desktop, Windsurf, and Codex CLI.</li>
   <li><a href="/use/compute/sandboxes">Confidential Sandboxes Overview</a>: per-second pricing (<code>$0.020/hr</code> <code>nano</code>, <code>$0.039/hr</code> <code>small</code>, <code>$0.078/hr</code> <code>medium</code>, <code>$0.155/hr</code> <code>large</code>), Promo-Credit Trial tier rules, templates, quotas, and <a href="/use/compute/sandboxes#converting-a-sandbox-to-a-vm">converting a sandbox to a full Confidential VM</a>.</li>
-  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: complete <code>hipc sandbox</code> command flags, local port forwarding (<code>hipc sandbox forward</code>), offline receipt verification (<code>hipc sandbox verify-receipt</code>), and REST schemas.</li>
+  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: complete <code>hippius sandbox</code> command flags, local port forwarding (<code>hippius sandbox forward</code>), offline receipt verification (<code>hippius sandbox verify-receipt</code>), and REST schemas.</li>
   <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware attestation, execution receipt guarantees, and honest trust boundaries.</li>
-  <li><a href="/use/compute/sealed-customer-keys">Sealed VMs — You Hold the Key</a>: customer-held Zero-KBS LUKS2 disk keys (<code>--sealed</code>) and zero-install SSH (<code>hipc compute vms ssh &lt;vm_id&gt;</code>).</li>
+  <li><a href="/use/compute/sealed-customer-keys">Sealed VMs — You Hold the Key</a>: customer-held Zero-KBS LUKS2 disk keys (<code>--sealed</code>) and zero-install SSH (<code>hippius compute vms ssh &lt;vm_id&gt;</code>).</li>
 </Unordered>
