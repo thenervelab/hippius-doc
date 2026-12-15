@@ -53,7 +53,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 
 | Want to | Open |
 |---|---|
-| Store or fetch files from code, rclone, or a backup tool (S3, endpoint https://s3.hippius.com ) | [Object Storage quickstart](https://docs.hippius.com/use/quickstart), [hippius-s3 llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-s3/staging/llms.txt). Buckets and keys: `hippius s3` |
+| Store or fetch files from code, rclone, or a backup tool (S3, endpoint https://s3.hippius.com ) | [Object Storage quickstart](https://docs.hippius.com/use/quickstart), [hippius-s3 llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-s3/staging/llms.txt). Buckets and keys: `hippius s3`. Daily storage usage and cost per bucket: `hippius s3 buckets usage`, or the console Daily Usage tab |
 | Publish or pull a model or a container image | [Hub quickstart](https://docs.hippius.com/registry): stock `huggingface_hub` with `HF_ENDPOINT` set to https://hub.hippius.com and a `hip_` key, or `docker`. Keys and plans: `hippius hub` |
 | Run untrusted code, builds, or agent tasks in an isolated VM, from $0.020/hour | [Confidential Sandboxes](https://docs.hippius.com/use/compute/sandboxes), [CLI and API](https://docs.hippius.com/use/compute/sandboxes/cli-and-api), [Python and TypeScript SDKs](https://docs.hippius.com/use/compute/sandboxes/sdk), [security](https://docs.hippius.com/use/compute/sandboxes/security): `hippius sandbox` |
 | Run a VM, managed PostgreSQL, managed Kubernetes, or GitHub Actions runners | [Compute guide](https://docs.hippius.com/use/compute): `hippius compute` |
