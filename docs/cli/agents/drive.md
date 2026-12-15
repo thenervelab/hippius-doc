@@ -8,7 +8,7 @@ description: "How an agent lists, uploads, and downloads Hippius Drive files thr
 
 Read this when the user wants to put files into, or read files from, Hippius Drive, or mentions `hipc-drive` or `hippius drive files`.
 
-`hippius` manages the Drive plan (`hippius drive subscription get`) and moves no file itself. Files and keys belong to the drive extension, a separate program named `hipc-drive` that encrypts and signs each file on this machine; the server holds only ciphertext. Its two groups mount under the drive group: `hippius drive files` and `hippius drive key`. `hippius schema` names it in its `extensions` array, with its install command.
+`hippius` manages the Drive plan (`hippius drive subscription get`) and moves no file itself. Files and keys belong to the drive extension, a separate program named `hipc-drive` that encrypts and signs each file on this machine; the server holds only ciphertext. Its two groups are `hippius drive files` and `hippius drive key`. `hippius schema` names it in its `extensions` array, with its install command.
 
 ## Installing it
 
@@ -19,7 +19,7 @@ brew trust thenervelab/tap
 brew install thenervelab/tap/hipc-drive
 ```
 
-`hippius drive files ...` and `hippius drive key ...` run the installed program with the same words; use that form. While it is not installed they exit 2 with code `extension_missing`, send nothing, and the hint names the install command: ask the user to install it and stop. `hippius schema drive files` shows whether it is installed (`extensions[0].installed`) and lists its commands. When `installed` is false, read `extensions[0].problem`: null means the program is not there, so ask for the install; `"kind": "unsafe"` means it is there but `hippius` will not run it (`reason` says why: another owner, or writable by every user), and `"kind": "broken"` means it does not answer as the contract says. For both, ask the user to fix the install or `brew reinstall thenervelab/tap/hipc-drive`, not to install it. The program also runs on its own with the same grammar (`hipc-drive files list work`), but then `hippius` hands it no token.
+Both groups run the installed program with the same words; use that form. While it is not installed they exit 2 with code `extension_missing`, send nothing, and the hint names the install command: ask the user to install it and stop. `hippius schema drive files` shows whether it is installed (`extensions[0].installed`) and lists its commands. When `installed` is false, read `extensions[0].problem`: null means the program is not there, so ask for the install; `"kind": "unsafe"` means it is there but `hippius` will not run it (`reason` says why: another owner, or writable by every user), and `"kind": "broken"` means it does not answer as the contract says. For both, ask the user to fix the install or `brew reinstall thenervelab/tap/hipc-drive`, not to install it. The program also runs on its own with the same grammar (`hipc-drive files list work`), but then `hippius` hands it no token.
 
 ## What the user sets up, not you
 
