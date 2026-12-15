@@ -26,7 +26,7 @@ Choose **Headless Agent / CLI (`hippius`)** for zero-browser onboarding, or **Br
 
 ```bash
 # 1. Install the Hippius CLI (`hippius` 0.29+, published on PyPI as `hippius` — never `pip install hipc`)
-#    Or connect an MCP coding agent: claude mcp add hippius -- uvx --from hippius hipc mcp
+#    Or connect an MCP coding agent: claude mcp add hippius -- uvx --from hippius hippius mcp
 pip install --upgrade hippius
 
 # 2. Create an account from a local 12-word wallet key (no browser or email required)

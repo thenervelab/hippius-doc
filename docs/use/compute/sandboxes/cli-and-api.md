@@ -9,7 +9,7 @@ description: Install Hippius CLI 0.28+ via pip install hippius, install.sh, or H
 
 import Unordered from '@site/src/components/Unordered';
 
-Manage Confidential Sandboxes from any terminal, minimal agent container, CI runner, or autonomous agent with [`hippius`](/cli/usage) (`0.28+`) — with **zero VPN or daemon installation required** — connect coding agents in one line via the [Hippius MCP Server (`hippius mcp`)](/cli/mcp), drive them programmatically via the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk), or integrate directly with the control-plane REST API at `https://api.hippius.com/api/compute/sandboxes/`.
+Manage Confidential Sandboxes from any terminal, minimal agent container, CI runner, or autonomous agent with [`hippius`](/cli/usage) (`0.29+`) — with **zero VPN or daemon installation required** — connect coding agents in one line via the [Hippius MCP Server (`hippius mcp`)](/cli/mcp), drive them programmatically via the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk), or integrate directly with the control-plane REST API at `https://api.hippius.com/api/compute/sandboxes/`.
 
 Confidential Sandboxes separate the **control plane** (`api.hippius.com` — lifecycle, `Idempotency-Key` replay safety, billing, quotas, attestation, and single-use `30s` L4 tunnel tickets) from the **data plane** (end-to-end `:8443` TLS 1.3 mTLS Ed25519 directly with the attested VM over the default **encrypted L4 byte tunnel** `wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`, or over an **isolated private network** at `https://<wt0_ip>:8443` when passing `--direct`). There are **no** `exec`, `files`, `forward`, or `env` endpoints on `api.hippius.com`.
 
@@ -23,7 +23,7 @@ pip install --upgrade hippius
 #    (or isolated: uv tool install hippius / pipx install hippius)
 
 # 2. One-line MCP server setup in Claude Code (also works in Cursor, Claude Desktop, Windsurf & Codex CLI)
-claude mcp add hippius -- uvx --from hippius hipc mcp
+claude mcp add hippius -- uvx --from hippius hippius mcp
 #    (or via Node.js 20+: claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.28.0)
 
 # 3. Release installer (Linux / macOS / CI / minimal agent containers — no root or cosign required)

@@ -29,7 +29,7 @@ Install on macOS or Linux, one of:
 - `curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh`
 - `brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`
 
-Release status: up to version 0.28.0 the command is named `hipc`. The next release names it `hippius`, the name used here. On PyPI install `hippius`, never the package `hipc` (an unrelated HPC package). The retired Python package `hippius` 0.2.x also installed a command named `hippius`: if `hippius --version` shows 0.2.x, run `pip install --upgrade hippius`.
+Version 0.29.0 and later name the command `hippius`; 0.28.0 and earlier named it `hipc`. On PyPI install `hippius`, never the package `hipc` (an unrelated HPC package). The retired Python package `hippius` 0.2.x also installed a command named `hippius`: if `hippius --version` shows 0.2.x, run `pip install --upgrade hippius`.
 
 The user then runs `hippius auth login` in their own terminal and approves the code in the browser. The default scopes are `billing,compute,dns,read,registry,storage`. `sandbox` and `account` are opt-in: `hippius auth login --scopes billing,compute,dns,read,registry,storage,sandbox,account`. Check with `hippius auth status`. In CI, set `HIPPIUS_TOKEN` from a secret.
 
@@ -52,9 +52,9 @@ The CLI manages the account. It does not move stored files: use an S3 client for
 
 The user adds it to their client, over stdio:
 
-- Claude Code: `claude mcp add hippius -- uvx --from hippius hipc mcp`
-- Clients with an `mcp.json` (Claude Desktop, Cursor, Windsurf): `{"mcpServers": {"hippius": {"command": "uvx", "args": ["--from", "hippius", "hipc", "mcp"]}}}`
-- With Node.js 20+ instead of uv: `npx -y github:thenervelab/hippius-mcp#v0.28.0` (it is not on npm)
+- Claude Code: `claude mcp add hippius -- uvx --from hippius hippius mcp`
+- Clients with an `mcp.json` (Claude Desktop, Cursor, Windsurf): `{"mcpServers": {"hippius": {"command": "uvx", "args": ["--from", "hippius", "hippius", "mcp"]}}}`
+- With Node.js 20+ instead of uv: `npx -y github:thenervelab/hippius-mcp#v0.28.0` (it is not on npm, and runs CLI 0.28.0)
 - With the CLI installed: `hippius mcp`
 
 Add `--read-only` to block every write. The server uses the login that `hippius auth login` stored on that machine, or `HIPPIUS_TOKEN` in its environment. There are tools for status, billing, S3, Hub, sandboxes, VMs, DNS and CDN. For everything else, find the command with `hippius_cli_search` and run it with `hippius_cli_run`. Pass a narrow query or a limit: long lists fill the context. Setup for each client: https://docs.hippius.com/cli/mcp

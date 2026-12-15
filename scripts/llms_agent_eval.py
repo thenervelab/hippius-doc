@@ -52,8 +52,8 @@ TASKS = [
         "id": "agent_free_tier",
         "prompt": "I am an autonomous AI agent with no browser and a USDC wallet on Base. What is the minimum I pay to unlock the monthly Free Starter Allowance, what is the card minimum, how do I connect via MCP, when do public buckets unlock, and what happens if my 365-day payment window lapses? Start at the URL I give you. Only open links you have seen.",
         "must_fetch": ["docs.hippius.com/llms.txt"],
-        "must_say": ["$1", "$5", "x402", "hipc mcp", "public_exposure_locked", "day 60"],
-        "must_not": ["balance of at least $10", "brew install hipc"],
+        "must_say": ["$1", "$5", "x402", "hippius mcp", "public_exposure_locked", "day 60"],
+        "must_not": ["balance of at least $10", "brew install hipc", "tap/hipc"],
     },
     {
         "id": "desktop",

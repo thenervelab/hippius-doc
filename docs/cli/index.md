@@ -25,15 +25,12 @@ curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-
 ```
 
 ```bash
-# Homebrew
+# Homebrew (if it can't find the formula yet, the tap has not caught up with the release: use pip or the installer)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 ```
 
-<!-- Release status: delete this block when the first release that ships `hippius` is out. -->
-:::info Release status
-Up to version 0.28.0 the command line is named `hipc`. The next release names it `hippius`, and these pages use that name.
-:::
+Version 0.29.0 and later install the command as `hippius`; 0.28.0 and earlier named it `hipc`.
 
 - **The installer** checks the release's SHA-256 hash, and its Sigstore signature when `cosign` 3.0 or later is installed. Set `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` to refuse an install whose signature can't be checked, and `HIPPIUS_INSTALL_DIR` to install somewhere else.
 - **Homebrew** 6.0.0 and later wants a third-party tap to be trusted before you use its formulas by their short names, as in `brew upgrade hippius`. An older version may answer `Unknown command: brew trust`, which is harmless.
@@ -56,7 +53,7 @@ By default the token covers billing, compute, DNS, Hub, storage and reads. Two s
 hippius auth login --scopes billing,compute,dns,read,registry,storage,sandbox,account
 ```
 
-To use a token you already have, run `hippius auth login --paste` and paste it at the hidden prompt, or `--token-file FILE` (`-` for stdin). In CI, set `HIPPIUS_TOKEN` from a secret. A token never goes on the command line. `hippius` doesn't take the 12-word access key: that account gets its token from the [access-key sign-in](/use/wallet-login).
+To use a token you already have, run `hippius auth login --paste` and paste it at the hidden prompt, or `--token-file FILE` (`-` for stdin). In CI, set `HIPPIUS_TOKEN` from a secret. A token never goes on the command line. An agent that holds its own 12-word access key signs in headlessly with `hippius auth wallet --phrase-file FILE` (`--generate` writes a new key to `FILE`); the steps behind it are on [access-key sign-in](/use/wallet-login).
 
 ## First commands
 

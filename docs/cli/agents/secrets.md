@@ -30,6 +30,7 @@ With `--from-token-file`, `hippius s3 configure` reads the secret from the file 
 ## Secrets that go in, not out
 
 - A DNS provider credential (`--credentials-file` of `hippius cdn hostnames dns-setup`) and App Engine secret values (`--secrets-file` of `hippius compute app-engine apps create`, `apps update`, and `apps push-secrets`) come only from a file that is the user's own, mode 0600, not a symlink, in a directory no one else can write. Ask the user to create it; don't write the values into it yourself. With `x-hippius.secrets_source: owner`, `apps create` and `apps update` refuse `--secrets-file`; provision secrets directly to the attested guest over RA-TLS `:9443` with `hippius compute app-engine apps push-secrets` and a mode-0600 Ed25519 key (`--owner-key-file`).
+- A sandbox's secret environment variables go in the file `--env-file` of `hippius sandbox create` and `hippius sandbox exec` names, held to the same checks.
 - A Bittensor hotkey's words go only in the file `--hotkey-file` names.
 - An S3 secret key (`--secret-key-file` of `hippius s3 configure`), an invite token (`--token-file` of `hippius account invites accept`), and a Kubernetes cluster key (`--cluster-key-file`) are read from files too. The API token goes only to `hippius auth login`, on the user's machine, and so does the drive extension's own (`hippius auth login --extension drive --paste`), kept in the profile's drive slot. `hippius auth tokens list` shows every stored token without its value.
 

@@ -11,7 +11,7 @@ import Unordered from '@site/src/components/Unordered';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Hippius provides official typed **Python (`hippius-sandbox`)** and **TypeScript (`@hippius/sandbox`)** SDKs for driving Confidential Sandboxes from AI agent loops, evaluation harnesses, CI pipelines, and backend services. For interactive coding agents in Claude Code, Cursor, Claude Desktop, Windsurf, or OpenAI Codex CLI, you can also attach the built-in [Hippius MCP Server (`hippius mcp`)](/cli/mcp) with zero SDK code (`claude mcp add hippius -- uvx --from hippius hipc mcp`).
+Hippius provides official typed **Python (`hippius-sandbox`)** and **TypeScript (`@hippius/sandbox`)** SDKs for driving Confidential Sandboxes from AI agent loops, evaluation harnesses, CI pipelines, and backend services. For interactive coding agents in Claude Code, Cursor, Claude Desktop, Windsurf, or OpenAI Codex CLI, you can also attach the built-in [Hippius MCP Server (`hippius mcp`)](/cli/mcp) with zero SDK code (`claude mcp add hippius -- uvx --from hippius hippius mcp`).
 
 ## Why Both SDKs Drive the Hippius CLI (`0.25+`)
 

@@ -14,7 +14,7 @@ import Unordered from '@site/src/components/Unordered';
 
 The official **Hippius Model Context Protocol (MCP) Server** gives coding agents and IDE assistants native, safety-gated access to the entire Hippius cloud — including [Confidential Sandboxes](/use/compute/sandboxes), [Confidential VMs](/use/virtual-machines) and [Sealed VMs](/use/compute/sealed-customer-keys), [Object Storage](/use/quickstart), [Hippius Hub](/registry), [Authoritative DNS](/use/dns), [CDN & WAF](/use/cdn), Managed Kubernetes, Managed PostgreSQL, and Billing.
 
-It ships inside **the Hippius CLI** as a `stdio` JSON-RPC 2.0 MCP server (`hippius mcp`, including `--read-only` mode) and is also wrapped by the zero-dependency Node.js 20+ launcher **`@hippius/mcp`** (`thenervelab/hippius-mcp`, mirrored in `sdk/mcp` of [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli)).
+It ships inside **the Hippius CLI** (`hippius` 0.29.0 and later) as a `stdio` JSON-RPC 2.0 MCP server (`hippius mcp`, including `--read-only` mode) and is also wrapped by the zero-dependency Node.js 20+ launcher **`@hippius/mcp`** (`thenervelab/hippius-mcp`, mirrored in `sdk/mcp` of [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli)).
 
 ## MCP or the command line? {#mcp-or-cli}
 
@@ -24,22 +24,22 @@ It ships inside **the Hippius CLI** as a `stdio` JSON-RPC 2.0 MCP server (`hippi
   <li><strong>You want the guard rails</strong>: the MCP server also suits an agent with a shell when you want its confirmation step, its read-only mode, or its refusal to show secrets.</li>
 </Unordered>
 
-:::info Release status
-Up to version 0.28.0 the command line is named `hipc`. The next release names it `hippius`, and these pages use that name. The `uvx` lines below run the version on PyPI today, so they still say `hipc`.
+:::info Command name
+Version 0.29.0 and later name the command line `hippius`; 0.28.0 and earlier named it `hipc`. The `npx` launcher pinned to `hippius-mcp#v0.28.0` still downloads and runs `hipc` 0.28.0, which serves the same MCP protocol.
 :::
 
 ---
 
 ## One-Line Setup in Coding Agents
 
-Pick your agent or editor below. Using `uvx --from hippius hipc mcp` or `npx -y github:thenervelab/hippius-mcp#v0.28.0` requires zero manual CLI installation beforehand.
+Pick your agent or editor below. Using `uvx --from hippius hippius mcp` or `npx -y github:thenervelab/hippius-mcp#v0.28.0` requires zero manual CLI installation beforehand.
 
 <Tabs groupId="mcp-client">
 <TabItem value="claude-code" label="Claude Code" default>
 
 ```bash
 # Recommended: zero-install via uvx (fetches the native PyPI `hippius` binary wheel)
-claude mcp add hippius -- uvx --from hippius hipc mcp
+claude mcp add hippius -- uvx --from hippius hippius mcp
 
 # Alternative: the Node.js 20+ launcher, installed from GitHub (@hippius/mcp is not on npm)
 claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.28.0
@@ -51,7 +51,7 @@ claude mcp add hippius -- hippius mcp
 To enforce read-only inspection across the session, append `--read-only`:
 
 ```bash
-claude mcp add hippius -- uvx --from hippius hipc mcp --read-only
+claude mcp add hippius -- uvx --from hippius hippius mcp --read-only
 ```
 
 </TabItem>
@@ -64,7 +64,7 @@ Add `"hippius"` to your MCP configuration file (`.cursor/mcp.json`, Windsurf `mc
   "mcpServers": {
     "hippius": {
       "command": "uvx",
-      "args": ["--from", "hippius", "hipc", "mcp"]
+      "args": ["--from", "hippius", "hippius", "mcp"]
     }
   }
 }
@@ -110,7 +110,7 @@ Or run zero-install through `uvx` without installing `hippius` globally:
 ```toml title="~/.codex/config.toml (via uvx)"
 [mcp_servers.hippius]
 command = "uvx"
-args = ["--from", "hippius", "hipc", "mcp"]
+args = ["--from", "hippius", "hippius", "mcp"]
 ```
 
 </TabItem>
@@ -146,7 +146,7 @@ For headless containers, CI agents, or project-scoped least-privilege tokens (su
   "mcpServers": {
     "hippius": {
       "command": "uvx",
-      "args": ["--from", "hippius", "hipc", "mcp"],
+      "args": ["--from", "hippius", "hippius", "mcp"],
       "env": {
         "HIPPIUS_TOKEN": "hipc_pat_YOUR_SCOPED_TOKEN"
       }
@@ -201,7 +201,7 @@ Every tool call that creates billed resources, modifies production routing, rota
 
 ### 2. Server-Level `--read-only` Mode
 
-Start the server with `hippius mcp --read-only` (supported identically via `uvx --from hippius hipc mcp --read-only` and `npx -y github:thenervelab/hippius-mcp#v0.28.0 --read-only`) to disable **all** mutating and billable tools at startup. In `--read-only` mode, even if an agent passes `"confirm": true` or calls `hippius_cli_run` on a write subcommand, the server rejects the request locally before any network call is made.
+Start the server with `hippius mcp --read-only` (supported identically via `uvx --from hippius hippius mcp --read-only` and `npx -y github:thenervelab/hippius-mcp#v0.28.0 --read-only`) to disable **all** mutating and billable tools at startup. In `--read-only` mode, even if an agent passes `"confirm": true` or calls `hippius_cli_run` on a write subcommand, the server rejects the request locally before any network call is made.
 
 ### 3. Zero Raw One-Time Secrets in LLM Context (`secret_file`)
 

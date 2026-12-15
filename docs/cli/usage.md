@@ -38,7 +38,7 @@ pip install --upgrade hippius
 # signature when cosign is installed; HIPPIUS_INSTALL_REQUIRE_COSIGN=1 requires the signature)
 curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
-# Or via Homebrew (macOS and Linux)
+# Or via Homebrew (macOS and Linux; if it can't find the formula yet, use pip or the installer)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 
@@ -56,7 +56,7 @@ An agent that can run commands uses the command line itself: see [Hippius CLI fo
 
 ```bash
 # One-line setup in Claude Code (via uvx — zero pre-install)
-claude mcp add hippius -- uvx --from hippius hipc mcp
+claude mcp add hippius -- uvx --from hippius hippius mcp
 
 # Or via Node.js 20+ (the hippius-mcp launcher, installed from GitHub) or a local hippius installation
 claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.28.0
@@ -90,4 +90,4 @@ The old IPFS-based Hippius CLI and SDKs no longer store or fetch files, because 
 
 The current command line, `hippius` from [thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli), is not deprecated. If `hippius --help` doesn't list `compute` and `sandbox`, an old 0.2.x Python package is first on your `PATH`: upgrade it as shown above.
 
-The PyPI package `hippius` installs the command line only; use `hippius-drive` for Drive or an S3 client for Object Storage bytes. Legacy storage-miner chain registration that requires the old `0.2.x` Python CLI must pin `pip install "hippius==0.2.77"`: see [Registering in the Hippius Blockchain](/earn/register-in-blockchain).
+On PyPI, `hippius` 0.29.0 and later installs the `hippius` command (0.28.x installed it as `hipc`), and only the command line; use `hippius-drive` for Drive or an S3 client for Object Storage bytes. Legacy storage-miner chain registration that requires the old `0.2.x` Python CLI must pin `pip install "hippius==0.2.77"`: see [Registering in the Hippius Blockchain](/earn/register-in-blockchain).
