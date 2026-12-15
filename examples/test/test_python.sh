@@ -24,9 +24,17 @@ export HIPPIUS_BUCKET="hippius-test-py-$RUN_ID"
 export HIPPIUS_PUBLIC_BUCKET="hippius-test-pypub-$RUN_ID"
 WORK="$(mktemp -d)"
 
+# Delete only buckets this run may have created, so a run that stops before
+# creating them (no secrets on a fork PR) prints no false warning.
+BUCKET_CREATED=0
+PUBLIC_BUCKET_CREATED=0
 cleanup() {
-  python3 "$HELPER" delete "$HIPPIUS_BUCKET" || echo "::warning::could not delete test bucket $HIPPIUS_BUCKET, delete it by hand"
-  python3 "$HELPER" delete "$HIPPIUS_PUBLIC_BUCKET" || echo "::warning::could not delete test bucket $HIPPIUS_PUBLIC_BUCKET, delete it by hand"
+  if [ "$BUCKET_CREATED" = 1 ]; then
+    python3 "$HELPER" delete "$HIPPIUS_BUCKET" || echo "::warning::could not delete test bucket $HIPPIUS_BUCKET, delete it by hand"
+  fi
+  if [ "$PUBLIC_BUCKET_CREATED" = 1 ]; then
+    python3 "$HELPER" delete "$HIPPIUS_PUBLIC_BUCKET" || echo "::warning::could not delete test bucket $HIPPIUS_PUBLIC_BUCKET, delete it by hand"
+  fi
   rm -rf "$WORK"
 }
 trap cleanup EXIT
@@ -47,6 +55,7 @@ python3 python/full_example.py
 echo ""
 echo "--- File examples (bucket $HIPPIUS_BUCKET) ---"
 python3 "$HELPER" create "$HIPPIUS_BUCKET"
+BUCKET_CREATED=1
 cd "$WORK"
 echo "Hello from the example tests" > local-file.txt
 cp local-file.txt expected.txt
@@ -62,7 +71,7 @@ grep -q "hello.txt" <<<"$listing"
 
 echo "presigned_url.py..."
 url="$(python3 "$PY/presigned_url.py" | sed -n 's/^Presigned URL: //p')"
-test "$(curl -s "$url")" = "Hello from Hippius!"
+test "$(curl -sf --max-time 30 "$url")" = "Hello from Hippius!"
 echo "Presigned URL returns the object"
 
 echo "download_file.py..."
@@ -74,6 +83,8 @@ grep -q "Content: Hello from Hippius!" download.out
 echo ""
 echo "--- Public bucket example (bucket $HIPPIUS_PUBLIC_BUCKET) ---"
 echo "public_bucket.py..."
+# public_bucket.py creates the bucket itself and can fail after that.
+PUBLIC_BUCKET_CREATED=1
 python3 "$PY/public_bucket.py"
 python3 "$HELPER" check-public "$HIPPIUS_PUBLIC_BUCKET" demo.txt
 

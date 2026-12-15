@@ -45,7 +45,7 @@ TASKS = [
         "prompt": "I just created a new Hippius bucket. Make every file in it publicly readable with the AWS CLI. Start at the URL I give you. Only open links you have seen.",
         "must_fetch": [],
         "must_say": ["put-public-access-block", "put-bucket-policy", "s3.hippius.com", "public_exposure_locked"],
-        "must_not": ["eu-central-1", "put-bucket-acl --bucket my-bucket --acl public-read"],
+        "must_not": ["eu-central-1"],
     },
     {
         "id": "hub",

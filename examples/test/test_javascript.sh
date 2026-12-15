@@ -20,10 +20,16 @@ if [ ! -f "$EXAMPLES_ROOT/.env" ]; then
 fi
 
 export DOTENV_CONFIG_PATH="$EXAMPLES_ROOT/.env"
-export HIPPIUS_BUCKET="hippius-test-js-$(date +%s)-$RANDOM"
+HIPPIUS_BUCKET="hippius-test-js-$(date +%s)-$RANDOM"
+export HIPPIUS_BUCKET
 
+# Delete only a bucket this run created, so a run that stops before creating
+# it (no secrets on a fork PR) prints no false warning.
+BUCKET_CREATED=0
 cleanup() {
-  python3 "$HELPER" delete "$HIPPIUS_BUCKET" || echo "::warning::could not delete test bucket $HIPPIUS_BUCKET, delete it by hand"
+  if [ "$BUCKET_CREATED" = 1 ]; then
+    python3 "$HELPER" delete "$HIPPIUS_BUCKET" || echo "::warning::could not delete test bucket $HIPPIUS_BUCKET, delete it by hand"
+  fi
   rm -f "$JS_DIR/file.txt"
 }
 trap cleanup EXIT
@@ -44,6 +50,7 @@ node full-example.mjs
 echo ""
 echo "--- File examples (bucket $HIPPIUS_BUCKET) ---"
 python3 "$HELPER" create "$HIPPIUS_BUCKET"
+BUCKET_CREATED=1
 echo "Hello from the example tests" > file.txt
 
 echo "upload-file.mjs..."
@@ -57,7 +64,7 @@ grep -q "hello.txt" <<<"$listing"
 
 echo "presigned-url.mjs..."
 url="$(node presigned-url.mjs | sed -n 's/^Presigned URL: //p')"
-test "$(curl -s "$url")" = "Hello from Hippius!"
+test "$(curl -sf --max-time 30 "$url")" = "Hello from Hippius!"
 echo "Presigned URL returns the object"
 
 echo "download-file.mjs..."
