@@ -52,7 +52,7 @@ hippius-drive --version
 The `[login]` part adds what the tool needs to sign in with an access key. Leave it out if you will only use an API token from the console.
 
 :::warning Not the `hippius` package on PyPI
-`pip install hippius` installs the `hipc` control-plane CLI (not the Drive file client). To upload and download Drive files, install `hippius-drive` from GitHub as shown above.
+`pip install hippius` installs the [Hippius command line](/cli), which manages your account, not Drive files. To upload and download Drive files, install `hippius-drive` from GitHub as shown above.
 :::
 
 ## How sign-in works

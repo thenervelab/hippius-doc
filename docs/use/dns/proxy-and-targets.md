@@ -105,15 +105,15 @@ Because terminating TLS at *any* edge proxy breaks the direct cryptographic bind
 |---|---|---|
 | **DNS Proxy State** | `DNS Only` (`"proxied": false`) | `Edge Proxied` (`"proxied": true`, CDN + WAF) |
 | **Where TLS Terminates** | **Inside the guest AMD SEV-SNP CVM** | **Inside confidential edge cache nodes** |
-| **End-to-End SEV-SNP Channel Binding** | **Preserved (`channel_bound: true`)** — clients running [`hipc compute app-engine verify --url tls://...`](/use/compute/app-engine/verify) verify that the exact TLS 1.3 server SPKI is bound in the chip-signed `REPORT_DATA` | **Not channel-bound end-to-end** — edge nodes terminate outer visitor TLS before forwarding to origin |
+| **End-to-End SEV-SNP Channel Binding** | **Preserved (`channel_bound: true`)** — clients running [`hippius compute app-engine verify --url tls://...`](/use/compute/app-engine/verify) verify that the exact TLS 1.3 server SPKI is bound in the chip-signed `REPORT_DATA` | **Not channel-bound end-to-end** — edge nodes terminate outer visitor TLS before forwarding to origin |
 | **DANE `TLSA` Key Pinning** | **Supported** — publish `_443._tcp.<subname>` (`TLSA 3 1 1 <ratls_spki_sha256>`) signed by offline DNSSEC | Not applicable (edge serves standard WebPKI CA certificate) |
 | **Edge Caching, DDoS Rate Limits & WAF** | Handled directly by the guest enclave | **Full Hippius CDN caching + WAF rules & rate limits** |
-| **Best For** | Verifiable enclave APIs, key signers, zero-knowledge AI inference, and `hipc` / SDK clients verifying `channel_bound: true` | Public browser frontends and web apps that prioritize WebPKI certificates, edge caching, and WAF filtering |
+| **Best For** | Verifiable enclave APIs, key signers, zero-knowledge AI inference, and `hippius` / SDK clients verifying `channel_bound: true` | Public browser frontends and web apps that prioritize WebPKI certificates, edge caching, and WAF filtering |
 
 :::tip Hybrid Split-Subdomain Pattern
 Most confidential applications combine both modes inside the same zone:
 - Serve the public web UI on `@` or `app.example.com` with **`mode: "proxied"`** (S3 bucket or App Engine behind Edge CDN + WAF).
-- Expose the verifiable enclave API on `enclave.example.com` with **`mode: "direct_ratls"`** (`DNS Only` + DNSSEC-signed `TLSA`) so browsers, SDKs, and auditors running `hipc compute app-engine verify` preserve unbroken end-to-end AMD SEV-SNP attestation (`channel_bound: true`).
+- Expose the verifiable enclave API on `enclave.example.com` with **`mode: "direct_ratls"`** (`DNS Only` + DNSSEC-signed `TLSA`) so browsers, SDKs, and auditors running `hippius compute app-engine verify` preserve unbroken end-to-end AMD SEV-SNP attestation (`channel_bound: true`).
 :::
 
 #### Example: Direct Hardware-Attested RA-TLS + DNSSEC `TLSA` Pin

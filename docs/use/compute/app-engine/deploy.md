@@ -13,10 +13,10 @@ import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
 import Screenshot from '@site/src/components/Screenshot';
 
-This page covers deploying and updating an app in the console, with `hipc` and over the API. Read the [App engine overview](/use/compute/app-engine) first for what the app engine proves, and what it doesn't.
+This page covers deploying and updating an app in the console, with `hippius` and over the API. Read the [App engine overview](/use/compute/app-engine) first for what the app engine proves, and what it doesn't.
 
 :::warning Beta: bundle secrets and unencrypted volumes are readable by Hippius
-With the default `secrets_source: "bundle"`, Hippius stores and delivers secret values in the launch bundle, and Hippius can read unencrypted volume contents. To keep secret values out of Hippius's reach, use [zero-knowledge owner secrets](#zero-knowledge-owner-secrets) (`x-hippius.secrets_source: "owner"`, where `owner_secrets` is enabled in `hipc compute app-engine get`), and encrypt sensitive volume data in your app (for example with keys derived via the [workload guest socket](#workload-guest-socket)).
+With the default `secrets_source: "bundle"`, Hippius stores and delivers secret values in the launch bundle, and Hippius can read unencrypted volume contents. To keep secret values out of Hippius's reach, use [zero-knowledge owner secrets](#zero-knowledge-owner-secrets) (`x-hippius.secrets_source: "owner"`, where `owner_secrets` is enabled in `hippius compute app-engine get`), and encrypt sensitive volume data in your app (for example with keys derived via the [workload guest socket](#workload-guest-socket)).
 :::
 
 ## Compose requirements
@@ -41,18 +41,18 @@ The [compose rules reference](/use/compute/app-engine/compose-rules) lists every
 
 ### The `x-hippius` block
 
-`x-hippius` is part of the file, so it is measured with the rest: a verifier sees it too. Check which optional capabilities (`tls`, `guest_socket`, `owner_secrets`) are active on your account and guest release with `hipc compute app-engine get` (`GET /api/compute/app-engine/info/`).
+`x-hippius` is part of the file, so it is measured with the rest: a verifier sees it too. Check which optional capabilities (`tls`, `guest_socket`, `owner_secrets`) are active on your account and guest release with `hippius compute app-engine get` (`GET /api/compute/app-engine/info/`).
 
 | Key | Required | What it does |
 |---|---|---|
 | `version` | yes | The grammar version. Always `1`. |
 | `secrets` | when `secrets_source: "owner"` | The names of the [secrets](#secrets) the app receives. Each is `[A-Z][A-Z0-9_]{0,63}`, for example `"DB_PASSWORD"`. `APP_MASTER_SEED` is reserved for `guest_socket.<service>.derive_key: true` and cannot be mounted in `services.<name>.secrets`. |
-| `secrets_source` | no | `"bundle"` (the default: values sent to Hippius at launch/update) or `"owner"` ([zero-knowledge owner secrets](#zero-knowledge-owner-secrets): Hippius never receives or stores values; pushed directly to `:9443` over RA-TLS with `hipc compute app-engine apps push-secrets`, requires `secrets` and `owner_keys`). `"owner"` requires `owner_secrets: true` in `hipc compute app-engine get` (`400 app-owner-secrets-unavailable` otherwise). |
+| `secrets_source` | no | `"bundle"` (the default: values sent to Hippius at launch/update) or `"owner"` ([zero-knowledge owner secrets](#zero-knowledge-owner-secrets): Hippius never receives or stores values; pushed directly to `:9443` over RA-TLS with `hippius compute app-engine apps push-secrets`, requires `secrets` and `owner_keys`). `"owner"` requires `owner_secrets: true` in `hippius compute app-engine get` (`400 app-owner-secrets-unavailable` otherwise). |
 | `secrets_persistence` | no | Allowed only with `secrets_source: "owner"`: `"memory"` (**recommended** while measured-ACPI firmware is not yet the fleet default: held in zeroizing guest RAM and `/run/secrets` tmpfs only, requiring an attested `push-secrets` after every reboot) or `"sealed"` (the default: hardware-sealed to the VM's data disk under the AMD PSP's VCEK-derived key, surviving normal reboots of the same compose and `owner_keys` without a verifier in the loop). |
 | `tls` | no | `{ port: <1..65535>, upstream: "<service>:<port>" }`. Turns on RA-TLS: the runner generates a TLS key inside the VM, terminates TLS 1.3 on `tls.port` and forwards decrypted HTTP/TCP to `upstream` (a declared service and container port), and serves RA-TLS evidence on port `9443` with the same key. `tls.port` cannot be reserved (`9080`, `9443`, `51820`) or also listed in `ports`. Port `9443` RA-TLS also runs automatically when `secrets_source: "owner"` is set without `tls`. |
 | `logs` | no | `"none"` (the default), `"public"`, or `"owner"`. `"public"` serves the recent logs of each service to anyone on port `9080`. `"owner"` serves container logs only over RA-TLS on port `9443` to holders of `owner_keys`; it requires `owner_keys` and either `tls` or `secrets_source: "owner"`. |
 | `owner_keys` | when `logs: "owner"` or `secrets_source: "owner"` | `1` to `16` distinct `"ed25519:<64 lowercase hex>"` strings, each a valid Ed25519 public key of large order. Required when `logs` is `"owner"` or `secrets_source` is `"owner"`, and refused otherwise. See [Owner logs over RA-TLS](/use/compute/app-engine/verify#owner-logs-over-ra-tls) and [Zero-knowledge owner secrets](#zero-knowledge-owner-secrets). |
-| `guest_socket` | no | Map of `<declared service>: { quote: <bool>, derive_key: <bool> }`, mounting a dedicated Unix socket at `/run/hippius/guest.sock` inside each opted-in service (`quote` or `derive_key` must be `true`). Requires `guest_socket: true` in `hipc compute app-engine get` (`400 app-guest-socket-unavailable` otherwise). See [Workload guest socket](#workload-guest-socket). |
+| `guest_socket` | no | Map of `<declared service>: { quote: <bool>, derive_key: <bool> }`, mounting a dedicated Unix socket at `/run/hippius/guest.sock` inside each opted-in service (`quote` or `derive_key` must be `true`). Requires `guest_socket: true` in `hippius compute app-engine get` (`400 app-guest-socket-unavailable` otherwise). See [Workload guest socket](#workload-guest-socket). |
 | `publish_compose` | no | `true` makes the evidence and workload quotes carry the full compose file (`compose_b64`, including any plaintext `environment` entries — keep secrets in `x-hippius.secrets`, never in `environment`) so a verifier can inspect it without getting it from you. |
 | `upgrade_from` | no | Distinct 64-character lowercase hex SHA-256 hashes of earlier composes whose volumes this compose may open. See [Updates and lineage](#updates-and-lineage). Leave the key out when there are none: an empty list is refused. |
 
@@ -102,11 +102,11 @@ The container sees `PLAN_PRICE` as `$5 a month`. Replace the example digests and
 
 ### Validating and fixing a compose
 
-The console editor, `hipc`, and the API all provide multi-issue validation and deterministic rewriting before you launch anything:
+The console editor, `hippius`, and the API all provide multi-issue validation and deterministic rewriting before you launch anything:
 
 <Unordered>
-  <li><strong>Validate (<code>hipc compute app-engine validate --compose-file docker-compose.yaml</code> or <code>POST /api/compute/app-engine/validate/</code>):</strong> sends <code>{"{"}"compose": "&lt;exact UTF-8 text&gt;"{"}"}</code> (<code>vms:admin</code>, 30 requests/min). A valid file returns <code>200</code> with <code>compose_sha256</code>, <code>services</code>, <code>published_ports</code>, <code>secret_names</code>, <code>secrets_source</code>, <code>secrets_persistence</code>, <code>logs</code>, <code>publish_compose</code>, <code>upgrade_from</code>, <code>tls</code>, <code>owner_keys</code>, <code>guest_socket</code> and <code>"issues": []</code> (and <code>hipc</code> verifies that <code>compose_sha256</code> matches the local file). A refused file returns <code>400</code> with the first refusal (<code>error</code>, <code>detail</code>, <code>line</code>) plus <code>issues</code>: every detected YAML or grammar issue, each with <code>rule</code>, 1-based <code>line</code> and <code>column</code> (when known), a plain-English <code>message</code>, and a corrected <code>hint</code> line where one exists.</li>
-  <li><strong>Fix it (<code>hipc compute app-engine fix --compose-file docker-compose.yaml --output-file fixed.yaml</code> or <code>POST /api/compute/app-engine/fix/</code>):</strong> when a compose is refused in the console, click <BgStyledText>Fix it</BgStyledText> (or run <code>hipc compute app-engine fix</code>, 20 requests/min). It writes nothing on the server and applies deterministic transforms only: quotes plain values the way Docker Compose (YAML 1.2) reads them, converts short ports, volumes, commands, healthchecks and list-form <code>environment</code> / <code>labels</code> into the strict forms, turns clear folder bind mounts into named volumes, removes unsupported metadata (<code>version</code>, <code>name</code>, <code>logging</code>, <code>pull_policy</code>, <code>platform: linux/amd64</code>, <code>container_name</code> when equal to the service name), adds <code>x-hippius: {"{"} version: 1 {"}"}</code> if missing, and pins image tags to <code>linux/amd64</code> SHA-256 digests on <code>docker.io</code>, <code>ghcr.io</code>, <code>lscr.io</code> and <code>quay.io</code>.</li>
+  <li><strong>Validate (<code>hippius compute app-engine validate --compose-file docker-compose.yaml</code> or <code>POST /api/compute/app-engine/validate/</code>):</strong> sends <code>{"{"}"compose": "&lt;exact UTF-8 text&gt;"{"}"}</code> (<code>vms:admin</code>, 30 requests/min). A valid file returns <code>200</code> with <code>compose_sha256</code>, <code>services</code>, <code>published_ports</code>, <code>secret_names</code>, <code>secrets_source</code>, <code>secrets_persistence</code>, <code>logs</code>, <code>publish_compose</code>, <code>upgrade_from</code>, <code>tls</code>, <code>owner_keys</code>, <code>guest_socket</code> and <code>"issues": []</code> (and <code>hippius</code> verifies that <code>compose_sha256</code> matches the local file). A refused file returns <code>400</code> with the first refusal (<code>error</code>, <code>detail</code>, <code>line</code>) plus <code>issues</code>: every detected YAML or grammar issue, each with <code>rule</code>, 1-based <code>line</code> and <code>column</code> (when known), a plain-English <code>message</code>, and a corrected <code>hint</code> line where one exists.</li>
+  <li><strong>Fix it (<code>hippius compute app-engine fix --compose-file docker-compose.yaml --output-file fixed.yaml</code> or <code>POST /api/compute/app-engine/fix/</code>):</strong> when a compose is refused in the console, click <BgStyledText>Fix it</BgStyledText> (or run <code>hippius compute app-engine fix</code>, 20 requests/min). It writes nothing on the server and applies deterministic transforms only: quotes plain values the way Docker Compose (YAML 1.2) reads them, converts short ports, volumes, commands, healthchecks and list-form <code>environment</code> / <code>labels</code> into the strict forms, turns clear folder bind mounts into named volumes, removes unsupported metadata (<code>version</code>, <code>name</code>, <code>logging</code>, <code>pull_policy</code>, <code>platform: linux/amd64</code>, <code>container_name</code> when equal to the service name), adds <code>x-hippius: {"{"} version: 1 {"}"}</code> if missing, and pins image tags to <code>linux/amd64</code> SHA-256 digests on <code>docker.io</code>, <code>ghcr.io</code>, <code>lscr.io</code> and <code>quay.io</code>.</li>
   <li><strong>Review before applying:</strong> <code>fix/</code> returns <code>fixed_compose</code>, <code>compose_sha256</code>, <code>valid</code>, <code>changes</code> (marking <code>semantic: true</code> when runtime behaviour changes, such as pinning an image tag or turning a host folder into an empty named volume), <code>unresolved</code> (constructs that must still be edited by hand, such as UDP ports, <code>privileged</code>, <code>build</code> or private images), <code>images</code> and <code>issues</code>. If the input cannot be parsed at all or exceeds 64 KiB, it returns <code>400</code> (<code>app-compose-required</code>, <code>app-fix-too-large</code> or <code>app-fix-unparseable</code>). Once you accept <code>fixed_compose</code>, use those exact bytes as your compose file.</li>
 </Unordered>
 
@@ -123,11 +123,11 @@ The console editor, `hipc`, and the API all provide multi-issue validation and d
 
 <Screenshot src="/img/console/app-engine/deploy.png" alt="The Deploy an app form: the compose passes grammar v1 and shows its SHA-256, services, published port and secret, with a summary of size, public IPv4 and price" dark raw />
 
-From the command line with `hipc`:
+From the command line with `hippius`:
 
 ```bash
 # Bundle secrets (default secrets_source: "bundle"; secrets.json has mode 0600)
-hipc compute app-engine apps create \
+hippius compute app-engine apps create \
   --flavor small \
   --compose-file docker-compose.yaml \
   --secrets-file secrets.json \
@@ -136,14 +136,14 @@ hipc compute app-engine apps create \
 
 # Zero-knowledge owner secrets (x-hippius.secrets_source: "owner"): omit --secrets-file at create,
 # then push directly to the attested VM over RA-TLS once it reaches awaiting-secrets
-hipc compute app-engine apps create \
+hippius compute app-engine apps create \
   --flavor small \
   --compose-file docker-compose.yaml \
   --region FR \
   --yes
 ```
 
-The app appears as **Launching** while the VM boots. For `secrets_source: "bundle"`, the containers start once the runner has pulled the images; for `secrets_source: "owner"`, the runner pauses at `awaiting-secrets` until you run `hipc compute app-engine apps push-secrets`. Watch the [app runtime](#deployment-status-and-runtime-status) for that.
+The app appears as **Launching** while the VM boots. For `secrets_source: "bundle"`, the containers start once the runner has pulled the images; for `secrets_source: "owner"`, the runner pauses at `awaiting-secrets` until you run `hippius compute app-engine apps push-secrets`. Watch the [app runtime](#deployment-status-and-runtime-status) for that.
 
 ## Secrets
 
@@ -164,7 +164,7 @@ How secrets reach the VM depends on `x-hippius.secrets_source`:
 
 ### Zero-knowledge owner secrets (`secrets_source: "owner"`) {#zero-knowledge-owner-secrets}
 
-`x-hippius.secrets_source: "owner"` keeps secret values completely out of Hippius's API, database and launch bundle. It requires an account and guest release where `owner_secrets` is `true` in `hipc compute app-engine get` (`GET /api/compute/app-engine/info/`; refused otherwise with `400 app-owner-secrets-unavailable`).
+`x-hippius.secrets_source: "owner"` keeps secret values completely out of Hippius's API, database and launch bundle. It requires an account and guest release where `owner_secrets` is `true` in `hippius compute app-engine get` (`GET /api/compute/app-engine/info/`; refused otherwise with `400 app-owner-secrets-unavailable`).
 
 ```yaml title="docker-compose.yaml (owner-managed secrets)"
 services:
@@ -188,30 +188,30 @@ x-hippius:
 <Unordered>
   <li><strong>Compose rules:</strong> requires at least one secret in <code>x-hippius.secrets</code> and <code>1</code> to <code>16</code> Ed25519 public keys in <code>x-hippius.owner_keys</code>. <code>x-hippius.tls</code> is optional: the runner starts its RA-TLS listener on TCP port <code>9443</code> automatically whenever <code>secrets_source</code> is <code>"owner"</code>.</li>
   <li><strong>Refused on Hippius APIs:</strong> sending <code>secrets</code> on <code>POST /api/compute/app-engine/apps/</code> or <code>PUT /api/compute/app-engine/apps/&lt;vm_id&gt;/compose/</code> returns <code>400 app-secrets-owner-managed</code>, Hippius stores an empty ciphertext, and the launch bundle refuses any secret entry (<code>secret-forbidden-in-bundle</code>).</li>
-  <li><strong>Attested push over RA-TLS:</strong> on boot (when no matching sealed envelope exists on disk, or when <code>secrets_persistence</code> is <code>"memory"</code>), the runner verifies the compose, pulls the images, keeps published ports closed and waits in <code>awaiting-secrets</code>. Push your secrets directly from your machine with <code>hipc</code>:</li>
+  <li><strong>Attested push over RA-TLS:</strong> on boot (when no matching sealed envelope exists on disk, or when <code>secrets_persistence</code> is <code>"memory"</code>), the runner verifies the compose, pulls the images, keeps published ports closed and waits in <code>awaiting-secrets</code>. Push your secrets directly from your machine with <code>hippius</code>:</li>
 </Unordered>
 
 ```bash
 chmod 600 owner.pem secrets.json
-hipc compute app-engine apps push-secrets <vm_id> \
+hippius compute app-engine apps push-secrets <vm_id> \
   --compose-file docker-compose.yaml \
   --owner-key-file owner.pem \
   --secrets-file secrets.json \
   --yes
 ```
 
-`hipc` verifies the VM over RA-TLS (`:9443`, `channel_bound: true`) against AMD's root keys, release key `v1`, `<vm_id>`, and your local `docker-compose.yaml` **before** sending any secret bytes, then signs and posts the secret map on that same TLS 1.3 connection (`GET /secrets/nonce` + `POST /secrets`). See [Zero-knowledge owner secrets over RA-TLS](/use/compute/app-engine/verify#zero-knowledge-owner-secrets-over-ra-tls) for the wire protocol and `secrets.json` format (`{"NAME": "<utf-8>"}` or `{"secrets": {"NAME": "<base64>"}}`, with `APP_MASTER_SEED` as 64 lowercase hex characters for 32 non-zero bytes).
+`hippius` verifies the VM over RA-TLS (`:9443`, `channel_bound: true`) against AMD's root keys, release key `v1`, `<vm_id>`, and your local `docker-compose.yaml` **before** sending any secret bytes, then signs and posts the secret map on that same TLS 1.3 connection (`GET /secrets/nonce` + `POST /secrets`). See [Zero-knowledge owner secrets over RA-TLS](/use/compute/app-engine/verify#zero-knowledge-owner-secrets-over-ra-tls) for the wire protocol and `secrets.json` format (`{"NAME": "<utf-8>"}` or `{"secrets": {"NAME": "<base64>"}}`, with `APP_MASTER_SEED` as 64 lowercase hex characters for 32 non-zero bytes).
 
 How `x-hippius.secrets_persistence` controls reboot behaviour:
 
 | `secrets_persistence` | Behaviour |
 |---|---|
 | `"memory"` (**recommended** until measured-ACPI firmware is the fleet default) | Secrets live strictly in zeroizing guest RAM (`APP_MASTER_SEED`) and `/run/secrets` tmpfs (`0444` inside a `0711` `root:root` directory). Every reboot, stop/start or failover returns the VM to `awaiting-secrets` until you run `push-secrets` again, so a fresh verifier check (including `index-head.json` `seq` floor, newest `guest_release`, and TCB checks) runs before any secret enters the VM. Any prior `.hippius-app-sealed-secrets` file from an earlier `"sealed"` compose revision is left untouched on disk (never unsealed or deleted) so rolling back to that `"sealed"` revision does not lose its envelope. |
-| `"sealed"` (default) | `POST /secrets` returns `200 OK` only after the runner has durably encrypted and synced the secret map to `/var/lib/hippius-data/.hippius-app-sealed-secrets` (`0600`) with `ChaCha20-Poly1305` under an `HKDF-SHA256` key derived from the AMD PSP's VCEK-bound hardware key (`GUEST_POLICY \| MEASUREMENT`, VMPL 0) and a fresh 32-byte random salt, with AEAD AAD binding `vm_id`, `compose_sha256` and `owner_keys` (including `APP_MASTER_SEED` when `derive_key: true` is used). Normal reboots of the same VM, compose and `owner_keys` unseal unattended with no remote verifier in the boot loop — convenient for unattended availability, with the residual that host-controlled inputs outside `MEASUREMENT` (such as `host-acpi` until static-ACPI firmware is the default, or whole-disk state replay on the same host) are not re-verified by `hipc` at boot. Changing the compose, `owner_keys` or guest launch measurement changes the hardware key or AAD, so the new revision waits in `awaiting-secrets` until you push again. |
+| `"sealed"` (default) | `POST /secrets` returns `200 OK` only after the runner has durably encrypted and synced the secret map to `/var/lib/hippius-data/.hippius-app-sealed-secrets` (`0600`) with `ChaCha20-Poly1305` under an `HKDF-SHA256` key derived from the AMD PSP's VCEK-bound hardware key (`GUEST_POLICY \| MEASUREMENT`, VMPL 0) and a fresh 32-byte random salt, with AEAD AAD binding `vm_id`, `compose_sha256` and `owner_keys` (including `APP_MASTER_SEED` when `derive_key: true` is used). Normal reboots of the same VM, compose and `owner_keys` unseal unattended with no remote verifier in the boot loop — convenient for unattended availability, with the residual that host-controlled inputs outside `MEASUREMENT` (such as `host-acpi` until static-ACPI firmware is the default, or whole-disk state replay on the same host) are not re-verified by `hippius` at boot. Changing the compose, `owner_keys` or guest launch measurement changes the hardware key or AAD, so the new revision waits in `awaiting-secrets` until you push again. |
 
 ## Workload guest socket
 
-`x-hippius.guest_socket` mounts a dedicated per-service Unix domain socket at `/run/hippius/guest.sock` inside opted-in containers so a workload can request AMD SEV-SNP quotes binding its own runtime data or derive deterministic keys in guest memory. It requires an account and guest release where `guest_socket` is `true` in `hipc compute app-engine get` (`GET /api/compute/app-engine/info/`; refused otherwise with `400 app-guest-socket-unavailable`).
+`x-hippius.guest_socket` mounts a dedicated per-service Unix domain socket at `/run/hippius/guest.sock` inside opted-in containers so a workload can request AMD SEV-SNP quotes binding its own runtime data or derive deterministic keys in guest memory. It requires an account and guest release where `guest_socket` is `true` in `hippius compute app-engine get` (`GET /api/compute/app-engine/info/`; refused otherwise with `400 app-guest-socket-unavailable`).
 
 ```yaml title="docker-compose.yaml (workload quote and key derivation)"
 services:
@@ -253,7 +253,7 @@ The socket speaks HTTP/1.1 (`Connection: close`, 2-second request deadline, max 
 | Endpoint | Capability | Request & response |
 |---|---|---|
 | `GET /v1/info` | any | No body. Returns `hippius.app-guest-info.v1` with `vm_id`, `compose_sha256`, `service` and `capabilities: { quote, derive_key }`. |
-| `POST /v1/quote` | `quote: true` | Optional JSON body `{"user_data_hex": "<lowercase hex>"}` or `{"user_data_b64": "<base64>"}` decoding to at most 64 bytes (for example an ephemeral public key hash or response digest; empty body binds `0` bytes). Isolated rate limit of 2 quotes/s (burst 8) so a container cannot starve `:9080` or `:9443`. Returns `hippius.app-workload-quote.v1` signed by the AMD processor (`HIPPIUS_APP_WORKLOAD_QUOTE_V1`), verifiable by anyone with [`hipc compute app-engine verify-quote`](/use/compute/app-engine/verify#verifying-a-workload-quote). |
+| `POST /v1/quote` | `quote: true` | Optional JSON body `{"user_data_hex": "<lowercase hex>"}` or `{"user_data_b64": "<base64>"}` decoding to at most 64 bytes (for example an ephemeral public key hash or response digest; empty body binds `0` bytes). Isolated rate limit of 2 quotes/s (burst 8) so a container cannot starve `:9080` or `:9443`. Returns `hippius.app-workload-quote.v1` signed by the AMD processor (`HIPPIUS_APP_WORKLOAD_QUOTE_V1`), verifiable by anyone with [`hippius compute app-engine verify-quote`](/use/compute/app-engine/verify#verifying-a-workload-quote). |
 | `POST /v1/derive-key` | `derive_key: true` | JSON body `{"path": "<1..256 printable ASCII>", "purpose": "<optional>"}` (`purpose` defaults to `"raw"`, matching `[a-z0-9][a-z0-9_-]{0,63}`). Derives a deterministic 32-byte key in zeroizing guest memory via `HKDF-SHA256` from `APP_MASTER_SEED` under canonical CBOR `["HIPPIUS_APP_DERIVE_KEY_V1", service, path, purpose]`. Returns `hippius.app-derived-key.v1` (`service`, `path`, `purpose`, `key_b64`, plus `ed25519_public_key_hex` when `purpose` is `"ed25519-seed"` or `"ed25519"`). |
 
 Example inside an opted-in container (for example with `curl --unix-socket`):
@@ -299,7 +299,7 @@ The app's **Overview** shows two separate statuses. They come from different pla
 
 | | Deployment | App runtime |
 |---|---|---|
-| **Source** | The control plane, which launches the VM. | The runner inside the VM, read from its evidence endpoint (`hipc compute app-engine apps runtime <vm_id>`). |
+| **Source** | The control plane, which launches the VM. | The runner inside the VM, read from its evidence endpoint (`hippius compute app-engine apps runtime <vm_id>`). |
 | **Says** | The VM's state (**Launching**, **Running**, **Stopped**, ...) and the revision: **applied** means the VM was launched with that compose's hash in its measurement. | What the runner did with the compose: `running`, `starting`, `awaiting-secrets`, or a failure code. |
 | **Doesn't say** | Whether your containers are up. | Nothing is verified by Hippius: it is the VM's own report, relayed. |
 
@@ -309,7 +309,7 @@ So **applied is not running**. A revision can be applied while the runner report
 |---|---|
 | `running` | The containers are up. |
 | `starting` | The runner is pulling images or starting services. |
-| `awaiting-secrets` | The compose sets `x-hippius.secrets_source: "owner"` and no matching sealed secrets are present yet (or `secrets_persistence` is `"memory"`). Port `9443` RA-TLS is up and waiting for `hipc compute app-engine apps push-secrets`; no container is started yet. |
+| `awaiting-secrets` | The compose sets `x-hippius.secrets_source: "owner"` and no matching sealed secrets are present yet (or `secrets_persistence` is `"memory"`). Port `9443` RA-TLS is up and waiting for `hippius compute app-engine apps push-secrets`; no container is started yet. |
 | `pull-failed:<image>` | An image couldn't be pulled: wrong digest, registry down, or not enough disk on this size. The runner retries with exponential backoff. |
 | `tls-failed` | The compose requires RA-TLS (`x-hippius.tls` or `x-hippius.secrets_source: "owner"`) and the runner couldn't set it up (key/attestation setup or port binding). Fatal: nothing started, so the app never runs without the TLS channel its compose promises. |
 | `engine-failed` | `dockerd` failed to start in its required configuration (after 3 retries), or `docker compose up` failed. Nothing is left running. |
@@ -327,7 +327,7 @@ The runtime panel is labelled *As reported by the VM, not verified by Hippius*, 
 
 ### Update an app
 
-Open the app's **Compose** tab, paste or upload the new file, change secrets if needed, and click <BgStyledText>Update and relaunch</BgStyledText> (`hipc compute app-engine apps update <vm_id> --compose-file docker-compose.yaml --yes` or `PUT /api/compute/app-engine/apps/<vm_id>/compose/`).
+Open the app's **Compose** tab, paste or upload the new file, change secrets if needed, and click <BgStyledText>Update and relaunch</BgStyledText> (`hippius compute app-engine apps update <vm_id> --compose-file docker-compose.yaml --yes` or `PUT /api/compute/app-engine/apps/<vm_id>/compose/`).
 
 The compose update is the only way to change what a running app runs. App VMs are sealed: there is no SSH, terminal or other route into the VM to edit the compose or the containers.
 
@@ -336,9 +336,9 @@ An update is a **relaunch**: the VM stops, then starts with the new compose. Vol
 How secret values are updated depends on `secrets_source`:
 
 <Unordered>
-  <li><strong>Bundle secrets on the API / CLI (<code>PUT .../compose/</code> or <code>hipc compute app-engine apps update</code>):</strong> <code>secrets</code> is merged by key. <strong>Omitting</strong> a key from <code>secrets</code> keeps its stored value; sending <code>"NAME": ""</code> sets an empty string as that secret's value; and any secret name the new compose no longer declares in <code>x-hippius.secrets</code> is dropped. Omit <code>--compose-file</code> (sending only <code>--secrets-file</code>) to rotate bundle secrets without changing the compose or its SHA-256.</li>
+  <li><strong>Bundle secrets on the API / CLI (<code>PUT .../compose/</code> or <code>hippius compute app-engine apps update</code>):</strong> <code>secrets</code> is merged by key. <strong>Omitting</strong> a key from <code>secrets</code> keeps its stored value; sending <code>"NAME": ""</code> sets an empty string as that secret's value; and any secret name the new compose no longer declares in <code>x-hippius.secrets</code> is dropped. Omit <code>--compose-file</code> (sending only <code>--secrets-file</code>) to rotate bundle secrets without changing the compose or its SHA-256.</li>
   <li><strong>Bundle secrets in the console:</strong> each stored secret field shows <em>Stored. Leave empty to keep it</em>. Leaving a stored secret's input blank omits it from the request so the stored value is kept; typing a new value replaces it.</li>
-  <li><strong>Owner secrets (<code>x-hippius.secrets_source: "owner"</code>):</strong> never pass <code>--secrets-file</code> or <code>secrets</code> to <code>apps update</code> / <code>PUT .../compose/</code> (<code>400 app-secrets-owner-managed</code>). Once the relaunched VM reaches <code>awaiting-secrets</code> under the new compose's measurement, push secrets directly over RA-TLS with <code>hipc compute app-engine apps push-secrets</code>.</li>
+  <li><strong>Owner secrets (<code>x-hippius.secrets_source: "owner"</code>):</strong> never pass <code>--secrets-file</code> or <code>secrets</code> to <code>apps update</code> / <code>PUT .../compose/</code> (<code>400 app-secrets-owner-managed</code>). Once the relaunched VM reaches <code>awaiting-secrets</code> under the new compose's measurement, push secrets directly over RA-TLS with <code>hippius compute app-engine apps push-secrets</code>.</li>
 </Unordered>
 
 ### Lineage: keeping your volumes
@@ -360,7 +360,7 @@ The **Compose** tab shows the hash running now. If the new file doesn't list it,
 
 ### Starting fresh
 
-There is no volume reset. To run a compose that doesn't list the current one, **delete the app and create a new one** (`hipc compute vms delete <vm_id> --yes`). Deleting an app destroys its VM and its volumes for good.
+There is no volume reset. To run a compose that doesn't list the current one, **delete the app and create a new one** (`hippius compute vms delete <vm_id> --yes`). Deleting an app destroys its VM and its volumes for good.
 
 ### When an update fails
 
@@ -391,19 +391,19 @@ Revision `error` codes when `status` is **failed**:
 
 Besides the base OS image, an app VM boots measured **guest components** (the initrd holding `app-runner` and the guest agents), published as numbered releases. A normal reboot replays the VM's measured launch and never changes the guest release. Moving to a newer guest release changes the VM's launch measurement, so it only happens when you approve it (unless a host security floor requires it at a future relaunch).
 
-In the console, open the app's **Overview** and check the **Guest components** panel: when a newer blessed release is offered, click <BgStyledText>Update guest components</BgStyledText> and confirm. With `hipc` or over the API:
+In the console, open the app's **Overview** and check the **Guest components** panel: when a newer blessed release is offered, click <BgStyledText>Update guest components</BgStyledText> and confirm. With `hippius` or over the API:
 
 <Unordered>
-  <li><code>hipc compute app-engine guest-components get &lt;vm_id&gt;</code> (<code>GET /api/compute/app-engine/apps/&lt;vm_id&gt;/guest-components/</code>, <code>vms:viewer</code>, 60/min): returns <code>release</code> (<code>null</code> on a bare base), <code>newest_release</code>, <code>update_available</code>, <code>security_epoch</code>, <code>required_epoch</code>, <code>attested_epoch</code>, <code>newest_security_epoch</code>, <code>upgrade</code> (in-flight job or <code>null</code>) and <code>needs_operator</code>.</li>
-  <li><code>hipc compute app-engine guest-components update &lt;vm_id&gt; --yes</code> (<code>POST /api/compute/app-engine/apps/&lt;vm_id&gt;/guest-upgrade/</code>, <code>vms:admin</code>, 10/hour): schedules the relaunch onto the newest blessed release (pass <code>--not-before YYYY-MM-DDTHH:MM:SSZ</code> to defer up to 30 days). On the raw API, send <code>{"{"}"confirm": true, "release": &lt;newest_release&gt;{"}"}</code> plus optional <code>"expected_current_release"</code> and <code>"not_before"</code> (without <code>confirm: true</code>, returns <code>400 guest-upgrade-unconfirmed</code>).</li>
-  <li><code>hipc compute app-engine guest-components update-status &lt;vm_id&gt;</code> (<code>GET /api/compute/app-engine/apps/&lt;vm_id&gt;/guest-upgrade/</code>, <code>vms:viewer</code>, 60/min): returns <code>{"{"}"job": ...{"}"}</code> (<code>null</code> if never upgraded). Poll while <code>job.in_flight</code> is <code>true</code>; <code>state</code> progresses through <code>pending</code>, <code>stopping</code>, <code>launching</code>, <code>verifying</code>, <code>soaking</code>, <code>rolling_back</code> or <code>parking</code> to <code>done</code>, <code>rolled_back</code>, <code>failed</code>, <code>upgrade_blocked</code> or <code>cancelled</code>.</li>
+  <li><code>hippius compute app-engine guest-components get &lt;vm_id&gt;</code> (<code>GET /api/compute/app-engine/apps/&lt;vm_id&gt;/guest-components/</code>, <code>vms:viewer</code>, 60/min): returns <code>release</code> (<code>null</code> on a bare base), <code>newest_release</code>, <code>update_available</code>, <code>security_epoch</code>, <code>required_epoch</code>, <code>attested_epoch</code>, <code>newest_security_epoch</code>, <code>upgrade</code> (in-flight job or <code>null</code>) and <code>needs_operator</code>.</li>
+  <li><code>hippius compute app-engine guest-components update &lt;vm_id&gt; --yes</code> (<code>POST /api/compute/app-engine/apps/&lt;vm_id&gt;/guest-upgrade/</code>, <code>vms:admin</code>, 10/hour): schedules the relaunch onto the newest blessed release (pass <code>--not-before YYYY-MM-DDTHH:MM:SSZ</code> to defer up to 30 days). On the raw API, send <code>{"{"}"confirm": true, "release": &lt;newest_release&gt;{"}"}</code> plus optional <code>"expected_current_release"</code> and <code>"not_before"</code> (without <code>confirm: true</code>, returns <code>400 guest-upgrade-unconfirmed</code>).</li>
+  <li><code>hippius compute app-engine guest-components update-status &lt;vm_id&gt;</code> (<code>GET /api/compute/app-engine/apps/&lt;vm_id&gt;/guest-upgrade/</code>, <code>vms:viewer</code>, 60/min): returns <code>{"{"}"job": ...{"}"}</code> (<code>null</code> if never upgraded). Poll while <code>job.in_flight</code> is <code>true</code>; <code>state</code> progresses through <code>pending</code>, <code>stopping</code>, <code>launching</code>, <code>verifying</code>, <code>soaking</code>, <code>rolling_back</code> or <code>parking</code> to <code>done</code>, <code>rolled_back</code>, <code>failed</code>, <code>upgrade_blocked</code> or <code>cancelled</code>.</li>
 </Unordered>
 
-Volumes and the VM's private-network identity are preserved across a guest component upgrade. If the app uses `x-hippius.secrets_source: "owner"`, push secrets again with `hipc compute app-engine apps push-secrets` after the upgrade changes the launch measurement.
+Volumes and the VM's private-network identity are preserved across a guest component upgrade. If the app uses `x-hippius.secrets_source: "owner"`, push secrets again with `hippius compute app-engine apps push-secrets` after the upgrade changes the launch measurement.
 
 ## Backups and automatic failover
 
-Scheduled [VM backups](/use/compute/vm-backups) can be turned on for an app (`hipc compute backups` or `PUT` / `DELETE /api/compute/vms/<vm_id>/backup/`, `GET .../backups/`, `GET .../failovers/`). A backup stores an encrypted snapshot of the app's **volumes disk only** — container images are pulled again at boot.
+Scheduled [VM backups](/use/compute/vm-backups) can be turned on for an app (`hippius compute backups` or `PUT` / `DELETE /api/compute/vms/<vm_id>/backup/`, `GET .../backups/`, `GET .../failovers/`). A backup stores an encrypted snapshot of the app's **volumes disk only** — container images are pulled again at boot.
 
 On an attested app, backups exist for **[automatic failover](/use/compute/vm-failover)** (`failover_mode: "auto"`): if the physical host dies, Hippius restarts the same VM on another host from its latest backup, keeping its volumes and private-network identity. **Manual restore (`POST /api/compute/vms/<vm_id>/backups/restore/`) is refused with `409 app-vm-sealed`**, because picking an earlier backup by hand would roll the app's volume data back invisibly to anyone verifying it.
 

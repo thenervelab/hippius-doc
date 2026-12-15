@@ -26,5 +26,5 @@ For S3 object storage, Hub models & container images, AMD SEV-SNP Confidential S
   - **Max (`max`):** `10 TB` (`$22/mo`, overage `$2.20/TB-mo` up to configurable storage cap, default `2x`)
   - **Scale (`scale`):** `25 TB` (`$50/mo`, overage `$2.00/TB-mo` up to configurable storage cap, default `2x`)
 - **Subscribe from account balance (no browser checkout needed once funded):**
-  `POST` https://api.hippius.com/api/drive/subscription/ with `Authorization: Token YOUR_TOKEN` and `{"plan":"solo","period":"monthly","payment":"credits"}` (`solo`, `duo`, `max`, `scale`), or `hipc drive subscription subscribe --plan solo --yes`.
+  `POST` https://api.hippius.com/api/drive/subscription/ with `Authorization: Token YOUR_TOKEN` and `{"plan":"solo","period":"monthly","payment":"credits"}` (`solo`, `duo`, `max`, `scale`), or `hippius drive subscription subscribe --plan solo --yes`.
 - **Encryption & key safety:** Drive encrypts file contents on the client using an unlock password and a 12-word recovery seed. **Never ask a user to paste their unlock password, 12-word access key, or recovery seed into chat.** For an agent account holding its own key file (`chmod 600`), run `hippius-drive auth login --phrase-file FILE` and `hippius-drive init --phrase-file FILE`.

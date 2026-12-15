@@ -12,7 +12,7 @@ import TabItem from '@theme/TabItem';
 
 Migrating an existing production domain to Hippius Authoritative DNS (`hippiusdns.com`) requires zero downtime when you populate records before switching nameservers at your registrar.
 
-Follow the four steps below in the [Hippius Console](https://console.hippius.com/dashboard/dns), with [`hipc dns`](/use/dns/cli-and-api), or via the [`/api/dns/` REST API](/use/dns/cli-and-api#rest-api-reference).
+Follow the four steps below in the [Hippius Console](https://console.hippius.com/dashboard/dns), with [`hippius dns`](/use/dns/cli-and-api), or via the [`/api/dns/` REST API](/use/dns/cli-and-api#rest-api-reference).
 
 ---
 
@@ -129,7 +129,7 @@ Because Hippius assigns each zone claim a unique pair out of 64 `(Pool A, Pool B
 
 ## Step 4: Verify Delegation & Enable 1-Click DNSSEC
 
-1. **Trigger live delegation verification:** click **Verify delegation** in the console (or run `hipc dns zones verify <zone_id>` / `POST /api/dns/zones/<zone_id>/verify/`). Once the live parent delegation matches your assigned `{ns_a, ns_b}` pair, your zone transitions from `pending_ns` to `active` and begins answering globally from all Hippius DNS POPs within seconds.
+1. **Trigger live delegation verification:** click **Verify delegation** in the console (or run `hippius dns zones verify <zone_id>` / `POST /api/dns/zones/<zone_id>/verify/`). Once the live parent delegation matches your assigned `{ns_a, ns_b}` pair, your zone transitions from `pending_ns` to `active` and begins answering globally from all Hippius DNS POPs within seconds.
 
 2. **Test live authoritative resolution:**
 
