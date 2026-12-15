@@ -578,7 +578,7 @@ New buckets have AWS's defaults: Block Public Access on (all four flags) and Obj
 - A public policy returns 403 AccessDenied while BlockPublicPolicy is on. With only RestrictPublicBuckets on, it is stored but anonymous reads still return 403.
 - Any ACL other than bucket-owner-full-control returns 400 AccessControlListNotSupported: put-bucket-acl, put-object-acl, and an ACL on upload (aws --acl, boto3 ACL= or ExtraArgs={"ACL": ...}, JS ACL:), `private` included. Do not send an ACL on a new bucket.
 
-Make every object public (policy; the ACL flags stay on):
+Make every object public (policy; the ACL flags stay on; before the exposure gate above passes this returns 403 public_exposure_locked):
 
     aws s3api put-public-access-block --bucket my-bucket \
       --public-access-block-configuration \
@@ -841,9 +841,10 @@ Not supported: S3 Select, POST Object, virtual-hosted style, event notifications
 ### Errors
 
 Public access and ACL errors on a new bucket (they hit master keys too; fixes in Public buckets and ACLs above, human guide https://docs.hippius.com/storage/s3/advanced#make-a-bucket-or-object-public):
+- 403 public_exposure_locked (with how_to_activate) when making a bucket public: the account has not passed the public exposure gate ($5 in total real payments, or $1 in real payments plus at least 7 days of account age). Presigned URLs work on private buckets meanwhile.
 - 403 AccessDenied on PutBucketPolicy: the policy is public and BlockPublicPolicy is on. put-public-access-block with BlockPublicPolicy=false,RestrictPublicBuckets=false, then retry.
 - Policy stored, anonymous GET still 403: RestrictPublicBuckets is on. Turn it off.
-- 400 AccessControlListNotSupported on PutObject, CopyObject, PutBucketAcl or PutObjectAcl: ACLs are disabled (BucketOwnerEnforced). Drop the ACL (aws --acl, boto3 ACL= / ExtraArgs, JS ACL:, rclone acl) and use a bucket policy, or enable ACLs with put-bucket-ownership-controls BucketOwnerPreferred.
+- 400 AccessControlListNotSupported on PutObject, CopyObject, PutBucketAcl or PutObjectAcl: ACLs are disabled (BucketOwnerEnforced). Drop the ACL (aws --acl, boto3 ACL= / ExtraArgs, JS ACL:, rclone acl) and use a bucket policy, or enable ACLs with put-bucket-ownership-controls ObjectWriter or BucketOwnerPreferred (Nextcloud always sends ACL: private; its guide uses ObjectWriter).
 - 400 InvalidBucketAclWithObjectOwnership on CreateBucket: a public canned ACL (public-read, public-read-write, authenticated-read) was sent with create (rclone acl/bucket_acl = public-read, create-bucket --acl public-read). Drop it. create-bucket --acl private is accepted.
 - 403 AccessDenied on a public ACL after enabling ACLs: BlockPublicAcls is on. Stored but ignored: IgnorePublicAcls is on.
 - Bucket ACL public-read set, objects still 403: a bucket ACL publishes only the listing. Use the policy, or an ACL per object.

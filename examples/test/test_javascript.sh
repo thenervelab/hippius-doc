@@ -23,7 +23,7 @@ export DOTENV_CONFIG_PATH="$EXAMPLES_ROOT/.env"
 export HIPPIUS_BUCKET="hippius-test-js-$(date +%s)-$RANDOM"
 
 cleanup() {
-  python3 "$HELPER" delete "$HIPPIUS_BUCKET" || true
+  python3 "$HELPER" delete "$HIPPIUS_BUCKET" || echo "::warning::could not delete test bucket $HIPPIUS_BUCKET, delete it by hand"
   rm -f "$JS_DIR/file.txt"
 }
 trap cleanup EXIT

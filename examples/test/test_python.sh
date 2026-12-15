@@ -25,8 +25,8 @@ export HIPPIUS_PUBLIC_BUCKET="hippius-test-pypub-$RUN_ID"
 WORK="$(mktemp -d)"
 
 cleanup() {
-  python3 "$HELPER" delete "$HIPPIUS_BUCKET" || true
-  python3 "$HELPER" delete "$HIPPIUS_PUBLIC_BUCKET" || true
+  python3 "$HELPER" delete "$HIPPIUS_BUCKET" || echo "::warning::could not delete test bucket $HIPPIUS_BUCKET, delete it by hand"
+  python3 "$HELPER" delete "$HIPPIUS_PUBLIC_BUCKET" || echo "::warning::could not delete test bucket $HIPPIUS_PUBLIC_BUCKET, delete it by hand"
   rm -rf "$WORK"
 }
 trap cleanup EXIT
