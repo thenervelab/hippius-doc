@@ -176,7 +176,7 @@ Repos are git repos, as on Hugging Face. `revision=` takes:
 
 ### Pinned digests from the old registry
 
-Repos that existed before the rebuild were imported with their history: each old tag is now a git tag, and `main` is `main`. References written as `registry.hippius.com/<namespace>/<repo>@sha256:…`, including those stored on-chain by subnets, still resolve over the registry API. The old `hippius_hub` client can read those revisions only until it stops working on **15 December 2026**; read them with `huggingface_hub` by tag or commit instead.
+Repos that existed before the rebuild were imported with their history: each old tag is now a git tag, and `main` is `main`. OCI image references written as `registry.hippius.com/<namespace>/<repo>@sha256:…`, including those stored on-chain by subnets, still resolve over the OCI registry API. The legacy `hippius_hub` client was retired on **15 December 2026** and no longer works; read model revisions with `huggingface_hub` or `hf` by tag or commit instead.
 
 ---
 

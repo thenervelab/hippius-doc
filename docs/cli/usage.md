@@ -27,7 +27,7 @@ Object Storage and Drive are separate: files in one never appear in the other.
 
 ## For your account, billing and compute
 
-Use [`hippius`](/cli), the Hippius command line, from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, billing and plans, S3 buckets and keys, the Hub registry, VMs (including zero-install `hippius compute vms ssh <vm_id>` and [Sealed VMs](/use/compute/sealed-customer-keys)), App Engine, [Confidential Sandboxes](/use/compute/sandboxes) (`hippius sandbox`, from `$0.020/hr` on `nano`, including zero-knowledge promotion via `hippius sandbox convert-to-vm`), Authoritative DNS (`hippius dns`), managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN, support, and the built-in [Hippius MCP Server](/cli/mcp) (`hippius mcp`). Apart from direct sandbox files (`hippius sandbox cp`, up to `512 MiB` chunked; `hippius sandbox convert-to-vm` archive migration), encrypted VM backup exports (`hippius compute backups export`), and support attachments, it does not upload or download storage files: use an S3 client or `hippius-drive` for that.
+Use [`hippius`](/cli), the Hippius command line, from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, headless wallet auth (`hippius auth wallet`), billing, `x402` USDC top-ups, Free Starter Allowance status, and Hippius Pro (`hippius billing`), S3 buckets, keys, and daily usage (`hippius s3`), the Hub registry (`hippius hub`), VMs (including zero-install `hippius compute vms ssh <vm_id>` and [Sealed VMs](/use/compute/sealed-customer-keys)), App Engine, [Confidential Sandboxes](/use/compute/sandboxes) (`hippius sandbox`, `10 h/month` `nano` free after `$1`, then from `$0.020/hr`, including zero-knowledge promotion via `hippius sandbox convert-to-vm`), Authoritative DNS (`hippius dns`), managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN, support, and the built-in [Hippius MCP Server](/cli/mcp) (`hippius mcp`). Apart from direct sandbox files (`hippius sandbox cp`, up to `512 MiB` chunked; `hippius sandbox convert-to-vm` archive migration), encrypted VM backup exports (`hippius compute backups export`), and support attachments, it does not upload or download storage files: use an S3 client or `hippius-drive` for that.
 
 ```bash
 # PyPI native binary wheel (macOS arm64/x86_64 and static musl Linux x86_64/aarch64)
@@ -46,7 +46,9 @@ hippius version
 hippius auth login
 ```
 
-On PyPI, `hippius` 0.2.x was the IPFS-era Python SDK. `pip install --upgrade hippius` replaces it with the current command line.
+:::warning Install `hippius` on PyPI, never `pip install hipc`
+On PyPI, the command line is the official **`hippius`** package (`pip install --upgrade hippius`, `uv tool install hippius`, or `pipx install hippius`). `hippius` 0.2.x was the IPFS-era Python SDK (`hippius==0.2.77`), and the upgrade replaces it. Do **not** run `pip install hipc` (`hipc` on PyPI is an unrelated third-party HPC package).
+:::
 
 ### Connect an agent that has no shell (`hippius mcp`)
 

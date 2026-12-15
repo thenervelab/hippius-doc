@@ -73,15 +73,15 @@ Inspect live catalog values anytime without authentication at `GET https://api.h
 
 | Feature | DNS Free | DNS Pro |
 |---|---|---|
-| **Monthly price** | **`$0 / mo`** | **`$5 / mo` per zone** *(billed hourly from balance; **`$0 / mo` — included free when [CDN WAF](/use/cdn/firewall) is active** on the zone)* |
-| **Zone quota** | Up to **3 zones** on unpaid accounts; **50 zones** on credited accounts (`>= $5.00` settled credits) | Unlimited Pro zones (billed per zone from account balance) |
+| **Monthly price** | **`$0 / mo`** | **`$5 / mo` per zone** *(billed hourly from balance; **`1` zone included in [Hippius Pro (`$10/mo`)](/use/console/billing#free-starter-allowance)**, and **`$0 / mo` — included free when [CDN WAF](/use/cdn/firewall) is active** on the zone)* |
+| **Zone quota** | Up to **3 zones** (*`$0` on Google/GitHub/Apple OAuth sign-in, or after your first `$1` payment on wallet/hotkey accounts*; **50 zones** on accounts with `>= $5.00` settled real payments) | Unlimited Pro zones (billed per zone from account balance) |
 | **Records per zone** | **200** records | **5,000** records |
 | **Minimum TTL** | `60` seconds | `10` seconds |
 | **64-pair `*.ns.hippiusdns.com` delegation** | Included | Included |
 | **Apex `ALIAS` flattening & GeoDNS** | Included | Included |
 | **1-click offline-signed DNSSEC (`ECDSAP256SHA256`)** | Included | Included |
 | **1-click Edge Proxy (`CDN + WAF`) & Native Targets** | Included | Included |
-| **CDN custom domain perk** | **1st [CDN](/use/cdn) custom domain free (`$0 / mo`)** | **1st [CDN](/use/cdn) custom domain free (`$0 / mo`)** |
+| **CDN custom domain perk** | **1st [CDN](/use/cdn) custom domain free (`$0 / mo`)** *(custom CDN domains require the public exposure gate: `$5` paid or `$1` + 7d age)* | **1st [CDN](/use/cdn) custom domain free (`$0 / mo`)** |
 | **REST API, `dns` PAT scopes & `hippius dns` CLI** | Included | Included |
 | **Query analytics window** | `24h` & `7d` | **`24h`, `7d` & `30d`** regional and QTYPE breakdown |
 | **Active health-check failover (`A` / `AAAA`)** | — | **Included** (automatic primary-to-backup failover on HTTPS/HTTP health check) |

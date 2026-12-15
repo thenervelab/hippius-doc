@@ -18,7 +18,7 @@ Follow the four steps below in the [Hippius Console](https://console.hippius.com
 
 ## Step 1: Add Your Domain & Import Records
 
-When you create a zone (`state: "pending_ns"`), Hippius assigns a unique two-nameserver pair from `*.ns.hippiusdns.com` (for example `aria.ns.hippiusdns.com` and `theo.ns.hippiusdns.com`). While the zone is in `pending_ns`, you can inspect, edit, and stage every DNS record safely before any live traffic shifts.
+When you create a zone (`state: "pending_ns"`), Hippius assigns a unique two-nameserver pair from `*.ns.hippiusdns.com` (for example `aria.ns.hippiusdns.com` and `theo.ns.hippiusdns.com`). Up to **3 DNS Free zones** are included at `$0` on Google/GitHub/Apple OAuth accounts and after your first `$1` payment (`x402` USDC on Base or SN75 Gamma) on wallet/hotkey accounts (`50` free zones at `$5+` settled credits; **Hippius Pro `$10/mo`** includes `1` DNS Pro zone). While the zone is in `pending_ns`, you can inspect, edit, and stage every DNS record safely before any live traffic shifts.
 
 Choose any of the three ways below to populate your records:
 

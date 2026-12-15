@@ -31,6 +31,7 @@ on:
     paths:
       - "static/llms.txt"
       - "static/llms-full.txt"
+      - "static/llms-drive.txt"
       - "docs/**"
       - "scripts/llms_check.py"
       - "scripts/sync_hip_agents.py"
