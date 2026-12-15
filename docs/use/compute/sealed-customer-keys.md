@@ -42,14 +42,14 @@ Choose the disk key custody model that matches your operational and compliance r
 
 ## Install the Hippius CLI
 
-Install or upgrade the Hippius CLI (`0.27+`) from PyPI (`hippius`), Homebrew, or the official GitHub installer script, then authenticate your account:
+Install or upgrade the Hippius CLI (`0.29+`) from PyPI (`hippius`), Homebrew, or the official GitHub installer script, then authenticate your account:
 
 ```bash
 # PyPI native binary wheel (macOS arm64/x86_64 and static Linux x86_64/aarch64)
 pip install --upgrade hippius
 # (or isolated: uv tool install hippius / pipx install hippius)
 
-# Or Homebrew (macOS and Linux)
+# Or Homebrew (macOS and Linux; if it can't find the formula yet, use pip or the installer)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 
@@ -116,17 +116,17 @@ hippius compute vms create \
   <li><strong>Custom direct guardian endpoint (optional):</strong> omit <code>--guardian-endpoint</code> to use Hippius's zero-secret WebSocket rendezvous relay automatically, or pass <code>--guardian-endpoint &lt;HOST:PORT&gt;</code> to point the VM directly at your own reachable guardian listener.</li>
 </Unordered>
 
-Once `boot_phase` reaches `running`, connect immediately over zero-install OpenSSH (CLI `0.27+` — requires **no paid `--public-ip` and no local VPN or private-overlay client**), or connect directly to a public/private IP when configured:
+Once `boot_phase` reaches `running`, connect immediately over zero-install OpenSSH (CLI `0.29+` — requires **no paid `--public-ip` and no local VPN or private-overlay client**), or connect directly to a public/private IP when configured:
 
 ```bash
-# Zero-install end-to-end OpenSSH via single-use POST /api/compute/vms/<vm_id>/ssh-ticket/ (Hippius CLI 0.27+)
+# Zero-install end-to-end OpenSSH via single-use POST /api/compute/vms/<vm_id>/ssh-ticket/ (Hippius CLI 0.29+)
 hippius compute vms ssh <vm_id> --identity-file ~/.ssh/id_ed25519
 
 # Or direct OpenSSH when --public-ip / --open-ssh (or a private-overlay peer) is used
 ssh -i ~/.ssh/id_ed25519 ubuntu@<PUBLIC_OR_OVERLAY_IP>
 ```
 
-#### Promote a Confidential Sandbox Directly into a Sealed VM (CLI `0.27+`)
+#### Promote a Confidential Sandbox Directly into a Sealed VM (CLI `0.29+`)
 
 If you started prototyping inside a [Confidential Sandbox](/use/compute/sandboxes#converting-a-sandbox-to-a-vm), you can promote it straight into a Zero-KBS Sealed VM in one command — exporting & `SHA-256`-verifying `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS, launching an Ubuntu 24.04 LTS VM bound to your local 24-word vault (`key_mode="customer"`, `guardian_pubkey`), auto-unlocking first boot through all 6 local SEV-SNP gates, and restoring your files over end-to-end encrypted OpenSSH without Hippius ever seeing plaintext files or holding your disk key:
 
@@ -277,8 +277,8 @@ Your vault (`~/.config/hippius/seal_vault.json`, mode `0600`) uses only standard
 | `hippius compute seal agent [--interval <SECONDS>] [--once] [--passphrase-stdin]` | Run a continuous (or single-pass `--once`) customer-side watcher that attests and auto-unlocks your Sealed VMs in `awaiting_guardian`. |
 | `hippius compute vms create --sealed [--guardian-endpoint <HOST:PORT>] [--passphrase-stdin] ... --yes` | Create a `key_mode="customer"` VM bound to your vault's `guardian_pubkey` (and auto-unlock first boot when `--wait` is active). |
 | `hippius compute vms unlock <vm_id> [--timeout <SECONDS>] [--passphrase-stdin]` | Verify all 6 local SEV-SNP + anti-rollback gates and release `share_C` over HPKE to a Sealed VM waiting in `awaiting_guardian`. |
-| `hippius compute vms ssh <vm_id> [--user <LOGIN>] [--identity-file <PATH>] [--port-forward <SPEC>...] [-- <CMD>...]` | Zero-install end-to-end OpenSSH into any running Sealed or Managed VM via single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/` (CLI `0.27+`; no public IP or local private-overlay client required). |
-| `hippius sandbox convert-to-vm <sandbox_id> --sealed [--keep-sandbox] [--passphrase-stdin] --yes` | Promote a `ready` or `paused` Confidential Sandbox into a Zero-KBS Sealed VM (CLI `0.27+`), migrating & `SHA-256`-verifying `/workspace` and `/home/sandbox` end-to-end encrypted. |
+| `hippius compute vms ssh <vm_id> [--user <LOGIN>] [--identity-file <PATH>] [--port-forward <SPEC>...] [-- <CMD>...]` | Zero-install end-to-end OpenSSH into any running Sealed or Managed VM via single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/` (CLI `0.29+`; no public IP or local private-overlay client required). |
+| `hippius sandbox convert-to-vm <sandbox_id> --sealed [--keep-sandbox] [--passphrase-stdin] --yes` | Promote a `ready` or `paused` Confidential Sandbox into a Zero-KBS Sealed VM (CLI `0.29+`), migrating & `SHA-256`-verifying `/workspace` and `/home/sandbox` end-to-end encrypted. |
 | `hippius compute backups export <vm_id> <run_id> --out-dir <DIR> [--reconstruct-luks-image <PATH>]` | Export encrypted backup artifacts (`full.raw`, `inc.qcow2`, `manifest.json`), verify SHA-256 digests, and optionally reconstruct a raw LUKS2 disk image locally. |
 
 ---

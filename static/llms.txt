@@ -27,7 +27,7 @@ Install on macOS or Linux, one of:
 
 - `pip install --upgrade hippius` (or `uv tool install hippius`)
 - `curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh`
-- `brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`
+- `brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius` (formula pending: use pip or the installer until the tap publishes it)
 
 Version 0.29.0 and later name the command `hippius`; 0.28.0 and earlier named it `hipc`. On PyPI install `hippius`, never the package `hipc` (an unrelated HPC package). The retired Python package `hippius` 0.2.x also installed a command named `hippius`: if `hippius --version` shows 0.2.x, run `pip install --upgrade hippius`.
 
@@ -54,7 +54,7 @@ The user adds it to their client, over stdio:
 
 - Claude Code: `claude mcp add hippius -- uvx --from hippius hippius mcp`
 - Clients with an `mcp.json` (Claude Desktop, Cursor, Windsurf): `{"mcpServers": {"hippius": {"command": "uvx", "args": ["--from", "hippius", "hippius", "mcp"]}}}`
-- With Node.js 20+ instead of uv: `npx -y github:thenervelab/hippius-mcp#v0.28.0` (it is not on npm, and runs CLI 0.28.0)
+- With Node.js 20+ instead of uv: `npx -y github:thenervelab/hippius-mcp#v0.30.0` (it is not on npm, and runs CLI 0.30.0 unless `hippius` 0.29.0 or later is installed)
 - With the CLI installed: `hippius mcp`
 
 Add `--read-only` to block every write. The server uses the login that `hippius auth login` stored on that machine, or `HIPPIUS_TOKEN` in its environment. There are tools for status, billing, S3, Hub, sandboxes, VMs, DNS and CDN. For everything else, find the command with `hippius_cli_search` and run it with `hippius_cli_run`. Pass a narrow query or a limit: long lists fill the context. Setup for each client: https://docs.hippius.com/cli/mcp
