@@ -505,8 +505,8 @@ IMPORTANT: ETH wallets, TAO wallets, and Polkadot browser extensions are NOT use
     # CLI (hipc 0.29+) — active & deleted buckets, optional Project / bucket / UTC range (max 366 inclusive days)
     hipc s3 buckets usage --from 2026-12-01 --to 2026-12-15 --project proj_abc123 --all
 
-    # REST API (Token works for both Settings API tokens and hipc_pat_... PATs; optional X-Hippius-Account and X-Hippius-Project)
-    curl -sS "https://api.hippius.com/api/objectstore/buckets/usage/?from=2026-12-01&to=2026-12-15&limit=500" \
+    # REST API on https://api.hippius.com (Token works for both Settings API tokens and hipc_pat_... PATs; optional X-Hippius-Account and X-Hippius-Project)
+    curl -sS "${HIPPIUS_API_URL:-https://api.hippius.com}/api/objectstore/buckets/usage/?from=2026-12-01&to=2026-12-15&limit=500" \
       -H "Authorization: Token $HIPPIUS_TOKEN" \
       -H "X-Hippius-Project: proj_abc123"
 
