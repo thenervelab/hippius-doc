@@ -3,7 +3,7 @@ id: settings
 title: App Settings
 sidebar_label: App Settings
 slug: /use/desktop/settings
-description: Manage sync folders, screenshot and recording shortcuts, security, notifications, appearance, your API token, and the blockchain RPC endpoint from the Hippius desktop Settings page.
+description: Manage sync folders, screenshot and recording shortcuts, the devices linked to your account, security, notifications, appearance, your API token, and the blockchain RPC endpoint from the Hippius desktop Settings page.
 ---
 
 import DocAccordion, { DocAccordionItem } from '@site/src/components/DocAccordion';
@@ -13,7 +13,7 @@ import BgStyledIconWithText from '@site/src/components/BgStyledIconWithText';
 import BgStyledText from '@site/src/components/BgStyledText';
 import Screenshot from '@site/src/components/Screenshot';
 
-The **Settings** page is organized into sections you can open from the left sidebar: **Sync & Storage**, **Screenshots & Recording**, **Security**, **Notifications**, **Billing**, **Appearance**, **Updates**, and **Customize RPC**. Screenshots &amp; Recording only shows on a computer that can take captures. Billing has [its own page](/use/desktop/billing). Each section has a short description and an info (ⓘ) tooltip next to its title.
+The **Settings** page is organized into sections you can open from the left sidebar: **Sync & Storage**, **Screenshots & Recording**, **Devices**, **Security**, **Notifications**, **Billing**, **Appearance**, **Updates**, and **Customize RPC**. Screenshots &amp; Recording only shows on a computer that can take captures. Billing has [its own page](/use/desktop/billing). Each section has a short description and an info (ⓘ) tooltip next to its title.
 
 <DocAccordion defaultValue="sync-storage">
 
@@ -196,6 +196,43 @@ Sync & Storage
   ───────────────────────────────────────────────────────────────────────
 */}
 
+## Devices {#devices}
+
+<DocAccordionItem value="devices">
+  <>
+  Devices
+  </>
+  <>
+    <p>The <strong>Devices</strong> section lists the phones and computers linked to your account: "Phones and computers linked to your account." Every phone with the <a href="/use/mobile/getting-started">mobile app</a> and every computer with the desktop app that has signed in is here, with its name, what it is, and when it was last active.</p>
+
+    <Ordered>
+      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>Devices</strong>.</li>
+    </Ordered>
+
+    <p>This computer comes first, marked <strong>This device</strong>. It is added the first time you sign in. It has no Unlink here, and signing out of the app doesn't remove it: it stays in the list, and signing in again is the same computer. To remove it, unlink it from <strong>Devices</strong> on your phone, on another computer or in the <a href="/use/console/settings#devices">web console</a>. If the app is still signed in, it then signs out by itself (see below).</p>
+
+    <Screenshot src="/img/desktop/settings/devices.png" alt="The Devices section with this computer and a phone" dark raw />
+
+    ### Unlinking a device
+
+    <p>To remove a phone or computer you no longer use, click <BgStyledText>Unlink</BgStyledText> on its row, read what will happen, then click <BgStyledText>Unlink</BgStyledText> to confirm.</p>
+
+    <Unordered>
+      <li><strong>A phone</strong> is signed out the next time it opens the app with a connection. The files it kept offline are deleted from it, and Camera Uploads stops on it.</li>
+      <li><strong>A computer</strong> is signed out the next time the desktop app is open and online, and stops syncing.</li>
+    </Unordered>
+
+    <p>Everything the device uploaded stays in your Drive. Sign in on it again anytime to link it back, and a phone's Camera Uploads backup carries on where it left off.</p>
+
+    ### When this computer is unlinked
+
+    <p>If you unlink this computer from your phone or another computer, the app signs out the next time it is open and online. The sign in screen then says <strong>This computer was unlinked</strong>. Sign in again to link it back. The files in your sync folders on this computer are not touched, and everything it uploaded stays in your Drive.</p>
+
+    <p>The <strong>Uploaded from</strong> row in a file's <a href="/use/desktop/drive#file-details">details</a> uses the same device names.</p>
+
+</>
+</DocAccordionItem>
+
 ## Security
 
 <DocAccordionItem value="security">
@@ -273,6 +310,7 @@ Sync & Storage
     <Unordered>
       <li><strong>Credits</strong>: "Notifications for account credits, including low balance warnings and credit additions."</li>
       <li><strong>Drive</strong>: "Notifications for file operations including sync completion and failures."</li>
+      <li><strong>Link activity</strong>: "Desktop notifications when your shared links get new views." On unless you turn it off. See <a href="/use/desktop/shared-links#link-activity">Get notified about new views</a>.</li>
     </Unordered>
 
     <Screenshot src="/img/desktop/settings/settings-notifications.png" alt="Notifications screen" dark />
@@ -291,7 +329,7 @@ Sync & Storage
 
     ### Emails about your links
 
-    <p>This card lets Hippius email you about your share links and their <a href="/use/captures/insights">Insights</a>: <strong>First views</strong> when a link is opened for the first time, <strong>New comments</strong> when people comment (the email says how many, since comments are encrypted), and a <strong>Summary</strong> of views and comments, daily, weekly or off. You can choose the same emails in the console. More in <a href="/use/captures/insights#emails-about-your-links">Emails about your links</a>.</p>
+    <p>This card lets Hippius email you about your share links and their <a href="/use/captures/insights">Insights</a>: <strong>First views</strong> when a link is opened for the first time, <strong>Return visits</strong> when people come back a day or more later, <strong>New comments</strong> when people comment (the email says how many, since comments are encrypted), <strong>NDA accepted</strong> when someone accepts the NDA on a link, <strong>Refused viewers</strong> when your allow list turns someone away, and a <strong>Summary</strong> of views and comments, weekly, daily or off. These switches cover your whole account, and the share dialog's <strong>Email me when any link is first opened</strong> is the same as First views. You can choose the same emails in the console. If you signed in with an access key, the card asks you to sign in with Google or Apple instead, because there is no email address to write to. More in <a href="/use/desktop/shared-links#link-emails">Get emails about your links</a>.</p>
 
     <Screenshot src="/img/desktop/captures/settings-link-emails.png" alt="Emails about your links with First views, New comments and a weekly Summary" dark raw />
 

@@ -20,7 +20,7 @@ The **Hippius Console** is the web dashboard for the Hippius distributed network
   <li>Store, browse, and manage personal encrypted files with <strong>Drive</strong>.</li>
   <li>Create S3 compatible <strong>buckets</strong> and connect any S3 client.</li>
   <li>Push container images and AI models to your <strong>Hub</strong>.</li>
-  <li>Choose a <strong>plan</strong> for each product, and top up your <strong>balance</strong> by card, Bitcoin, USDC, or TAO.</li>
+  <li>Choose a <strong>plan</strong> for each product, and top up your <strong>balance</strong> by card, Bitcoin, USDC, TAO, hAlpha or <a href="/use/pay-with-gamma">gamma</a>.</li>
 </Unordered>
 
 ## Signing In
@@ -33,6 +33,10 @@ Go to [console.hippius.com](https://console.hippius.com) and choose how you want
 </Unordered>
 
 If this is your first time signing in, your account is created automatically. There is no separate sign up step.
+
+:::note Signed in and see $0 or no files?
+You're probably signed in with a different email than the one you used before. Each email is its own account: sign out and sign in again with your original email.
+:::
 
 :::info Already using the Hippius Desktop App?
 Your console account and desktop app account are the same. Sign in with the same credentials and your Drive files will be there waiting for you.

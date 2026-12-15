@@ -62,7 +62,7 @@ Virtual machines, managed databases and Kubernetes clusters are driven through t
 <Unordered>
   <li><strong>Base URL</strong>: <code>https://api.hippius.com/api</code>. VMs are under <code>/compute/</code>, databases under <code>/databases/</code>, Kubernetes under <code>/kubernetes/</code>.</li>
   <li><strong>Authentication</strong>: <code>Authorization: Token YOUR_TOKEN</code>, as above. Add <code>X-Hippius-Account: acct_...</code> to act in a shared account.</li>
-  <li><strong>Specification</strong>: the OpenAPI (Swagger 2.0) document is at <a href="https://api.hippius.com/swagger.json">api.hippius.com/swagger.json</a>, with the endpoints and their fields.</li>
+  <li><strong>Specification</strong>: the OpenAPI 3.0 document is at <a href="https://api.hippius.com/openapi.json">api.hippius.com/openapi.json</a> (Swagger 2.0 remains at <a href="https://api.hippius.com/swagger.json">api.hippius.com/swagger.json</a>), with the endpoints and their fields.</li>
 </Unordered>
 
 To create a VM and connect to it:
@@ -86,7 +86,7 @@ curl -s -H "$AUTH" -H "Content-Type: application/json" \
 curl -s -H "$AUTH" $API/compute/vms/VM_ID/
 ```
 
-`flavor` and an SSH key are required: the ids of saved keys in `ssh_key_ids` (up to 20), or a key itself in `ssh_public_key`. Without `image` the size's default image is used, and without `region` one is picked for you. While the VM boots, `progress` shows the current step and `boot_phase` goes from `booting` to `kek_released` and `running`. Once `netbird_ip` is set, SSH to it from a device on your [private network](/use/virtual-machines#connect-from-your-private-network), or to `public_ip` if you launched with `"public_ip": true` and a firewall rule opens port 22.
+`flavor` and an SSH key are required: the ids of saved keys in `ssh_key_ids` (up to 20), or a key itself in `ssh_public_key`. Without `image` the size's default image is used, and without `region` one is picked for you. While the VM boots, `progress` shows the current step and `boot_phase` goes from `booting` to `kek_released` and `running`. Once `netbird_ip` is set, connect from any terminal without a public IP or local VPN daemon using [`hipc compute vms ssh <vm_id>`](/use/virtual-machines#connect-with-zero-install-cli-ssh) (`hipc 0.27+`, backed by single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/`), SSH to `netbird_ip` from a device on your [private network](/use/virtual-machines#connect-from-your-private-network), or SSH to `public_ip` if you launched with `"public_ip": true` and a firewall rule opens port 22.
 
 A VM has two state fields:
 

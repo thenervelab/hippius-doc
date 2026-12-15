@@ -14,43 +14,77 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1] / "static" / "llms.txt"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+ROOT = REPO_ROOT / "static" / "llms.txt"
+DRIVE = REPO_ROOT / "static" / "llms-drive.txt"
+STATIC = REPO_ROOT / "static"
+DOCS = REPO_ROOT / "docs"
 
 URL_RE = re.compile(r"https://[^\s)>\]]+")
 
 ROOT_FACTS = (
     "https://s3.hippius.com",
     "hip_",
-    "balance of at least $10",
+    "Free Starter Allowance",
+    "Hippius Pro",
+    "https://api.hippius.com/api/billing/x402/topup/?amount=1",
+    "card ($5 min)",
+    "$5 -> $10",
+    "10 GiB",
+    "100 GiB",
+    "10 h/month",
+    "huggingface_hub",
+    "hipc mcp",
+    "public_exposure_locked",
+    "active_account_required",
+    "how_to_activate",
+    "Day 0",
+    "Day 30",
+    "Day 60",
     "plan_id",
-    "/api/drive/subscription/",
     "/api/s3/subscription/",
     "/api/registry/subscribe/",
+    "/api/billing/free-tier/",
+    "/api/billing/pro/",
+    "https://docs.hippius.com/cli/mcp",
     "https://docs.hippius.com/cli/usage",
     "https://docs.hippius.com/use/console/getting-started",
-    "https://docs.hippius.com/use/mobile/getting-started",
+    "https://docs.hippius.com/use/drive",
+    "https://docs.hippius.com/llms-drive.txt",
     "https://raw.githubusercontent.com/thenervelab/hippius-s3/staging/llms.txt",
-    "https://raw.githubusercontent.com/thenervelab/hippius-hub/main/llms.txt",
-    "https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt",
     "https://raw.githubusercontent.com/thenervelab/hippius-mem/main/llms.txt",
     "https://raw.githubusercontent.com/thenervelab/arion/main/llms.txt",
-    "https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt",
     "distributed cloud",
     "Bitcoin",
     "USDC",
-    "https://docs.hippius.com/use/drive",
     "https://docs.hippius.com/storage/s3/advanced#make-a-bucket-or-object-public",
     "put-public-access-block",
     "https://api.hippius.com/api/support/tickets/",
     "https://www.linkedin.com/company/hippius",
 )
 
-ROOT_FORBIDDEN = ("eu-central-1", "us-east-1.hippius.com")
+ROOT_FORBIDDEN = (
+    "eu-central-1",
+    "us-east-1.hippius.com",
+    "balance of at least $10",
+    "https://raw.githubusercontent.com/thenervelab/hippius-hub/main/llms.txt",
+    "REGISTRY_MIN_CREDITS",
+)
+
+DRIVE_FACTS = (
+    "https://docs.hippius.com/use/drive",
+    "https://docs.hippius.com/use/desktop/getting-started",
+    "https://docs.hippius.com/use/mobile/getting-started",
+    "https://docs.hippius.com/use/drive/agents",
+    "https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt",
+    "https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt",
+    "/api/drive/subscription/",
+    "10 GiB",
+)
 
 # Facts that must stay in the leaf file once it is on the default branch.
 LEAF_FACTS = {
     "hippius-s3": (["https://s3.hippius.com", "decentralized", "hip_"], ["eu-central-1", "us-east-1.hippius.com"]),
-    "hippius-hub": (["REGISTRY_MIN_CREDITS", "10"], []),
     "hippius-desktop": (["desktop-app", "unlock password"], []),
     "hippius-mem": (["FOR-AGENTS.md"], []),
     "arion": (["running-miner"], []),
@@ -106,6 +140,33 @@ def repo_of(url: str) -> str | None:
     return rest.split("/", 1)[0]
 
 
+def page_in_checkout(url: str) -> bool:
+    """A docs.hippius.com page or static asset whose source is in this checkout.
+
+    A pull request that adds a page or static file and links it from llms.txt
+    cannot pass otherwise: the file is not on the live site until the PR merges.
+    """
+    if host_of(url) != "docs.hippius.com":
+        return False
+    path = url.split("docs.hippius.com", 1)[1].split("#", 1)[0].strip("/")
+    if not path:
+        return False
+    if (STATIC / path).is_file():
+        return True
+    if any(
+        (DOCS / f"{path}{suffix}").is_file()
+        for suffix in (".md", ".mdx", "/index.md", "/index.mdx")
+    ):
+        return True
+    for suffix in ("/overview.md", "/overview.mdx"):
+        candidate = DOCS / f"{path}{suffix}"
+        if candidate.is_file():
+            head = candidate.read_text(encoding="utf-8")[:1024]
+            if re.search(rf"^slug:\s*/?{re.escape(path)}\s*$", head, MULTILINE := re.MULTILINE):
+                return True
+    return False
+
+
 def main() -> None:
     mode = "lenient"
     if len(sys.argv) == 3 and sys.argv[1] == "--mode" and sys.argv[2] in ("lenient", "strict"):
@@ -114,6 +175,7 @@ def main() -> None:
         raise SystemExit("usage: llms_check.py [--mode lenient|strict]")
 
     text = ROOT.read_text()
+    drive_text = DRIVE.read_text()
     failures = []
     warnings = []
 
@@ -124,7 +186,21 @@ def main() -> None:
         if banned in text:
             failures.append(f"root llms.txt advertises {banned}")
 
-    for url in urls_in(text):
+    for fact in DRIVE_FACTS:
+        if fact not in drive_text:
+            failures.append(f"llms-drive.txt is missing {fact!r}")
+    for banned in ROOT_FORBIDDEN:
+        if banned in drive_text:
+            failures.append(f"llms-drive.txt advertises {banned}")
+
+    all_urls: list[str] = []
+    seen_urls: set[str] = set()
+    for candidate in urls_in(text) + urls_in(drive_text):
+        if candidate not in seen_urls:
+            seen_urls.add(candidate)
+            all_urls.append(candidate)
+
+    for url in all_urls:
         code, content_type, body = curl(url)
         repo = repo_of(url)
         leaf = repo is not None
@@ -145,6 +221,8 @@ def main() -> None:
             message = f"{code} {url}"
             if leaf and mode == "lenient":
                 warnings.append(message + " (leaf not merged yet)")
+            elif mode == "lenient" and page_in_checkout(url):
+                warnings.append(message + " (page added here, not deployed yet)")
             else:
                 failures.append(message)
             continue

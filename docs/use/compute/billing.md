@@ -186,6 +186,6 @@ Services aren't stopped for an unpaid balance today. If that changes, you will a
 ## Where to next
 
 <Unordered>
-  <li><a href="/use/console/billing">Billing</a>: add money to your balance by card, Bitcoin, USDC, TAO or hAlpha.</li>
+  <li><a href="/use/console/billing">Billing</a>: add money to your balance by card, Bitcoin, USDC, TAO, hAlpha or <a href="/use/pay-with-gamma">gamma</a>.</li>
   <li><a href="/use/compute/troubleshooting">Troubleshooting</a>: what each refusal means.</li>
 </Unordered>

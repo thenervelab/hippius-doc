@@ -3,7 +3,7 @@ id: overview
 title: Hippius Compute
 sidebar_label: Overview
 slug: /use/compute
-description: What Hippius Compute is, what it costs, and how quotas, the 24-hour balance requirement and per-second billing work for virtual machines, managed PostgreSQL, managed Kubernetes and GitHub Actions runners.
+description: What Hippius Compute is, what it costs, and how quotas, the 24-hour balance requirement and per-second billing work for virtual machines, managed PostgreSQL, managed Kubernetes, GitHub Actions runners and Confidential Sandboxes.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -20,10 +20,11 @@ Everything lives in the console under **Confidential Computing** in the sidebar.
 
 | Product | What it is | Guide |
 |---|---|---|
-| **Virtual Machines** | Linux VMs you reach over SSH, from a list of distributions or ready-made applications. | [Virtual machines](/use/virtual-machines) |
+| **Virtual Machines** | Linux VMs you reach over SSH (zero-install `hipc compute vms ssh <vm_id>`, public IPv4, or browser terminal), from a list of distributions or ready-made applications — with managed hardware seal or Zero-KBS customer-held disk keys (`--sealed`). | [Virtual machines](/use/virtual-machines) · [Sealed VMs](/use/compute/sealed-customer-keys) |
 | **Databases** | Managed PostgreSQL 16, 17 or 18, on one or three instances, backed up to your own Object Storage. | [Managed PostgreSQL](/use/compute/databases) |
 | **Kubernetes** | Managed Kubernetes (RKE2) with three confidential control-plane nodes and worker pools. | [Managed Kubernetes](/use/compute/kubernetes) |
 | **Runners** | Single-use VMs for your GitHub Actions jobs. | [GitHub Actions runners](/use/compute/runners) |
+| **Confidential Sandboxes** | On-demand ephemeral or persistent (`--persistent`, `stop`/`start`) SEV-SNP VMs for AI agents and untrusted code with end-to-end TLS 1.3 mTLS and zero-knowledge promotion to a full VM (`hipc sandbox convert-to-vm`, `0.27+`). | [Confidential Sandboxes](/use/compute/sandboxes) |
 | **Compute Usage** | What your compute costs, hour by hour, and the current price list. | [Billing and quotas](/use/compute/billing) |
 
 ## What makes a VM confidential
@@ -40,6 +41,7 @@ Some secrets are generated for you and handed over once, so that only you hold t
   <li><strong>SSH keys.</strong> You only give us the public half. The browser terminal runs the SSH handshake in your browser, so your private key never reaches us.</li>
   <li><strong>Database credentials.</strong> The password, TLS certificates and backup key are shown once, at creation. We can't show them again or reset them.</li>
   <li><strong>The Kubernetes cluster key.</strong> It is generated in your browser, and we only ever see its public half. It is the only way to open your kubeconfig and your backups.</li>
+  <li><strong>Customer-held VM disk keys (optional Sealed mode).</strong> With <a href="/use/compute/sealed-customer-keys">Sealed VMs (<code>--sealed</code>)</a>, Hippius's KBS holds zero disk key: your local 24-word BIP-39 vault verifies six AMD SEV-SNP and anti-rollback gates locally and seals the disk key share directly to guest SEV-SNP RAM over HPKE.</li>
 </Unordered>
 
 :::warning "Not recorded" is not "not confidential"
@@ -92,5 +94,6 @@ The details, including examples and what happens if your balance runs out, are i
   <li><a href="/use/virtual-machines">Create your first virtual machine</a> and connect to it over SSH.</li>
   <li><a href="/use/compute/databases">Launch a managed PostgreSQL database</a>.</li>
   <li><a href="/use/compute/kubernetes">Create a Kubernetes cluster</a>.</li>
+  <li><a href="/use/compute/sandboxes">Launch a Confidential Sandbox</a> over a dedicated private network with end-to-end mTLS.</li>
   <li><a href="/use/compute/troubleshooting">Troubleshooting</a>: what each refusal means and what to do.</li>
 </Unordered>

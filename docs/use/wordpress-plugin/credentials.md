@@ -34,7 +34,7 @@ Your storage is paid from your account balance, or with an Object Storage plan. 
 <Ordered>
   <li>Open <BgStyledText>Billing</BgStyledText> in the console.</li>
   <li>Click <BgStyledText>+ Top up</BgStyledText>.</li>
-  <li>Top up your account balance by card, Bitcoin, USDC, TAO or Hippius tokens (hAlpha). A card payment runs through Stripe. The others land on your account balance once the payment confirms.</li>
+  <li>Top up your account balance by card, Bitcoin, USDC, TAO, Hippius tokens (hAlpha) or <a href="/use/pay-with-gamma">gamma</a>. A card payment runs through Stripe. The others land on your account balance once the payment confirms.</li>
 </Ordered>
 
 <Screenshot src="/img/console/billing/overview.png" alt="Billing page, to top up your account balance" dark raw />
