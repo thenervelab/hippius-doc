@@ -72,7 +72,7 @@ Add `"hippius"` to your MCP configuration file (`.cursor/mcp.json`, Windsurf `mc
 
 Or use Node.js 20+ (`npx`) or an installed `hippius` on `PATH`:
 
-```json title="mcp.json (via npx @hippius/mcp or local hippius)"
+```json title="mcp.json (via the hippius-mcp launcher or local hippius)"
 {
   "mcpServers": {
     "hippius": {

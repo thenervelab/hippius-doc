@@ -26,7 +26,7 @@ Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://co
 :::
 
 :::tip Zero-Install End-to-End Encrypted Data Plane (CLI `0.28+` & `hippius mcp`)
-Confidential Sandboxes work out of the box from any macOS, Linux, or Windows terminal, minimal agent container, CI runner (GitHub Actions), serverless function, or autonomous AI coding agent — **only the Hippius CLI (`0.25+`) is required, with zero VPN or root daemon installation**:
+Confidential Sandboxes work out of the box from any macOS or Linux terminal, minimal agent container, CI runner (GitHub Actions), serverless function, or autonomous AI coding agent — **only the Hippius CLI (`0.25+`) is required, with zero VPN or root daemon installation**:
 
 - **Zero-`cosign`-blocker installation & MCP Server:** install via `pip install --upgrade hippius` (`uv tool install hippius` / `pipx install hippius` — native macOS `arm64`/`x86_64` and static `musl` Linux `x86_64`/`aarch64` wheels), `install.sh` (verifies Sigstore `cosign` signatures when `cosign` is installed, or HTTPS `SHA256SUMS` automatically in minimal containers without `cosign`; set `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), or Homebrew (`brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`). Connect Claude Code, Cursor, Claude Desktop, Windsurf, or Codex CLI in one command via `claude mcp add hippius -- uvx --from hippius hipc mcp` (see [Hippius MCP Server](/cli/mcp)).
 - **Control plane (`api.hippius.com`)** handles **only** lifecycle, `Idempotency-Key` replay safety, billing, quotas, attestation metadata, and single-use `30s` L4 tunnel tickets (`POST /api/compute/sandboxes/<id>/tunnel-ticket/`). There are **no** `exec`, `files`, or `env` endpoints on `api.hippius.com`.

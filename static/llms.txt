@@ -29,7 +29,7 @@ Install on macOS or Linux, one of:
 - `curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh`
 - `brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`
 
-Release status: up to version 0.28.0 the command is named `hipc`. The next release names it `hippius`, the name used here.
+Release status: up to version 0.28.0 the command is named `hipc`. The next release names it `hippius`, the name used here. The retired Python package `hippius` 0.2.x also installed a command named `hippius`: if `hippius --version` shows 0.2.x, run `pip install --upgrade hippius`.
 
 The user then runs `hippius auth login` in their own terminal and approves the code in the browser. The default scopes are `billing,compute,dns,read,registry,storage`. `sandbox` and `account` are opt-in: `hippius auth login --scopes billing,compute,dns,read,registry,storage,sandbox,account`. Check with `hippius auth status`. In CI, set `HIPPIUS_TOKEN` from a secret.
 
