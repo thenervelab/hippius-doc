@@ -4,31 +4,39 @@ title: Sandbox CLI and REST API Reference
 sidebar_label: CLI and REST API
 slug: /use/compute/sandboxes/cli-and-api
 displayed_sidebar: docsSidebar
-description: Install hipc 0.27+ without cosign blockers via install.sh or Homebrew, authenticate with opt-in sandbox PAT scopes, launch ephemeral or persistent (--persistent, stop/start) sandboxes, promote sandboxes to full Confidential VMs (convert-to-vm), run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
+description: Install hipc 0.28+ via pip install hippius, install.sh, or Homebrew (or connect coding agents via hipc mcp), authenticate with opt-in sandbox PAT scopes, launch ephemeral or persistent (--persistent, stop/start) sandboxes from $0.020/hr (nano), promote sandboxes to full Confidential VMs (convert-to-vm), run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
 ---
 
 import Unordered from '@site/src/components/Unordered';
 
-Manage Confidential Sandboxes from any terminal, minimal agent container, CI runner, or autonomous agent with [`hipc`](/cli/usage) (`0.25+`) — with **zero VPN or daemon installation required** — drive them programmatically via the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk), or integrate directly with the control-plane REST API at `https://api.hippius.com/api/compute/sandboxes/`.
+Manage Confidential Sandboxes from any terminal, minimal agent container, CI runner, or autonomous agent with [`hipc`](/cli/usage) (`0.28+`) — with **zero VPN or daemon installation required** — connect coding agents in one line via the [Hippius MCP Server (`hipc mcp`)](/cli/mcp), drive them programmatically via the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk), or integrate directly with the control-plane REST API at `https://api.hippius.com/api/compute/sandboxes/`.
 
 Confidential Sandboxes separate the **control plane** (`api.hippius.com` — lifecycle, `Idempotency-Key` replay safety, billing, quotas, attestation, and single-use `30s` L4 tunnel tickets) from the **data plane** (end-to-end `:8443` TLS 1.3 mTLS Ed25519 directly with the attested VM over the default **encrypted L4 byte tunnel** `wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`, or over an **isolated private network** at `https://<wt0_ip>:8443` when passing `--direct`). There are **no** `exec`, `files`, `forward`, or `env` endpoints on `api.hippius.com`.
 
-## Zero-Friction Installation (`install.sh` & Homebrew)
+## Zero-Friction Installation (PyPI, MCP, `install.sh` & Homebrew)
 
-Install `hipc` (`0.25+`) using whichever channel fits your workstation, CI workflow, or minimal container:
+Install `hipc` (`0.28+`) using whichever channel fits your workstation, CI workflow, coding agent, or minimal container:
 
 ```bash
-# 1. Release installer (Linux / macOS / CI / minimal agent containers — no root or cosign required)
+# 1. PyPI native binary wheel (macOS arm64/x86_64 and static musl Linux x86_64/aarch64 — zero Python deps)
+pip install --upgrade hippius
+#    (or isolated: uv tool install hippius / pipx install hippius)
+
+# 2. One-line MCP server setup in Claude Code (also works in Cursor, Claude Desktop, Windsurf & Codex CLI)
+claude mcp add hippius -- uvx --from hippius hipc mcp
+#    (or via Node.js 20+: claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.28.0)
+
+# 3. Release installer (Linux / macOS / CI / minimal agent containers — no root or cosign required)
 #    Verifies Sigstore cosign when installed; falls back to HTTPS SHA256SUMS verification
 #    with a stderr warning when cosign is absent. Set HIPC_INSTALL_REQUIRE_COSIGN=1 to require Sigstore.
 curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
-# 2. Homebrew (macOS and Linux)
+# 4. Homebrew (macOS and Linux)
 brew install thenervelab/tap/hipc
 ```
 
-:::warning Do not run `pip install hipc`
-`hipc` is distributed via the official GitHub Releases installer script and Homebrew — not PyPI. Do **not** run `pip install hipc` (the `hipc` package on PyPI is an unrelated third-party HPC project). For programmatic Python or TypeScript workflows, install the [official Sandbox SDKs](/use/compute/sandboxes/sdk) directly from `thenervelab/hippius-cli` on GitHub.
+:::warning Install `hippius` on PyPI, never `pip install hipc`
+On PyPI, `hipc` (`0.28+`) is published under the **`hippius`** package (`pip install --upgrade hippius`, `uv tool install hippius`, or `pipx install hippius`), superseding the retired `0.2.x` IPFS Python SDK (`hippius==0.2.77`). Do **not** run `pip install hipc` (the `hipc` package on PyPI is an unrelated third-party HPC project). For coding agents, see [Hippius MCP Server (`hipc mcp`)](/cli/mcp); for programmatic Python or TypeScript workflows, install the [official Sandbox SDKs](/use/compute/sandboxes/sdk) from `thenervelab/hippius-cli` on GitHub.
 :::
 
 ---
@@ -127,7 +135,7 @@ Launch a dedicated AMD SEV-SNP sandbox VM (ephemeral by default, or resumable wi
 ```bash
 hipc sandbox create \
   [--template ubuntu-24.04|python-3.12|node-22] \
-  [--flavor small|medium|large] \
+  [--flavor nano|small|medium|large] \
   [--region <CC>] \
   [--ttl <60..86400>] \
   [--persistent] \
@@ -142,7 +150,7 @@ hipc sandbox create \
 ```
 
 - `--template`: guest template (`ubuntu-24.04` default, `python-3.12`, or `node-22`).
-- `--flavor`: sandbox size (`small` default `$0.039/hr`, `medium` `$0.078/hr`, or `large` `$0.155/hr`). Promo-credit trial accounts are restricted to `small` (`<= 3600s` TTL).
+- `--flavor`: sandbox size (`nano` `$0.020/hr` · `$0.0000054/sec`, `small` default `$0.039/hr` · `$0.0000108/sec`, `medium` `$0.078/hr` · `$0.0000217/sec`, or `large` `$0.155/hr` · `$0.0000431/sec`). Promo-credit trial accounts can launch `nano` or `small` (`<= 3600s` TTL).
 - `--region`: optional two-letter ISO 3166-1 country code (for example `DE` or `FR`).
 - `--ttl`: active runtime window in seconds (`60..86400`, server default `900`; capped at `3600` on promo-trial sandboxes). On `--persistent` sandboxes, reaching `expires_at` auto-pauses (`stop`) the sandbox instead of deleting its VM and disk.
 - `--persistent`: create a persistent sandbox (`hipc 0.26+`, Full GA accounts; refused on promo-trial accounts with `403 trial_persistent_restricted`) that supports `hipc sandbox stop` (pausing CPU billing while retaining the encrypted disk) and `hipc sandbox start`.
@@ -351,7 +359,7 @@ hipc sandbox convert-to-vm <sandbox_id> \
 ```
 
 - `--name`: optional name (`<= 64` chars) for the created VM (defaults to `metadata.name` or `from-<sandbox_id_prefix>`).
-- `--flavor`: optional non-sandbox VM flavor (when omitted, automatically selects the best active public VM flavor matching or exceeding the sandbox's vCPU, memory, and disk in the same disk tier).
+- `--flavor`: optional non-sandbox VM flavor (when omitted, automatically selects the best active public VM flavor matching or exceeding the sandbox's vCPU, memory, and disk in the same disk tier — a `nano` sandbox promotes to a `small` Confidential VM, `1 vCPU / 4 GiB / 40 GiB`, by default).
 - `--ssh-key-id` / `--ssh-identity-file`: saved account SSH key ID(s) or local OpenSSH private key path. When omitted, `hipc` uses (or auto-generates with mode `0600`) `~/.config/hippius/vm_ssh/id_ed25519` and passes its `.pub` key in `POST /api/compute/sandboxes/<sandbox_id>/convert-to-vm/` so conversion works with zero pre-uploaded SSH keys.
 - `--sealed` / `--passphrase-stdin`: launch the new VM in [Zero-KBS Customer-Held Key mode](/use/compute/sealed-customer-keys) (`key_mode="customer"`, `guardian_pubkey` from `~/.config/hippius/seal_vault.json`) and automatically run the 6-gate local SEV-SNP + anti-rollback HPKE unlock when the VM reaches `awaiting_guardian`.
 - `--keep-sandbox`: keep the source sandbox instead of calling `DELETE /api/compute/sandboxes/<sandbox_id>/` after file restoration completes.
@@ -403,6 +411,15 @@ All lifecycle endpoints live under `https://api.hippius.com/api/compute/sandboxe
 
 ```json title="sandboxes[] in GET /api/compute/public-prices/"
 "sandboxes": [
+  {
+    "flavor": "nano",
+    "vcpus": 1,
+    "memory_mb": 2048,
+    "disk_gb": 4,
+    "hourly_usd": "0.019589",
+    "per_second_usd": "0.000005441",
+    "unit_price_base_units_per_hour": "19589041095890410"
+  },
   {
     "flavor": "small",
     "vcpus": 1,
@@ -457,7 +474,7 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
 |---|---|---|---|
 | `owner_ed25519_pk` | string | *required* | 64-character hex Ed25519 public key (32 bytes, normalized to lowercase). Measured into the VM's kernel command line (`hippius.sandbox_owner_pk`) to authenticate your end-to-end TLS 1.3 mTLS connections on `:8443`. |
 | `template` | string | `"ubuntu-24.04"` | `"ubuntu-24.04"`, `"python-3.12"`, or `"node-22"`. |
-| `size` *(or `flavor`)* | string | `"small"` | `"small"`, `"medium"`, or `"large"` (promo-trial accounts restricted to `"small"`). If both are sent, they must match. |
+| `size` *(or `flavor`)* | string | `"small"` | `"nano"`, `"small"`, `"medium"`, or `"large"` (promo-trial accounts allowed `"nano"` or `"small"`). If both are sent, they must match. |
 | `region` | string | `""` *(any)* | Optional 2-letter ISO 3166-1 country code (`"DE"`, `"FR"`, ...). |
 | `ttl_seconds` | integer | `900` | `60..86400` (`60..3600` on promo-trial accounts). On `persistent: true` sandboxes, reaching `expires_at` auto-pauses (`stop`) the sandbox instead of deleting its VM. |
 | `persistent` | boolean | `false` | Optional (`hipc 0.26+`, Full GA accounts only; refused with `403 trial_persistent_restricted` on promo-trial accounts). Enables `POST .../stop/` (pausing CPU billing while retaining the encrypted disk) and `POST .../start/`. |
@@ -529,7 +546,7 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
 Key billing and failure attribution fields on the serialized Sandbox object:
 - **`billed`** (`boolean`): `true` when `billed_seconds > 0` and the sandbox has not received a full suspension refund (always `false` on unbilled platform boot or attestation failures).
 - **`failed_by`** (`"platform" | "client" | null`): `null` unless `status == "failed"`; `"platform"` for unbilled boot, placement, or attestation failures (`billed_seconds == 0`) as well as post-`ready` host/VM failures, and `"client"` for client-caused failures.
-- **`is_promo_trial`** (`boolean`): `true` when launched under the Promo-Credit Trial tier (`small`, `<= 3600s` lifetime cap).
+- **`is_promo_trial`** (`boolean`): `true` when launched under the Promo-Credit Trial tier (`nano` or `small`, `<= 3600s` lifetime cap).
 - **`converted_vm_id`** (`string | null`) & **`converted_at`** (`ISO-8601 | null`): populated once `POST /api/compute/sandboxes/<id>/convert-to-vm/` has provisioned a promoted Confidential VM from this sandbox.
 
 ### List and Inspect Sandboxes
@@ -564,7 +581,7 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 | Field | Type | Default | Constraints |
 |---|---|---|---|
 | `name` | string | `metadata.name` or `"from-<id_prefix>"` | Optional VM name (`1..64` characters). |
-| `flavor` | string | *auto-matched* | Optional active public non-sandbox `ComputeFlavor` (defaults to the best active flavor with `vcpus`, `memory_mb`, and `disk_gb` `>=` the sandbox in `os_disk_tier`). |
+| `flavor` | string | *auto-matched* | Optional active public non-sandbox `ComputeFlavor` (defaults to the best active flavor with `vcpus`, `memory_mb`, and `disk_gb` `>=` the sandbox in `os_disk_tier` — a `nano` sandbox promotes to `small`, `1 vCPU / 4 GiB / 40 GiB`, by default). |
 | `image` | string | `"ubuntu"` | Optional Linux distribution image (`"ubuntu"` — Ubuntu 24.04 LTS; `sandbox-*` images are rejected). |
 | `ssh_key_ids` | `integer[]` | `[]` | Optional IDs of saved `SSHKey` entries on the account (`GET /api/ssh-keys/`). At least one saved `ssh_key_ids` entry or `ssh_public_key` is required. |
 | `ssh_public_key` | string | *optional* | Single OpenSSH public key (for example `"ssh-ed25519 AAAA..."`), validated and registered cleanly when the account has no pre-saved `SSHKey` rows. |
@@ -607,10 +624,10 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 | `400` | `ttl_ceiling_exceeded` / `invalid_ttl` | `ttl_seconds` outside `60..86400`, or `extend` would push `expires_at` past `created_at + max_ttl_seconds`. |
 | `400` | `env_not_supported_via_api` | `"env"` was sent in `POST /api/compute/sandboxes/`; deliver environment variables and secrets directly over `:8443` mTLS (`hipc sandbox create --env ...` or `POST /v1/secrets`). |
 | `402` | `payment_history_required` | Account has no settled real-money purchase `>= $1.00` and does not qualify for Promo-Credit Trial. Top up `$1+` via [Billing](/use/console/billing), `x402` USDC, or [Gamma](/use/pay-with-gamma). |
-| `402` | `compute_runway` / `compute_arrears` | Balance is below the 24-hour compute runway (or 1h `small` promo-trial minimum) or has unpaid compute usage. Top up your balance. |
+| `402` | `compute_runway` / `compute_arrears` | Balance is below the 24-hour compute runway (or 1h `nano`/`small` promo-trial minimum) or has unpaid compute usage. Top up your balance. |
 | `402` | `daily_spend_limit_reached` | Account reached its UTC-day sandbox spend cap (`25` credits/day default). Contact support to raise it. |
 | `403` | `active_account_required` | Uncredited `$0` account blocked by the platform active-account gate. Add credits to activate compute access. |
-| `403` | `trial_flavor_restricted` | Promo-Credit Trial account requested `medium` or `large` (`small` only during trial; top up `$1+` to unlock all sizes). |
+| `403` | `trial_flavor_restricted` | Promo-Credit Trial account requested `medium` or `large` (`nano` and `small` allowed during trial; top up `$1+` to unlock all sizes). |
 | `403` | `trial_ttl_restricted` | Promo-Credit Trial `ttl_seconds > 3600` or `extend` would exceed `3,600s` (1 hour) total lifetime. |
 | `403` | `trial_persistent_restricted` | Promo-Credit Trial account requested `persistent: true` (`--persistent`). Promo trials are ephemeral only; top up `$1+` to unlock Persistent Sandboxes (`stop` / `start`). |
 | `403` | `account_blocked` / `sandboxes_disabled_for_account` | Account is restricted or sandbox concurrency is set to `0`. |

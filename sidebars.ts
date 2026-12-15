@@ -333,6 +333,7 @@ const sidebars: SidebarsConfig = {
       label: "Develop",
       collapsed: true,
       items: [
+        "cli/mcp",
         "use/hippius-api",
         "use/api-prices",
         "use/wallet-login",

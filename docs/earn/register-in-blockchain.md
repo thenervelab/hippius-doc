@@ -9,7 +9,7 @@ Before registering, ensure you have:
 - A running validator or storage miner node
 - Node keys properly configured (see [Installing Validator](installing-validator.md) or [Storage Miner](storage-miner.md) guides)
 - Python 3.7+ installed on your system
-- Access to the Hippius CLI Python package (`hippius` version `0.2.49` or later)
+- Access to the legacy Hippius blockchain Python CLI (`pip install "hippius==0.2.77"`; note that unpinned `hippius >= 0.28.0` on PyPI now installs `hipc`)
 - Alpha tokens for registration fees and staking
 - Arion miner set up and configured (if applicable)
 
@@ -35,7 +35,7 @@ hippius-env\Scripts\activate
 ### 2: Install and login to Hippius CLI
 
 ```bash
-pip install hippius
+pip install "hippius==0.2.77"
 
 # Give your account a name, have your seed phrase handy, encrypt it and don't forget the password
 hippius account login

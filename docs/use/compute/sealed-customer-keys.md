@@ -42,22 +42,26 @@ Choose the disk key custody model that matches your operational and compliance r
 
 ## Install `hipc` (`0.26+`)
 
-Install or upgrade `hipc` (`0.26+`) via Homebrew or the official GitHub installer script, then authenticate your account:
+Install or upgrade `hipc` (`0.27+`) from PyPI (`hippius`), Homebrew, or the official GitHub installer script, then authenticate your account:
 
 ```bash
-# Homebrew (macOS and Linux)
+# PyPI native binary wheel (macOS arm64/x86_64 and static Linux x86_64/aarch64)
+pip install --upgrade hippius
+# (or isolated: uv tool install hippius / pipx install hippius)
+
+# Or Homebrew (macOS and Linux)
 brew install thenervelab/tap/hipc
 
 # Or official installer script (Linux / macOS / CI / minimal containers — verifies Sigstore cosign
 # when installed, or HTTPS SHA256SUMS automatically without cosign; set HIPC_INSTALL_REQUIRE_COSIGN=1 to require Sigstore)
-curl -fsSL https://raw.githubusercontent.com/thenervelab/hippius-cli/main/scripts/install.sh | sh
+curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
 hipc version
 hipc auth login --web
 ```
 
-:::warning Do not run `pip install hipc`
-`hipc` is distributed via Homebrew and the official GitHub installer script — not PyPI. Never run `pip install hipc` (an unrelated third-party HPC package on PyPI).
+:::warning Install `hippius` on PyPI, never `pip install hipc`
+On PyPI, `hipc` is published under the **`hippius`** package (`pip install --upgrade hippius`). Never run `pip install hipc` (an unrelated third-party HPC package on PyPI).
 :::
 
 ---
