@@ -23,6 +23,12 @@ DOCS = REPO_ROOT / "docs"
 URL_RE = re.compile(r"https://[^\s)>\]]+")
 
 ROOT_FACTS = (
+    "(https://docs.hippius.com/cli)",
+    "## Instructions for agents",
+    "hippius auth login",
+    "https://docs.hippius.com/cli/agents",
+    "hippius --help",
+    "hippius schema",
     "https://s3.hippius.com",
     "hip_",
     "Free Starter Allowance",
@@ -34,7 +40,7 @@ ROOT_FACTS = (
     "100 GiB",
     "10 h/month",
     "huggingface_hub",
-    "hipc mcp",
+    "hippius mcp",
     "public_exposure_locked",
     "active_account_required",
     "how_to_activate",
@@ -63,13 +69,40 @@ ROOT_FACTS = (
     "https://www.linkedin.com/company/hippius",
 )
 
+# CLI 0.16.0 removed the access-key login, and the command is `hippius`: the index must not
+# send an agent to a removed flag or an old command name.
 ROOT_FORBIDDEN = (
     "eu-central-1",
     "us-east-1.hippius.com",
     "balance of at least $10",
     "https://raw.githubusercontent.com/thenervelab/hippius-hub/main/llms.txt",
     "REGISTRY_MIN_CREDITS",
+    "--access-key",
+    "--new-account",
+    "hipc auth",
+    "hipc schema",
+    "hipc --help",
+    "tap/hipc",
+    "pip install hipc",
 )
+
+# An agent's fetch tool often cuts a page (llms_agent_eval.py cuts at 12,000 characters), so
+# what every agent must know has to come before that, and the index has to stay small.
+CONTRACT_CHARS = 12_000
+CONTRACT_FACTS = (
+    "You can run commands (a shell):",
+    "You cannot run commands (no shell):",
+    "https://docs.hippius.com/cli/agents",
+    "https://docs.hippius.com/cli/mcp",
+    "pip install --upgrade hippius",
+    "brew trust thenervelab/tap",
+    "hippius auth login",
+    "--dry-run",
+    "--yes",
+    "--secret-file",
+    "Never ask for an API token",
+)
+MAX_INDEX_BYTES = 20_480
 
 DRIVE_FACTS = (
     "https://docs.hippius.com/use/drive",
@@ -185,6 +218,13 @@ def main() -> None:
     for banned in ROOT_FORBIDDEN:
         if banned in text:
             failures.append(f"root llms.txt advertises {banned}")
+
+    for fact in CONTRACT_FACTS:
+        if fact not in text[:CONTRACT_CHARS]:
+            failures.append(f"root llms.txt lacks {fact!r} in its first {CONTRACT_CHARS} characters")
+    size = len(text.encode("utf-8"))
+    if size > MAX_INDEX_BYTES:
+        failures.append(f"root llms.txt is {size} bytes, over {MAX_INDEX_BYTES}")
 
     for fact in DRIVE_FACTS:
         if fact not in drive_text:

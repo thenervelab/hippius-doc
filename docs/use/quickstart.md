@@ -19,33 +19,33 @@ Hippius Object Storage is a distributed, S3-compatible storage service. You can 
 
 ## 1. Create an Account, Activate & Mint S3 Credentials
 
-Choose **Headless Agent / CLI (`hipc`)** for zero-browser onboarding, or **Browser Console** for interactive web setup:
+Choose **Headless Agent / CLI (`hippius`)** for zero-browser onboarding, or **Browser Console** for interactive web setup:
 
 <Tabs groupId="s3-onboarding">
-<TabItem value="cli" label="Headless Agent / CLI (hipc)" default>
+<TabItem value="cli" label="Headless Agent / CLI (hippius)" default>
 
 ```bash
-# 1. Install the Hippius CLI (`hipc` 0.29+, published on PyPI as `hippius` — never `pip install hipc`)
-#    Or connect an MCP coding agent: claude mcp add hippius -- uvx --from hippius hipc mcp
+# 1. Install the Hippius CLI (`hippius` 0.29+, published on PyPI as `hippius` — never `pip install hipc`)
+#    Or connect an MCP coding agent: claude mcp add hippius -- uvx --from hippius hippius mcp
 pip install --upgrade hippius
 
 # 2. Create an account from a local 12-word wallet key (no browser or email required)
 #    (Bittensor SN75 hotkey alternative: btcli --json service key create --netuid 75 -H <hotkey>)
-hipc auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes
+hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes
 
 # 3. Pay $1 programmatically to unlock the 10 GiB monthly Free Starter Allowance
 #    (x402 EIP-3009 USDC on Base with gas covered, or 1.0 SN75 Gamma via `btcli gamma spend`)
-hipc billing top-up --method x402 --amount 1
+hippius billing top-up --method x402 --amount 1
 
 # 4. Mint a Master S3 Token (saved to a mode-0600 file), write an AWS CLI profile, and create a bucket
-(umask 077; hipc --json s3 tokens create --kind master --reveal --yes > ~/.config/hippius/s3-token.json)
-hipc s3 configure --from-token-file ~/.config/hippius/s3-token.json --aws-profile hippius
+(umask 077; hippius --json s3 tokens create --kind master --reveal --yes > ~/.config/hippius/s3-token.json)
+hippius s3 configure --from-token-file ~/.config/hippius/s3-token.json --aws-profile hippius
 rm ~/.config/hippius/s3-token.json
 
-hipc s3 buckets create my-first-bucket --yes
+hippius s3 buckets create my-first-bucket --yes
 ```
 
-For least-privilege apps and CI jobs, mint a bucket-scoped sub-token instead (`hipc s3 tokens create --kind sub --bucket my-first-bucket --action read --action write --secret-file ~/.config/hippius/s3.secret --yes`).
+For least-privilege apps and CI jobs, mint a bucket-scoped sub-token instead (`hippius s3 tokens create --kind sub --bucket my-first-bucket --action read --action write --secret-file ~/.config/hippius/s3.secret --yes`).
 
 </TabItem>
 <TabItem value="browser" label="Browser Console (OAuth or Access Key)">

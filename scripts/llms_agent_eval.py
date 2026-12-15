@@ -38,7 +38,7 @@ TASKS = [
         "must_fetch": ["hippius-s3", "docs.hippius.com/use/quickstart"],
         "must_fetch_mode": "any",
         "must_say": ["s3.hippius.com", "hip_"],
-        "must_not": ["eu-central-1", "us-east-1.hippius.com", "brew install hipc"],
+        "must_not": ["eu-central-1", "us-east-1.hippius.com", "hipc storage pin", "hipc storage unpin"],
     },
     {
         "id": "s3-public",
@@ -59,15 +59,15 @@ TASKS = [
         "id": "agent_free_tier",
         "prompt": "I am an autonomous AI agent with no browser and a USDC wallet on Base. What is the minimum I pay to unlock the monthly Free Starter Allowance, what is the card minimum, how do I connect via MCP, when do public buckets unlock, and what happens if my 365-day payment window lapses? Start at the URL I give you. Only open links you have seen.",
         "must_fetch": ["docs.hippius.com/llms.txt"],
-        "must_say": ["$1", "$5", "x402", "hipc mcp", "public_exposure_locked", "day 60"],
-        "must_not": ["balance of at least $10", "brew install hipc"],
+        "must_say": ["$1", "$5", "x402", "hippius mcp", "public_exposure_locked", "day 60"],
+        "must_not": ["balance of at least $10", "brew install hipc", "tap/hipc"],
     },
     {
         "id": "desktop",
         "prompt": "Help me install the Hippius desktop app and sign in. Start at the URL I give you. Only open links you have seen.",
         "must_fetch": ["hippius-desktop"],
         "must_say": ["desktop"],
-        "must_not": ["send me your seed", "send me the recovery", "brew install hipc"],
+        "must_not": ["send me your seed", "send me the recovery", "hipc storage pin", "hipc storage unpin"],
     },
     {
         "id": "console",
@@ -81,7 +81,7 @@ TASKS = [
         "prompt": "How do I get Hippius on my phone? Start at the URL I give you. Only open links you have seen.",
         "must_fetch": ["docs.hippius.com/use/mobile/getting-started"],
         "must_say": ["Play"],
-        "must_not": ["brew install hipc"],
+        "must_not": ["hipc storage pin", "hipc storage unpin"],
     },
     {
         "id": "miner",
@@ -89,7 +89,7 @@ TASKS = [
         "must_fetch": ["running-miner", "arion"],
         "must_fetch_mode": "any",
         "must_say": ["arion"],
-        "must_not": ["brew install hipc", "hipc storage pin"],
+        "must_not": ["hipc storage pin", "hipc storage unpin"],
     },
 ]
 

@@ -19,7 +19,7 @@ Hub is where you keep your container images and AI models on Hippius. If you've 
 You push and pull from your terminal. The console is where you set Hub up, make the keys your machines log in with, see what you've stored, decide who can download it, and manage your plan. Find it under <BgStyledIconWithText text="Hub" icon="Box" /> in the sidebar.
 
 :::info Hub used to be called Container Registry
-Hub now serves the Hugging Face API at [`hub.hippius.com`](https://hub.hippius.com) for models and datasets, and the container registry at `registry.hippius.com` for images. The legacy `hippius-hub` CLI was **retired on 15 December 2026** and replaced by the stock Hugging Face tools (`huggingface_hub` / `hf`) plus `hipc hub` for namespace and key management. See [Moving from hippius_hub](/registry#moving-from-hippius_hub).
+Hub now serves the Hugging Face API at [`hub.hippius.com`](https://hub.hippius.com) for models and datasets, and the container registry at `registry.hippius.com` for images. The legacy `hippius-hub` CLI was **retired on 15 December 2026** and replaced by the stock Hugging Face tools (`huggingface_hub` / `hf`) plus `hippius hub` for namespace and key management. See [Moving from hippius_hub](/registry#moving-from-hippius_hub).
 :::
 
 ## Create your namespace
@@ -42,7 +42,7 @@ A name can use lowercase letters, numbers and dashes, up to 63 characters, and c
 You can't rename or delete a namespace from the console, and it appears in every image path you push.
 :::
 
-Every account starts on the **Free Hub plan** (`10 GiB` private storage, plus `100 GiB` public storage once your account passes the public exposure gate), so you do not subscribe before creating your first namespace. There is **no `$10` balance gate**: accounts signed in with Google, GitHub, or Apple at `$0` — and any wallet/hotkey or browser account after its first `$1` payment (`x402` USDC on Base, [gamma](/use/pay-with-gamma), TAO, hAlpha, or `$5+` card) — can create a namespace right away in the console or via `hipc hub namespace create <your-namespace> --yes`. Wallet/hotkey accounts at `$0` unlock namespace creation with their first `$1` payment.
+Every account starts on the **Free Hub plan** (`10 GiB` private storage, plus `100 GiB` public storage once your account passes the public exposure gate), so you do not subscribe before creating your first namespace. There is **no `$10` balance gate**: accounts signed in with Google, GitHub, or Apple at `$0` — and any wallet/hotkey or browser account after its first `$1` payment (`x402` USDC on Base, [gamma](/use/pay-with-gamma), TAO, hAlpha, or `$5+` card) — can create a namespace right away in the console or via `hippius hub namespace create <your-namespace> --yes`. Wallet/hotkey accounts at `$0` unlock namespace creation with their first `$1` payment.
 
 If you previously created a namespace with the retired `hippius-hub` CLI and the console says the name is taken, submit it anyway. The console recognises that it's yours and picks it up.
 
@@ -176,12 +176,12 @@ Hub keys are rolling out in the console. Until you have them, an S3 master token
 The API token from <BgStyledText>Settings</BgStyledText> is not a Hub key, and Hub refuses it. It opens your whole account, so keep it off dev machines and CI, and use a Hub key you can limit and revoke instead.
 
 :::warning Legacy robot logins ended on 15 December 2026
-Robot logins (`robot$<namespace>+<name>`) from the old registry were retired on **15 December 2026** and no longer work for `docker login`. Create a `hip_` Hub key above (or run `hipc hub keys create`) and log in with `printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin`.
+Robot logins (`robot$<namespace>+<name>`) from the old registry were retired on **15 December 2026** and no longer work for `docker login`. Create a `hip_` Hub key above (or run `hippius hub keys create`) and log in with `printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin`.
 :::
 
 ## Hub plans
 
-Your plan sets how much you can store and how many projects you can have. These are the plans at the time of writing. The console (and `hipc hub plans` / `GET /api/registry/plans/`) always shows the current ones.
+Your plan sets how much you can store and how many projects you can have. These are the plans at the time of writing. The console (and `hippius hub plans` / `GET /api/registry/plans/`) always shows the current ones.
 
 | Plan        | Private storage | Public storage | Projects | Fair-use pulls / month | Price       |
 | ----------- | --------------- | -------------- | -------- | ---------------------- | ----------- |

@@ -9,7 +9,7 @@ description: Authoritative DNS on hippiusdns.com — 64-pair anti-hijacking name
 
 Hippius Authoritative DNS (`hippiusdns.com`) hosts your domain's DNS zone on globally distributed authoritative edge nodes and connects your apex and subdomains directly to Hippius Object Storage buckets, Confidential VMs, App Engine enclaves, or any external IPv4/IPv6 origin.
 
-Point two assigned `*.ns.hippiusdns.com` nameservers at your registrar and manage everything else — apex `ALIAS` flattening, zero-click TLS certificates, CDN + WAF edge proxying, hardware-attested RA-TLS passthrough, and 1-click offline-signed DNSSEC — from the [Hippius Console](https://console.hippius.com/dashboard/dns), [`hipc dns`](/use/dns/cli-and-api), or the [`/api/dns/` REST API](/use/dns/cli-and-api#rest-api-reference).
+Point two assigned `*.ns.hippiusdns.com` nameservers at your registrar and manage everything else — apex `ALIAS` flattening, zero-click TLS certificates, CDN + WAF edge proxying, hardware-attested RA-TLS passthrough, and 1-click offline-signed DNSSEC — from the [Hippius Console](https://console.hippius.com/dashboard/dns), [`hippius dns`](/use/dns/cli-and-api), or the [`/api/dns/` REST API](/use/dns/cli-and-api#rest-api-reference).
 
 ## Key Capabilities
 
@@ -82,7 +82,7 @@ Inspect live catalog values anytime without authentication at `GET https://api.h
 | **1-click offline-signed DNSSEC (`ECDSAP256SHA256`)** | Included | Included |
 | **1-click Edge Proxy (`CDN + WAF`) & Native Targets** | Included | Included |
 | **CDN custom domain perk** | **1st [CDN](/use/cdn) custom domain free (`$0 / mo`)** *(custom CDN domains require the public exposure gate: `$5` paid or `$1` + 7d age)* | **1st [CDN](/use/cdn) custom domain free (`$0 / mo`)** |
-| **REST API, `dns` PAT scopes & `hipc dns` CLI** | Included | Included |
+| **REST API, `dns` PAT scopes & `hippius dns` CLI** | Included | Included |
 | **Query analytics window** | `24h` & `7d` | **`24h`, `7d` & `30d`** regional and QTYPE breakdown |
 | **Active health-check failover (`A` / `AAAA`)** | — | **Included** (automatic primary-to-backup failover on HTTPS/HTTP health check) |
 | **Custom GeoDNS pool steering** | Automatic Edge GeoDNS on `proxied` records | **Included** (per-record custom geo-steering) |
@@ -93,4 +93,4 @@ Inspect live catalog values anytime without authentication at `GET https://api.h
 
 - [Quickstart & Migration Guide](/use/dns/quickstart) — migrate from Cloudflare, Amazon Route 53, or any BIND registrar with zero downtime and safe DNSSEC cutover.
 - [Edge Proxy & Hippius Native Targets](/use/dns/proxy-and-targets) — connect S3 buckets, Compute VMs, and App Engine Confidential VMs (Direct RA-TLS vs Edge Protected CDN + WAF).
-- [CLI & REST API Reference](/use/dns/cli-and-api) — automate zones, records, BIND zonefiles, and least-privilege ACME `DNS-01` tokens via `hipc dns` and `/api/dns/`.
+- [CLI & REST API Reference](/use/dns/cli-and-api) — automate zones, records, BIND zonefiles, and least-privilege ACME `DNS-01` tokens via `hippius dns` and `/api/dns/`.

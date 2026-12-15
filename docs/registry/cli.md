@@ -72,7 +72,7 @@ printf '%s\n' "$HF_TOKEN" | oras login registry.hippius.com -u hippius --passwor
 
 Give each machine or CI job its own key, scoped to what it needs, so you can revoke one without breaking the others.
 
-Legacy robot logins from the old registry (`robot$<namespace>+<name>`) were retired on **15 December 2026** and no longer work for `docker login`, `hf`, `huggingface_hub`, or git. Use `hip_` Hub keys instead (`hipc hub keys create` or Console → **Hub → Manage → Hub keys**).
+Legacy robot logins from the old registry (`robot$<namespace>+<name>`) were retired on **15 December 2026** and no longer work for `docker login`, `hf`, `huggingface_hub`, or git. Use `hip_` Hub keys instead (`hippius hub keys create` or Console → **Hub → Manage → Hub keys**).
 
 Hugging Face tokens (`hf_…`) are not accepted. For the same reason, `huggingface.js` (`@huggingface/hub`) can read public repos but cannot sign in.
 
@@ -97,17 +97,17 @@ Hugging Face tokens (`hf_…`) are not accepted. For the same reason, `huggingfa
 
 ## Namespaces, plans and billing
 
-These are managed via [`hipc`](/cli/usage) (`pip install --upgrade hippius`) or in the console, not with `hf`:
+These are managed via [`hippius`](/cli/usage) (`pip install --upgrade hippius`) or in the console, not with `hf`:
 
-- **Namespaces:** create one (`hipc hub namespace create <name> --yes`, `$0` balance requirement on OAuth or `$1+` accounts) and make all its repos public or private at once (`hipc hub namespace update --visibility private --yes`), or use the [Hub console page](/use/console/hub).
-- **Plans:** Free includes **`10 GiB` private** (plus **`100 GiB` public** once the public exposure gate passes at `$5` paid or `$1` + 7d age); paid plans (**Builder** `75/200 GiB` `$5/mo`, also included in **Hippius Pro `$10/mo`**; **Pro** `250/500 GiB` `$19/mo`; **Team** `2/5 TiB` `$99/mo`) are paid from your [account balance](/use/console/billing) (`hipc hub subscription subscribe --plan Builder --yes`).
-- **From a terminal or MCP agent:** [`hipc hub`](/cli/usage) and [`hipc mcp`](/cli/mcp) manage namespaces, scoped `hip_` keys, plans, and usage.
+- **Namespaces:** create one (`hippius hub namespace create <name> --yes`, `$0` balance requirement on OAuth or `$1+` accounts) and make all its repos public or private at once (`hippius hub namespace update --visibility private --yes`), or use the [Hub console page](/use/console/hub).
+- **Plans:** Free includes **`10 GiB` private** (plus **`100 GiB` public** once the public exposure gate passes at `$5` paid or `$1` + 7d age); paid plans (**Builder** `75/200 GiB` `$5/mo`, also included in **Hippius Pro `$10/mo`**; **Pro** `250/500 GiB` `$19/mo`; **Team** `2/5 TiB` `$99/mo`) are paid from your [account balance](/use/console/billing) (`hippius hub subscription subscribe --plan Builder --yes`).
+- **From a terminal or MCP agent:** [`hippius hub`](/cli/usage) and [`hippius mcp`](/cli/mcp) manage namespaces, scoped `hip_` keys, plans, and usage.
 
 ---
 
 ## The retired `hippius-hub` CLI
 
-`hippius_hub` and its `hippius-hub` command were the client for the old OCI registry. They were **retired on 15 December 2026** (`0.8.0` was the final release) and no longer work. Use stock `huggingface_hub` and `hf` (plus `hipc hub` for control-plane management):
+`hippius_hub` and its `hippius-hub` command were the client for the old OCI registry. They were **retired on 15 December 2026** (`0.8.0` was the final release) and no longer work. Use stock `huggingface_hub` and `hf` (plus `hippius hub` for control-plane management):
 
 | Retired (`<= 15 Dec 2026`) | Current |
 | --- | --- |
@@ -116,9 +116,9 @@ These are managed via [`hipc`](/cli/usage) (`pip install --upgrade hippius`) or 
 | `hippius-hub login --hippius-token ...` | `HF_TOKEN` set to a `hip_` Hub key, or `hf auth login` |
 | `hippius-hub download <repo> <file>` | `hf download <repo> <file>` |
 | `hippius-hub upload <repo> <dir>` | `hf upload <repo> <dir>` |
-| `hippius-hub registry provision` | `hipc hub namespace create <name> --yes`, or create the namespace in the console |
-| `hippius-hub registry rotate-token`, `registry keys`, robot secrets | `hipc hub keys create` / `rotate` / `delete`, or Hub keys in the console |
-| `hippius-hub models list` | `hf models ls`, `hipc hub models list`, or `HfApi().list_models(search=...)` |
+| `hippius-hub registry provision` | `hippius hub namespace create <name> --yes`, or create the namespace in the console |
+| `hippius-hub registry rotate-token`, `registry keys`, robot secrets | `hippius hub keys create` / `rotate` / `delete`, or Hub keys in the console |
+| `hippius-hub models list` | `hf models ls`, `hippius hub models list`, or `HfApi().list_models(search=...)` |
 | `HIPPIUS_*` env vars | `HF_*` env vars |
 | Cache `~/.cache/hippius/hub` | Cache `$HF_HOME/hub` (`~/.cache/huggingface/hub` by default) |
 

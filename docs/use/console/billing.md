@@ -24,7 +24,7 @@ There are three ways usage is covered:
   <li><strong>Pay-as-you-go balance:</strong> usage past your free allowance or plan draws from your dollar balance by the hour (Object Storage at $6/TiB-mo, CDN, DNS Pro, and <a href="/use/compute/billing">Confidential Compute</a>).</li>
 </Unordered>
 
-You'll find all of this under <BgStyledIconWithText text="Billing" icon="Billing" /> in the sidebar (or from the terminal with `hipc billing`).
+You'll find all of this under <BgStyledIconWithText text="Billing" icon="Billing" /> in the sidebar (or from the terminal with `hippius billing`).
 
 <Screenshot src="/img/console/billing/overview.png" alt="Billing page with balance, services and plans" dark raw />
 
@@ -37,10 +37,10 @@ You'll find all of this under <BgStyledIconWithText text="Billing" icon="Billing
 | **Wallet or hotkey at `$0`** | `0` until first `$1` (`403 active_account_required`) | `0` until `$1` | `0` until `$1` | `0` until `$1` | `0` until `$1` | — |
 | **Hippius Pro (`$10 / month` all-inclusive)** | **100 GiB** | **Builder** (75 GiB private / 200 GiB public) | **$5 / month compute & sandboxes envelope** | **1 DNS Pro zone** (+ free zones) | **1 custom domain + 50 GB/mo Europe egress** | **100 GiB** |
 
-- **One allowance per payer:** the monthly Free Starter Allowance and welcome match are keyed to your funding source (card fingerprint, sending wallet `from` address for USDC / TAO / hAlpha, or Bittensor hotkey for gamma). A second account funded from the same payer receives paid service without a second free allowance. Check your live allowance status anytime on Billing, with `hipc billing free-tier`, or via `GET /api/billing/free-tier/`.
+- **One allowance per payer:** the monthly Free Starter Allowance and welcome match are keyed to your funding source (card fingerprint, sending wallet `from` address for USDC / TAO / hAlpha, or Bittensor hotkey for gamma). A second account funded from the same payer receives paid service without a second free allowance. Check your live allowance status anytime on Billing, with `hippius billing free-tier`, or via `GET /api/billing/free-tier/`.
 - **`$5 -> $10` 30-day welcome match (every rail):** on your first real deposit of **`$5` or more on any rail** (USDC, gamma, TAO, hAlpha, card, or Bitcoin), Hippius adds an extra **`$5` promotional match** (`$10` total spendable for 30 days, once per account and per payer). Promotional match credits are spent after real credits and clawed back if the underlying payment is disputed.
 - **Public exposure gate (`public_exposure_locked`):** public S3 buckets, public Hub repositories (`100 GiB`), and custom CDN domains unlock once your account reaches **`$5` in total real payments** OR **`7 days` after your first `$1` payment**.
-- **Hippius Pro (`$10 / month` all-inclusive):** subscribe on Billing, with `hipc billing pro subscribe --yes`, or via `POST /api/billing/pro/` to get `100 GiB` S3, `100 GiB` Drive, Hub **Builder** (`75/200 GiB`), `1` **DNS Pro** zone, `50 GB/mo` Europe CDN + custom domain, and a **`$5 / month` compute & Confidential Sandboxes usage envelope** in one subscription.
+- **Hippius Pro (`$10 / month` all-inclusive):** subscribe on Billing, with `hippius billing pro subscribe --yes`, or via `POST /api/billing/pro/` to get `100 GiB` S3, `100 GiB` Drive, Hub **Builder** (`75/200 GiB`), `1` **DNS Pro** zone, `50 GB/mo` Europe CDN + custom domain, and a **`$5 / month` compute & Confidential Sandboxes usage envelope** in one subscription.
 - **Lapse policy:** if your 365-day qualifying payment window expires with less than `$1` in real balance (or a `$0` OAuth account is idle for 12 months): on **Day 0** we send a notice and allowance data turns read-only (downloads still work); on **Day 30** we send a second notice; and on **Day 60** data above your then-current allowance is deleted. Paying `$1` at any point restores full access immediately.
 
 ## Add money to your balance
@@ -85,7 +85,7 @@ In the same Top up dialog, choose <BgStyledText>Bitcoin</BgStyledText>. You can 
 
 ### With USDC
 
-Choose <BgStyledText>USDC</BgStyledText> to pay with USDC on Base from a browser wallet, from **$1 to $10,000** — or pay headlessly from an AI agent or terminal via **x402** (`hipc billing top-up --method x402 --amount 1` or `POST https://api.hippius.com/api/billing/x402/topup/?amount=1`). One USDC adds one dollar to your balance. You sign one EIP-3009 authorization for that amount, and the Base network gas fee is paid for you. MetaMask, Rabby, Coinbase Wallet, and other browser wallets work. The balance updates once the payment lands on Base, usually within seconds.
+Choose <BgStyledText>USDC</BgStyledText> to pay with USDC on Base from a browser wallet, from **$1 to $10,000** — or pay headlessly from an AI agent or terminal via **x402** (`hippius billing top-up --method x402 --amount 1` or `POST https://api.hippius.com/api/billing/x402/topup/?amount=1`). One USDC adds one dollar to your balance. You sign one EIP-3009 authorization for that amount, and the Base network gas fee is paid for you. MetaMask, Rabby, Coinbase Wallet, and other browser wallets work. The balance updates once the payment lands on Base, usually within seconds.
 
 <Screenshot src="/img/console/billing/usdc.png" alt="Top up with USDC on Base" dark raw />
 
@@ -152,6 +152,26 @@ You don't pay with gamma in the Top up dialog. A Bittensor hotkey spends it at t
 :::warning Gamma can't be refunded
 Once spent at Hippius, gamma becomes balance on the hotkey's account and can't be refunded or turned back into alpha.
 :::
+
+### From the command line
+
+[`hippius`](/cli) starts a card or Bitcoin top-up and prints its checkout URL. Nothing is paid until a person pays at that URL; `hippius billing balance` then shows the new balance:
+
+```bash
+hippius billing balance
+hippius billing top-up --amount 50 --method card --yes       # $10 to $10,000
+hippius billing top-up --amount 50 --method bitcoin --yes    # $20 to $100,000, on-chain or Lightning
+hippius billing auto-reload get
+```
+
+It can also convert hAlpha into credits, when the API signs the account's buys (`custodial` is true in `hippius billing native-quote`):
+
+```bash
+hippius billing native-quote                                 # price, min_alpha, native_balance, custodial
+hippius billing top-up --method halpha --alpha 1.5 --yes      # at least 0.01 hAlpha
+```
+
+The question names the credits the quote gives and the minimum it accepts, 1% less; a price that falls further makes the chain refuse the buy. 0.01 hAlpha is kept for the fee. A conversion is final and can't be undone. An account that signs its own buys (`custodial` false, such as an access-key account) still converts in the console, as above. USDC and TAO top-ups have no `hippius` command. USDC also works over HTTP without a browser: see `x402` in the [agent reference](https://docs.hippius.com/llms-full.txt).
 
 ## Choose a plan
 

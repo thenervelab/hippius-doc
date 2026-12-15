@@ -12,7 +12,7 @@ import BgStyledText from '@site/src/components/BgStyledText';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-The Hippius CDN serves the objects of one of your S3 buckets from cache nodes close to your visitors. You can drive every step — creating zones, attaching custom domains, automating DNS records, setting cache rules, and purging — from the terminal with `hipc cdn` (`pip install --upgrade hippius`), via the `/api/cdn/` REST API, through the [Hippius MCP Server (`hipc mcp`)](/cli/mcp), or in the console under **CDN** in the sidebar.
+The Hippius CDN serves the objects of one of your S3 buckets from cache nodes close to your visitors. You can drive every step — creating zones, attaching custom domains, automating DNS records, setting cache rules, and purging — from the terminal with `hippius cdn` (`pip install --upgrade hippius`), via the `/api/cdn/` REST API, through the [Hippius MCP Server (`hippius mcp`)](/cli/mcp), or in the console under **CDN** in the sidebar.
 
 ## How it works
 
@@ -27,15 +27,15 @@ A **zone** is a CDN in front of one bucket, or one folder (prefix) of it. As soo
 ## Create a zone
 
 <Tabs groupId="cdn-surface">
-<TabItem value="cli" label="CLI (hipc)" default>
+<TabItem value="cli" label="CLI (hippius)" default>
 
 ```bash
 # Create a CDN zone fronting an S3 bucket (--public acknowledges that objects under the bucket/prefix
 # become publicly readable over the CDN hostname, even if the bucket itself is private on S3)
-hipc cdn zones create --name results-cdn --bucket my-results --public --yes
+hippius cdn zones create --name results-cdn --bucket my-results --public --yes
 
 # Optional: serve only a prefix, set static-site / SPA options, or customize the monthly spend cap
-hipc cdn zones create \
+hippius cdn zones create \
   --name docs-site \
   --bucket my-results \
   --prefix public/ \
@@ -47,8 +47,8 @@ hipc cdn zones create \
   --yes
 
 # List zones or inspect one zone (default hostname <zone_id>.c.hipcdn.net, custom hostnames, cap)
-hipc cdn zones list
-hipc cdn zones get zab12cd34ef56
+hippius cdn zones list
+hippius cdn zones get zab12cd34ef56
 ```
 
 </TabItem>
@@ -174,23 +174,23 @@ An invalid policy is refused with `400` and the code `invalid_cors`, and the res
 You can attach and verify a custom domain headlessly from the CLI, via REST, in one step through Hippius Authoritative DNS, or in the Console. The examples below use `social.example.com` on a zone whose default hostname is `ZONE_ID.c.hipcdn.net`.
 
 <Tabs groupId="cdn-surface">
-<TabItem value="cli" label="CLI (hipc)" default>
+<TabItem value="cli" label="CLI (hippius)" default>
 
 ```bash
 # 1. Register the custom hostname on your CDN zone (prints the 3 DNS records to publish)
-hipc cdn hostnames create zab12cd34ef56 social.example.com --yes
+hippius cdn hostnames create zab12cd34ef56 social.example.com --yes
 
 # 2a. Optional 1-command DNS setup at Cloudflare or Route 53 (mode-0600 JSON file; credential is never stored)
 #     Cloudflare JSON: {"api_token": "...", "zone_id": "..."}
 #     Route 53 JSON:   {"access_key_id": "...", "secret_access_key": "...", "session_token": "...", "hosted_zone_id": "..."}
-hipc cdn hostnames dns-setup zab12cd34ef56 social.example.com \
+hippius cdn hostnames dns-setup zab12cd34ef56 social.example.com \
   --provider cloudflare \
   --credentials-file ~/.config/hippius/cloudflare.json \
   --yes
 
 # 2b. Or trigger an immediate DNS verification check after publishing the records yourself
-hipc cdn hostnames verify zab12cd34ef56 social.example.com
-hipc cdn hostnames list zab12cd34ef56
+hippius cdn hostnames verify zab12cd34ef56 social.example.com
+hippius cdn hostnames list zab12cd34ef56
 ```
 
 </TabItem>
@@ -200,10 +200,10 @@ If your domain is delegated to [Hippius Authoritative DNS (`hippiusdns.com`)](/u
 
 ```bash
 # Claim the DNS zone (if not already hosted on hippiusdns.com)
-hipc dns zones create example.com --yes
+hippius dns zones create example.com --yes
 
 # Bind @ apex (or --name social) directly to your S3 bucket behind Hippius Edge CDN
-hipc dns records create dz_a1b2c3d4e5f6a7b8 \
+hippius dns records create dz_a1b2c3d4e5f6a7b8 \
   --record-type ALIAS \
   --name @ \
   --target-s3-bucket my-results \
@@ -375,9 +375,9 @@ Through the CLI or REST API:
 
 ```bash
 # CLI: purge everything, specific paths, or folder prefixes, and update cache rules
-hipc cdn purges create zab12cd34ef56 --everything
-hipc cdn purges create zab12cd34ef56 --path /index.html --prefix /docs/
-hipc cdn rules update zab12cd34ef56 --rules-file ./cdn-rules.json --yes
+hippius cdn purges create zab12cd34ef56 --everything
+hippius cdn purges create zab12cd34ef56 --path /index.html --prefix /docs/
+hippius cdn rules update zab12cd34ef56 --rules-file ./cdn-rules.json --yes
 
 # REST API: send POST /api/cdn/zones/ZONE_ID/purge/ with one of {"paths": [...]}, {"prefixes": [...]} or {"all": true}
 curl -sS -X POST "https://api.hippius.com/api/cdn/zones/$ZONE_ID/purge/" \
@@ -409,7 +409,7 @@ Usage above your monthly free allowance is billed by the hour from your balance,
 | Requests | Included within fair use | $0.002 per 10,000 |
 | Custom domain | **1st active custom domain `$0 / month`** *(requires public exposure gate)* | $1 per additional domain per month, billed by the hour while the domain and its zone are active and its CNAME (or ALIAS) points to the CDN |
 
-The default hostname (`ZONE_ID.c.hipcdn.net`) is always free. Data is counted in GB of 10<sup>9</sup> bytes, headers included. Requests the CDN refuses itself, such as those of a paused zone, aren't billed. Inspect live machine-readable rates anytime without a token via `hipc cdn prices` or `GET https://api.hippius.com/api/cdn/prices/`.
+The default hostname (`ZONE_ID.c.hipcdn.net`) is always free. Data is counted in GB of 10<sup>9</sup> bytes, headers included. Requests the CDN refuses itself, such as those of a paused zone, aren't billed. Inspect live machine-readable rates anytime without a token via `hippius cdn prices` or `GET https://api.hippius.com/api/cdn/prices/`.
 
 **Billing region.** Each byte is billed at the cheaper of two regions: the one that served it, and your visitor's. A visitor in Oceania counts as AU, and a visitor anywhere else, or whose country is unknown, is billed at the cheapest region. So a byte served from Australia to a visitor in Europe costs the FR price, and a failover never raises your bill.
 
@@ -417,7 +417,7 @@ Prices can change. The console's CDN pages show the current ones, and the create
 
 ## Monthly spend cap
 
-Each zone has a monthly spend cap: $20 by default, from $1 to $100,000. It is a hard stop, not a warning. The month runs in UTC. Its spend (traffic, requests and custom domains) is checked every minute, and shown in the zone list and on the zone's **Settings** tab.
+Each zone has a monthly spend cap: $20 by default, from $1 to $100,000 (1 credit = $1). It is a hard stop, not a warning. The cap is per zone; there is no account-wide CDN cap. The month runs in UTC. Its spend (traffic, requests, custom domains and the [WAF add-on](/use/cdn/firewall#tiers-and-prices)) is checked every minute, and shown in the zone list and on the zone's **Settings** tab.
 
 <Unordered>
   <li><strong>At 80% of the cap</strong>, you get an email.</li>
@@ -429,6 +429,36 @@ Each zone has a monthly spend cap: $20 by default, from $1 to $100,000. It is a 
 Because the spend is checked every minute, a zone can end slightly above its cap.
 
 If your account's unpaid usage gets its virtual machines stopped, its zones are **suspended** too: they answer `403` until the balance is settled, then serve again.
+
+## From the command line
+
+Every step on this page is also in [`hippius`](/cli), the Hippius command line. Run each write with `--dry-run` in place of `--yes` first: it prints the request and sends nothing. From a bucket to a zone on your own domain, with a WAF and a cap:
+
+```bash
+hippius cdn prices                                              # needs no token
+hippius cdn estimate --traffic FR=500 --requests 2000000 --custom-hostnames 1 --waf standard=1
+
+# 1. The zone, with its cap in credits (1 credit = $1)
+hippius cdn zones create --name site --bucket my-site --prefix public/ --monthly-cap 50 --public --yes
+
+# 2. Your domain: the answer lists the three DNS records
+hippius cdn hostnames create ZONE_ID cdn.example.com --yes
+
+# 3. Publish the records yourself, or let hippius write them at Cloudflare or Route 53
+hippius cdn hostnames dns-setup ZONE_ID cdn.example.com --provider cloudflare --credentials-file ~/cloudflare.json --yes
+hippius cdn hostnames verify ZONE_ID cdn.example.com
+hippius cdn hostnames list ZONE_ID
+
+# 4. The WAF, in log mode first, then rate limits from a file
+hippius cdn waf update ZONE_ID --tier standard --mode log --yes
+hippius cdn waf rate-limits update ZONE_ID --rules-file rate-limits.json --yes
+hippius cdn waf update ZONE_ID --mode on --yes
+
+# 5. Raise or lower the cap later
+hippius cdn cap update ZONE_ID --monthly-cap 100 --yes
+```
+
+`ZONE_ID` comes from the create answer, or `hippius cdn zones list`. `--public` acknowledges that the zone publishes everything under the bucket and prefix (see the warning in [Create a zone](#create-a-zone)); it is checked by `hippius` and not sent. The Cloudflare credentials file is a mode-0600 JSON file such as `{"api_token": "...", "zone_id": "..."}`; `hippius cdn hostnames dns-setup --help` gives the Route 53 form. The rate-limit file is described on [WAF](/use/cdn/firewall#rate-limits-from-the-command-line).
 
 ## Emails
 
