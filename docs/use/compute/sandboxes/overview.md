@@ -4,7 +4,7 @@ title: Confidential Sandboxes
 sidebar_label: Overview
 slug: /use/compute/sandboxes
 displayed_sidebar: docsSidebar
-description: Launch ephemeral or persistent (--persistent, stop/start) hardware-isolated AMD SEV-SNP confidential virtual machines on demand from $0.039/hr ($0.0000108/sec) via hipc 0.27+, Python (hippius-sandbox), TypeScript (@hippius/sandbox), or REST — try on promotional credits, unlock all sizes and persistence after any $1+ top-up, or promote any sandbox to a full Confidential VM (convert-to-vm).
+description: Launch ephemeral or persistent (--persistent, stop/start) hardware-isolated AMD SEV-SNP confidential virtual machines on demand from $0.020/hr ($0.0000054/sec) via hipc 0.28+, hipc mcp (@hippius/mcp), Python (hippius-sandbox), TypeScript (@hippius/sandbox), or REST — try nano or small on promotional credits, unlock all sizes and persistence after any $1+ top-up, or promote any sandbox to a full Confidential VM (convert-to-vm).
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -12,23 +12,23 @@ import Unordered from '@site/src/components/Unordered';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Confidential Sandboxes give every untrusted script, build, AI agent tool call, or multi-turn coding session its own hardware-isolated AMD SEV-SNP confidential virtual machine. Starting at **`$0.039 / hr` (`$0.0000108 / sec`)**, Confidential Sandboxes are **~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox** — rather than shared-host containers or non-confidential microVMs. Launch **ephemeral** single-use sandboxes whose LUKS2 disk key exists strictly in SEV-SNP RAM and vanishes on teardown, pass **`--persistent`** (`hipc 0.26+`, Full GA) so you can **`stop`** (pause CPU compute billing while retaining the encrypted `/workspace` volume) and **`start`** across multi-hour or multi-day agent workflows, or promote any `ready` or `paused` sandbox to a full Ubuntu 24.04 LTS Confidential VM with **`hipc sandbox convert-to-vm`** (`hipc 0.27+`).
+Confidential Sandboxes give every untrusted script, build, AI agent tool call, or multi-turn coding session its own hardware-isolated AMD SEV-SNP confidential virtual machine. Starting at **`$0.020 / hr` (`$0.0000054 / sec`, `$14.30 / mo`)** on **`nano`** (`1 vCPU / 2 GiB RAM / 4 GiB encrypted NVMe` — half the price of **`small`** at `$0.039 / hr`), Confidential Sandboxes are **~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox** — rather than shared-host containers or non-confidential microVMs. Launch **ephemeral** single-use sandboxes whose LUKS2 disk key exists strictly in SEV-SNP RAM and vanishes on teardown, pass **`--persistent`** (`hipc 0.26+`, Full GA) so you can **`stop`** (pause CPU compute billing while retaining the encrypted `/workspace` volume) and **`start`** across multi-hour or multi-day agent workflows, or promote any `ready` or `paused` sandbox to a full Ubuntu 24.04 LTS Confidential VM with **`hipc sandbox convert-to-vm`** (`hipc 0.27+`).
 
 :::info Account Eligibility: Promo-Credit Trial & Full GA
-Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://console.hippius.com/dashboard/sandboxes), drive them via [`hipc sandbox`](/use/compute/sandboxes/cli-and-api), or integrate with the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk). Uncredited `$0` accounts cannot launch sandboxes (`403 active_account_required`):
+Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://console.hippius.com/dashboard/sandboxes), drive them via [`hipc sandbox`](/use/compute/sandboxes/cli-and-api) or the [Hippius MCP Server (`hipc mcp`)](/cli/mcp), or integrate with the [Python & TypeScript SDKs](/use/compute/sandboxes/sdk). Uncredited `$0` accounts cannot launch sandboxes (`403 active_account_required`):
 
-1. **Promo-Credit Trial Tier (`is_promo_trial: true`)** — while the platform promo-trial runtime switch is enabled, non-disputed, non-blocked accounts holding positive promotional or gifted credits covering at least a 1-hour `small` run (before making a `$1.00+` settled real-money payment) can launch under strict trial caps:
-   - **`small` size only** (`1 vCPU · 4 GiB RAM · 6 GiB encrypted NVMe disk`; `403 trial_flavor_restricted` on `medium` or `large`)
+1. **Promo-Credit Trial Tier (`is_promo_trial: true`)** — while the platform promo-trial runtime switch is enabled, non-disputed, non-blocked accounts holding positive promotional or gifted credits covering at least a 1-hour `nano` or `small` run (before making a `$1.00+` settled real-money payment) can launch under strict trial caps:
+   - **`nano` and `small` sizes** (`nano`: `1 vCPU · 2 GiB RAM · 4 GiB encrypted NVMe`, `$0.020/hr`; `small`: `1 vCPU · 4 GiB RAM · 6 GiB encrypted NVMe`, `$0.039/hr`; `403 trial_flavor_restricted` on `medium` or `large`)
    - **Up to 1 hour (`ttl_seconds <= 3600`)** total lifetime (`403 trial_ttl_restricted`; `extend` cannot push a promo-trial sandbox past `3,600s` total lifetime)
    - **Ephemeral only** (`--persistent` / `"persistent": true` is refused with `403 trial_persistent_restricted` so promo trials stay single-use)
    - **Max `1` concurrent active sandbox** per account (`429 trial_concurrency_limit`) and **max `3` promo-trial launches per rolling 24 hours** (`429 trial_daily_account_limit`), plus per-subnet hourly rate limits (`429 trial_subnet_rate_limit`) and a global daily circuit breaker (`503 trial_global_cap_reached`).
 2. **Full GA Tier (all sizes, concurrency & persistent `stop`/`start`)** — unlocked when your account holds **`>= $1.00` in settled, non-disputed, non-refunded real-money credit purchases** (USDC `x402` on Base, Stripe card, Apple/Google Pay, BTCPay Bitcoin, TAO, hAlpha, or `>= 1.0` settled Bittensor SN75 Gamma) combined with positive [24-hour compute credit runway](/use/compute/billing#the-24-hour-balance-requirement) (`402 compute_runway`).
 :::
 
-:::tip Zero-Install End-to-End Encrypted Data Plane (`hipc 0.25+`)
-Confidential Sandboxes work out of the box from any macOS, Linux, or Windows terminal, minimal agent container, CI runner (GitHub Actions), serverless function, or autonomous AI agent — **only `hipc` (`0.25+`) is required, with zero VPN or root daemon installation**:
+:::tip Zero-Install End-to-End Encrypted Data Plane (`hipc 0.28+` & `hipc mcp`)
+Confidential Sandboxes work out of the box from any macOS, Linux, or Windows terminal, minimal agent container, CI runner (GitHub Actions), serverless function, or autonomous AI coding agent — **only `hipc` (`0.25+`) is required, with zero VPN or root daemon installation**:
 
-- **Zero-`cosign`-blocker installation:** `install.sh` verifies Sigstore `cosign` signatures when `cosign` is installed, and falls back to HTTPS `SHA256SUMS` verification automatically in minimal containers without `cosign` (set `HIPC_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), alongside `brew install thenervelab/tap/hipc` *(note: `hipc` is distributed via `install.sh` and Homebrew, not PyPI — never run `pip install hipc`, which is an unrelated third-party HPC package on PyPI)*.
+- **Zero-`cosign`-blocker installation & MCP Server:** install via `pip install --upgrade hippius` (`uv tool install hippius` / `pipx install hippius` — native macOS `arm64`/`x86_64` and static `musl` Linux `x86_64`/`aarch64` wheels), `install.sh` (verifies Sigstore `cosign` signatures when `cosign` is installed, or HTTPS `SHA256SUMS` automatically in minimal containers without `cosign`; set `HIPC_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), or `brew install thenervelab/tap/hipc` *(note: on PyPI, install **`hippius`**, never `pip install hipc`, which is an unrelated third-party HPC package)*. Connect Claude Code, Cursor, Claude Desktop, Windsurf, or Codex CLI in one command via `claude mcp add hippius -- uvx --from hippius hipc mcp` (see [Hippius MCP Server](/cli/mcp)).
 - **Control plane (`api.hippius.com`)** handles **only** lifecycle, `Idempotency-Key` replay safety, billing, quotas, attestation metadata, and single-use `30s` L4 tunnel tickets (`POST /api/compute/sandboxes/<id>/tunnel-ticket/`). There are **no** `exec`, `files`, or `env` endpoints on `api.hippius.com`.
 - **Zero-install encrypted L4 byte tunnel (default)** opens an authenticated binary WebSocket byte stream (`wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`) and runs an **end-to-end TLS 1.3 mTLS (Ed25519)** session directly between `hipc` and the attested guest `sandbox-agent` (`:8443`), pinned to the AMD SEV-SNP hardware report — supporting foreground `exec`, detached background `jobs`, `512 MiB` chunked `cp`, encrypted local port `forward`, and offline-verifiable SEV-SNP execution receipts (`verify-receipt`). Neither Cloudflare nor Hippius relay pods (`sandbox-tunnel`, `sandbox-bridge`) terminate inner TLS or hold keys.
 - **Optional `--direct` mode** lets advanced users who want zero relay hop enroll a workstation in their **isolated private network** and pass `--direct` to connect directly to `https://<wt0_ip>:8443` over WireGuard.
@@ -44,14 +44,14 @@ Get from install to running code inside an attested SEV-SNP sandbox over end-to-
 <TabItem value="cli" label="hipc CLI (0.25+, Zero-Install)" default>
 
 ```bash
-# 1. Install hipc 0.25+ (works out of the box without root or cosign via HTTPS SHA256SUMS,
-#    or via `brew install thenervelab/tap/hipc` — never `pip install hipc`, an unrelated PyPI package)
-curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
+# 1. Install hipc 0.27+ (from PyPI as `hippius`, via `brew install thenervelab/tap/hipc`, or via install.sh;
+#    never run `pip install hipc`, which is an unrelated PyPI package)
+pip install --upgrade hippius
 
 # 2. Sign in and explicitly opt in to the "sandbox" PAT scope
 hipc auth login --web --scopes billing,compute,read,registry,storage,sandbox
 
-# 3. Launch a Python 3.12 confidential sandbox ($0.039/hr small; 0s billed if boot fails)
+# 3. Launch a Python 3.12 confidential sandbox ($0.020/hr nano or $0.039/hr small default; 0s billed if boot fails)
 #    hipc automatically creates ~/.config/hippius/sandbox_owner.key (0600) and binds its
 #    public key into the VM's measured launch parameters
 hipc sandbox create --template python-3.12 --flavor small --ttl 900 --yes
@@ -166,7 +166,7 @@ curl -sS -X DELETE "$API/sbx_0123456789abcdef01234567/" \
 
 ## Templates, Sizes, and Transparent Per-Second Pricing
 
-Every sandbox boots on NVMe storage from one of three measured guest templates and one of three hardware sizes.
+Every sandbox boots on NVMe storage from one of three measured guest templates and one of four hardware sizes.
 
 ### Templates
 
@@ -182,11 +182,12 @@ All templates boot a read-only `dm-verity` verified squashfs root filesystem pai
 
 | Size (`flavor`) | vCPUs | Memory | Encrypted NVMe Disk | Hourly Rate | Per-Second Rate | Trial Eligibility |
 |---|---|---|---|---|---|---|
+| `nano` | 1 vCPU | 2 GiB | 4 GiB | **`$0.020 / hr`** (`$0.019589 / hr` exact) | **`$0.0000054 / sec`** | Promo-Credit Trial (up to 1h) & `$1+` Full GA |
 | `small` *(default)* | 1 vCPU | 4 GiB | 6 GiB | **`$0.039 / hr`** | **`$0.0000108 / sec`** | Promo-Credit Trial (up to 1h) & `$1+` Full GA |
 | `medium` | 2 vCPUs | 8 GiB | 8 GiB | **`$0.078 / hr`** | **`$0.0000217 / sec`** | `$1+` Full GA |
 | `large` | 4 vCPUs | 16 GiB | 8 GiB | **`$0.155 / hr`** | **`$0.0000431 / sec`** | `$1+` Full GA |
 
-- **Competitive comparison:** ~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox — rather than shared-host containers or non-confidential microVMs.
+- **Entry-level & competitive comparison:** `nano` (`$0.020/hr`, `$14.30/mo`) runs at half the price of `small`, while `small`, `medium`, and `large` are ~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox — rather than shared-host containers or non-confidential microVMs.
 - **Public machine-readable pricing (`GET /api/compute/public-prices/`, no auth):** returns the active `"sandboxes"` array (`flavor`, `vcpus`, `memory_mb`, `disk_gb`, `hourly_usd`, `per_second_usd`, `unit_price_base_units_per_hour`) computed dynamically from active `ComputeFlavor` (`SANDBOX_SIZE_FLAVORS`) and `ComputePrice` (`sandbox:<size>` or NVMe VM rate) rows (see [Public Price API](/use/api-prices)).
 - **Region pinning:** optionally pin placement to a two-letter ISO 3166-1 country code (such as `DE` or `FR`) via `--region` / `"region"`, or omit it to let the scheduler pick any available verified host.
 
@@ -240,7 +241,7 @@ Start fast in a sandbox when an AI agent or developer is prototyping untrusted c
 
 | Capability | Confidential Sandbox | Full Confidential VM ([Virtual Machines](/use/virtual-machines)) |
 |---|---|---|
-| **Cold boot &amp; root filesystem** | **`< 18s`** from a read-only `dm-verity` verified squashfs rootfs + 6–8 GiB writable LUKS2 volume (`/workspace`, `/home/sandbox`, `/tmp`). | Full writable LUKS2 root disk (40 GiB+ by size) booting Ubuntu 24.04 LTS (`~2–4 min` initial provisioning). |
+| **Cold boot &amp; root filesystem** | **`< 18s`** from a read-only `dm-verity` verified squashfs rootfs + 4–8 GiB writable LUKS2 volume (`/workspace`, `/home/sandbox`, `/tmp`). | Full writable LUKS2 root disk (40 GiB+ by size) booting Ubuntu 24.04 LTS (`~2–4 min` initial provisioning). |
 | **Privileges &amp; system packages** | Locked-down unprivileged user — **no `root`, no `sudo`, no `sshd`**, immutable system binaries. | Full **`root` / `sudo`** (`apt`, systemd services, [Docker &amp; Compose](/use/compute/docker), custom daemons). |
 | **Interactive access** | `hipc sandbox exec`, `jobs`, `cp`, and loopback `forward` over `:8443` RA-TLS mTLS. | Full **OpenSSH** (zero-install `hipc compute vms ssh <vm_id>` or public/private IP) and browser **Web Terminal**. |
 | **Lifetime, backups &amp; networking** | Active window up to `24h` (`86,400s`; pauses CPU billing on `--persistent` `stop`); no public IP or published ports. | **No 24-hour TTL**, scheduled encrypted [VM backups](/use/compute/vm-backups) &amp; [failover](/use/compute/vm-failover), optional public IPv4 &amp; firewall, published HTTPS ports, and optional [Zero-KBS Sealed customer-held disk keys (`--sealed`)](/use/compute/sealed-customer-keys). |
@@ -249,7 +250,7 @@ Start fast in a sandbox when an AI agent or developer is prototyping untrusted c
 
 <Ordered>
   <li><strong>Hardware-attested archive export (<code>SHA-256</code> verified):</strong> if the sandbox is <code>paused</code>, <code>hipc</code> automatically resumes it (<code>POST /api/compute/sandboxes/&lt;sandbox_id&gt;/start/</code>) and waits for <code>ready</code>. It then opens the hardware-attested RA-TLS mTLS (<code>:8443</code>) session using your local <code>owner_ed25519</code> key, streams a deterministic <code>.tgz</code> archive of <code>/workspace</code> and <code>/home/sandbox</code> into a mode-<code>0600</code> local temporary directory, deletes the temporary staging archive inside the sandbox, and verifies that the local <code>SHA-256</code> digest matches the enclave's <code>sha256sum</code>.</li>
-  <li><strong>Confidential VM provisioning (<code>POST /api/compute/sandboxes/&lt;sandbox_id&gt;/convert-to-vm/</code>):</strong> <code>hipc</code> ensures an OpenSSH key for the new VM (using <code>--ssh-key-id</code>, reading <code>--ssh-identity-file</code>, or auto-generating <code>~/.config/hippius/vm_ssh/id_ed25519</code> with mode <code>0600</code> when absent) and provisions an active non-sandbox Ubuntu 24.04 LTS Confidential VM matching or exceeding the sandbox's vCPU, RAM, disk, and region. When <code>--sealed</code> is passed, <code>hipc</code> binds the VM to your local 24-word BIP-39 vault (<a href="/use/compute/sealed-customer-keys"><code>key_mode="customer"</code></a>, <code>guardian_pubkey</code>) and automatically executes all 6 local SEV-SNP + anti-rollback verification gates to unlock the LUKS2 disk over HPKE on first boot.</li>
+  <li><strong>Confidential VM provisioning (<code>POST /api/compute/sandboxes/&lt;sandbox_id&gt;/convert-to-vm/</code>):</strong> <code>hipc</code> ensures an OpenSSH key for the new VM (using <code>--ssh-key-id</code>, reading <code>--ssh-identity-file</code>, or auto-generating <code>~/.config/hippius/vm_ssh/id_ed25519</code> with mode <code>0600</code> when absent) and provisions an active non-sandbox Ubuntu 24.04 LTS Confidential VM matching or exceeding the sandbox's vCPU, RAM, disk, and region (a <code>nano</code> sandbox promotes to a <code>small</code> Confidential VM — <code>1 vCPU / 4 GiB / 40 GiB</code> — by default when <code>--flavor</code> is omitted). When <code>--sealed</code> is passed, <code>hipc</code> binds the VM to your local 24-word BIP-39 vault (<a href="/use/compute/sealed-customer-keys"><code>key_mode="customer"</code></a>, <code>guardian_pubkey</code>) and automatically executes all 6 local SEV-SNP + anti-rollback verification gates to unlock the LUKS2 disk over HPKE on first boot.</li>
   <li><strong>End-to-end encrypted OpenSSH restore &amp; cleanup:</strong> once the new VM reaches <code>running</code>, <code>hipc</code> mints a single-use 60-second SSH relay ticket via <code>POST /api/compute/vms/&lt;vm_id&gt;/ssh-ticket/</code> (<code>hipc compute vms ssh-proxy</code>), streams the archive over end-to-end encrypted OpenSSH, verifies the archive <code>SHA-256</code> inside the new VM, restores <code>/workspace</code> (owned by <code>ubuntu:ubuntu</code>) and <code>/home/sandbox</code> into <code>/home/ubuntu</code> (preserving <code>/home/ubuntu/.ssh/authorized_keys</code>), runs a best-effort runtime check for <code>python-3.12</code> or <code>node-22</code> templates, and tears down the source sandbox (<code>DELETE /api/compute/sandboxes/&lt;sandbox_id&gt;/</code>) so you are not double-billed — unless <code>--keep-sandbox</code> is passed.</li>
 </Ordered>
 
@@ -338,7 +339,7 @@ Account-level limits protect your balance from runaway loops and enforce platfor
 
 | Limit | Promo-Credit Trial (`is_promo_trial: true`) | Full GA (`>= $1.00` settled top-up) | Behavior When Reached |
 |---|---|---|---|
-| **Allowed sizes (`flavor`)** | `small` only | `small`, `medium`, `large` | Trial non-`small` refused with `403 trial_flavor_restricted`. |
+| **Allowed sizes (`flavor`)** | `nano` and `small` | `nano`, `small`, `medium`, `large` | Trial `medium` or `large` refused with `403 trial_flavor_restricted`. |
 | **Persistent mode (`--persistent`)** | Ephemeral only (`false`) | Supported (`stop` / `start` with disk retained & CPU billing paused) | Trial `persistent: true` refused with `403 trial_persistent_restricted`. |
 | **Concurrent active sandboxes** | `1` per account | `3` default (`0..50`, configurable via [Support](/use/console/support)) | Trial refused with `429 trial_concurrency_limit`; Full GA refused with `429 concurrency_limit` (`0` disables sandboxes with `403 sandboxes_disabled_for_account`). Active sandboxes also count against account [compute quotas](/use/compute/billing#quotas). |
 | **Sandbox TTL (`ttl_seconds`)** | Min `60s`, max **`3,600s` (1 hour)** total lifetime | Default `900s`, min `60s`, max **`86,400s` (24 hours)** | Trial `create` or `extend` past `3,600s` total lifetime is refused with `403 trial_ttl_restricted`; Full GA ceiling is anchored to `created_at + 86,400s` (`400 ttl_ceiling_exceeded`). |
@@ -368,14 +369,15 @@ Sandboxes are metered per second from your Hippius compute balance using the sam
   <li><strong>Failed boots and failed attestations cost <code>0</code> (<code>billed: false</code>, <code>failed_by: "platform"</code>).</strong> Any sandbox that fails placement, times out during boot, fails SEV-SNP attestation, or is destroyed before reaching <code>ready</code> records <code>billed_seconds: 0</code>, <code>billed: false</code>, and <code>$0</code> cost.</li>
   <li><strong>60-second minimum once ready, and paused CPU billing on persistent <code>stop</code>.</strong> Once a sandbox reaches <code>ready</code>, usage is billed per whole second up to <code>teardown_requested_at</code> (when destroyed with <code>hipc sandbox delete</code> / <code>DELETE</code>), <code>paused_at</code> (when a <code>persistent: true</code> sandbox is paused via <code>hipc sandbox stop</code> / <code>POST .../stop/</code> or TTL auto-pause), or <code>expires_at</code> (when an ephemeral sandbox's TTL elapses), with a <code>60-second</code> minimum charge. While a persistent sandbox is in <code>status: "paused"</code>, CPU compute billing is paused and resumes only when a subsequent <code>hipc sandbox start</code> reaches <code>ready</code>.</li>
   <li><strong>Suspended sandboxes remain billed.</strong> A suspended sandbox remains billed until its end; there is no automatic refund or credit; contact <a href="/use/console/support">Support</a> for manual credit review.</li>
-  <li><strong>Public &amp; authenticated pricing endpoints.</strong> Read live per-size rates (<code>$0.039/hr</code> <code>small</code>, <code>$0.078/hr</code> <code>medium</code>, <code>$0.155/hr</code> <code>large</code>) without authentication via <code>GET /api/compute/public-prices/</code> (under <code>"sandboxes"</code>), via authenticated <code>GET /api/compute/prices/</code>, or on <a href="https://hippius.com/sandboxes#pricing">hippius.com/sandboxes</a> and <a href="https://console.hippius.com/dashboard/billing/compute#prices">Compute Usage</a> in the console.</li>
+  <li><strong>Public &amp; authenticated pricing endpoints.</strong> Read live per-size rates (<code>$0.020/hr</code> <code>nano</code>, <code>$0.039/hr</code> <code>small</code>, <code>$0.078/hr</code> <code>medium</code>, <code>$0.155/hr</code> <code>large</code>) without authentication via <code>GET /api/compute/public-prices/</code> (under <code>"sandboxes"</code>), via authenticated <code>GET /api/compute/prices/</code>, or on <a href="https://hippius.com/sandboxes#pricing">hippius.com/sandboxes</a> and <a href="https://console.hippius.com/dashboard/billing/compute#prices">Compute Usage</a> in the console.</li>
   <li><strong>Real-time cost visibility.</strong> Every <code>GET /api/compute/sandboxes/&lt;id&gt;/</code> and <code>hipc sandbox get &lt;id&gt;</code> response reports <code>billed</code>, <code>billed_seconds</code>, and <code>estimated_cost</code> in credits. Closed hours settle automatically against your account balance.</li>
 </Unordered>
 
 ## Next Steps
 
 <Unordered>
-  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: zero-<code>cosign</code>-blocker <code>install.sh</code> &amp; Homebrew install, opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, <code>Idempotency-Key</code>, <code>512 MiB</code> chunked <code>cp</code>, detached background <code>jobs</code>, local port <code>forward</code>, zero-knowledge promotion (<code>hipc sandbox convert-to-vm</code>), and offline execution receipts (<code>verify-receipt</code>).</li>
+  <li><a href="/cli/mcp">Hippius MCP Server (<code>hipc mcp</code>)</a>: one-line MCP setup for Claude Code, Cursor, Claude Desktop, Windsurf, and OpenAI Codex CLI (<code>claude mcp add hippius -- uvx --from hippius hipc mcp</code>).</li>
+  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: PyPI <code>pip install --upgrade hippius</code>, zero-<code>cosign</code>-blocker <code>install.sh</code> &amp; Homebrew install, opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, <code>Idempotency-Key</code>, <code>512 MiB</code> chunked <code>cp</code>, detached background <code>jobs</code>, local port <code>forward</code>, zero-knowledge promotion (<code>hipc sandbox convert-to-vm</code>), and offline execution receipts (<code>verify-receipt</code>).</li>
   <li><a href="/use/compute/sandboxes/sdk">Python &amp; TypeScript SDKs</a>: typed <code>hippius-sandbox</code> (Python) and <code>@hippius/sandbox</code> (TypeScript) clients for agent loops, evals, VM promotion (<code>convert_to_vm</code> / <code>convertToVm</code>), and backend services.</li>
   <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware guarantees, offline-verifiable execution receipts, end-to-end TLS 1.3 mTLS over the zero-install L4 byte tunnel, two-layer one-way firewalling, and honest trust boundaries.</li>
   <li><a href="/use/compute/sealed-customer-keys">Sealed VMs — You Hold the Key</a>: promote a sandbox with <code>--sealed</code> into a Zero-KBS Confidential VM whose LUKS2 disk key is derived exclusively from your local 24-word BIP-39 vault, and connect via zero-install <code>hipc compute vms ssh &lt;vm_id&gt;</code>.</li>

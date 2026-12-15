@@ -11,7 +11,7 @@ import Unordered from '@site/src/components/Unordered';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-Hippius provides official typed **Python (`hippius-sandbox`)** and **TypeScript (`@hippius/sandbox`)** SDKs for driving Confidential Sandboxes from AI agent loops, evaluation harnesses, CI pipelines, and backend services.
+Hippius provides official typed **Python (`hippius-sandbox`)** and **TypeScript (`@hippius/sandbox`)** SDKs for driving Confidential Sandboxes from AI agent loops, evaluation harnesses, CI pipelines, and backend services. For interactive coding agents in Claude Code, Cursor, Claude Desktop, Windsurf, or OpenAI Codex CLI, you can also attach the built-in [Hippius MCP Server (`hipc mcp`)](/cli/mcp) with zero SDK code (`claude mcp add hippius -- uvx --from hippius hipc mcp`).
 
 ## Why Both SDKs Drive `hipc` (`0.25+`)
 
@@ -27,26 +27,26 @@ Instead of re-implementing SEV-SNP attestation and RA-TLS SPKI pinning in Python
 <TabItem value="python" label="Python (hippius-sandbox, Python 3.10+)" default>
 
 ```bash
-# 1. Install hipc 0.27+ (Linux / macOS / CI / minimal containers — no root or cosign required)
-curl -fsSL https://raw.githubusercontent.com/thenervelab/hippius-cli/main/scripts/install.sh | sh
-# (or on macOS / Linux via Homebrew: brew install thenervelab/tap/hipc)
+# 1. Install hipc 0.27+ (PyPI native binary wheel, Homebrew, or signed installer)
+pip install --upgrade hippius
+# (or via Homebrew: brew install thenervelab/tap/hipc, or install.sh)
 
 # 2. Install the official typed Python SDK from a thenervelab/hippius-cli checkout (or git+https)
 git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && pip install ./hippius-cli/sdk/python
 # (or directly: pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python")
 ```
 
-:::warning Do not run `pip install hipc`
-`hipc` is distributed via the official installer script and Homebrew (not PyPI), and the Sandbox SDKs are installed from `thenervelab/hippius-cli` on GitHub (not published on PyPI or npm yet). Do **not** run `pip install hipc` — the `hipc` package on PyPI is an unrelated third-party HPC package.
+:::warning Install `hippius` on PyPI, never `pip install hipc`
+On PyPI, `hipc` is published under **`hippius`** (`pip install --upgrade hippius`), and the Sandbox SDKs are installed from `thenervelab/hippius-cli` on GitHub. Do **not** run `pip install hipc` — the `hipc` package on PyPI is an unrelated third-party HPC package.
 :::
 
 </TabItem>
 <TabItem value="typescript" label="TypeScript (@hippius/sandbox, Node.js 22.6+)">
 
 ```bash
-# 1. Install hipc 0.27+ (verifies HTTPS SHA256SUMS out of the box even in minimal containers without cosign)
-curl -fsSL https://raw.githubusercontent.com/thenervelab/hippius-cli/main/scripts/install.sh | sh
-# (or via Homebrew: brew install thenervelab/tap/hipc)
+# 1. Install hipc 0.27+ (from PyPI as `hippius`, via Homebrew, or via install.sh)
+pip install --upgrade hippius
+# (or via Homebrew: brew install thenervelab/tap/hipc, or curl -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh)
 
 # 2. Clone and install the official TypeScript SDK from GitHub
 git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && npm install ./hippius-cli/sdk/typescript
@@ -68,7 +68,7 @@ hipc auth login --web --scopes billing,compute,read,registry,storage,sandbox
 export HIPPIUS_TOKEN="hipc_pat_YOUR_SANDBOX_SCOPED_TOKEN"
 ```
 
-While the platform promo-trial runtime switch is enabled, non-disputed accounts holding promotional or gifted credits covering at least 1 hour of `small` can launch `small` Promo-Credit Trial sandboxes (up to `3,600s` TTL, `1` concurrent sandbox); accounts with `>= $1.00` in settled, non-disputed real-money top-ups (`USDC x402`, `Stripe`, `BTCPay`, `TAO`, `hAlpha`, or `SN75 Gamma`) and positive 24-hour compute runway can launch all sizes (`small` `$0.039/hr`, `medium` `$0.078/hr`, `large` `$0.155/hr`) and concurrent sandboxes.
+While the platform promo-trial runtime switch is enabled, non-disputed accounts holding promotional or gifted credits covering at least 1 hour of `nano` or `small` can launch `nano` (`$0.020/hr`) or `small` (`$0.039/hr`) Promo-Credit Trial sandboxes (up to `3,600s` TTL, `1` concurrent sandbox); accounts with `>= $1.00` in settled, non-disputed real-money top-ups (`USDC x402`, `Stripe`, `BTCPay`, `TAO`, `hAlpha`, or `SN75 Gamma`) and positive 24-hour compute runway can launch all sizes (`nano` `$0.020/hr`, `small` `$0.039/hr`, `medium` `$0.078/hr`, `large` `$0.155/hr`), persistent `--persistent` (`stop`/`start`), and concurrent sandboxes.
 
 ---
 
@@ -312,7 +312,8 @@ console.log("SSH command:", promoted.ssh_command); // hipc compute vms ssh <vm_i
 ## Related Guides
 
 <Unordered>
-  <li><a href="/use/compute/sandboxes">Confidential Sandboxes Overview</a>: per-second pricing (<code>$0.039/hr</code> <code>small</code>, <code>$0.078/hr</code> <code>medium</code>, <code>$0.155/hr</code> <code>large</code>), Promo-Credit Trial tier rules, templates, quotas, and <a href="/use/compute/sandboxes#converting-a-sandbox-to-a-vm">converting a sandbox to a full Confidential VM</a>.</li>
+  <li><a href="/cli/mcp">Hippius MCP Server (<code>hipc mcp</code>)</a>: one-line MCP integration for Claude Code, Cursor, Claude Desktop, Windsurf, and Codex CLI.</li>
+  <li><a href="/use/compute/sandboxes">Confidential Sandboxes Overview</a>: per-second pricing (<code>$0.020/hr</code> <code>nano</code>, <code>$0.039/hr</code> <code>small</code>, <code>$0.078/hr</code> <code>medium</code>, <code>$0.155/hr</code> <code>large</code>), Promo-Credit Trial tier rules, templates, quotas, and <a href="/use/compute/sandboxes#converting-a-sandbox-to-a-vm">converting a sandbox to a full Confidential VM</a>.</li>
   <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: complete <code>hipc sandbox</code> command flags, local port forwarding (<code>hipc sandbox forward</code>), offline receipt verification (<code>hipc sandbox verify-receipt</code>), and REST schemas.</li>
   <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware attestation, execution receipt guarantees, and honest trust boundaries.</li>
   <li><a href="/use/compute/sealed-customer-keys">Sealed VMs — You Hold the Key</a>: customer-held Zero-KBS LUKS2 disk keys (<code>--sealed</code>) and zero-install SSH (<code>hipc compute vms ssh &lt;vm_id&gt;</code>).</li>
