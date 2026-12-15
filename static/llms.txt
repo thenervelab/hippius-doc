@@ -54,7 +54,7 @@ The user adds it to their client, over stdio:
 
 - Claude Code: `claude mcp add hippius -- uvx --from hippius hippius mcp`
 - Clients with an `mcp.json` (Claude Desktop, Cursor, Windsurf): `{"mcpServers": {"hippius": {"command": "uvx", "args": ["--from", "hippius", "hippius", "mcp"]}}}`
-- With Node.js 20+ instead of uv: `npx -y github:thenervelab/hippius-mcp#v0.28.0` (it is not on npm, and runs CLI 0.28.0)
+- With Node.js 20+ instead of uv: `npx -y github:thenervelab/hippius-mcp#v0.30.0` (it is not on npm, and runs CLI 0.30.0 unless `hippius` 0.29.0 or later is installed)
 - With the CLI installed: `hippius mcp`
 
 Add `--read-only` to block every write. The server uses the login that `hippius auth login` stored on that machine, or `HIPPIUS_TOKEN` in its environment. There are tools for status, billing, S3, Hub, sandboxes, VMs, DNS and CDN. For everything else, find the command with `hippius_cli_search` and run it with `hippius_cli_run`. Pass a narrow query or a limit: long lists fill the context. Setup for each client: https://docs.hippius.com/cli/mcp

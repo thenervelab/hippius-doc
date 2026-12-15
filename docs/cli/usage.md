@@ -59,7 +59,7 @@ An agent that can run commands uses the command line itself: see [Hippius CLI fo
 claude mcp add hippius -- uvx --from hippius hippius mcp
 
 # Or via Node.js 20+ (the hippius-mcp launcher, installed from GitHub) or a local hippius installation
-claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.28.0
+claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.30.0
 claude mcp add hippius -- hippius mcp
 ```
 

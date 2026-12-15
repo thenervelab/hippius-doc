@@ -4,7 +4,7 @@ title: Confidential Sandboxes
 sidebar_label: Overview
 slug: /use/compute/sandboxes
 displayed_sidebar: docsSidebar
-description: Launch ephemeral or persistent (--persistent, stop/start) hardware-isolated AMD SEV-SNP confidential virtual machines on demand from $0.020/hr ($0.0000054/sec) via Hippius CLI 0.28+, hippius mcp (@hippius/mcp), Python (hippius-sandbox), TypeScript (@hippius/sandbox), or REST — try nano or small on promotional credits, unlock all sizes and persistence after any $1+ top-up, or promote any sandbox to a full Confidential VM (convert-to-vm).
+description: Launch ephemeral or persistent (--persistent, stop/start) hardware-isolated AMD SEV-SNP confidential virtual machines on demand from $0.020/hr ($0.0000054/sec) via Hippius CLI 0.29+, hippius mcp (@hippius/mcp), Python (hippius-sandbox), TypeScript (@hippius/sandbox), or REST — try nano or small on promotional credits, unlock all sizes and persistence after any $1+ top-up, or promote any sandbox to a full Confidential VM (convert-to-vm).
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -31,7 +31,7 @@ Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://co
 3. **Full GA Tier (all sizes, concurrency & persistent `stop`/`start`)** — unlocked when your account holds **`>= $1.00` in settled, non-disputed, non-refunded real-money credit purchases** (`x402` USDC on Base, SN75 Gamma, TAO, hAlpha, Stripe card, Apple/Google Pay, or BTCPay Bitcoin) combined with positive [24-hour compute credit runway](/use/compute/billing#the-24-hour-balance-requirement) (`402 compute_runway` once past your monthly free hours).
 :::
 
-:::tip Zero-Install End-to-End Encrypted Data Plane (CLI `0.28+` & `hippius mcp`)
+:::tip Zero-Install End-to-End Encrypted Data Plane (CLI `0.29+` & `hippius mcp`)
 Confidential Sandboxes work out of the box from any macOS or Linux terminal, minimal agent container, CI runner (GitHub Actions), serverless function, or autonomous AI coding agent — **only the Hippius CLI (`0.25+`) is required, with zero VPN or root daemon installation**:
 
 - **Zero-`cosign`-blocker installation & MCP Server:** install via `pip install --upgrade hippius` (`uv tool install hippius` / `pipx install hippius` — native macOS `arm64`/`x86_64` and static `musl` Linux `x86_64`/`aarch64` wheels), `install.sh` (verifies Sigstore `cosign` signatures when `cosign` is installed, or HTTPS `SHA256SUMS` automatically in minimal containers without `cosign`; set `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), or Homebrew (`brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`). Connect Claude Code, Cursor, Claude Desktop, Windsurf, or Codex CLI in one command via `claude mcp add hippius -- uvx --from hippius hippius mcp` (see [Hippius MCP Server](/cli/mcp)).

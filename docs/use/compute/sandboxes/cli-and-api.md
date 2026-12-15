@@ -4,7 +4,7 @@ title: Sandbox CLI and REST API Reference
 sidebar_label: CLI and REST API
 slug: /use/compute/sandboxes/cli-and-api
 displayed_sidebar: docsSidebar
-description: Install Hippius CLI 0.28+ via pip install hippius, install.sh, or Homebrew (or connect coding agents via hippius mcp), authenticate with opt-in sandbox PAT scopes, launch ephemeral or persistent (--persistent, stop/start) sandboxes from $0.020/hr (nano), promote sandboxes to full Confidential VMs (convert-to-vm), run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
+description: Install Hippius CLI 0.29+ via pip install hippius, install.sh, or Homebrew (or connect coding agents via hippius mcp), authenticate with opt-in sandbox PAT scopes, launch ephemeral or persistent (--persistent, stop/start) sandboxes from $0.020/hr (nano), promote sandboxes to full Confidential VMs (convert-to-vm), run 512 MiB chunked file transfers, detached background jobs, encrypted port forwarding, and offline execution receipts, and integrate with the /api/compute/sandboxes/ REST API.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -15,7 +15,7 @@ Confidential Sandboxes separate the **control plane** (`api.hippius.com` — lif
 
 ## Zero-Friction Installation (PyPI, MCP, `install.sh` & Homebrew)
 
-Install the Hippius CLI (`0.28+`) using whichever channel fits your workstation, CI workflow, coding agent, or minimal container:
+Install the Hippius CLI (`0.29+`) using whichever channel fits your workstation, CI workflow, coding agent, or minimal container:
 
 ```bash
 # 1. PyPI native binary wheel (macOS arm64/x86_64 and static musl Linux x86_64/aarch64 — zero Python deps)
@@ -24,7 +24,7 @@ pip install --upgrade hippius
 
 # 2. One-line MCP server setup in Claude Code (also works in Cursor, Claude Desktop, Windsurf & Codex CLI)
 claude mcp add hippius -- uvx --from hippius hippius mcp
-#    (or via Node.js 20+: claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.28.0)
+#    (or via Node.js 20+: claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.30.0)
 
 # 3. Release installer (Linux / macOS / CI / minimal agent containers — no root or cosign required)
 #    Verifies Sigstore cosign when installed; falls back to HTTPS SHA256SUMS verification
