@@ -165,7 +165,7 @@ Following a Cloudflare-style single-server architecture, `hipc mcp` combines **1
 | **Confidential Sandboxes** | `hippius_sandbox_create`, `hippius_sandbox_manage`, `hippius_sandbox_exec`, `hippius_sandbox_files`, `hippius_sandbox_jobs`, `hippius_sandbox_convert_to_vm` | Launch AMD SEV-SNP sandboxes (`nano` `$0.020/hr`, `small` `$0.039/hr`, `medium` `$0.078/hr`, `large` `$0.155/hr`, ephemeral or `--persistent` `stop`/`start`), run foreground commands or detached background jobs, transfer files up to `512 MiB` over hardware-attested `:8443` RA-TLS mTLS, verify execution receipts, and promote sandboxes to full Confidential VMs (`convert-to-vm`). |
 | **Confidential VMs** | `hippius_compute_vms` | Provision, inspect, start, stop, resize, and manage AMD SEV-SNP Virtual Machines and SSH access tickets. |
 | **Authoritative DNS** | `hippius_dns_zones`, `hippius_dns_records` | Claim and verify zones on `*.ns.hippiusdns.com`, enable ECDSA P-256 DNSSEC, and manage `A`, `AAAA`, `CNAME`, `ALIAS`, `MX`, `TXT`, `SRV`, `CAA`, `NS`, `TLSA`, and proxied/native-target records. |
-| **CDN & WAF** | `hippius_cdn` | Manage CDN zones, custom domains, cache purges, spend caps, and WAF rules/rate limits. |
+| **CDN & WAF** | `hippius_cdn` | Manage CDN zones, custom domains, cache purges, spend caps, custom WAF rules/rate limits, and 1-click Managed Agentic Offensive Frameworks (AOF) Shield (`action: "waf_update"` with `aof_shield`: `off\|log\|block` and `aof_enum_rate_limit` against `ARTEX`, `Cairn`, `CyberStrike`, `CyberStrike AI`, `HexStrike`, `PentAGI`, `RedAmon`, `RedCell`, `ScopeWeaver`, `Strix`, and `Xalgorix`). |
 
 ### Universal Discovery & Execution (`hippius_cli_search` + `hippius_cli_run`)
 
