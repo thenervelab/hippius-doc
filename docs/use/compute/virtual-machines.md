@@ -109,7 +109,7 @@ These are optional. Each one is added to the price in the summary.
   <li><strong>Dedicated disks</strong>: whole physical HDD, SSD or NVMe disks for this VM only, up to 8, for bulk storage you make redundant yourself. They pin the VM to its server: no backups, no migration and no failover. Offered on plain VMs, within your dedicated-disk quota. See <a href="/use/compute/dedicated-disks">Dedicated disks</a>.</li>
 </Unordered>
 
-Without a public IPv4, the VM can't be reached from the internet. You can still connect from your terminal with zero-install OpenSSH (`hippius compute vms ssh <vm_id>`, CLI `0.27+`) or open a shell from the browser, and you can attach an address later. See [Public IPv4 and firewall](/use/compute/networking).
+Without a public IPv4, the VM can't be reached from the internet. You can still connect from your terminal with zero-install OpenSSH (`hippius compute vms ssh <vm_id>`, CLI `0.29+`) or open a shell from the browser, and you can attach an address later. See [Public IPv4 and firewall](/use/compute/networking).
 
 ### 7. Finalize details
 
@@ -140,7 +140,7 @@ If the launch fails, the VM's page says why and what to try, for example another
 There are four ways in:
 
 <Unordered>
-  <li><strong>Zero-install CLI SSH (<code>hippius compute vms ssh &lt;vm_id&gt;</code>, CLI <code>0.27+</code>)</strong>, directly from your terminal using standard OpenSSH — with <strong>no paid public IPv4 and no local VPN or private-overlay client required</strong>.</li>
+  <li><strong>Zero-install CLI SSH (<code>hippius compute vms ssh &lt;vm_id&gt;</code>, CLI <code>0.29+</code>)</strong>, directly from your terminal using standard OpenSSH — with <strong>no paid public IPv4 and no local VPN or private-overlay client required</strong>.</li>
   <li><strong>Over SSH, through the VM's public IPv4</strong>, if you added one and port 22 is open.</li>
   <li><strong>From the browser</strong>, with the <strong>Console</strong> tab on the VM's page. This works without a public IP.</li>
   <li><strong>From your private network</strong>, for example from another of your VMs.</li>
@@ -163,9 +163,9 @@ Sign in as the image's default user, **not `root`**. It depends on the distribut
 
 The browser terminal fills the right username in for you. The default user can use `sudo`.
 
-### Connect with zero-install CLI SSH (CLI `0.27+`) {#connect-with-zero-install-cli-ssh}
+### Connect with zero-install CLI SSH (CLI `0.29+`) {#connect-with-zero-install-cli-ssh}
 
-Once your VM is **Running** and enrolled on your private network, run [`hippius`](/cli/usage) (`0.27+`) from any macOS, Linux, or Windows terminal or CI runner — without buying a public IPv4 (`$0.005/hr`) and without installing any local VPN or private-overlay daemon:
+Once your VM is **Running** and enrolled on your private network, run [`hippius`](/cli/usage) (`0.29+`) from any macOS, Linux, or Windows terminal or CI runner — without buying a public IPv4 (`$0.005/hr`) and without installing any local VPN or private-overlay daemon:
 
 ```bash
 # Interactive OpenSSH session (defaults to the VM's default user, e.g. ubuntu)
@@ -217,7 +217,7 @@ Every VM joins your account's private network when it first boots. The VM's page
 
 **Connection timed out.** Check that the VM is **Running**, that it has a public IPv4, and that a firewall rule allows port 22 from your address. See [Public IPv4 and firewall](/use/compute/networking).
 
-**No public IP.** Run `hippius compute vms ssh <vm_id>` (CLI `0.27+`), use the Console tab in your browser, or attach a public IPv4 from the VM's page.
+**No public IP.** Run `hippius compute vms ssh <vm_id>` (CLI `0.29+`), use the Console tab in your browser, or attach a public IPv4 from the VM's page.
 
 ## Manage saved SSH keys
 

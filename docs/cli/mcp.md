@@ -25,14 +25,14 @@ It ships inside **the Hippius CLI** (`hippius` 0.29.0 and later) as a `stdio` JS
 </Unordered>
 
 :::info Command name
-Version 0.29.0 and later name the command line `hippius`; 0.28.0 and earlier named it `hipc`. The `npx` launcher pinned to `hippius-mcp#v0.28.0` still downloads and runs `hipc` 0.28.0, which serves the same MCP protocol.
+Version 0.29.0 and later name the command line `hippius`; 0.28.0 and earlier named it `hipc`. The `npx` launcher pinned to `hippius-mcp#v0.30.0` runs an installed `hippius` 0.29.0 or later, and otherwise downloads `hippius` 0.30.0.
 :::
 
 ---
 
 ## One-Line Setup in Coding Agents
 
-Pick your agent or editor below. Using `uvx --from hippius hippius mcp` or `npx -y github:thenervelab/hippius-mcp#v0.28.0` requires zero manual CLI installation beforehand.
+Pick your agent or editor below. Using `uvx --from hippius hippius mcp` or `npx -y github:thenervelab/hippius-mcp#v0.30.0` requires zero manual CLI installation beforehand.
 
 <Tabs groupId="mcp-client">
 <TabItem value="claude-code" label="Claude Code" default>
@@ -42,7 +42,7 @@ Pick your agent or editor below. Using `uvx --from hippius hippius mcp` or `npx 
 claude mcp add hippius -- uvx --from hippius hippius mcp
 
 # Alternative: the Node.js 20+ launcher, installed from GitHub (@hippius/mcp is not on npm)
-claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.28.0
+claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.30.0
 
 # Alternative: when `hippius` is already installed on PATH
 claude mcp add hippius -- hippius mcp
@@ -77,7 +77,7 @@ Or use Node.js 20+ (`npx`) or an installed `hippius` on `PATH`:
   "mcpServers": {
     "hippius": {
       "command": "npx",
-      "args": ["-y", "github:thenervelab/hippius-mcp#v0.28.0"]
+      "args": ["-y", "github:thenervelab/hippius-mcp#v0.30.0"]
     }
   }
 }
@@ -201,7 +201,7 @@ Every tool call that creates billed resources, modifies production routing, rota
 
 ### 2. Server-Level `--read-only` Mode
 
-Start the server with `hippius mcp --read-only` (supported identically via `uvx --from hippius hippius mcp --read-only` and `npx -y github:thenervelab/hippius-mcp#v0.28.0 --read-only`) to disable **all** mutating and billable tools at startup. In `--read-only` mode, even if an agent passes `"confirm": true` or calls `hippius_cli_run` on a write subcommand, the server rejects the request locally before any network call is made.
+Start the server with `hippius mcp --read-only` (supported identically via `uvx --from hippius hippius mcp --read-only` and `npx -y github:thenervelab/hippius-mcp#v0.30.0 --read-only`) to disable **all** mutating and billable tools at startup. In `--read-only` mode, even if an agent passes `"confirm": true` or calls `hippius_cli_run` on a write subcommand, the server rejects the request locally before any network call is made.
 
 ### 3. Zero Raw One-Time Secrets in LLM Context (`secret_file`)
 

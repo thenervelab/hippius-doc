@@ -80,7 +80,7 @@ What the browser check doesn't cover:
 Install `hippius` via Homebrew, the release installer script or GitHub Releases (`github.com/thenervelab/hippius-cli`; see [Command Line Tools and SDKs](/cli/usage)):
 
 ```bash
-# Homebrew
+# Homebrew (if it can't find the formula yet, use pip or the installer)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 

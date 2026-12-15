@@ -13,21 +13,21 @@ import TabItem from '@theme/TabItem';
 
 Hippius provides official typed **Python (`hippius-sandbox`)** and **TypeScript (`@hippius/sandbox`)** SDKs for driving Confidential Sandboxes from AI agent loops, evaluation harnesses, CI pipelines, and backend services. For interactive coding agents in Claude Code, Cursor, Claude Desktop, Windsurf, or OpenAI Codex CLI, you can also attach the built-in [Hippius MCP Server (`hippius mcp`)](/cli/mcp) with zero SDK code (`claude mcp add hippius -- uvx --from hippius hippius mcp`).
 
-## Why Both SDKs Drive the Hippius CLI (`0.25+`)
+## Why Both SDKs Drive the Hippius CLI (`0.29+`)
 
 Every workload operation on a Confidential Sandbox requires local cryptographic verification of the 1184-byte AMD SEV-SNP hardware report (`ARK -> ASK -> VCEK`), 64-byte `REPORT_DATA` binding, `measured_cmdline` owner-key pinning, and an inner end-to-end **TLS 1.3 mTLS (Ed25519)** handshake over the zero-install encrypted L4 byte tunnel (or `--direct` WireGuard).
 
-Instead of re-implementing SEV-SNP attestation and RA-TLS SPKI pinning in Python or Node.js userland, both official SDKs invoke `hippius --output json --no-input` under the hood (CLI `0.25+`), passing tokens exclusively via environment variables (never process `argv`) and preserving the exact same hardware root-of-trust verification, symlink-safe `0600` file guards, `12 MiB` chunked transfers (up to `512 MiB`), and offline execution receipt signing as the Rust CLI.
+Instead of re-implementing SEV-SNP attestation and RA-TLS SPKI pinning in Python or Node.js userland, both official SDKs invoke `hippius --output json --no-input` under the hood (CLI `0.29+`), passing tokens exclusively via environment variables (never process `argv`) and preserving the exact same hardware root-of-trust verification, symlink-safe `0600` file guards, `12 MiB` chunked transfers (up to `512 MiB`), and offline execution receipt signing as the Rust CLI.
 
 ## Installation and Authentication
 
-### 1. Install the Hippius CLI (`0.27+`) and Your SDK
+### 1. Install the Hippius CLI (`0.29+`) and Your SDK
 
 <Tabs groupId="sandbox-sdk-install">
 <TabItem value="python" label="Python (hippius-sandbox, Python 3.10+)" default>
 
 ```bash
-# 1. Install Hippius CLI 0.27+ (PyPI native binary wheel, Homebrew, or signed installer)
+# 1. Install Hippius CLI 0.29+ (PyPI native binary wheel, Homebrew, or signed installer)
 pip install --upgrade hippius
 # (or via Homebrew or install.sh: https://docs.hippius.com/cli)
 
@@ -40,7 +40,7 @@ git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && pip instal
 <TabItem value="typescript" label="TypeScript (@hippius/sandbox, Node.js 22.6+)">
 
 ```bash
-# 1. Install Hippius CLI 0.27+ (from PyPI as `hippius`, via Homebrew, or via install.sh)
+# 1. Install Hippius CLI 0.29+ (from PyPI as `hippius`, via Homebrew, or via install.sh)
 pip install --upgrade hippius
 # (or via Homebrew or install.sh: https://docs.hippius.com/cli)
 
@@ -158,9 +158,9 @@ print(res.stdout)
 sbx.delete()
 ```
 
-### Promoting a Sandbox to a Full Confidential VM in Python (`sbx.convert_to_vm`, CLI `0.27+`)
+### Promoting a Sandbox to a Full Confidential VM in Python (`sbx.convert_to_vm`, CLI `0.29+`)
 
-When an AI agent or prototype outgrows a sandbox (needing `root`/`sudo`, OpenSSH, Web Terminal, scheduled backups, port exposure, or no 24-hour TTL), call `sbx.convert_to_vm(...)`. Under the hood, the Hippius CLI (`0.27+`) exports and `SHA-256`-verifies `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS, provisions a matching Ubuntu 24.04 LTS Confidential VM (`POST /api/compute/sandboxes/<id>/convert-to-vm/`, optionally in [Zero-KBS Sealed mode](/use/compute/sealed-customer-keys) with `sealed=True`), restores your files over end-to-end encrypted OpenSSH (`POST /api/compute/vms/<vm_id>/ssh-ticket/`), and deletes the source sandbox unless `keep_sandbox=True` (requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
+When an AI agent or prototype outgrows a sandbox (needing `root`/`sudo`, OpenSSH, Web Terminal, scheduled backups, port exposure, or no 24-hour TTL), call `sbx.convert_to_vm(...)`. Under the hood, the Hippius CLI (`0.29+`) exports and `SHA-256`-verifies `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS, provisions a matching Ubuntu 24.04 LTS Confidential VM (`POST /api/compute/sandboxes/<id>/convert-to-vm/`, optionally in [Zero-KBS Sealed mode](/use/compute/sealed-customer-keys) with `sealed=True`), restores your files over end-to-end encrypted OpenSSH (`POST /api/compute/vms/<vm_id>/ssh-ticket/`), and deletes the source sandbox unless `keep_sandbox=True` (requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
 
 ```python
 from hippius_sandbox import Sandbox
@@ -191,7 +191,7 @@ print("SSH command:", promoted["ssh_command"])  # hippius compute vms ssh <vm_id
 | `sbx.download(remote_path, local_path)` | Downloads a guest file up to `512 MiB` into a new mode-`0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`) and returns `TransferResult`. |
 | `sbx.list_files(path="/workspace")` / `sbx.remove_file(path)` | Lists directory entries (`list[DirectoryEntry]`) or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.stop()` / `sbx.start(*, wait=True, wait_timeout=None)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
-| `sbx.convert_to_vm(*, name=None, flavor=None, ssh_key_ids=None, ssh_identity_file=None, sealed=False, keep_sandbox=False, skip_files=False)` | Promotes a `ready` or `paused` sandbox (CLI `0.27+`, requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM, transferring & `SHA-256`-verifying `/workspace` and `/home/sandbox` end-to-end encrypted (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
+| `sbx.convert_to_vm(*, name=None, flavor=None, ssh_key_ids=None, ssh_identity_file=None, sealed=False, keep_sandbox=False, skip_files=False)` | Promotes a `ready` or `paused` sandbox (CLI `0.29+`, requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM, transferring & `SHA-256`-verifying `/workspace` and `/home/sandbox` end-to-end encrypted (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
 | `sbx.extend(ttl_seconds)` / `sbx.delete(*, idempotency_key=None)` | Extends sandbox TTL or permanently destroys the sandbox VM and crypto-erases its LUKS2 disk. |
 
 ---
@@ -269,9 +269,9 @@ console.log(out.stdout);
 await resumed.delete();
 ```
 
-### Promoting a Sandbox to a Full Confidential VM in TypeScript (`await sbx.convertToVm`, CLI `0.27+`)
+### Promoting a Sandbox to a Full Confidential VM in TypeScript (`await sbx.convertToVm`, CLI `0.29+`)
 
-Promote any `ready` or `paused` sandbox into a full Ubuntu 24.04 LTS Confidential VM without Hippius ever seeing plaintext files (CLI `0.27+`, requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
+Promote any `ready` or `paused` sandbox into a full Ubuntu 24.04 LTS Confidential VM without Hippius ever seeing plaintext files (CLI `0.29+`, requires `sandbox` + `compute` PAT scopes and 24-hour VM compute runway):
 
 ```ts
 import { Sandbox } from "@hippius/sandbox";
@@ -302,7 +302,7 @@ console.log("SSH command:", promoted.ssh_command); // hippius compute vms ssh <v
 | `sbx.download(remotePath, localPath)` | Downloads a guest file up to `512 MiB` to a new `0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`). |
 | `sbx.listFiles(path?)` / `sbx.removeFile(path)` | Lists directory entries or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.stop()` / `sbx.start(options?)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
-| `sbx.convertToVm(options?)` | Promotes a `ready` or `paused` sandbox (CLI `0.27+`, `name`, `flavor`, `sshKeyIds`, `sshIdentityFile`, `sealed`, `keepSandbox`, `skipFiles`; requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
+| `sbx.convertToVm(options?)` | Promotes a `ready` or `paused` sandbox (CLI `0.29+`, `name`, `flavor`, `sshKeyIds`, `sshIdentityFile`, `sealed`, `keepSandbox`, `skipFiles`; requires `sandbox` + `compute` scopes) into a full Ubuntu 24.04 LTS Confidential VM (`{sandbox_id, vm_id, status, files_migrated, archive_sha256, sandbox_deleted, ssh_command}`). |
 | `sbx.extend(ttlSeconds)` / `sbx.delete(idempotencyKey?)` | Extends sandbox TTL or permanently destroys the sandbox VM (`hippius sandbox delete --yes`) and stops billing immediately. |
 
 ## Related Guides
