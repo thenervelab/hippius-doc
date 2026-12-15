@@ -626,7 +626,8 @@ Key billing and failure attribution fields on the serialized Sandbox object:
 | `402` | `payment_history_required` | Account has no settled real-money purchase `>= $1.00` and does not qualify for Promo-Credit Trial. Top up `$1+` via [Billing](/use/console/billing), `x402` USDC, or [Gamma](/use/pay-with-gamma). |
 | `402` | `compute_runway` / `compute_arrears` | Balance is below the 24-hour compute runway (or 1h `nano`/`small` promo-trial minimum) or has unpaid compute usage. Top up your balance. |
 | `402` | `daily_spend_limit_reached` | Account reached its UTC-day sandbox spend cap (`25` credits/day default). Contact support to raise it. |
-| `403` | `active_account_required` | Uncredited `$0` account blocked by the platform active-account gate. Add credits to activate compute access. |
+| `403` | `active_account_required` | Uncredited `$0` account blocked by the platform active-account gate. Returns `how_to_activate` (`min_usd: 1`, `rails: ["x402", "gamma", "tao", "halpha", "card"]`, `docs`); pay `$1+` on any crypto rail or `$5+` by card to unlock `10 h/month` free `nano` sandboxes and Full GA. |
+| `409` / `503` | `sandbox_preempted` | Preemptible free-allowance `nano` sandbox evicted after a 12s guest `SIGTERM` warning to make room for paid demand (your first free sandbox per payer is protected with `preemptible: false` for 30 minutes). Includes `retry_after_s` and `upgrade_url`. |
 | `403` | `trial_flavor_restricted` | Promo-Credit Trial account requested `medium` or `large` (`nano` and `small` allowed during trial; top up `$1+` to unlock all sizes). |
 | `403` | `trial_ttl_restricted` | Promo-Credit Trial `ttl_seconds > 3600` or `extend` would exceed `3,600s` (1 hour) total lifetime. |
 | `403` | `trial_persistent_restricted` | Promo-Credit Trial account requested `persistent: true` (`--persistent`). Promo trials are ephemeral only; top up `$1+` to unlock Persistent Sandboxes (`stop` / `start`). |

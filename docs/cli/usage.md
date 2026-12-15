@@ -27,7 +27,7 @@ Object Storage and Drive are separate: files in one never appear in the other.
 
 ## For your account, billing and compute
 
-Use `hipc`, the Hippius command line (`0.28+`), from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, billing and plans, S3 buckets and keys, the Hub registry, VMs (including zero-install `hipc compute vms ssh <vm_id>` and [Sealed VMs](/use/compute/sealed-customer-keys)), App Engine, [Confidential Sandboxes](/use/compute/sandboxes) (`hipc sandbox`, from `$0.020/hr` on `nano`, including zero-knowledge promotion via `hipc sandbox convert-to-vm`), Authoritative DNS (`hipc dns`), managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN, support, and the built-in [Hippius MCP Server](/cli/mcp) (`hipc mcp`). Apart from direct sandbox files (`hipc sandbox cp`, up to `512 MiB` chunked; `hipc sandbox convert-to-vm` archive migration), encrypted VM backup exports (`hipc compute backups export`), and support attachments, it does not upload or download storage files: use an S3 client or `hippius-drive` for that.
+Use `hipc`, the Hippius command line (`0.29+`), from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, headless wallet auth (`hipc auth wallet`), billing, `x402` USDC top-ups, Free Starter Allowance status, and Hippius Pro (`hipc billing`), S3 buckets, keys, and daily usage (`hipc s3`), the Hub registry (`hipc hub`), VMs (including zero-install `hipc compute vms ssh <vm_id>` and [Sealed VMs](/use/compute/sealed-customer-keys)), App Engine, [Confidential Sandboxes](/use/compute/sandboxes) (`hipc sandbox`, `10 h/month` `nano` free after `$1`, then from `$0.020/hr`, including zero-knowledge promotion via `hipc sandbox convert-to-vm`), Authoritative DNS (`hipc dns`), managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN, support, and the built-in [Hippius MCP Server](/cli/mcp) (`hipc mcp`). Apart from direct sandbox files (`hipc sandbox cp`, up to `512 MiB` chunked; `hipc sandbox convert-to-vm` archive migration), encrypted VM backup exports (`hipc compute backups export`), and support attachments, it does not upload or download storage files: use an S3 client or `hippius-drive` for that.
 
 ```bash
 # PyPI native binary wheel (macOS arm64/x86_64 and static musl Linux x86_64/aarch64)
@@ -47,12 +47,12 @@ hipc auth login
 ```
 
 :::warning Install `hippius` on PyPI, never `pip install hipc`
-On PyPI, `hipc` (`0.28+`) is published under the official **`hippius`** package (`pip install --upgrade hippius`, `uv tool install hippius`, or `pipx install hippius`), superseding the retired `0.2.x` IPFS Python SDK (`hippius==0.2.77`). Do **not** run `pip install hipc` (`hipc` on PyPI is an unrelated third-party HPC package).
+On PyPI, `hipc` (`0.29+`) is published under the official **`hippius`** package (`pip install --upgrade hippius`, `uv tool install hippius`, or `pipx install hippius`), superseding the retired `0.2.x` IPFS Python SDK (`hippius==0.2.77`). Do **not** run `pip install hipc` (`hipc` on PyPI is an unrelated third-party HPC package).
 :::
 
 ### Connect Coding Agents via MCP (`hipc mcp`)
 
-`hipc` (`0.28+`) includes the official [Hippius MCP Server](/cli/mcp) (`stdio` JSON-RPC 2.0, plus the zero-dependency Node.js 20+ launcher `@hippius/mcp`) for Claude Code, Cursor, Claude Desktop, Windsurf, and OpenAI Codex CLI:
+`hipc` (`0.29+`) includes the official [Hippius MCP Server](/cli/mcp) (`stdio` JSON-RPC 2.0, plus the zero-dependency Node.js 20+ launcher `@hippius/mcp`) for Claude Code, Cursor, Claude Desktop, Windsurf, and OpenAI Codex CLI:
 
 ```bash
 # One-line setup in Claude Code (via uvx — zero pre-install)
@@ -90,4 +90,4 @@ The old IPFS-based Hippius CLI and SDKs no longer store or fetch files, because 
 
 The current `hipc` (0.17 and later) is not deprecated. If `hipc --help` lists `storage` or `miner`, you have the old one: remove it and install the current one as shown above.
 
-On PyPI, `hippius` (`0.28.0` and later) installs the `hipc` CLI binary; use `hippius-drive` for Drive or an S3 client for Object Storage bytes. Legacy storage-miner chain registration that requires the old `0.2.x` Python CLI must pin `pip install "hippius==0.2.77"`: see [Registering in the Hippius Blockchain](/earn/register-in-blockchain).
+On PyPI, `hippius` (`0.29.0` and later) installs the `hipc` CLI binary; use `hippius-drive` for Drive or an S3 client for Object Storage bytes. Legacy storage-miner chain registration that requires the old `0.2.x` Python CLI must pin `pip install "hippius==0.2.77"`: see [Registering in the Hippius Blockchain](/earn/register-in-blockchain).

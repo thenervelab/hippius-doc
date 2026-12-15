@@ -214,7 +214,7 @@ Requires no authentication.
 ### 2. List & Create Zones — `GET` / `POST /api/dns/zones/`
 
 - **`GET /api/dns/zones/`** returns `{"zones": [ZoneDetail, ...], "quota": {"zones_used": 1, "free_zones_limit": 50}}`.
-- **`POST /api/dns/zones/`** accepts `{"domain": "example.com", "auto_scan": true, "tier": "free" | "pro"}` and returns `201 Created` with `ZoneDetail`:
+- **`POST /api/dns/zones/`** accepts `{"domain": "example.com", "auto_scan": true, "tier": "free" | "pro"}` (`3` free zones at `$0` on OAuth accounts or after `$1` on wallet/hotkey accounts; `$0` wallet/hotkey accounts receive `403 active_account_required` with `how_to_activate`) and returns `201 Created` with `ZoneDetail`:
 
 ```json
 {

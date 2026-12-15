@@ -15,12 +15,21 @@ The AWS CLI works out of the box with Hippius Object Storage. All standard `aws 
 
 <Unordered>
   <li>AWS CLI installed: <a href="https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html">docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html</a></li>
-  <li>Hippius S3 credentials from <a href="https://console.hippius.com">console.hippius.com</a></li>
+  <li>Hippius S3 credentials (<code>hip_...</code>) — minted headlessly with <code>hipc</code> (<code>pip install --upgrade hippius</code> → <code>hipc auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes</code> + <code>hipc billing top-up --method x402 --amount 1</code> for <strong>10 GiB free private S3</strong>, or <code>1.0</code> SN75 Gamma) or in the browser at <a href="https://console.hippius.com">console.hippius.com</a> (Google, GitHub, or Apple sign-in includes <strong>2 GiB free private S3 at $0</strong>, and <strong>10 GiB</strong> after $1; card top-ups start at $5 and crypto top-ups at $1).</li>
 </Unordered>
 
 ## Configuration
 
-Set up a named profile for Hippius:
+If you use `hipc`, you can mint credentials, configure `~/.aws/credentials` and `~/.aws/config`, and create your first bucket without opening a browser:
+
+```bash
+(umask 077; hipc --json s3 tokens create --kind master --reveal --yes > ~/.config/hippius/s3-token.json)
+hipc s3 configure --from-token-file ~/.config/hippius/s3-token.json --aws-profile hippius
+rm ~/.config/hippius/s3-token.json
+hipc s3 buckets create my-bucket --yes
+```
+
+Or set up a named AWS CLI profile manually:
 
 ```bash
 aws configure --profile hippius
@@ -142,7 +151,7 @@ Default expiry is 1 hour (3600 seconds). Max is 7 days (604800 seconds).
 
 ## Access control
 
-Make a bucket publicly readable. New buckets block public access, so turn off the policy flags first, then set a public-read policy:
+Make a bucket publicly readable. Public S3 buckets require passing the **public exposure gate** (`$5` in total real payments, or `$1` real payment + 7 days account age; otherwise `403 public_exposure_locked` is returned — presigned URLs above work immediately on private buckets). New buckets block public access, so turn off the policy flags first, then set a public-read policy:
 
 ```bash
 aws s3api put-public-access-block \

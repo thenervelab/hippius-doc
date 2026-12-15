@@ -14,23 +14,42 @@ import Screenshot from '@site/src/components/Screenshot';
 
 ## How paying for Hippius works
 
-There are two things to know about: your **balance** and your **plans**.
+One account and one dollar balance pay for every product on Hippius — whether you pay from a wallet (`x402` USDC on Base, Bittensor SN75 gamma, TAO, hAlpha, or Bitcoin) or by card.
 
-Your balance is money you keep on your account, in dollars. A plan is what gives a product its storage. Drive, Object Storage and Hub each have their own plan, so you can be on a free Drive plan, pay for a large Object Storage plan and never touch Hub at all.
+There are three ways usage is covered:
 
-Your balance pays for plans that renew from it each month (plans paid by card are charged to the card), and for anything you use by the hour, such as Object Storage on pay as you go and [Compute](/use/compute/billing). Topping up on its own does not give you more space. It keeps your plans paid.
+<Unordered>
+  <li><strong>Monthly Free Starter Allowance:</strong> your first <strong>$1</strong> on any rail unlocks monthly free allowances across Object Storage (10 GiB private), Hub (10 GiB private + 100 GiB public after exposure gate), Confidential Sandboxes (10 h/month <code>nano</code>), Authoritative DNS (3 zones), and Global CDN (1 custom domain + 50 GB/month Europe egress). Signing in with Google, GitHub, or Apple at $0 includes 10 GiB Drive, 2 GiB private S3, 10 GiB private Hub, and 3 DNS zones right away.</li>
+  <li><strong>Hippius Pro ($10 / month all-inclusive) or per-product plans:</strong> bundle 100 GiB S3, 100 GiB Drive, Hub Builder, 1 DNS Pro zone, 50 GB/mo EU CDN, and a $5/mo compute &amp; sandboxes envelope for $10/month, or pick dedicated multi-terabyte plans on Drive, Object Storage, or Hub.</li>
+  <li><strong>Pay-as-you-go balance:</strong> usage past your free allowance or plan draws from your dollar balance by the hour (Object Storage at $6/TiB-mo, CDN, DNS Pro, and <a href="/use/compute/billing">Confidential Compute</a>).</li>
+</Unordered>
 
-You'll find all of this under <BgStyledIconWithText text="Billing" icon="Billing" /> in the sidebar.
+You'll find all of this under <BgStyledIconWithText text="Billing" icon="Billing" /> in the sidebar (or from the terminal with `hipc billing`).
 
 <Screenshot src="/img/console/billing/overview.png" alt="Billing page with balance, services and plans" dark raw />
 
+## Free Starter Allowance, Welcome Match & Hippius Pro {#free-starter-allowance}
+
+| Account state | Object Storage (S3) | Hub (models & images) | Confidential Sandboxes | Authoritative DNS | Global CDN | Drive |
+|---|---|---|---|---|---|---|
+| **After `$1` on any rail** *(real payment `>= $1` in last 365d or real credit balance `>= $1`; 1 allowance per payer)* | **10 GiB** private *(public once exposure gate passes; then $6/TiB-mo)* | **10 GiB** private + **100 GiB** public *(public once exposure gate passes)* | **10 h / month** `nano` *(1 vCPU / 2 GiB / 4 GiB; then $0.020/hr per sec)* | **3 zones** *(50 zones at `>= $5` settled)* | **1 custom domain + 50 GB/mo Europe egress** *(then $0.010/GB FR)* | 10 GiB if OAuth, else paid plan |
+| **OAuth sign-in at `$0`** *(Google, GitHub, Apple)* | **2 GiB** private | **10 GiB** private (`0` public) | — | **3 zones** | — | **10 GiB** |
+| **Wallet or hotkey at `$0`** | `0` until first `$1` (`403 active_account_required`) | `0` until `$1` | `0` until `$1` | `0` until `$1` | `0` until `$1` | — |
+| **Hippius Pro (`$10 / month` all-inclusive)** | **100 GiB** | **Builder** (75 GiB private / 200 GiB public) | **$5 / month compute & sandboxes envelope** | **1 DNS Pro zone** (+ free zones) | **1 custom domain + 50 GB/mo Europe egress** | **100 GiB** |
+
+- **One allowance per payer:** the monthly Free Starter Allowance and welcome match are keyed to your funding source (card fingerprint, sending wallet `from` address for USDC / TAO / hAlpha, or Bittensor hotkey for gamma). A second account funded from the same payer receives paid service without a second free allowance. Check your live allowance status anytime on Billing, with `hipc billing free-tier`, or via `GET /api/billing/free-tier/`.
+- **`$5 -> $10` 30-day welcome match (every rail):** on your first real deposit of **`$5` or more on any rail** (USDC, gamma, TAO, hAlpha, card, or Bitcoin), Hippius adds an extra **`$5` promotional match** (`$10` total spendable for 30 days, once per account and per payer). Promotional match credits are spent after real credits and clawed back if the underlying payment is disputed.
+- **Public exposure gate (`public_exposure_locked`):** public S3 buckets, public Hub repositories (`100 GiB`), and custom CDN domains unlock once your account reaches **`$5` in total real payments** OR **`7 days` after your first `$1` payment**.
+- **Hippius Pro (`$10 / month` all-inclusive):** subscribe on Billing, with `hipc billing pro subscribe --yes`, or via `POST /api/billing/pro/` to get `100 GiB` S3, `100 GiB` Drive, Hub **Builder** (`75/200 GiB`), `1` **DNS Pro** zone, `50 GB/mo` Europe CDN + custom domain, and a **`$5 / month` compute & Confidential Sandboxes usage envelope** in one subscription.
+- **Lapse policy:** if your 365-day qualifying payment window expires with less than `$1` in real balance (or a `$0` OAuth account is idle for 12 months): on **Day 0** we send a notice and allowance data turns read-only (downloads still work); on **Day 30** we send a second notice; and on **Day 60** data above your then-current allowance is deleted. Paying `$1` at any point restores full access immediately.
+
 ## Add money to your balance
 
-You can top up by card, with Bitcoin, with USDC, with TAO, with Hippius tokens (hAlpha), or with gamma from Bittensor subnet 75. Whichever you pick, the money lands on your balance and stays there until a plan, Object Storage usage or compute usage draws on it.
+You can top up with USDC on Base (`$1` min), gamma from Bittensor subnet 75 (`$1` min), TAO (`$1` min from wallet), Hippius tokens hAlpha (`$1` min), by card (`$5` min), or with Bitcoin (`$20` min). Whichever you pick, the money lands in the same dollar balance, and your first `$5+` deposit on any rail earns the **`$5 -> $10` 30-day welcome match**.
 
-### By card
+### By card {#by-card}
 
-Open Billing and click <BgStyledText>+ Top up</BgStyledText>. You can add money once, anywhere from $10 to $10,000, or choose **Monthly reload** to add a fixed amount every month. Payment goes through Stripe, so we never see your card details. If you close the Stripe page without paying, nothing is charged.
+Open Billing and click <BgStyledText>+ Top up</BgStyledText>. You can add money once, anywhere from **$5 to $10,000**, or choose **Monthly reload** to add a fixed amount every month. Payment goes through Stripe, so we never see your card details. If you close the Stripe page without paying, nothing is charged.
 
 Monthly reload is a simple way to keep money coming in. You can change or stop it at any time from the same dialog, through Stripe. Anything it has already added stays on your balance.
 
@@ -66,7 +85,7 @@ In the same Top up dialog, choose <BgStyledText>Bitcoin</BgStyledText>. You can 
 
 ### With USDC
 
-Choose <BgStyledText>USDC</BgStyledText> to pay with USDC on Base from a browser wallet, from $5 to $10,000. One USDC adds one dollar to your balance. You sign one authorization for that amount, and the network fee is paid for you. MetaMask, Rabby, Coinbase Wallet, and other browser wallets work. The balance updates once the payment is on Base, usually within a minute or two.
+Choose <BgStyledText>USDC</BgStyledText> to pay with USDC on Base from a browser wallet, from **$1 to $10,000** — or pay headlessly from an AI agent or terminal via **x402** (`hipc billing top-up --method x402 --amount 1` or `POST https://api.hippius.com/api/billing/x402/topup/?amount=1`). One USDC adds one dollar to your balance. You sign one EIP-3009 authorization for that amount, and the Base network gas fee is paid for you. MetaMask, Rabby, Coinbase Wallet, and other browser wallets work. The balance updates once the payment lands on Base, usually within seconds.
 
 <Screenshot src="/img/console/billing/usdc.png" alt="Top up with USDC on Base" dark raw />
 
@@ -84,7 +103,7 @@ Either way, your balance usually updates within a few minutes.
 <Screenshot src="/img/console/billing/tao-wallet.png" alt="Top up with a Bittensor wallet" dark />
 
 :::warning Send TAO only to your TAO deposit address
-Copy the address from the **Manually** tab. It is not your Hippius account address, the one shown under **Convert balance** and in your Wallet: TAO sent there is not added to your balance, and you would have to [contact support](/use/console/support) to recover it. Send at least $20 of TAO in a single transaction. From a browser wallet, the console won't take less.
+Copy the address from the **Manually** tab. It is not your Hippius account address, the one shown under **Convert balance** and in your Wallet: TAO sent there is not added to your balance, and you would have to [contact support](/use/console/support) to recover it. From a connected browser wallet you can top up from **$1** up; for manual transfers to your deposit address, send at least **$20** of TAO in a single transaction.
 
 TAO transfers are final. TAO sent to anyone else's address can't be recovered.
 :::
@@ -238,7 +257,7 @@ A **storage limit** protects you from a runaway bill. It caps the total you can 
 
 ### Hub plans
 
-Hub plans set how much you can store in your Hub namespace. Everyone starts on the free plan (25 GB private, 100 GB public), and paid plans start at $5 a month. Hub works a little differently from Drive and Object Storage when you switch or cancel, so the full details are on the [Hub page](/use/console/hub#hub-plans).
+Hub plans set how much you can store in your Hub namespace. Everyone starts on the **Free** plan (**10 GiB private**, plus **100 GiB public** once the public exposure gate passes at `$5` paid or `$1` + 7 days account age, with no `$10` balance gate), and paid plans start at **$5 a month** for **Builder** (`75 GiB` private / `200 GiB` public — also included in **Hippius Pro `$10/mo`**). Hub works a little differently from Drive and Object Storage when you switch or cancel, so the full details are on the [Hub page](/use/console/hub#hub-plans).
 
 ## Keep track of what you pay
 

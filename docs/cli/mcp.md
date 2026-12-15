@@ -3,7 +3,7 @@ title: Hippius MCP Server (hipc mcp)
 sidebar_label: MCP Server
 slug: /cli/mcp
 displayed_sidebar: docsSidebar
-description: Connect Claude Code, Cursor, Claude Desktop, Windsurf, OpenAI Codex CLI, and any Model Context Protocol client to the Hippius cloud via hipc mcp (0.28+) or @hippius/mcp.
+description: Connect Claude Code, Cursor, Claude Desktop, Windsurf, OpenAI Codex CLI, and any Model Context Protocol client to the Hippius cloud via hipc mcp (0.29+) or @hippius/mcp.
 ---
 
 import Tabs from '@theme/Tabs';
@@ -14,7 +14,7 @@ import Unordered from '@site/src/components/Unordered';
 
 The official **Hippius Model Context Protocol (MCP) Server** gives coding agents and IDE assistants native, safety-gated access to the entire Hippius cloud — including [Confidential Sandboxes](/use/compute/sandboxes), [Confidential VMs](/use/virtual-machines) and [Sealed VMs](/use/compute/sealed-customer-keys), [Object Storage](/use/quickstart), [Hippius Hub](/registry), [Authoritative DNS](/use/dns), [CDN & WAF](/use/cdn), Managed Kubernetes, Managed PostgreSQL, and Billing.
 
-It ships natively inside **`hipc` (`0.28+`)** as a `stdio` JSON-RPC 2.0 MCP server (`hipc mcp`, including `--read-only` mode) and is also wrapped by the zero-dependency Node.js 20+ launcher **`@hippius/mcp`** (`thenervelab/hippius-mcp`, mirrored in `sdk/mcp` of [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli)).
+It ships natively inside **`hipc` (`0.29+`)** as a `stdio` JSON-RPC 2.0 MCP server (`hipc mcp`, including `--read-only` mode) and is also wrapped by the zero-dependency Node.js 20+ launcher **`@hippius/mcp`** (`thenervelab/hippius-mcp`, mirrored in `sdk/mcp` of [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli)).
 
 :::warning Install `hippius` on PyPI, never `pip install hipc`
 On PyPI, native `hipc` binary wheels for macOS (`arm64`, `x86_64`) and static `musl` Linux (`x86_64`, `aarch64`) are published under the official **`hippius`** package (`pip install --upgrade hippius`, `uv tool install hippius`, or `pipx install hippius`), superseding the retired `0.2.x` IPFS Python SDK (`hippius==0.2.77`). Do **not** run `pip install hipc` — `hipc` on PyPI is an unrelated third-party HPC package.
@@ -36,7 +36,7 @@ claude mcp add hippius -- uvx --from hippius hipc mcp
 # Alternative: zero-dependency Node.js 20+ launcher (@hippius/mcp)
 claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.28.0
 
-# Alternative: when `hipc` (0.28+) is already installed on PATH
+# Alternative: when `hipc` (0.29+) is already installed on PATH
 claude mcp add hippius -- hipc mcp
 ```
 
@@ -62,7 +62,7 @@ Add `"hippius"` to your MCP configuration file (`.cursor/mcp.json`, Windsurf `mc
 }
 ```
 
-Or use Node.js 20+ (`npx`) or an existing `hipc` (`0.28+`) binary on `PATH`:
+Or use Node.js 20+ (`npx`) or an existing `hipc` (`0.29+`) binary on `PATH`:
 
 ```json title="mcp.json (via npx @hippius/mcp or local hipc)"
 {
@@ -119,7 +119,7 @@ args = ["--from", "hippius", "hipc", "mcp"]
 Sign in once in your terminal via RFC 8628 browser device code. Include the explicit opt-in `sandbox` scope if your agent will launch or execute inside [Confidential Sandboxes](/use/compute/sandboxes):
 
 ```bash
-# Install hipc 0.28+ if not using uvx
+# Install hipc 0.29+ if not using uvx
 pip install --upgrade hippius
 # (or isolated: uv tool install hippius / pipx install hippius, or brew install thenervelab/tap/hipc)
 
@@ -205,7 +205,7 @@ Raw one-time secret flags (`--reveal`) are blocked inside `hipc mcp` so newly mi
 ## Related Guides
 
 <Unordered>
-  <li><a href="/cli/usage">Command Line Tools and SDKs</a>: installing <code>hipc</code> (<code>0.28+</code>) via PyPI (<code>pip install --upgrade hippius</code>), <code>install.sh</code>, or Homebrew.</li>
+  <li><a href="/cli/usage">Command Line Tools and SDKs</a>: installing <code>hipc</code> (<code>0.29+</code>) via PyPI (<code>pip install --upgrade hippius</code>), <code>install.sh</code>, or Homebrew.</li>
   <li><a href="/use/compute/sandboxes">Confidential Sandboxes</a>: launch dedicated AMD SEV-SNP sandboxes from <code>$0.020/hr</code> (<code>nano</code>) and <code>$0.039/hr</code> (<code>small</code>), pause/resume with <code>--persistent</code>, or promote to a full Confidential VM (<code>convert-to-vm</code>).</li>
   <li><a href="/use/compute/sandboxes/sdk">Python &amp; TypeScript Sandbox SDKs</a>: programmatic <code>hippius-sandbox</code> and <code>@hippius/sandbox</code> libraries for custom agent harnesses.</li>
   <li><a href="/use/api">Hippius Management API</a>: underlying OpenAPI 3.0 control-plane specification.</li>

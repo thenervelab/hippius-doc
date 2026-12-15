@@ -36,7 +36,7 @@ The `archive` mirror is made by a server-side tool that only Hippius runs. Accou
 
 ## Before you start
 
-1. **An account and a namespace.** Your namespace is the first half of the new repo id (`my-namespace/Qwen3-0.6B`). Create it on the console's **Hub** page. The Free plan needs a balance of at least **$10** before the first namespace. See [Before you push](/registry#before-you-push-a-namespace-and-a-key).
+1. **An account and a namespace.** Your namespace is the first half of the new repo id (`my-namespace/Qwen3-0.6B`). Create it via `hipc hub namespace create my-namespace --yes` or on the console's **Hub** page (`$0` balance requirement on OAuth or `$1+` accounts; wallet/hotkey accounts at `$0` pay `$1` first). See [Before you push](/registry#before-you-push-a-namespace-and-a-key).
 2. **A key that can write to your namespace.** In the console, open **Hub → Manage → Hub keys** and create a key with **Scoped access**, permission **Write**, and your namespace. Leave **Repository** empty: the mirror repo doesn't exist yet, and a key limited to one repo cannot create it. If your console doesn't show **Hub keys** yet, use an S3 master token as a full key, `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
 3. **The tools.** Python 3.10 or later and `pip install -U huggingface_hub`. These steps were checked with `hf` 2.5.0. For the git way, also [`git-lfs`](https://git-lfs.com) (`git lfs version`).
 4. **For a gated or private model on huggingface.co only:** a Hugging Face token (`hf_…`) with read access to it. See [Gated and private models](#gated-and-private-models) before you copy one.
@@ -227,7 +227,7 @@ If upstream rewrote its history (rare, but it happens), the push is refused as n
 
 ## Limits
 
-- **Storage.** A mirror counts against your [Hub plan](/use/console/hub#hub-plans)'s storage, public or private by the repo's visibility. The Free plan holds 25 GB private and 100 GB public. Check a model's size on huggingface.co before copying: a GGUF repo holds every quantization, often hundreds of GB.
+- **Storage.** A mirror counts against your [Hub plan](/use/console/hub#hub-plans)'s storage, public or private by the repo's visibility. The Free plan holds **10 GiB private** and **100 GiB public** (public repos unlock once your account passes the public exposure gate: `$5` total real payments or `$1` payment + 7 days account age; pass `--private` before then). Check a model's size on huggingface.co before copying: a GGUF repo holds every quantization, often hundreds of GB.
 - **Rate limits.** Per account, in five-minute windows: 1,000 API calls and 5,000 file downloads; anonymous callers get 500 and 3,000 per address. Past them, the Hub answers `429`, and `huggingface_hub` waits for the window and retries. huggingface.co has rate limits of its own; downloads there are faster and limited less with an `hf_` token.
 - **git pushes.** Files over 10 MB must be in LFS, as on Hugging Face (huggingface.co repos already are), and one push may carry at most 1 GB of git objects, not counting LFS files.
 - **What is copied.** Branch `main` and its files. The git way also copies tags. Neither copies discussions, pull requests, likes or the gate.

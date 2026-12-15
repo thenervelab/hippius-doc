@@ -24,9 +24,9 @@ Set both before Python starts: `huggingface_hub` reads them when it is imported.
 
 ## Namespaces and keys
 
-Every repo lives at `<namespace>/<repo>`, as on Hugging Face. Create your namespace in [console.hippius.com](https://console.hippius.com) under **Hub**: see the [Hub console page](/use/console/hub). The Free plan needs a balance of at least **$10** on the account before the first namespace; top up on [Billing](/use/console/billing) first.
+Every repo lives at `<namespace>/<repo>`, as on Hugging Face. Create your namespace with `hipc hub namespace create my-namespace --yes` or in [console.hippius.com](https://console.hippius.com) under **Hub** (see the [Hub console page](/use/console/hub)). There is **no `$10` balance gate**: OAuth accounts at `$0` and any account after its first `$1` payment start on the Free Hub plan (**`10 GiB` private storage**; **`100 GiB` public storage** unlocks once your account passes the public exposure gate at `$5` total real payments or `$1` payment + 7 days account age; wallet/hotkey accounts at `$0` pay `$1` first).
 
-Make a key under **Hub → Manage → Hub keys** in the console and copy all of it, `hip_<id>:<secret>`. A key is your token everywhere: `HF_TOKEN`, `hf auth login`, the password for `git` and for `docker login`. Hugging Face tokens (`hf_…`) are not accepted. If your console doesn't show **Hub keys** yet, an S3 master token works as a full key. See [CLI and keys](/registry/cli#keys).
+Make a key with `hipc hub keys create --name ci --role push --secret-file ~/.config/hippius/hub.key --yes` or under **Hub → Manage → Hub keys** in the console and copy all of it, `hip_<id>:<secret>`. A key is your token everywhere: `HF_TOKEN`, `hf auth login`, the password for `git` and for `docker login`. Hugging Face tokens (`hf_…`) are not accepted. An S3 master token also works as a full key. See [CLI and keys](/registry/cli#keys).
 
 For CI, make a key for that job alone, scoped to **Write** on the namespace or repo it pushes to, with an expiry, and store it as a secret. Revoke it under **Hub keys** when the job no longer needs it.
 
@@ -109,7 +109,7 @@ oras push registry.hippius.com/my-namespace/my-artifact:v1 ./model.bin
 Repo names may use upper and lower case, as on Hugging Face, and are case-insensitive: `my-namespace/My-Model` and `my-namespace/my-model` are the same repo. Image names are lowercase only, as Docker requires.
 
 :::warning Models go through the Hugging Face API, not the registry API
-`registry.hippius.com` stores container images and other OCI artifacts. A model pushed with `hippius-hub upload` is refused with `403 DENIED`, and so is any registry push to a name that holds a model repo. Files pushed with `oras push` are stored as an OCI artifact in an image repo, which `hf`, `transformers` and the web UI don't see as a model. Push models with `huggingface_hub`, `hf` or `git` as above. A repo is either a model repo or an image repo, never both.
+`registry.hippius.com` stores container images and other OCI artifacts. Any OCI registry push to a name that holds a model repo (including the retired `hippius-hub upload` CLI, retired 15 December 2026) is refused with `403 DENIED`. Files pushed with `oras push` are stored as an OCI artifact in an image repo, which `hf`, `transformers` and the web UI don't see as a model. Push models with `huggingface_hub`, `hf` or `git` as above. A repo is either a model repo or an image repo, never both.
 :::
 
 ---
@@ -135,7 +135,7 @@ Many well-known open models are already mirrored by Hippius in the public [`arch
 
 ## Public and private
 
-Each repo is public or private, as on Hugging Face. Anyone can download a public repo without a key; a private one needs a key that reaches it. A model or dataset repo is public unless you create it private:
+Each repo is public or private, as on Hugging Face. Anyone can download a public repo without a key; a private one needs a key that reaches it. Creating or switching a repo to **public** requires passing the platform **public exposure gate** (`$5` in total real payments, OR `$1` real payment + `7 days` account age; returns `403 public_exposure_locked` before then — pass `--private` / `private=True` on `$0` OAuth or brand-new `$1` accounts). Once the public exposure gate passes, a model or dataset repo is public unless you create it private:
 
 ```bash
 hf upload my-namespace/my-model ./my-model --private      # creates it private
@@ -243,7 +243,8 @@ A repo imported from the old registry whose revisions are referenced by `@sha256
 | `403 Forbidden: this token may not write to …` | A scoped key without **Write** on that namespace or repo | Use a key scoped to it with **Write**, or a full key |
 | `403 Forbidden: this needs the admin role …` on delete or a visibility change | A scoped key. Deleting and switching public or private need a full key | Use a full Hub key |
 | `403 Forbidden: … storage quota exceeded …` | The upload doesn't fit in the plan's public or private storage | Delete something, or move to a bigger [plan](/use/console/hub#hub-plans) |
-| `403 DENIED: … the registry API takes container images, not models …` | A model pushed with `hippius-hub upload`, or any registry push to a model repo's name | Push models with `huggingface_hub` or `hf` |
+| `403 public_exposure_locked` | Creating or publishing a public repo before passing the public exposure gate | Keep the repo `--private` (`10 GiB` included), or reach `$5` total real payments (or `$1` + 7 days account age) to unlock `100 GiB` public storage |
+| `403 DENIED: … the registry API takes container images, not models …` | Any OCI registry push to a model repo's name (or the retired `hippius-hub` CLI) | Push models with `huggingface_hub` or `hf` |
 | `docker login` refused with a `hip_` key | The key expired or was revoked, or it was typed with `-p` and mangled by the shell | Make a new key and log in with `--password-stdin` |
 | `docker login` says `Login Succeeded`, then the push is denied | The password was not a `hip_` key (an `hf_` token, or an S3 secret on its own). The registry treats such a login as anonymous | Log in again with a `hip_` key, written in full |
 | Uploads go to huggingface.co | `HF_ENDPOINT` was set after `huggingface_hub` was imported | Set it in the shell or environment before Python starts |
