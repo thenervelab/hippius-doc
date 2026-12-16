@@ -71,7 +71,7 @@ Drive needs three things, and they have to belong to the same account:
 
 | What | What it does | Where it comes from |
 |---|---|---|
-| **API token** | Proves to our servers which account is calling | Console **Settings** (Google, GitHub or Apple sign-in), or signing in with the access key |
+| **API token** | Proves to our servers which account is calling | Console **Settings** (Google, GitHub or Apple sign-in); for an access-key account, see step 1 below |
 | **Account address** | Names the account the token belongs to (starts with `5`) | Comes with the token; the console Billing page shows it under **Convert balance** |
 | **Recovery phrase** | Encrypts and decrypts your files, on your machine | Your 12-word recovery seed, or your access key |
 
@@ -87,7 +87,7 @@ Do these steps yourself, in your own terminal, not through the agent's chat:
    hippius auth login --extension drive --paste
    ```
 
-   An access-key account has no token in Settings. Sign in with the key instead: `--token-file` also writes the token it is issued to a new file only you can read, which you then store for the extension and delete:
+   An access-key account has no token in Settings. The way to get one without Settings is to sign in with the key: `--token-file` also writes the token it is issued to a new file only you can read, which you then store for the extension and delete:
 
    ```bash
    hippius auth wallet --phrase-file ~/.secrets/hippius-access-key --token-file ~/.secrets/drive-token
@@ -95,7 +95,7 @@ Do these steps yourself, in your own terminal, not through the agent's chat:
    rm ~/.secrets/drive-token
    ```
 
-   `auth wallet` also stores that token as your profile's own sign-in (it asks for `--yes` before replacing a different one). Either way, the token goes into the extension's own slot of your `hippius` profile, and `hippius` hands the extension only that token.
+   It has not been confirmed that Drive accepts the token `auth wallet` issues. If `hippius drive files list` then fails with `auth`, it is the scoped kind of token Drive does not take yet, and Drive files need a console token instead, which only a Google, GitHub or Apple sign-in shows in Settings. `auth wallet` also stores that token as your profile's own sign-in (it asks for `--yes` before replacing a different one). Either way, the token goes into the extension's own slot of your `hippius` profile, and `hippius` hands the extension only that token.
 
 2. Enroll the drives the agent may use. This asks for the recovery phrase with hidden input, keeps one key per drive you name under `~/.hippius/drive/`, and never stores the phrase:
 
@@ -171,7 +171,7 @@ An agent that holds your recovery seed can read every file you have ever stored,
    hippius auth wallet --generate --phrase-file ~/.secrets/hippius-agent-key
    ```
 
-   That key is also the agent account's Drive recovery phrase. Add `--token-file` to get a token for the drive slot, as in [How sign-in works](#how-sign-in-works). Keep a backup of the key: nobody can recover it. The agent's account needs no Drive plan of its own to work in a drive shared with it, because the owner pays for the storage.
+   That key is also the agent account's Drive recovery phrase. `--token-file` gives a token for the drive slot as in [How sign-in works](#how-sign-in-works), with the same caveat. Keep a backup of the key: nobody can recover it. The agent's account needs no Drive plan of its own to work in a drive shared with it, because the owner pays for the storage.
 
 2. **Share one folder with it, as a Viewer.** From your own account, open the folder in the console and [share it](/use/console/shared-drives#sharing-a-single-folder) with an invite link. Choose **Editor** only if the agent must add or change files. Sharing needs the **Plus**, **Max** or **Scale** Drive plan.
 
