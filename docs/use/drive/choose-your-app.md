@@ -54,7 +54,7 @@ Use the mobile app for your files on the go, and to back up your phone's photos 
 
 ## Scripts and AI Agents
 
-To use Drive from your own code, or to let an AI agent such as Claude Code, Cursor or Codex work with your files, use the `hippius-drive` Python SDK and its command line tool. They encrypt files on the machine they run on, just like the apps. [AI Agents and Scripts](/use/drive/agents) covers installing them, signing in without pasting keys into a chat, and giving an agent access to one folder instead of your whole account.
+To use Drive from your own code, or to let an AI agent such as Claude Code, Cursor or Codex work with your files, use the Hippius command line with its Drive extension (`hippius drive install`, then `hippius drive files`), or the `hippius-drive` Python SDK it is built on. They encrypt files on the machine they run on, just like the apps. [AI Agents and Scripts](/use/drive/agents) covers installing them, signing in without pasting keys into a chat, and giving an agent access to one folder instead of your whole account.
 
 ## One unlock password in every app {#unlock-password}
 

@@ -19,7 +19,7 @@ Drive is for your own files. To connect apps, scripts or backup tools over the S
 :::
 
 :::tip Using Drive from code or an AI agent?
-The `hippius-drive` Python SDK and command line upload, download, list and share Drive files from a script or an agent, with the same encryption as the apps. See [AI Agents and Scripts](/use/drive/agents).
+The Hippius command line, with its Drive extension (`hippius drive install`), uploads, downloads and lists Drive files from a script or an agent, with the same encryption as the apps. The `hippius-drive` Python SDK also creates share links. See [AI Agents and Scripts](/use/drive/agents).
 :::
 
 ## 1. Sign in

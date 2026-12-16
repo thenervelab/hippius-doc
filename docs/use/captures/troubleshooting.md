@@ -150,7 +150,7 @@ Yes, like any other file. See [Free and paid plans](/use/captures/plans#storage)
 
 **Can a script or an AI agent take captures?**
 
-There is no capture API: screenshots and recordings are taken by a person in the desktop app or the console. A script can do the next best thing with the [Hippius Drive SDK](https://github.com/thenervelab/hippius-drive-sdk): upload a picture or a video it already has, and create a share link for it, for example with `hippius-drive share put`. Those files carry no watermark. Videos uploaded into your captures drive count toward the 25 free recordings like any other; uploads anywhere else don't.
+There is no capture API: screenshots and recordings are taken by a person in the desktop app or the console. A script can do the next best thing with the [Hippius Drive SDK](https://github.com/thenervelab/hippius-drive-sdk): upload a picture or a video it already has, and create a share link for it with the SDK's `client.shares.create`. Those files carry no watermark. Videos uploaded into your captures drive count toward the 25 free recordings like any other; uploads anywhere else don't.
 
 ## Still stuck?
 

@@ -196,7 +196,7 @@ btcli --json service key list --netuid 75 -H <hotkey>
 btcli --json service key revoke --netuid 75 -H <hotkey> --token-id tok_...
 ```
 
-`btcli service key create --netuid 75 -H <hotkey>` issues a scoped Hippius Personal Access Token (`hipc_pat_...`) carrying `["billing", "compute", "read", "registry", "sandbox", "storage"]` without requiring browser sign-in or email. You can pass the returned `access_token` directly as `Authorization: Token <access_token>` on REST calls or export it as `HIPPIUS_TOKEN` for [`hippius`](/cli/usage) (`hippius sandbox`, `hippius compute`, `hippius s3`, `hippius hub`, `hippius drive`, `hippius billing`) and [`hippius-drive`](/use/drive/agents):
+`btcli service key create --netuid 75 -H <hotkey>` issues a scoped Hippius Personal Access Token (`hipc_pat_...`) carrying `["billing", "compute", "read", "registry", "sandbox", "storage"]` without requiring browser sign-in or email. You can pass the returned `access_token` directly as `Authorization: Token <access_token>` on REST calls or export it as `HIPPIUS_TOKEN` for [`hippius`](/cli/usage) (`hippius sandbox`, `hippius compute`, `hippius s3`, `hippius hub`, `hippius drive plans` and `hippius drive subscription`, `hippius billing`; Drive files, `hippius drive files`, don't accept a `hipc_pat_` token yet). For example:
 
 ```bash
 export HIPPIUS_TOKEN="hipc_pat_..."
