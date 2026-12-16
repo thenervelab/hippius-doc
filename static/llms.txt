@@ -27,7 +27,7 @@ Install on macOS or Linux, one of:
 
 - `pip install --upgrade hippius` (or `uv tool install hippius`)
 - `curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh`
-- `brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius` (formula pending: use pip or the installer until the tap publishes it)
+- `brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`
 
 Version 0.29.0 and later name the command `hippius`; 0.28.0 and earlier named it `hipc`. On PyPI install `hippius`, never the package `hipc` (an unrelated HPC package). The retired Python package `hippius` 0.2.x also installed a command named `hippius`: if `hippius --version` shows 0.2.x, run `pip install --upgrade hippius`.
 
