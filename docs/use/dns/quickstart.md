@@ -138,7 +138,7 @@ Because Hippius assigns each zone claim a unique pair out of 64 `(Pool A, Pool B
    dig +short NS example.com @1.1.1.1
    ```
 
-3. **Enable 1-click offline-signed DNSSEC:** toggle **DNSSEC** on in the zone's **Security** panel (or call `POST /api/dns/zones/<zone_id>/dnssec/` with `{"enabled": true}`). Hippius generates an offline `ECDSAP256SHA256` (Algorithm `13`) zone key, pre-signs every RRset in the control plane, and displays your registrar `DS` parameters:
+3. **Enable 1-click offline-signed DNSSEC:** toggle **DNSSEC** on in the zone's **DNSSEC & Settings** tab (or call `POST /api/dns/zones/<zone_id>/dnssec/` with `{"enabled": true}`). Hippius generates an offline `ECDSAP256SHA256` (Algorithm `13`) zone key, pre-signs every RRset in the control plane, and displays your registrar `DS` parameters:
    - **Key Tag:** integer returned in `dnssec.key_tag`
    - **Algorithm:** `13` (`ECDSAP256SHA256`)
    - **Digest Type:** `2` (`SHA-256`)
