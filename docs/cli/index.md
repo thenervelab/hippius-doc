@@ -71,13 +71,13 @@ hippius s3 buckets create photos --dry-run
 
 ## Drive files
 
-`hippius` manages the Drive plan itself: `hippius drive plans`, `hippius drive subscription` and billing work right after you sign in. Drive files and keys belong to the Drive extension, `hippius-drive`, a separate program that encrypts and signs each file on your machine. Until it is installed, `hippius drive files` and `hippius drive key` send nothing and exit 2 with the error `extension_missing`, whose hint is to run `hippius drive install`:
+`hippius` manages the Drive plan itself: `hippius drive plans` needs no token, and `hippius drive subscription` and billing work once you sign in. Drive files and keys belong to the Drive extension, `hippius-drive`, a separate program that encrypts and signs each file on your machine. Until it is installed, `hippius drive files` and `hippius drive key` send nothing and exit 2 with the error `extension_missing`, whose hint is to run `hippius drive install`:
 
 ```bash
 hippius drive install     # asks first; add --yes where nobody can answer
 ```
 
-- **What it does:** downloads the signed `hippius-drive` build for your machine from the [hippius-drive-sdk releases](https://github.com/thenervelab/hippius-drive-sdk/releases), checks it against the release's `SHA256SUMS` (and that file's Sigstore signature when `cosign` 3 or later is installed; `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` makes the signature mandatory), and installs it under `~/.hippius/extensions/drive/<version>/`, with a `current` link to it. It works however you installed `hippius`, and changes nothing outside that directory.
+- **What it does:** downloads the signed `hippius-drive` build for your machine from the [hippius-drive-sdk releases](https://github.com/thenervelab/hippius-drive-sdk/releases), checks it against the release's `SHA256SUMS` (and that file's Sigstore signature when `cosign` 3 or later is installed; `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` makes the signature mandatory; an older `cosign` on your `PATH` stops the install, so upgrade it), and installs it under `~/.hippius/extensions/drive/<version>/`, with a `current` link to it. It works however you installed `hippius`, and changes nothing outside that directory.
 - **Options:** `--version X.Y.Z` pins a release, `--dry-run` shows what it would download, and running it again upgrades. Under `CI` or `AI_AGENT`, or with no terminal, it needs `--yes` (otherwise `confirmation_required`, exit 2).
 - **Platforms:** Linux x86_64 and arm64 with glibc 2.35 or later (Ubuntu 22.04, Debian 12 and later), and macOS on Apple silicon. Other systems get an error: there is no build for them yet.
 
