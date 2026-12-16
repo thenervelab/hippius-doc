@@ -10,7 +10,7 @@ description: "The one page a coding agent reads before using hippius: how to fin
 This page is [docs/agents.md](https://github.com/thenervelab/hippius-cli/blob/main/docs/agents.md) of the CLI repository, which tests hold to the binary, with its links rewritten for this site; `scripts/sync_hip_agents.py` regenerates it and the pages under it, and a check fails when they drift. When they differ, that file wins. The raw file, for pasting into a context, is https://raw.githubusercontent.com/thenervelab/hippius-cli/main/docs/agents.md.
 :::
 
-`hippius` runs the Hippius control plane from a shell: accounts and projects, billing, S3 buckets and tokens, Drive plans, Hub, compute (VMs, App Engine, Kubernetes, databases, runners), confidential sandboxes (`hippius sandbox --help`), CDN, Authoritative DNS (`hippius dns --help`), the private network, and support. Apart from sandbox files (`hippius sandbox cp`) and support attachments, it moves no storage data: S3 objects go through the AWS CLI or rclone with the profile `hippius s3 configure` writes, Hub models and images go through stock `huggingface_hub` (`hf`), `docker`, or `oras`, and Drive files through the drive extension, `hipc-drive` ([Drive files](/cli/agents/drive)).
+`hippius` runs the Hippius control plane from a shell: accounts and projects, billing, S3 buckets and tokens, Drive plans, Hub, compute (VMs, App Engine, Kubernetes, databases, runners), confidential sandboxes (`hippius sandbox --help`), CDN, Authoritative DNS (`hippius dns --help`), the private network, and support. Apart from sandbox files (`hippius sandbox cp`) and support attachments, it moves no storage data: S3 objects go through the AWS CLI or rclone with the profile `hippius s3 configure` writes, Hub models and images go through stock `huggingface_hub` (`hf`), `docker`, or `oras`, and Drive files through the drive extension, `hippius-drive`, which `hippius drive install` installs ([Drive files](/cli/agents/drive)).
 
 This page is the whole of what an agent needs to read. Everything about a single command (its flags, arguments, effect, confirmation, and examples) comes from the installed binary, which is always the right version. Look it up there; don't recall it from memory or from a web page.
 
@@ -114,7 +114,7 @@ hippius support tickets list
 - [Accounts, projects, and billing accounts](/cli/agents/accounts): acting in a shared account or a project, and the `*_scope_unsupported` refusals.
 - [Secrets](/cli/agents/secrets): S3 and Hub keys, database credentials, and DNS and App Engine secrets.
 - [Hub](/cli/agents/hub): namespaces, scoped CI keys, stock `huggingface_hub` (`hf`) and `docker` uploads, and the public exposure gate.
-- [Drive files](/cli/agents/drive): Drive files and keys through the drive extension, `hipc-drive`, which `hippius drive files` runs, and who holds the recovery phrase.
+- [Drive files](/cli/agents/drive): Drive files and keys through the drive extension, `hippius-drive`, which `hippius drive install` installs and `hippius drive files` runs, and who holds the recovery phrase.
 - [hippius api](/cli/agents/api): what it sends, what it refuses, and when to use it.
 
 ## For the user's own agent file

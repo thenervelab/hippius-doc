@@ -46,7 +46,7 @@ btcli --json service key create --netuid 75 -H <hotkey>
 - [Get started](https://docs.hippius.com/cli) · [Examples](https://docs.hippius.com/cli/examples) · [Finding a command](https://docs.hippius.com/cli/commands)
 - Read only when the task needs it: [accounts and projects](https://docs.hippius.com/cli/agents/accounts), [secrets](https://docs.hippius.com/cli/agents/secrets), [Hub](https://docs.hippius.com/cli/agents/hub), [Drive files](https://docs.hippius.com/cli/agents/drive), [hippius api](https://docs.hippius.com/cli/agents/api)
 
-The CLI manages the account. It does not move stored files: use an S3 client for objects, `hf` or `docker` for Hub, and `hippius-drive` for Drive.
+The CLI manages the account. It does not move stored files: use an S3 client for objects, `hf` or `docker` for Hub, and, for Drive files, its Drive extension `hippius-drive`. `hippius drive plans` and `hippius drive subscription` work at once; `hippius drive files` and `hippius drive key` exit 2 `extension_missing` until the user runs `hippius drive install`.
 
 ### Without a shell: the MCP server
 
@@ -72,7 +72,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Host a DNS zone (`3` zones free, `50` at `$5+` paid, or DNS Pro `$5/mo`) | [Authoritative DNS](https://docs.hippius.com/use/dns), [quickstart](https://docs.hippius.com/use/dns/quickstart), [targets](https://docs.hippius.com/use/dns/proxy-and-targets), [CLI and API](https://docs.hippius.com/use/dns/cli-and-api): `hippius dns` |
 | Serve an S3 bucket through a CDN, or filter its requests (`50 GB/mo` Europe egress and the first custom domain free after `$1`; WAF Standard `$5/mo` or Advanced `$20/mo` per zone, both with the Managed AOF Shield against agentic offensive frameworks) | [CDN guide](https://docs.hippius.com/use/cdn), [WAF](https://docs.hippius.com/use/cdn/firewall): `hippius cdn`, `hippius cdn waf update <zone_id> --mode on --aof-shield block --aof-enum-rate-limit true --yes` |
 | Store encrypted files in the browser, or work in a drive someone shared with you | [Drive guide](https://docs.hippius.com/use/drive), [llms-drive.txt](https://docs.hippius.com/llms-drive.txt) |
-| Let an agent or a script use Drive, encrypted on the client | [Drive for AI agents](https://docs.hippius.com/use/drive/agents), [hippius-drive-sdk llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt) |
+| Let an agent or a script use Drive, encrypted on the client | `hippius drive install`, then `hippius drive files`: [Drive files](https://docs.hippius.com/cli/agents/drive), [Drive for AI agents](https://docs.hippius.com/use/drive/agents), [hippius-drive-sdk llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt) |
 | Sync folders on a computer, or back up a phone's photos | [Desktop](https://docs.hippius.com/use/desktop/getting-started), [hippius-desktop llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt), [Mobile](https://docs.hippius.com/use/mobile/getting-started) (App Store and Google Play) |
 | Sign up, pay, or manage keys in the browser | [Console getting started](https://docs.hippius.com/use/console/getting-started), [Billing](https://docs.hippius.com/use/console/billing) |
 | Pay or call the API with a Bittensor subnet 75 hotkey, no browser | [Pay with Gamma](https://docs.hippius.com/use/pay-with-gamma) |

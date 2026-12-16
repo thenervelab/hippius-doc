@@ -8,7 +8,7 @@ description: Install hippius, the Hippius command line for coding agents and peo
 
 `hippius` is the Hippius command line, for people and coding agents. It drives everything the console manages: accounts, projects and teams, billing and plans, Object Storage buckets and tokens, Hub, VMs, Confidential Sandboxes and App Engine apps, Kubernetes, PostgreSQL, GitHub Actions runners, DNS, CDN and WAF, the private network, and support.
 
-It doesn't move your stored files. Use an S3 client for objects, `hf` or `docker` for the [Hub](/registry), and [`hippius-drive`](/use/drive/agents) or the Drive apps for Drive. The exceptions are sandbox files, exported VM backups and support attachments. Source: [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli).
+It doesn't move your stored files itself. Use an S3 client for objects and `hf` or `docker` for the [Hub](/registry). Drive files go through the Drive extension, `hippius-drive`, which `hippius drive install` adds (see [Drive files](#drive-files)), or the Drive apps. The exceptions are sandbox files, exported VM backups and support attachments. Source: [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli).
 
 ## Install
 
@@ -68,6 +68,31 @@ hippius s3 buckets create photos --dry-run
 - A command that spends, deletes, revokes, rotates or cancels asks first, and needs `--yes` outside a terminal.
 - A command that issues a secret needs `--secret-file` (`--credentials-dir` for a database), which writes it to a new private file, or `--reveal`, which prints it.
 - Every `--help` ends with examples.
+
+## Drive files
+
+`hippius` manages the Drive plan itself: `hippius drive plans`, `hippius drive subscription` and billing work right after you sign in. Drive files and keys belong to the Drive extension, `hippius-drive`, a separate program that encrypts and signs each file on your machine. Until it is installed, `hippius drive files` and `hippius drive key` send nothing and exit 2 with the error `extension_missing`, whose hint is to run `hippius drive install`:
+
+```bash
+hippius drive install     # asks first; add --yes where nobody can answer
+```
+
+- **What it does:** downloads the signed `hippius-drive` build for your machine from the [hippius-drive-sdk releases](https://github.com/thenervelab/hippius-drive-sdk/releases), checks it against the release's `SHA256SUMS` (and that file's Sigstore signature when `cosign` 3 or later is installed; `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` makes the signature mandatory), and installs it under `~/.hippius/extensions/drive/<version>/`, with a `current` link to it. It works however you installed `hippius`, and changes nothing outside that directory.
+- **Options:** `--version X.Y.Z` pins a release, `--dry-run` shows what it would download, and running it again upgrades. Under `CI` or `AI_AGENT`, or with no terminal, it needs `--yes` (otherwise `confirmation_required`, exit 2).
+- **Platforms:** Linux x86_64 and arm64 with glibc 2.35 or later (Ubuntu 22.04, Debian 12 and later), and macOS on Apple silicon. Other systems get an error: there is no build for them yet.
+
+Then give the extension a token and enroll your drives, both in your own terminal:
+
+```bash
+hippius auth login --extension drive --paste     # paste the console API token
+hippius drive key import --drive default --owner YOUR_ACCOUNT_ADDRESS   # asks for the recovery phrase, hidden
+hippius drive files list
+hippius drive files upload report.pdf work/report.pdf
+```
+
+- **The token:** `--extension drive` stores it in the extension's own slot of the profile, and `hippius` hands the extension only that one.
+- **The keys:** `key import` runs only at a terminal. It asks for the recovery phrase, keeps one key per drive you name, and never stores the phrase. Pass `--owner` with the account address the drives belong to: `hippius` 0.31.0 does not pass the signed-in account to the extension yet.
+- **The commands:** `files list|get|search|upload|download|move|delete|create` and `key import|list|status|delete`. [Drive files for agents](/cli/agents/drive) covers the rest.
 
 ## Next
 
