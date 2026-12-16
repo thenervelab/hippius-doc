@@ -159,7 +159,7 @@ Once spent at Hippius, gamma becomes balance on the hotkey's account and can't b
 
 ```bash
 hippius billing balance
-hippius billing top-up --amount 50 --method card --yes       # $10 to $10,000
+hippius billing top-up --amount 50 --method card --yes       # $5 to $10,000
 hippius billing top-up --amount 50 --method bitcoin --yes    # $20 to $100,000, on-chain or Lightning
 hippius billing auto-reload get
 ```
