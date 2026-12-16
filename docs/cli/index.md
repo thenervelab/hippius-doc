@@ -25,7 +25,7 @@ curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-
 ```
 
 ```bash
-# Homebrew (if it can't find the formula yet, the tap has not caught up with the release: use pip or the installer)
+# Homebrew (macOS and Linux)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 ```

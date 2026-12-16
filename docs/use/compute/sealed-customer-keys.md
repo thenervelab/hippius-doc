@@ -49,7 +49,7 @@ Install or upgrade the Hippius CLI (`0.29+`) from PyPI (`hippius`), Homebrew, or
 pip install --upgrade hippius
 # (or isolated: uv tool install hippius / pipx install hippius)
 
-# Or Homebrew (macOS and Linux; if it can't find the formula yet, use pip or the installer)
+# Or Homebrew (macOS and Linux)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 

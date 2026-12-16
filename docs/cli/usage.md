@@ -46,7 +46,7 @@ pip install --upgrade hippius
 # signature when cosign is installed; HIPPIUS_INSTALL_REQUIRE_COSIGN=1 requires the signature)
 curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
-# Or via Homebrew (macOS and Linux; if it can't find the formula yet, use pip or the installer)
+# Or via Homebrew (macOS and Linux)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 
