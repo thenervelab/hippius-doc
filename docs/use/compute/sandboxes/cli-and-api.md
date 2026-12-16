@@ -244,6 +244,7 @@ Bind a local loopback listener (`127.0.0.1` or `::1`) and tunnel traffic over yo
 hippius sandbox forward <sandbox_id> 8080:8000 \
   [--bind 127.0.0.1] \
   [--max-connections <1..1000000>] \
+  [--allow-host <HOST> ...] \
   [--owner-key-file <PATH>] \
   [--direct]
 
@@ -257,6 +258,7 @@ hippius sandbox forward <sandbox_id> \
 - `<LOCAL_PORT>:<REMOTE_PORT>` *(or `--local-port <0..65535> --remote-port <1..65535>` / `--guest-port`)*: local loopback port (`0` picks an ephemeral OS port) mapped to `127.0.0.1:<REMOTE_PORT>` inside the sandbox.
 - `--bind`: local loopback IP address (`127.0.0.1` default, or `::1`; non-loopback addresses are refused so forwarded services are never exposed to your LAN).
 - `--max-connections` *(alias `--max-requests`)*: stop cleanly and exit `0` after forwarding `N` local connections (`1..1,000,000`), ideal for automated tests and agent health probes.
+- `--allow-host` *(repeatable)*: an HTTP request is relayed only when its `Host` is `localhost`, an address in `127.0.0.0/8`, or `::1` (any port), or a name given here, such as `app.localhost`; any other `Host` gets `403`. Requests with no `Host` and non-HTTP bytes are relayed.
 
 ### `hippius sandbox verify-receipt`
 
@@ -265,14 +267,14 @@ Verify a `hippius.sandbox-exec-receipt.v1` JSON receipt **completely offline (`a
 ```bash
 hippius sandbox verify-receipt \
   --receipt-file ./receipt.json \
-  [--expected-measurement <96_LOWERCASE_HEX>] \
-  [--expected-owner-pk <64_LOWERCASE_HEX>]
+  --expected-owner-pk <64_LOWERCASE_HEX> \
+  [--expected-measurement <96_LOWERCASE_HEX>]
 ```
 
 - Verifies the embedded AMD `ARK -> ASK -> VCEK` hardware certificate chain against compiled-in AMD Milan, Genoa, and Turin root certificates.
 - Verifies the ECDSA P-384 signature on `snp_report_b64` (`VMPL == 0`, `policy.debug == 0`, `policy.migrate_ma == 0`, and strict TCB SPL floors).
 - Recomputes the 64-byte `REPORT_DATA` binding to `ratls_spki_sha256` and `vm_id`, checks `hippius.sandbox_owner_pk` and `hippius.vm_id` in `measured_cmdline`, and verifies the owner's Ed25519 `HIPPIUS_SANDBOX_EXEC_RECEIPT_V1` signature over `argv`, `stdin_sha256`, `stdout_sha256`, `stderr_sha256`, `exit_code`, `duration_ms`, and `executed_at`.
-- Pass `--expected-measurement` and/or `--expected-owner-pk` in CI or third-party audit pipelines to pin exact expected values. Exits `0` when valid and `1` on any tamper or mismatch.
+- `--expected-owner-pk` is required (CLI `0.29+`): the Ed25519 public key of the sandbox owner whose receipt this must be (`owner_ed25519_pk` in `hippius sandbox get`), taken from that owner, not from the receipt. Without it the command exits `2` (`usage`). Add `--expected-measurement` to pin the launch measurement too. Exits `0` when valid and `1` on any tamper or mismatch.
 
 ### `hippius sandbox cp` (`512 MiB` Chunked Uploads & Downloads)
 

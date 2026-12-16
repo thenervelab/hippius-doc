@@ -303,8 +303,8 @@ hippius sandbox jobs get <sandbox_id> <job_id> [--owner-key-file PATH] [--direct
 hippius sandbox jobs logs <sandbox_id> <job_id> [--tail 1..100000] [--stderr] [--owner-key-file PATH] [--direct]
 hippius sandbox jobs kill <sandbox_id> <job_id> [--owner-key-file PATH] [--direct] --yes
 hippius sandbox forward <sandbox_id> [<LOCAL_PORT>:<REMOTE_PORT> | --local-port PORT --remote-port PORT] \
-  [--bind 127.0.0.1|::1] [--max-connections N] [--owner-key-file PATH] [--direct]
-hippius sandbox verify-receipt --receipt-file <PATH> [--expected-measurement <96_HEX>] [--expected-owner-pk <64_HEX>]
+  [--bind 127.0.0.1|::1] [--max-connections N] [--allow-host HOST ...] [--owner-key-file PATH] [--direct]
+hippius sandbox verify-receipt --receipt-file <PATH> --expected-owner-pk <64_HEX> [--expected-measurement <96_HEX>]
 hippius sandbox cp <SRC> <DST> [--mode 0000..7777] [--owner-key-file PATH] [--direct]   # up to 512 MiB (12 MiB chunks; download <DST> parent dir must be private, e.g. ./<file> or $HOME/<file>, not 01777 /tmp)
 hippius sandbox ls <sandbox_id> [<ABS_PATH>] [--owner-key-file PATH] [--direct]
 hippius sandbox rm <sandbox_id> <ABS_PATH> [--owner-key-file PATH] [--direct]

@@ -65,7 +65,7 @@ hippius sandbox create --template python-3.12 --flavor small --ttl 900 --yes
 hippius sandbox exec sbx_0123456789abcdef01234567 \
   --receipt-out ./receipt.json \
   -- python3 -c "import platform; print(platform.node())"
-hippius sandbox verify-receipt --receipt-file ./receipt.json
+hippius sandbox verify-receipt --receipt-file ./receipt.json --expected-owner-pk <OWNER_ED25519_PK>
 
 # 5. Upload or download files up to 512 MiB (12 MiB chunks over pinned RA-TLS; download into
 #    a private local directory such as ./... or $HOME/..., never world-writable /tmp),

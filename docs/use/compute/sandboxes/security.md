@@ -44,7 +44,7 @@ When you run `hippius sandbox exec <sandbox_id> --receipt-out <PATH> -- <CMD>...
 2. **Execution I/O digests:** `argv`, optional `cwd`, `stdin_sha256`, `stdout_sha256`, `stderr_sha256`, `exit_code`, `timed_out`, `duration_ms`, and `executed_at` (UTC RFC 3339).
 3. **Ed25519 owner signature (`HIPPIUS_SANDBOX_EXEC_RECEIPT_V1`):** `signature_hex` signed by the exact `owner_public_key_hex` bound into the VM's hardware-measured kernel command line at launch.
 
-Anyone can verify a receipt **completely offline (`auth: none`, zero network calls)** with `hippius sandbox verify-receipt --receipt-file <PATH>`:
+Anyone can verify a receipt **completely offline (`auth: none`, zero network calls)** with `hippius sandbox verify-receipt --receipt-file <PATH> --expected-owner-pk <HEX>` (the owner's key, from that owner):
 - Verifies the AMD `ARK -> ASK -> VCEK` certificate chain against `hippius`'s compiled-in AMD silicon root certificates,
 - Verifies the ECDSA P-384 signature on `snp_report_b64`, `VMPL == 0`, `policy.debug == 0`, `policy.migrate_ma == 0`, and strict TCB SPL floors,
 - Recomputes the 64-byte `REPORT_DATA` binding to `vm_id`, `agent_ed25519_pk`, `ratls_spki_sha256`, `secrets_kem_pk_b64`, and `attest_nonce`, and confirms `hippius.sandbox_owner_pk` in `measured_cmdline`,
