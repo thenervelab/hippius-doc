@@ -18,7 +18,7 @@ Installing it is the user's call: ask first, or ask them to run:
 hippius drive install --yes
 ```
 
-It downloads and verifies the build for this machine into `~/.hippius/extensions/drive/`. Without `--yes`, where nobody can be asked, it exits 2 `confirmation_required`; `--dry-run` downloads nothing; `--version X.Y.Z` pins a release; rerunning upgrades.
+It downloads and verifies the build for this machine into `~/.hippius/extensions/drive/`. Without `--yes`, where nobody can be asked, it exits 2 `confirmation_required`; `--dry-run` downloads or checks nothing; `--version X.Y.Z` pins a release; rerunning upgrades (`was`, `changed`).
 
 Both groups run the installed program with the same words. Not installed, they exit 2 `extension_missing`, send nothing, and the hint names `hippius drive install` (`details.platform_supported` says whether a build exists). `hippius schema drive files` shows `extensions[0].installed` and the commands; when false, `extensions[0].problem` is null (not there: ask for the install) or has a `kind`: `unsafe` (another owner, or writable by every user), `broken` (does not answer as the contract says), or `incompatible` (another contract, or needs a newer `hippius`). Then ask the user to fix it, reinstall, or upgrade `hippius`. Run on its own (`hippius-drive files list`), it gets no token.
 
