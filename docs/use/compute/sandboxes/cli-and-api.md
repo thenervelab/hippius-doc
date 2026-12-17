@@ -31,7 +31,7 @@ claude mcp add hippius -- uvx --from hippius hippius mcp
 #    with a stderr warning when cosign is absent. Set HIPPIUS_INSTALL_REQUIRE_COSIGN=1 to require Sigstore.
 curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
-# 4. Homebrew (macOS and Linux; if it can't find the formula yet, use pip or the installer)
+# 4. Homebrew (macOS and Linux)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 ```

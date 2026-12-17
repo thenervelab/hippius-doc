@@ -10,14 +10,22 @@ Hippius has a different tool for each product. This page tells you which one to 
 
 ## For Drive
 
-Use the `hippius-drive` Python SDK and its command line tool of the same name, from [github.com/thenervelab/hippius-drive-sdk](https://github.com/thenervelab/hippius-drive-sdk). They upload, download, list, move and share files in the same end-to-end encrypted Drive you use in the console and the apps, and they work well for scripts and AI agents.
+From a shell, use [`hippius`](/cli) with its Drive extension, `hippius-drive`. `hippius` itself handles the Drive plan (`hippius drive plans`, `hippius drive subscription`, billing). The extension uploads, downloads, lists, searches, moves and deletes files in the same end-to-end encrypted Drive you use in the console and the apps, encrypting each file on your machine: `hippius drive files ...` and `hippius drive key ...` run it. Install it once:
+
+```bash
+hippius drive install     # asks first; add --yes where nobody can answer
+hippius drive files list
+```
+
+Until it is installed, `hippius drive files` and `hippius drive key` exit 2 with `extension_missing` and the hint to run `hippius drive install`. It downloads the signed build from the [hippius-drive-sdk releases](https://github.com/thenervelab/hippius-drive-sdk/releases) into `~/.hippius/extensions/drive/`, for Linux x86_64 and arm64 with glibc 2.35 or later and for macOS on Apple silicon. [Drive files](/cli#drive-files) covers the token, the drive keys and the options.
+
+For Python code, the `hippius-drive` SDK from [github.com/thenervelab/hippius-drive-sdk](https://github.com/thenervelab/hippius-drive-sdk) also does shares and shared drives, which the extension doesn't yet. It is not on PyPI yet:
 
 ```bash
 pip install "hippius-drive[login] @ git+https://github.com/thenervelab/hippius-drive-sdk"
-hippius-drive --version
 ```
 
-They are not on PyPI yet, so install them from GitHub as shown. [AI Agents and Scripts](/use/drive/agents) walks through signing in, your first commands and keeping your keys safe.
+[AI Agents and Scripts](/use/drive/agents) walks through both and keeping your keys safe.
 
 ## For Object Storage
 
@@ -27,7 +35,7 @@ Object Storage and Drive are separate: files in one never appear in the other.
 
 ## For your account, billing and compute
 
-Use [`hippius`](/cli), the Hippius command line, from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, headless wallet auth (`hippius auth wallet`), billing, `x402` USDC top-ups, Free Starter Allowance status, and Hippius Pro (`hippius billing`), S3 buckets, keys, and daily usage (`hippius s3`), the Hub registry (`hippius hub`), VMs (including zero-install `hippius compute vms ssh <vm_id>` and [Sealed VMs](/use/compute/sealed-customer-keys)), App Engine, [Confidential Sandboxes](/use/compute/sandboxes) (`hippius sandbox`, `10 h/month` `nano` free after `$1`, then from `$0.020/hr`, including zero-knowledge promotion via `hippius sandbox convert-to-vm`), Authoritative DNS (`hippius dns`), managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN, support, and the built-in [Hippius MCP Server](/cli/mcp) (`hippius mcp`). Apart from direct sandbox files (`hippius sandbox cp`, up to `512 MiB` chunked; `hippius sandbox convert-to-vm` archive migration), encrypted VM backup exports (`hippius compute backups export`), and support attachments, it does not upload or download storage files: use an S3 client or `hippius-drive` for that.
+Use [`hippius`](/cli), the Hippius command line, from [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli). It does what the [console](https://console.hippius.com) does: accounts and teams, headless wallet auth (`hippius auth wallet`), billing, `x402` USDC top-ups, Free Starter Allowance status, and Hippius Pro (`hippius billing`), S3 buckets, keys, and daily usage (`hippius s3`), the Hub registry (`hippius hub`), VMs (including zero-install `hippius compute vms ssh <vm_id>` and [Sealed VMs](/use/compute/sealed-customer-keys)), App Engine, [Confidential Sandboxes](/use/compute/sandboxes) (`hippius sandbox`, `10 h/month` `nano` free after `$1`, then from `$0.020/hr`, including zero-knowledge promotion via `hippius sandbox convert-to-vm`), Authoritative DNS (`hippius dns`), managed Kubernetes and PostgreSQL, GitHub Actions runners, CDN, support, and the built-in [Hippius MCP Server](/cli/mcp) (`hippius mcp`). Apart from direct sandbox files (`hippius sandbox cp`, up to `512 MiB` chunked; `hippius sandbox convert-to-vm` archive migration), encrypted VM backup exports (`hippius compute backups export`), and support attachments, it does not upload or download storage files itself: use an S3 client for objects, and its Drive extension (`hippius drive install`, then `hippius drive files`) for Drive.
 
 ```bash
 # PyPI native binary wheel (macOS arm64/x86_64 and static musl Linux x86_64/aarch64)
@@ -38,7 +46,7 @@ pip install --upgrade hippius
 # signature when cosign is installed; HIPPIUS_INSTALL_REQUIRE_COSIGN=1 requires the signature)
 curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
-# Or via Homebrew (macOS and Linux; if it can't find the formula yet, use pip or the installer)
+# Or via Homebrew (macOS and Linux)
 brew trust thenervelab/tap
 brew install thenervelab/tap/hippius
 
@@ -90,4 +98,4 @@ The old IPFS-based Hippius CLI and SDKs no longer store or fetch files, because 
 
 The current command line, `hippius` from [thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli), is not deprecated. If `hippius --help` doesn't list `compute` and `sandbox`, an old 0.2.x Python package is first on your `PATH`: upgrade it as shown above.
 
-On PyPI, `hippius` 0.29.0 and later installs the `hippius` command (0.28.x installed it as `hipc`), and only the command line; use `hippius-drive` for Drive or an S3 client for Object Storage bytes. Legacy storage-miner chain registration that requires the old `0.2.x` Python CLI must pin `pip install "hippius==0.2.77"`: see [Registering in the Hippius Blockchain](/earn/register-in-blockchain).
+On PyPI, `hippius` 0.29.0 and later installs the `hippius` command (0.28.x installed it as `hipc`), and only the command line; use `hippius drive install` for Drive files or an S3 client for Object Storage bytes. Legacy storage-miner chain registration that requires the old `0.2.x` Python CLI must pin `pip install "hippius==0.2.77"`: see [Registering in the Hippius Blockchain](/earn/register-in-blockchain).
