@@ -67,6 +67,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Make a bucket public or host a static site (new buckets block public access and ACLs: `put-public-access-block` with `BlockPublicPolicy=false,RestrictPublicBuckets=false`, then `put-bucket-policy`; any `--acl` on an upload or put-*-acl, even private, returns `400 AccessControlListNotSupported`; `403 public_exposure_locked` until `$5` paid in total, or `$1` paid + `7 days` account age) | [Public buckets](https://docs.hippius.com/storage/s3/advanced#make-a-bucket-or-object-public) |
 | Publish or pull a model or a container image (`10 GiB` private free, `100 GiB` public once the exposure gate passes) | [Hub quickstart](https://docs.hippius.com/registry): stock `huggingface_hub` with `HF_ENDPOINT` set to https://hub.hippius.com and a `hip_` key, or `docker`. Keys and plans: `hippius hub` |
 | Run untrusted code, builds, or agent tasks in an isolated VM (`10 h/month` `nano` free after `$1`, then from $0.020/hour) | [Confidential Sandboxes](https://docs.hippius.com/use/compute/sandboxes), [CLI and API](https://docs.hippius.com/use/compute/sandboxes/cli-and-api), [Python and TypeScript SDKs](https://docs.hippius.com/use/compute/sandboxes/sdk), [security](https://docs.hippius.com/use/compute/sandboxes/security): `hippius sandbox` |
+| Reach a web app inside a sandbox (loopback only, one request per connection, no WebSocket) | [Sandbox ports](https://docs.hippius.com/use/compute/sandboxes#ports): `hippius sandbox forward <id> 8080:8000` |
 | Run a VM, managed PostgreSQL, managed Kubernetes, or GitHub Actions runners | [Compute guide](https://docs.hippius.com/use/compute): `hippius compute` |
 | Run a VM whose disk key only you hold | [Sealed VMs](https://docs.hippius.com/use/compute/sealed-customer-keys): `hippius compute seal` |
 | Deploy a `docker-compose.yaml` that others can verify (beta) | [App Engine](https://docs.hippius.com/use/compute/app-engine): `hippius compute app-engine` |
@@ -139,7 +140,7 @@ hippius hub namespace create my-org --yes
 hippius hub keys create --name agent --role push --secret-file ~/.config/hippius/hub.key --yes
 HF_ENDPOINT=https://hub.hippius.com hf download archive/Qwen3-0.6B --local-dir ./model
 
-# 2. Sandbox: a fresh AMD SEV-SNP VM booted for you (~21-30 s cold boot, once), never a pre-booted one
+# 2. Sandbox: a fresh AMD SEV-SNP VM booted for you (under 18 s cold boot, once), never a pre-booted one
 hippius sandbox create --flavor nano --persistent --ttl 3600 --yes
 hippius sandbox exec $ID -- python step1.py    # 0.3-0.7 s per command
 hippius sandbox stop $ID --yes                 # keeps the encrypted disk, pauses CPU billing

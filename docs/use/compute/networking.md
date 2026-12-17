@@ -24,6 +24,10 @@ Everything here is on the VM's page, on the **Dashboard** tab, in the **Public I
   <li><strong>Browser terminal.</strong> The VM page's <strong>Console</strong> tab gives you a shell without any public address. See <a href="/use/virtual-machines#connect-from-the-browser">Connect from the browser</a>.</li>
 </Unordered>
 
+:::note Sandboxes
+Everything on this page is for VMs: public IPv4, firewall rules and published ports take a VM id. To reach a port inside a [Confidential Sandbox](/use/compute/sandboxes), forward it to your own machine with `hippius sandbox forward`. See [Reach a port inside a sandbox](/use/compute/sandboxes#ports). To publish it on the internet, [convert the sandbox to a VM](/use/compute/sandboxes#converting-a-sandbox-to-a-vm) first.
+:::
+
 ## Attach a public IPv4
 
 You can add a public IPv4 when you create the VM (the **Public IPv4** add-on), or later:

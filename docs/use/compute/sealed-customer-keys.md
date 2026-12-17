@@ -20,6 +20,21 @@ Even if you export an encrypted VM backup and Hippius were completely offline, y
 Hippius never receives, stores, or escrow-backs your vault seed, passphrase, `share_C`, or derived LUKS2 disk key. If you lose both `~/.config/hippius/seal_vault.json` and your 24-word BIP-39 recovery phrase, **nobody — Hippius included — can unlock the VM or decrypt its backups**. Write down and verify your 24-word phrase with `hippius compute seal backup-check` before launching production workloads.
 :::
 
+:::tip Quickstart: a VM only your key can open
+Run these at a terminal. `seal init` and `seal backup-check` need one: without it they stop with an error (see [In scripts](#sealed-in-scripts)).
+
+```bash
+hippius compute seal init           # once: shows your 24 words, write them down
+hippius compute seal backup-check   # type the 24 words back to prove you wrote them correctly
+hippius compute vms create --sealed --flavor small --ssh-key-id 1 --yes   # unlocks the first boot for you
+hippius compute vms unlock <vm_id>  # after a reboot
+```
+
+- **Billing:** a sealed VM is launched from the normal VM flavors and, like any VM, is billed from its first run until you delete it, including while it is stopped. See [How billing works](/use/compute#how-billing-works).
+- **Every boot waits for your key.** For unattended reboots, run [`hippius compute seal agent`](#step-4-247-unattended-enterprise-auto-unlock-seal-agent) on a machine you control.
+- Lose both the vault file and the 24 words, and nobody can open the disk or its backups.
+:::
+
 ---
 
 ## Managed Hardware Seal vs Customer-Held Key (`--sealed`)
@@ -90,6 +105,23 @@ hippius compute seal restore
 
 For headless automation (such as provisioning an internal bastion), pipe the vault passphrase on standard input via `--passphrase-stdin` so it never appears in shell history or process `argv`.
 
+#### In scripts and without a terminal {#sealed-in-scripts}
+
+`seal init`, `seal restore` and `seal backup-check` show or ask for the 24 words at a terminal. Without one they stop with a `usage` error, so pass files instead:
+
+```bash
+# A new vault: write the 24 words to a new mode-0600 file (init refuses to overwrite an existing vault)
+printf '%s\n' "$SEAL_VAULT_PASSPHRASE" | hippius compute seal init --passphrase-stdin --mnemonic-out new-recovery-phrase.txt
+
+# Check the words, or restore the vault on another machine, from a private file
+hippius compute seal backup-check --phrase-file recovery-phrase.txt
+hippius compute seal restore --phrase-file recovery-phrase.txt --passphrase-stdin
+```
+
+Move the phrase file somewhere offline and delete it from the machine once you have checked it.
+
+Commands that only unlock the vault (`vms create --sealed`, `vms unlock`, `seal agent`, `seal derive-luks-key`) read the passphrase from `--passphrase-stdin`, or else from the `HIPPIUS_SEAL_PASSPHRASE` environment variable when it is set and not empty. Prefer `--passphrase-stdin`: an environment variable can be read by other processes of the same user and ends up in shell history when you set it inline. `seal init` and `seal restore` do not read `HIPPIUS_SEAL_PASSPHRASE`.
+
 ---
 
 ### Step 2: Create & Auto-Unlock a Sealed VM (`--sealed`)
@@ -113,7 +145,9 @@ hippius compute vms create \
 <Unordered>
   <li><strong>Saved SSH keys:</strong> pass <code>--ssh-key-id &lt;ID&gt;</code> (from <code>hippius compute ssh-keys list</code>) instead of or alongside <code>--ssh-public-key-file</code>.</li>
   <li><strong>Headless scripting:</strong> add <code>--passphrase-stdin</code> to read your vault passphrase from <code>stdin</code> without an interactive prompt.</li>
-  <li><strong>Custom direct guardian endpoint (optional):</strong> omit <code>--guardian-endpoint</code> to use Hippius's zero-secret WebSocket rendezvous relay automatically, or pass <code>--guardian-endpoint &lt;HOST:PORT&gt;</code> to point the VM directly at your own reachable guardian listener.</li>
+  <li><strong>Custom direct guardian endpoint (optional):</strong> omit <code>--guardian-endpoint</code> to use Hippius's zero-secret WebSocket rendezvous relay automatically, or pass <code>--guardian-endpoint &lt;HOST:PORT&gt;</code> to point the VM directly at your own reachable guardian listener. With <code>--guardian-endpoint</code>, <code>hippius</code> does <strong>not</strong> unlock the first boot for you.</li>
+  <li><strong>No vault yet:</strong> <code>--sealed</code> without a local vault is refused before anything is launched, with a hint to run <code>hippius compute seal init</code>.</li>
+  <li><strong>The first unlock fails:</strong> the VM is already launched and waits for its key. Run <code>hippius compute vms unlock &lt;vm_id&gt;</code>.</li>
 </Unordered>
 
 Once `boot_phase` reaches `running`, connect immediately over zero-install OpenSSH (CLI `0.29+` — requires **no paid `--public-ip` and no local VPN or private-overlay client**), or connect directly to a public/private IP when configured:
@@ -147,9 +181,15 @@ Run `hippius compute vms unlock` from any machine holding your vault:
 hippius compute vms unlock <vm_id>
 ```
 
+The unlock after `hippius compute vms reboot` is verified. Resizing a sealed VM, a failover to another server and a restore from a backup boot the VM again and are expected to need the same unlock; this is not yet confirmed. If the VM does not come back after one of them, run `hippius compute vms unlock <vm_id>`, or keep a `seal agent` running.
+
+:::warning Known limitation: after `vms reboot` the API can still say `running`
+After `hippius compute vms reboot <vm_id>`, the API can keep reporting the VM as `running` while the guest is waiting for its key. `hippius compute seal agent --once` then finds no VM waiting in `awaiting_guardian` and unlocks nothing. If the VM does not come back after a reboot, unlock it by hand with `hippius compute vms unlock <vm_id>`.
+:::
+
 <Unordered>
   <li><code>hippius</code> mints a single-use 60-second rendezvous ticket (<code>POST /api/compute/vms/&lt;vm_id&gt;/unlock-ticket/</code>), attaches over <code>wss://api.hippius.com/ws/compute/unlock/vms/&lt;vm_id&gt;/?ticket=&lt;ticket&gt;</code>, verifies the fresh SEV-SNP attestation report and your local anti-rollback stamp for <code>&lt;vm_id&gt;</code>, and releases <code>share_C</code> over HPKE.</li>
-  <li>Pass <code>--timeout &lt;SECONDS&gt;</code> to adjust the client wait deadline or <code>--passphrase-stdin</code> for scripted unlocks.</li>
+  <li>Pass <code>--timeout &lt;SECONDS&gt;</code> (<code>5</code> to <code>900</code>, default <code>120</code>) to adjust the client wait deadline, <code>--passphrase-stdin</code> for scripted unlocks, or <code>--ovmf-file &lt;PATH&gt;</code> to recompute the launch digest from your own OVMF firmware image.</li>
   <li><strong>15-minute un-unlocked boot timeout:</strong> if a VM remains in <code>awaiting_guardian</code> for more than <strong>15 minutes (<code>900s</code>)</strong> without receiving a valid guardian unlock, the platform stops/fails the boot attempt cleanly so an unattended boot loop does not hang indefinitely. Remember that like any <a href="/use/compute/billing">Hippius VM</a>, once a VM has run its reserved server capacity remains billed while stopped until the VM is deleted.</li>
 </Unordered>
 
@@ -268,15 +308,15 @@ Your vault (`~/.config/hippius/seal_vault.json`, mode `0600`) uses only standard
 
 | Command | Purpose |
 |---|---|
-| `hippius compute seal init [--passphrase-stdin]` | Generate a new 32-byte master seed, print the 24-word BIP-39 recovery phrase once, and write `~/.config/hippius/seal_vault.json` (`0600`). |
-| `hippius compute seal restore [--passphrase-stdin]` | Restore `~/.config/hippius/seal_vault.json` on another workstation or auto-unlock server from your 24-word BIP-39 recovery phrase. |
-| `hippius compute seal backup-check` | Interactive check confirming your written 24-word phrase matches the active vault's `guardian_pubkey`. |
+| `hippius compute seal init [--passphrase-stdin] [--mnemonic-out <PATH>]` | Generate a new 32-byte master seed, show the 24-word BIP-39 recovery phrase once at the terminal (or write it to a new mode-`0600` file with `--mnemonic-out`, required without a terminal), and write `~/.config/hippius/seal_vault.json` (`0600`). Refuses to overwrite an existing vault. |
+| `hippius compute seal restore [--passphrase-stdin] [--phrase-file <PATH>]` | Restore `~/.config/hippius/seal_vault.json` on another workstation or auto-unlock server from your 24-word BIP-39 recovery phrase, typed at the terminal or read from `--phrase-file`. Refuses to overwrite an existing vault. |
+| `hippius compute seal backup-check [--phrase-file <PATH>]` | Check that your written 24-word phrase matches the vault's `guardian_pubkey`: typed at the terminal, or read from `--phrase-file`. Exits `0` on a match, `1` on a mismatch. |
 | `hippius compute seal status` | Show vault path, `guardian_pubkey`, KDF settings, and per-VM anti-rollback state in `~/.config/hippius/seal_state.json`. |
 | `hippius compute seal derive-luks-key <vm_id> --out <PATH> [--share-version <N>] [--passphrase-stdin]` | Deterministically derive the raw 32-byte LUKS2 keyslot KEK offline into a mode-`0600` file for `cryptsetup open`. |
-| `hippius compute seal approve-reinit <vm_id> [--yes]` | Explicitly clear the local blank-disk re-initialization guard for `<vm_id>` in `seal_state.json` when intentionally re-formatting. |
-| `hippius compute seal agent [--interval <SECONDS>] [--once] [--passphrase-stdin]` | Run a continuous (or single-pass `--once`) customer-side watcher that attests and auto-unlocks your Sealed VMs in `awaiting_guardian`. |
-| `hippius compute vms create --sealed [--guardian-endpoint <HOST:PORT>] [--passphrase-stdin] ... --yes` | Create a `key_mode="customer"` VM bound to your vault's `guardian_pubkey` (and auto-unlock first boot when `--wait` is active). |
-| `hippius compute vms unlock <vm_id> [--timeout <SECONDS>] [--passphrase-stdin]` | Verify all 6 local SEV-SNP + anti-rollback gates and release `share_C` over HPKE to a Sealed VM waiting in `awaiting_guardian`. |
+| `hippius compute seal approve-reinit <vm_id> --yes` | Explicitly clear the local blank-disk re-initialization guard for `<vm_id>` in `seal_state.json` when intentionally re-formatting. |
+| `hippius compute seal agent [--interval <2..3600>] [--once] [--passphrase-stdin] [--ovmf-file <PATH>]` | Run a continuous (or single-pass `--once`) customer-side watcher that attests and auto-unlocks your Sealed VMs in `awaiting_guardian`. |
+| `hippius compute vms create --sealed [--guardian-endpoint <HOST:PORT>] [--passphrase-stdin] [--ovmf-file <PATH>] ... --yes` | Create a `key_mode="customer"` VM bound to your vault's `guardian_pubkey` (and auto-unlock first boot when `--wait` is active and `--guardian-endpoint` is not passed). |
+| `hippius compute vms unlock <vm_id> [--timeout <5..900>] [--passphrase-stdin] [--ovmf-file <PATH>]` | Verify all 6 local SEV-SNP + anti-rollback gates and release `share_C` over HPKE to a Sealed VM waiting in `awaiting_guardian`. |
 | `hippius compute vms ssh <vm_id> [--user <LOGIN>] [--identity-file <PATH>] [--port-forward <SPEC>...] [-- <CMD>...]` | Zero-install end-to-end OpenSSH into any running Sealed or Managed VM via single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/` (CLI `0.29+`; no public IP or local private-overlay client required). |
 | `hippius sandbox convert-to-vm <sandbox_id> --sealed [--keep-sandbox] [--passphrase-stdin] --yes` | Promote a `ready` or `paused` Confidential Sandbox into a Zero-KBS Sealed VM (CLI `0.29+`), migrating & `SHA-256`-verifying `/workspace` and `/home/sandbox` end-to-end encrypted. |
 | `hippius compute backups export <vm_id> <run_id> --out-dir <DIR> [--reconstruct-luks-image <PATH>]` | Export encrypted backup artifacts (`full.raw`, `inc.qcow2`, `manifest.json`), verify SHA-256 digests, and optionally reconstruct a raw LUKS2 disk image locally. |
