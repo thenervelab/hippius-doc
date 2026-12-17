@@ -42,7 +42,7 @@ Hippius separates authoritative packet serving from cryptographic key custody so
 
 - **Zero keys on edge nodes:** each DNS POP holds only a revocable node feed token and a 32-byte Ed25519 public key used to verify signed zone feed snapshots (with monotonic anti-rollback revision enforcement). Edge POPs hold **zero** database, Object Storage, TLS, or DNSSEC private keys.
 - **Offline ECDSA P-256 pre-signing (`ECDSAP256SHA256`, Algorithm `13`):** when you enable 1-click DNSSEC on a zone, the Hippius control plane generates an RFC 6605 `ECDSAP256SHA256` key (encrypted at rest), computes your registrar `DS` record (`digest_type = 2`, SHA-256), and pre-signs canonical `DNSKEY`, `NSEC`, and `RRSIG` records — including per-region `regional_rrsigs` for GeoDNS-steered `proxied: true` records. Edge POPs serve pre-signed RRsets and `RRSIG` signatures straight from memory without ever touching a signing key.
-- **Wire-level amplification & abuse hardening:** authoritative nodes drop unsolicited `QR=1` response packets, answer `QTYPE=ANY` with RFC 8482 `HINFO "RFC8482" ""`, refuse `AXFR`/`IXFR` zone transfers, enforce per-subnet (`/24` IPv4, `/56` IPv6) Response Rate Limiting (RRL with `TC=1` slip), cap EDNS0 UDP payloads at `1232` bytes (RFC 8900), and preserve `0x20` query-name casing.
+- **Wire-level amplification & abuse hardening:** authoritative nodes drop unsolicited `QR=1` response packets, answer `QTYPE=ANY` with RFC 8482 `HINFO "RFC8482" ""`, refuse `AXFR`/`IXFR` zone transfers, enforce per-subnet (`/24` IPv4, `/56` IPv6) Response Rate Limiting (RRL with `TC=1` slip), cap EDNS0 UDP payloads at `1232` bytes (RFC 8900), and preserve `0x20` query-name casing. The DNS engine is written in Rust with `unsafe` code forbidden.
 
 ---
 

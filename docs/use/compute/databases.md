@@ -50,7 +50,7 @@ You choose **PostgreSQL 18**, **17** or **16** at creation. 18 is the default. A
   <li>Check the <strong>Summary</strong> and click <BgStyledText>Create database</BgStyledText>.</li>
 </Ordered>
 
-The quota and [24-hour balance](/use/compute/billing#the-24-hour-balance-requirement) checks apply. A High availability database counts as three instances for both.
+The quota and [24-hour balance](/use/compute/billing#the-24-hour-balance-requirement) checks apply. A High availability database counts as three instances for both. A new account has room for one database of up to 8 vCPU, so High availability on Large or Extra Large needs [higher limits](/use/compute/billing#quotas).
 
 ## Store your credentials
 
