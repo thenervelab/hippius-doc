@@ -20,7 +20,7 @@ Three parties are involved in running your VM: the **server owner** (the miner, 
 | | Server owner | Network | Hippius |
 |---|---|---|---|
 | **VM memory** | Encrypted by the processor | n/a | Not directly |
-| **VM disk** | Encrypted bytes only | n/a | Holds the disk key, wrapped, in its key vault ([details](#disk-encryption-and-key-delivery)) |
+| **VM disk** | Encrypted bytes only | n/a | By default, holds the disk key, wrapped, in its key vault. With a [Sealed VM](/use/compute/sealed-customer-keys), no disk key at all ([details](#disk-encryption-and-key-delivery)) |
 | **Boot configuration** (your SSH public keys, the private network enrolment key) | Encrypted to the VM | Encrypted to the VM | Yes: Hippius writes it |
 | **Your private network traffic** | Encrypted (WireGuard) | Encrypted (WireGuard) | Not directly |
 | **Traffic metadata** (addresses, sizes, timing) | Yes | Yes | Yes, for traffic through its edges |
@@ -108,7 +108,20 @@ You can check that a report is genuine AMD SEV-SNP, with debugging disabled, and
   <li><strong>Boot configuration travels the same way.</strong> Your SSH public keys and the VM's private network enrolment key are released by the KBS to the attested VM, and never reach the server's disk in clear.</li>
 </Unordered>
 
-This means Hippius's KBS and key vault can produce your disk key. Disk keys held by the customer, so that Hippius couldn't open a disk either, are being built and are not available yet.
+This means that, by default, Hippius's KBS and key vault can produce your disk key.
+
+### Sealed VMs: you hold the disk key
+
+If you don't want Hippius to be able to open your disk, create the VM as a [Sealed VM](/use/compute/sealed-customer-keys) (`hippius compute vms create --sealed`, CLI `0.29+`). Hippius's KBS then holds no disk key:
+
+<Unordered>
+  <li><strong>The key comes from your own vault.</strong> <code>hippius compute seal init</code> creates a local vault on your machine from a 24-word recovery phrase. Each VM's disk key is derived from it.</li>
+  <li><strong>Your computer checks the VM, not Hippius.</strong> At every boot, the VM waits for your key. The <code>hippius</code> command line verifies the VM's AMD SEV-SNP report and its anti-rollback state on your machine, then encrypts the key to the VM's memory (HPKE). Unlock it with <code>hippius compute vms unlock &lt;vm_id&gt;</code>, or run <code>hippius compute seal agent</code> on your own server to unlock automatically.</li>
+  <li><strong>You can recover without Hippius.</strong> Export a backup and open it on any Linux machine with <code>cryptsetup</code>, using the key from your vault.</li>
+  <li><strong>Lose the phrase, lose the data.</strong> Hippius never sees your phrase or your disk key. If you lose both your vault and the 24-word phrase, nobody can unlock the VM or its backups.</li>
+</Unordered>
+
+Deleting a Sealed VM destroys its encrypted storage. Since Hippius never had the key, finish the erasure by removing that VM's key from your own vault. Sealed mode is for standard Linux VMs; ready-made apps and dedicated disks aren't available with it.
 
 ---
 
@@ -118,7 +131,7 @@ Every compute product runs on confidential VMs. What changes is who holds which 
 
 | Product | What is confidential | What you hold |
 |---|---|---|
-| [**Virtual machines**](/use/virtual-machines) | Memory and disk, as above. | Your SSH private key. The browser terminal runs SSH in your browser. |
+| [**Virtual machines**](/use/virtual-machines) | Memory and disk, as above. | Your SSH private key. The browser terminal runs SSH in your browser. With a [Sealed VM](/use/compute/sealed-customer-keys), the disk key too. |
 | [**Managed PostgreSQL**](/use/compute/databases) | One or three confidential instances, with no shell on them. | The password, TLS certificates and backup key, shown once at creation. Hippius can't show them again, but it keeps encrypted copies of the password (in the instances' boot configuration) and of the backup key, to recover instances and run restores. |
 | [**Managed Kubernetes**](/use/compute/kubernetes) | Three confidential masters run the whole control plane. There is no Hippius-hosted control plane. | The cluster key, generated in your browser. The masters seal the kubeconfig to it and refuse to add a node it didn't sign. |
 | [**GitHub Actions runners**](/use/compute/runners) | Each job gets a fresh confidential VM, destroyed when the job ends. It is never on your private network. | Nothing: the VM doesn't outlive the job. |
@@ -202,7 +215,7 @@ The hash proves what was charged and that it wasn't changed afterwards. It doesn
 
 <Unordered>
   <li><strong>AMD</strong>: the processor, its security firmware and its signing keys.</li>
-  <li><strong>Hippius</strong>: the images it builds and allowlists, the KBS and key vault that hold your disk key, the boot configuration it gives your VMs, the private network's coordination server, the edges, and the console code that runs in your browser.</li>
+  <li><strong>Hippius</strong>: the images it builds and allowlists, the KBS and key vault that hold your disk key (unless you use a Sealed VM), the boot configuration it gives your VMs, the private network's coordination server, the edges, and the console code that runs in your browser.</li>
 </Unordered>
 
 **What you don't have to trust:**
@@ -226,7 +239,6 @@ The hash proves what was charged and that it wasn't changed afterwards. It doesn
 **Not available yet:**
 
 <Unordered>
-  <li>Disk keys held by the customer, which would take Hippius out of the disk key path.</li>
   <li>Published reference measurements and reproducible image builds, so you could check the measurement yourself.</li>
   <li>Attestation against a challenge of your own, through the API.</li>
   <li>A minimum processor firmware version. The KBS refuses a firmware downgrade below what a VM launched with, but doesn't enforce an absolute floor.</li>

@@ -11,7 +11,7 @@ a8d26d037006: Retrying in 5 seconds
 received unexpected HTTP status: 500 Cannot find server.
 ```
 
-The push retries indefinitely and never reaches the registry. `docker pull` may work (or also fail), `hippius-hub upload` and `docker buildx imagetools create` push successfully.
+The push retries indefinitely and never reaches the registry. `docker pull` may work (or also fail), while `docker buildx imagetools create` (for OCI images) and `HF_ENDPOINT=https://hub.hippius.com hf upload` (for models) push successfully.
 
 ## Root cause
 
@@ -36,9 +36,9 @@ If any of these succeed while `docker push` fails, the issue is on the client si
    ```bash
    docker buildx imagetools create --tag registry.hippius.com/<ns>/<image>:<tag> <source-image>
    ```
-2. **`hippius-hub upload`** talks to the console API directly from the host, not via the daemon:
+2. **`hf upload` (`huggingface_hub`)** talks to `https://hub.hippius.com` directly from the host, not via the Docker daemon:
    ```bash
-   hippius-hub upload <ns>/<repo> ./path --revision v1
+   HF_ENDPOINT=https://hub.hippius.com hf upload <ns>/<repo> ./path --revision v1
    ```
 3. **A raw `curl` from the host** uses the host's network stack, not the daemon's:
    ```bash
@@ -75,8 +75,8 @@ Any of these will push to the registry without touching the broken proxy path:
 # Buildx (recommended) — same image, just different push tool
 docker buildx imagetools create --tag registry.hippius.com/<ns>/<image>:<tag> <source-image>
 
-# Hippius Hub CLI (for model artifacts, not OCI images)
-hippius-hub upload <ns>/<repo> ./local-folder --revision v1
+# Hugging Face CLI (for model/dataset artifacts on hub.hippius.com, not OCI container images)
+HF_ENDPOINT=https://hub.hippius.com hf upload <ns>/<repo> ./local-folder --revision v1
 
 # skopeo / crane / regctl — if you have them installed, all bypass the docker daemon
 skopeo copy docker-daemon:<source-image> docker://registry.hippius.com/<ns>/<image>:<tag>

@@ -19,7 +19,7 @@ Hub is where you keep your container images and AI models on Hippius. If you've 
 You push and pull from your terminal. The console is where you set Hub up, make the keys your machines log in with, see what you've stored, decide who can download it, and manage your plan. Find it under <BgStyledIconWithText text="Hub" icon="Box" /> in the sidebar.
 
 :::info Hub used to be called Container Registry
-Hub now serves the Hugging Face API at [`hub.hippius.com`](https://hub.hippius.com) for models and datasets, and the container registry at `registry.hippius.com` for images. The old `hippius-hub` CLI is replaced by the stock Hugging Face tools and stops working on **15 December 2026**. See [Moving from hippius_hub](/registry#moving-from-hippius_hub).
+Hub now serves the Hugging Face API at [`hub.hippius.com`](https://hub.hippius.com) for models and datasets, and the container registry at `registry.hippius.com` for images. The legacy `hippius-hub` CLI was **retired on 15 December 2026** and replaced by the stock Hugging Face tools (`huggingface_hub` / `hf`) plus `hippius hub` for namespace and key management. See [Moving from hippius_hub](/registry#moving-from-hippius_hub).
 :::
 
 ## Create your namespace
@@ -42,9 +42,9 @@ A name can use lowercase letters, numbers and dashes, up to 63 characters, and c
 You can't rename or delete a namespace from the console, and it appears in every image path you push.
 :::
 
-Every account starts on the free Hub plan, so you do not subscribe before creating the first namespace. Creating it requires a balance of at least **$10** on the account, a spam check. A zero balance is refused. Top up on [Billing](/use/console/billing) first, by card, Bitcoin, USDC, TAO, hAlpha or [gamma](/use/pay-with-gamma).
+Every account starts on the **Free Hub plan** (`10 GiB` private storage, plus `100 GiB` public storage once your account passes the public exposure gate), so you do not subscribe before creating your first namespace. There is **no `$10` balance gate**: accounts signed in with Google, GitHub, or Apple at `$0` — and any wallet/hotkey or browser account after its first `$1` payment (`x402` USDC on Base, [gamma](/use/pay-with-gamma), TAO, hAlpha, or `$5+` card) — can create a namespace right away in the console or via `hippius hub namespace create <your-namespace> --yes`. Wallet/hotkey accounts at `$0` unlock namespace creation with their first `$1` payment.
 
-If you already created a namespace with the old `hippius-hub` CLI and the console says the name is taken, submit it anyway. The console recognises that it's yours and picks it up.
+If you previously created a namespace with the retired `hippius-hub` CLI and the console says the name is taken, submit it anyway. The console recognises that it's yours and picks it up.
 
 ## Upload your first model or image
 
@@ -175,22 +175,24 @@ Hub keys are rolling out in the console. Until you have them, an S3 master token
 
 The API token from <BgStyledText>Settings</BgStyledText> is not a Hub key, and Hub refuses it. It opens your whole account, so keep it off dev machines and CI, and use a Hub key you can limit and revoke instead.
 
-:::warning Robot logins end on 15 December 2026
-Namespaces created on the old registry also have a robot login (`robot$<namespace>+<name>`). It still works for `docker login` until **15 December 2026**, then stops. Until then, **Docker credentials** under <BgStyledText>Manage</BgStyledText> shows it, and <BgStyledText>Rotate token</BgStyledText> gives it a new secret, which takes up to 5 minutes to reach Hub. Replace it with a Hub key before the 15th.
+:::warning Legacy robot logins ended on 15 December 2026
+Robot logins (`robot$<namespace>+<name>`) from the old registry were retired on **15 December 2026** and no longer work for `docker login`. Create a `hip_` Hub key above (or run `hippius hub keys create`) and log in with `printf '%s\n' "$HF_TOKEN" | docker login registry.hippius.com -u hippius --password-stdin`.
 :::
 
 ## Hub plans
 
-Your plan sets how much you can store and how many projects you can have. These are the plans at the time of writing. The console always shows the current ones.
+Your plan sets how much you can store and how many projects you can have. These are the plans at the time of writing. The console (and `hippius hub plans` / `GET /api/registry/plans/`) always shows the current ones.
 
 | Plan        | Private storage | Public storage | Projects | Fair-use pulls / month | Price       |
 | ----------- | --------------- | -------------- | -------- | ---------------------- | ----------- |
-| **Free**    | 25 GB           | 100 GB         | 1        | ~100 GB                | Free        |
-| **Builder** | 75 GB           | 200 GB         | 1        | 500 GB                 | $5 / month  |
-| **Pro**     | 250 GB          | 500 GB         | 3        | 1 TB                   | $19 / month |
-| **Team**    | 2 TB            | 5 TB           | 20       | 5 TB                   | $99 / month |
+| **Free**    | **10 GiB**      | **100 GiB** *(after public exposure gate)* | 1 | ~100 GiB | Free |
+| **Builder** | **75 GiB**      | **200 GiB**    | 1        | 500 GiB                | $5 / month *(also included in **Hippius Pro `$10/mo`**)* |
+| **Pro**     | **250 GiB**     | **500 GiB**    | 3        | 1 TiB                  | $19 / month |
+| **Team**    | **2 TiB**       | **5 TiB**      | 20       | 5 TiB                  | $99 / month |
 
 <Screenshot src="/img/console/hub/plans.png" alt="Hub plans" dark raw />
+
+**Public exposure gate (`public_exposure_locked`).** On the Free plan, `10 GiB` of private storage is available immediately (`$0` on Google, GitHub, or Apple sign-in, or after `$1` on wallet/hotkey accounts), while the **`100 GiB` public storage** allowance unlocks once your account reaches **`$5` in total real payments** OR **`$1` in real payments plus `7 days` of account age** (the same gate as public S3 buckets and custom CDN domains). Bittensor subnet teams publishing open models can also apply for public Hub access.
 
 **Paying.** Hub plans are paid from your [account balance](/use/console/billing) and renew monthly. Paying a Hub plan by card directly is not available yet, so top up first if your balance is short, by card, Bitcoin, USDC, TAO, hAlpha or [gamma](/use/pay-with-gamma). Subscribing takes a few seconds to confirm. If it takes longer, give it a moment and refresh rather than subscribing again. Your namespace and keys stay exactly as they were.
 

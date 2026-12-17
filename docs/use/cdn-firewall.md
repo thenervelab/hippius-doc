@@ -3,20 +3,22 @@ id: cdn-firewall
 title: WAF (Web Application Firewall)
 sidebar_label: WAF
 slug: /use/cdn/firewall
-description: Block, allow or rate-limit requests to a Hippius CDN zone with firewall rules evaluated on the cache nodes, before the cache and your bucket. Custom rules, rate limits, IP/ASN/country lists, log mode, versions, analytics, prices and API.
+description: Block, allow or rate-limit requests to a Hippius CDN zone with firewall rules and the 1-click Managed Agentic Offensive Frameworks (AOF) Shield evaluated inside hardware-attested CDN CVMs, before the cache and your bucket. Custom rules, AOF Shield, rate limits, IP/ASN/country lists, log mode, versions, analytics, prices and API.
 ---
 
 import Ordered from '@site/src/components/Ordered';
 import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
-The WAF decides on each cache node which requests to a [CDN zone](/use/cdn) are served. Use it to block scrapers or whole countries, restrict an admin path to your office's addresses, or slow down a client that hammers the zone. It runs before CORS, the HTTPS redirect, the cache and the bucket, so a blocked request never reaches any of them, and it is never billed.
+The WAF decides on each cache node which requests to a [CDN zone](/use/cdn) are served. Use it to enable 1-click protection against autonomous offensive AI frameworks, block scrapers or whole countries, restrict an admin path to your office's addresses, or slow down a client that hammers the zone. It runs inside hardware-attested CDN confidential VMs before CORS, the HTTPS redirect, the cache and the bucket, so a blocked request never reaches any of them, and a blocked request is never billed. The WAF itself is a paid add-on: see [Tiers and prices](#tiers-and-prices).
 
-The WAF is available on every CDN zone, from the zone's **Security** tab.
+The WAF is available on every CDN zone, from the zone's **Firewall** tab (open **CDN & WAF** in the console sidebar, then the zone).
 
 ## How it works
 
-The WAF is an add-on per zone, on the zone's **Security** tab. It has three modes:
+The WAF is an add-on per zone, on the zone's **Firewall** tab. It has three modes:
 
 | Mode | What happens |
 |---|---|
@@ -24,9 +26,9 @@ The WAF is an add-on per zone, on the zone's **Security** tab. It has three mode
 | **Log only** | Every rule is evaluated and its matches are counted, but no request is refused. Use it to try rules on real traffic. |
 | **On** | Rules are enforced: matching requests are blocked, allowed or logged. |
 
-Each save publishes a new **version** of the zone's WAF. The **Overview** shows on how many live cache nodes the version is deployed, usually within 10 seconds. A zone can publish once every 5 seconds and 200 times a day.
+Each save publishes a new **version** of the zone's WAF. The **Firewall** section at the top of the **Firewall** tab shows on how many live cache nodes the version is deployed, usually within 10 seconds. A zone can publish once every 5 seconds and 200 times a day.
 
-Custom rules run first, then rate limits.
+Custom rules run first, then the five managed [Agentic Offensive Frameworks (AOF) Shield](#agentic-offensive-frameworks-aof-shield) signature and IoC rules (skipped when a custom **Allow** rule matched), then rate limits (custom rate limits and, when enabled, `aof_rl_enum`).
 
 ## Custom rules
 
@@ -34,7 +36,7 @@ A custom rule is an **expression** and an **action**. Rules are checked top to b
 
 <Unordered>
   <li><strong>Block</strong>: the request gets the <a href="#block-page">block page</a>, and no later rule runs.</li>
-  <li><strong>Allow</strong>: the request skips the later custom rules. Rate limits still apply.</li>
+  <li><strong>Allow</strong>: the request skips the later custom rules and the five managed <a href="#agentic-offensive-frameworks-aof-shield">AOF Shield</a> signature/IoC rules (<code>aof_frameworks</code>, <code>aof_subengines</code>, <code>aof_oast_callbacks</code>, <code>aof_recon_paths</code>, <code>aof_threat_ioc</code>), so authorized penetration-testing scanners and office IPs can always be whitelisted. Rate limits — including <code>aof_rl_enum</code> when <code>aof_enum_rate_limit</code> is <code>true</code> — still evaluate in the rate-limit stage like all WAF rate limits.</li>
   <li><strong>Log</strong>: the match is counted, and the next rules run.</li>
 </Unordered>
 
@@ -87,6 +89,89 @@ An expression the cache nodes couldn't run is refused when you save, with the re
 
 The test button next to a rule runs it against a request you describe: client IP, country, AS number, method, host, path, query string, user agent, referer and HTTP version, each at most 2 KB. It says whether the rule matches, or which published rules match. It is evaluated on our side, as the cache nodes would, and nothing is published. Testing needs CDN operator access.
 
+## Agentic Offensive Frameworks (AOF) Shield
+
+The **Managed Agentic Offensive Frameworks (AOF) Shield** provides 1-click edge protection against LLM-driven autonomous red-team agents, automated vulnerability scanners, out-of-band SSRF callbacks, secret-loot reconnaissance, and known active exploitation infrastructure.
+
+<Unordered>
+  <li><strong>Included on both WAF tiers</strong>: available at no extra charge on both <strong>Standard ($5/mo)</strong> and <strong>Advanced ($20/mo)</strong> WAF zones, without counting toward your custom rule, rate-limit, or list quotas.</li>
+  <li><strong>Three modes (<code>aof_shield</code>)</strong>: <code>"off"</code> (disabled, default), <code>"log"</code> (shadow-audit matches in analytics and sampled events without refusing traffic), or <code>"block"</code> (refuse matching requests at the edge with your <a href="#block-page">block page</a> — or <code>429</code> on burst rate-limit hits — before the cache or bucket, never billed).</li>
+  <li><strong>Whitelist-friendly evaluation inside confidential CVMs</strong>: AOF Shield's five signature and IoC rules run inside hardware-attested CDN confidential VMs <em>after</em> customer <strong>Allow</strong> rules (while <code>aof_rl_enum</code>, when <code>aof_enum_rate_limit</code> is enabled, evaluates in the rate-limit stage like all WAF rate limits). Add a custom <strong>Allow</strong> rule (for example <code>ip.src in $authorized_scanners</code>) to exempt authorized security testing IPs or ASNs from the signature and IoC layers.</li>
+</Unordered>
+
+### Protection layers
+
+When `aof_shield` is `"log"` or `"block"`, three managed defense layers are evaluated and tagged by rule ID in analytics and sampled events:
+
+<Ordered>
+  <li>
+    <strong>11 Agentic Offensive Frameworks (<code>aof_frameworks</code>)</strong>: fingerprints and detects (logs in <code>log</code> mode, blocks in <code>block</code> mode) autonomous LLM pentesting and exploitation agents across headers, signatures, and protocol markers, covering <code>ARTEX</code>, <code>Cairn</code>, <code>CyberStrike</code>, <code>CyberStrike AI</code>, <code>HexStrike</code>, <code>PentAGI</code>, <code>RedAmon</code>, <code>RedCell</code>, <code>ScopeWeaver</code>, <code>Strix</code>, and <code>Xalgorix</code>.
+  </li>
+  <li>
+    <strong>Offensive Sub-Engines, OAST Callbacks &amp; Secret-Loot Probes (<code>aof_subengines</code>, <code>aof_oast_callbacks</code>, <code>aof_recon_paths</code>)</strong>: catches the underlying enumeration and exploitation engines spawned by agentic harnesses (<code>Nuclei</code>, <code>SQLMap</code>, <code>ffuf</code>, <code>Feroxbuster</code>, <code>Gobuster</code>, <code>Dirsearch</code>, <code>Dalfox</code>, <code>Katana</code>, <code>Nikto</code>, and <code>Masscan</code>), out-of-band SSRF / blind-injection callbacks (OAST, <code>Interactsh</code>, and Burp <code>Collaborator</code> payloads), and high-signal credential/config loot probes (<code>/.env</code>, <code>/.git/config</code>, <code>/.aws/credentials</code>, <code>/actuator/env</code>, and <code>/v2/_catalog</code>).
+  </li>
+  <li>
+    <strong>Hourly Active Threat-Intel IoC Blocklist (<code>aof_threat_ioc</code>) &amp; Optional Anti-Enumeration Burst Limit (<code>aof_enum_rate_limit</code> &rarr; <code>aof_rl_enum</code>)</strong>: detects (logs in <code>log</code> mode, blocks in <code>block</code> mode) requests originating from verified public C2 and active-exploitation IPv4/IPv6 CIDR feeds that refresh automatically every hour and propagate to edge CVMs within seconds (~10 s p95). Turning on <code>aof_enum_rate_limit</code> (<code>true</code>) adds a managed <code>180 req/min</code> per <code>ip+host</code> burst limiter on non-static-asset paths with a <code>300s</code> ban (<code>aof_rl_enum</code>, evaluated in the rate-limit stage) to throttle distributed path and API enumeration while leaving normal static assets untouched.
+  </li>
+</Ordered>
+
+### Enable AOF Shield
+
+<Tabs groupId="aof-shield-surface">
+<TabItem value="cli" label="CLI (hippius)" default>
+
+```bash
+# Enforce AOF Shield in block mode + enable the 180 req/min non-static anti-enumeration burst limit
+hippius cdn waf update <zone_id> --mode on --aof-shield block --aof-enum-rate-limit true --yes
+
+# Or shadow-test on live traffic first (counts matches under aof_* rule IDs without blocking)
+hippius cdn waf update <zone_id> --mode on --aof-shield log --aof-enum-rate-limit true --yes
+```
+
+</TabItem>
+<TabItem value="mcp" label="MCP (hippius mcp)">
+
+Call the `hippius_cdn` tool with `action: "waf_update"` (requires `"confirm": true`, or `"dry_run": true` to preview):
+
+```json
+{
+  "action": "waf_update",
+  "zone_id": "zab12cd34ef56",
+  "mode": "on",
+  "aof_shield": "block",
+  "aof_enum_rate_limit": true,
+  "confirm": true
+}
+```
+
+</TabItem>
+<TabItem value="api" label="REST API">
+
+```bash
+curl -sS -X PATCH "https://api.hippius.com/api/cdn/zones/<zone_id>/waf/" \
+  -H "Authorization: Token $HIPPIUS_TOKEN" \
+  -H "User-Agent: hippius-cdn-waf/1.0" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "mode": "on",
+    "aof_shield": "block",
+    "aof_enum_rate_limit": true
+  }'
+```
+
+</TabItem>
+<TabItem value="console" label="Console">
+
+<Ordered>
+  <li>Open <strong>CDN &amp; WAF</strong> &rarr; select your zone &rarr; <strong>Firewall</strong>.</li>
+  <li>Ensure the WAF mode is set to <strong>On</strong> (or <strong>Log only</strong> to audit without refusing requests).</li>
+  <li>Under <strong>Attack shield (Managed AOF Shield)</strong>, choose <strong>Block</strong> (or <strong>Log</strong>) and optionally tick <strong>Slow down path scanning</strong> (<code>180 req/min</code> per <code>ip+host</code>, <code>300s</code> ban).</li>
+  <li>Save to publish the updated policy to all live edge CVMs within seconds.</li>
+</Ordered>
+
+</TabItem>
+</Tabs>
+
 ## Rate limits
 
 A rate limit counts the requests that match its expression, and acts once there are too many:
@@ -102,6 +187,26 @@ A rate limit counts the requests that match its expression, and acts once there 
 Each cache node counts on its own, in fixed windows. A client whose requests reach several cache nodes can go above the limit before every node blocks it.
 :::
 
+### Rate limits from the command line {#rate-limits-from-the-command-line}
+
+With [`hippius`](/cli), rate limits are a JSON file, and an update replaces the zone's whole list. There is no create: to add one rate limit, send the whole list with it. Read the list with `hippius cdn waf rate-limits get ZONE_ID`, edit it, and send it back. This file bans for 10 minutes any client IP that sends more than 300 requests a minute to `/api`:
+
+```json title="rate-limits.json"
+{"rules": [
+  {"description": "API scrapers", "enabled": true, "action": "block",
+   "expression": "http.request.uri.path starts_with \"/api\"",
+   "key": "ip", "period": 60, "requests": 300, "timeout": 600}
+]}
+```
+
+```bash
+hippius cdn waf rate-limits update ZONE_ID --rules-file rate-limits.json --check   # the server checks it, nothing is published
+hippius cdn waf rate-limits update ZONE_ID --rules-file rate-limits.json --dry-run
+hippius cdn waf rate-limits update ZONE_ID --rules-file rate-limits.json --yes
+```
+
+`--check` has the server compile the list and answer `valid`, `size` and the tier's `limit`, publishing nothing, and needs no `--yes`. An invalid list exits 1 (`validation`), with the server's answer in `error.details`. The keys are described under [API](#api). An update that drops or changes a rate limit the zone has now is refused unless you pass `--remove-others`. Custom rules work the same way, with `hippius cdn waf rules get` and `hippius cdn waf rules update` (which takes `--check` too), and `hippius cdn waf test ZONE_ID --request-file request.json --expression '...'` tries an expression without publishing it.
+
 ## Lists
 
 A list holds IP addresses and networks (`203.0.113.7`, `198.51.100.0/24`, `2001:db8::/32`), AS numbers (`13335`) or countries (`FR`). Rules use it by name: `ip.src in $office`, `ip.src.asn in $hosting`, `ip.src.country in $blocked`.
@@ -115,27 +220,30 @@ A list holds IP addresses and networks (`203.0.113.7`, `198.51.100.0/24`, `2001:
 
 ## Block page
 
-A request blocked by a custom rule gets `403 Forbidden` (the default) or `429 Too Many Requests`, as you choose, with a static body of at most 4 KB in plain text (the default), HTML or JSON. Rate-limited requests always get `429`, with the same body. Set it on the **Overview**.
+A request blocked by a custom rule gets `403 Forbidden` (the default) or `429 Too Many Requests`, as you choose, with a static body of at most 4 KB in plain text (the default), HTML or JSON. Rate-limited requests always get `429`, with the same body. Set it in **Block page**, under **Lists, block page and tools** on the **Firewall** tab.
 
 `{ref}` in the body is replaced by the request's reference, the same one the sampled events show, so a visitor can quote it to you.
 
 ## Analytics and sampled events
 
+Both are under **Firewall activity** on the zone's **Traffic** tab.
+
 <Unordered>
   <li><strong>Analytics</strong>: matches over the last 24 hours, 7 days or 30 days, grouped by rule, action or country. Counters are kept 35 days.</li>
   <li><strong>Events</strong>: a sample of the requests that matched a rule, with the time, the request's reference, the rule and action, the visitor's IP address, country and AS number, the method, host and path, the names of the query parameters (never their values), the user agent and the HTTP version. Requests that match no rule are never recorded.</li>
-  <li>Events are kept 24 hours on Standard and 7 days on Advanced, and are visible to CDN operators and admins only. Turn off <strong>Keep sampled events</strong> on the <strong>Overview</strong> to stop sampling.</li>
+  <li>Events are kept 24 hours on Standard and 7 days on Advanced, and are visible to CDN operators and admins only. Untick <strong>Keep samples of matched requests</strong> in the <strong>Firewall</strong> section of the <strong>Firewall</strong> tab to stop sampling.</li>
 </Unordered>
 
 ## Versions and rollback
 
-The last 50 published versions are listed on **Versions**. **Roll back** publishes a copy of an older version as the newest one, so the history is never rewritten.
+The last 50 published versions are listed under **Version history**, in **Lists, block page and tools** on the **Firewall** tab. **Roll back** publishes a copy of an older version as the newest one, so the history is never rewritten.
 
 ## Tiers and prices
 
 | | Standard | Advanced |
 |---|---|---|
 | Price | $5 per zone per month | $20 per zone per month |
+| Managed AOF Shield (`aof_shield`, `aof_enum_rate_limit`) | Included (all 3 layers + hourly IoC feed) | Included (all 3 layers + hourly IoC feed) |
 | Custom rules | 25 | 100 |
 | Rate limits | 5, per 10 s or 1 min | 25, per 10 s, 1 min or 10 min |
 | Lists a zone uses | 5, up to 1,000 items each | 25, up to 10,000 items each |
@@ -162,7 +270,7 @@ The WAF has its own routes under `https://api.hippius.com/api/cdn/`, with the sa
 | Method and path | Access | What it does |
 |---|---|---|
 | `GET /zones/ZONE_ID/waf/` | Viewer | Settings, active version and tier `limits` |
-| `PATCH /zones/ZONE_ID/waf/` | Admin | Change `mode`, `tier`, `event_sampling` or `block_response`, and publish |
+| `PATCH /zones/ZONE_ID/waf/` | Admin | Change `mode`, `tier`, `aof_shield`, `aof_enum_rate_limit`, `event_sampling` or `block_response`, and publish |
 | `GET`, `PUT /zones/ZONE_ID/waf/rules/` | Viewer, Admin | Read or replace the custom rules, and publish |
 | `GET`, `PUT /zones/ZONE_ID/waf/rate-limits/` | Viewer, Admin | Read or replace the rate limits, and publish |
 | `GET /zones/ZONE_ID/waf/versions/` | Viewer | The last 50 versions, newest first |
@@ -182,12 +290,14 @@ Settings:
 {
   "mode": "on",
   "tier": "standard",
+  "aof_shield": "block",
+  "aof_enum_rate_limit": true,
   "event_sampling": true,
   "block_response": {"status": 403, "content_type": "text", "body": "Blocked. Reference: {ref}"}
 }
 ```
 
-`GET` and `PATCH` return those fields plus `client_ip_source` (`remote_addr`, the connection's address), `enabled_since`, `active_version` (`number`, `sha256`, `size`, `note`, `created_at`) and `limits` (`custom_rules`, `rate_limits`, `lists`, `list_items`, `regex`, `bundle_bytes`, `event_retention_hours`).
+`aof_shield` is `"off"` (default), `"log"`, or `"block"`; `aof_enum_rate_limit` is `true` or `false` (`false` by default). `GET` and `PATCH` return those fields plus `client_ip_source` (`remote_addr`, the connection's address), `enabled_since`, `active_version` (`number`, `sha256`, `size`, `note`, `created_at`) and `limits` (`custom_rules`, `rate_limits`, `lists`, `list_items`, `regex`, `bundle_bytes`, `event_retention_hours`).
 
 Custom rules and rate limits are sent as a whole list, in order. A rule keeps its `id` when you send it back:
 

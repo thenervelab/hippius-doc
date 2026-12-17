@@ -15,7 +15,7 @@ import Unordered from '@site/src/components/Unordered';
 
 <Unordered>
   <li>rclone installed: <code>brew install rclone</code> / <code>apt install rclone</code> / <a href="https://rclone.org/install">rclone.org/install</a></li>
-  <li>Hippius S3 credentials from <a href="https://console.hippius.com">console.hippius.com</a></li>
+  <li>Hippius S3 credentials (<code>hip_...</code>) — minted headlessly via <code>hippius</code> (<code>pip install --upgrade hippius</code> → <code>hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes</code> + <code>hippius billing top-up --method x402 --amount 1</code> or <code>1.0</code> Gamma → <code>hippius s3 tokens create --kind master --secret-file ~/.config/hippius/s3.secret --yes</code> + <code>hippius s3 buckets create my-bucket --yes</code>, unlocking <strong>10 GiB free private S3</strong>) or in the browser at <a href="https://console.hippius.com">console.hippius.com</a> (Google, GitHub, or Apple sign-in includes <strong>2 GiB free private S3 at $0</strong>, and <strong>10 GiB</strong> after $1; card min $5, USDC/crypto min $1).</li>
 </Unordered>
 
 ## Configuration
@@ -43,7 +43,7 @@ Connection details: [Getting Started](/use/quickstart#connection-details). Alway
 
 :::warning Do not set `acl`
 
-Leave the `acl` option out of the remote. Hippius buckets use `BucketOwnerEnforced` Object Ownership, so ACLs are disabled and any `x-amz-acl` header on a bucket or object write is refused. With `acl = private` in the config, rclone also sends it as the bucket ACL (`bucket_acl` falls back to `acl`), so creating a bucket — `rclone mkdir hippius:my-bucket`, or any `rclone copy`/`sync` to a bucket that does not exist yet — fails with `400 InvalidBucketAclWithObjectOwnership`.
+Leave the `acl` option out of the remote. New buckets use `BucketOwnerEnforced` Object Ownership, so ACLs are disabled: an upload that carries any ACL other than `bucket-owner-full-control` is refused with `400 AccessControlListNotSupported`, and that includes `acl = private`. With `acl = public-read` (or `bucket_acl = public-read`), rclone's bucket check before each copy fails too, with `400 InvalidBucketAclWithObjectOwnership`, even when the bucket already exists. Without `acl`, rclone sends no ACL header.
 
 Buckets are private by default, so nothing is lost by omitting it. To make one public, see [Make a bucket or object public](/storage/s3/advanced#make-a-bucket-or-object-public).
 
