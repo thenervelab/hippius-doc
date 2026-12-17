@@ -14,7 +14,7 @@ Hippius Object Storage is a distributed, S3-compatible storage service. You can 
 - **Browser OAuth sign-in at `$0` (Google, GitHub, Apple):** **`2 GiB` private S3** immediately at `$0` (`10 GiB` once you add `$1+`).
 - **Hippius Pro (`$10/month` all-inclusive):** **`100 GiB` S3** + `100 GiB` Drive + Hub Builder + `1` DNS Pro zone + `50 GB/mo` EU CDN + `$5/mo` compute & sandboxes envelope.
 - **Beyond your free allowance:** pay as you go at **`$6` per TiB per month**, billed hourly from your account balance (or choose an [Object Storage plan](/use/console/billing#s3-plans-and-pay-as-you-go) from 10 TB up).
-- **Public buckets (`public_exposure_locked`):** private buckets and presigned download links work right away with zero S3 egress fees; public S3 buckets unlock at **`$5` total real payments** or **`7 days` after your first `$1` payment**.
+- **Public buckets (`public_exposure_locked`):** private buckets and presigned download links work right away with zero S3 egress fees; public S3 buckets unlock at **`$5` total real payments** or with **any real payment once your account is at least `7 days` old**.
 :::
 
 ## 1. Create an Account, Activate & Mint S3 Credentials
