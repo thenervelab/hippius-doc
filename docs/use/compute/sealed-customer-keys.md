@@ -143,6 +143,7 @@ hippius compute vms create \
 ```
 
 <Unordered>
+  <li><strong>Optional paid add-ons:</strong> <code>--public-ip</code>, <code>--open-ssh</code> and <code>--backup-interval</code> are optional. <code>--public-ip</code> adds a public IPv4 at $0.005 an hour while attached, and <code>--backup-interval</code> turns on scheduled backups at $6 per TB-month stored (see <a href="/use/compute/billing">Billing and quotas</a>). Leave them out to pay only for the VM; <code>hippius compute vms ssh</code> needs no public IP.</li>
   <li><strong>Saved SSH keys:</strong> pass <code>--ssh-key-id &lt;ID&gt;</code> (from <code>hippius compute ssh-keys list</code>) instead of or alongside <code>--ssh-public-key-file</code>.</li>
   <li><strong>Headless scripting:</strong> add <code>--passphrase-stdin</code> to read your vault passphrase from <code>stdin</code> without an interactive prompt.</li>
   <li><strong>Custom direct guardian endpoint (optional):</strong> omit <code>--guardian-endpoint</code> to use Hippius's zero-secret WebSocket rendezvous relay automatically, or pass <code>--guardian-endpoint &lt;HOST:PORT&gt;</code> to point the VM directly at your own reachable guardian listener. With <code>--guardian-endpoint</code>, <code>hippius</code> does <strong>not</strong> unlock the first boot for you.</li>
@@ -368,6 +369,8 @@ Serialized VM objects (`GET /api/compute/vms/` and `GET /api/compute/vms/<vm_id>
   "userdata_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }
 ```
+
+`data_death` stays empty until the VM is decommissioned.
 
 ### Mint an Unlock Rendezvous Ticket (`POST /api/compute/vms/<vm_id>/unlock-ticket/`)
 

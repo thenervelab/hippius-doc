@@ -188,6 +188,7 @@ Execute a command inside a `ready` sandbox over end-to-end TLS 1.3 mTLS (`:8443`
 hippius sandbox exec <sandbox_id> \
   [--cwd <ABS_PATH>] \
   [--env KEY=VALUE ...] \
+  [--env-file <PATH> ...] \
   [--timeout <1..3600>] \
   [--receipt-out <NEW_PATH>] \
   [--owner-key-file <PATH>] \
@@ -199,6 +200,7 @@ hippius sandbox exec <sandbox_id> \
   --detach \
   [--cwd <ABS_PATH>] \
   [--env KEY=VALUE ...] \
+  [--env-file <PATH> ...] \
   [--shell] \
   [--owner-key-file <PATH>] \
   [--direct] \
@@ -207,6 +209,7 @@ hippius sandbox exec <sandbox_id> \
 
 - `--cwd`: working directory inside the guest (absolute normalized POSIX path without `..`, strictly confined to `/workspace`, `/home/sandbox`, or `/tmp`; default `/workspace`).
 - `--env`: per-command `KEY=VALUE` overrides (repeatable up to `64` entries) sent inside end-to-end TLS 1.3 mTLS to the guest.
+- `--env-file`: a mode-`0600` JSON object of variable names to string values, sent the same way as `--env` without putting a value on the command line. Use it for secrets. Repeatable; a name given twice, in `--env` or in a file, is refused.
 - `--timeout`: foreground execution timeout in seconds (`1..3600`, default `60`; conflicts with `--detach`).
 - `--shell`: joins trailing arguments and runs them under `/bin/bash -lc`. Without `--shell`, trailing arguments execute directly as an `argv` vector without a shell.
 - `--detach`: launches `CMD` in a detached background process group recorded under `/tmp/.hippius-jobs/<job_id>/` (`0700`) inside the guest and returns `{"job_id": "job_...", "sandbox_id": "...", "pid": 1234, "status": "running"}` immediately (conflicts with `--timeout` and `--receipt-out`).
@@ -312,10 +315,10 @@ hippius sandbox ls <sandbox_id> [<ABS_PATH>] [--owner-key-file <PATH>] [--direct
 
 ### `hippius sandbox rm`
 
-Delete a file inside `/workspace`, `/home/sandbox`, or `/tmp` over end-to-end TLS 1.3 mTLS.
+Delete a file inside `/workspace`, `/home/sandbox`, or `/tmp` over end-to-end TLS 1.3 mTLS. The file cannot be restored, so the command needs `--yes`.
 
 ```bash
-hippius sandbox rm <sandbox_id> <ABS_PATH> [--owner-key-file <PATH>] [--direct]
+hippius sandbox rm <sandbox_id> <ABS_PATH> [--owner-key-file <PATH>] [--direct] --yes
 ```
 
 ### `hippius sandbox stop`
