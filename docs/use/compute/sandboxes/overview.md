@@ -28,6 +28,7 @@ Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://co
    - **Up to 1 hour (`ttl_seconds <= 3600`)** total lifetime (`403 trial_ttl_restricted`; `extend` cannot push a promo-trial sandbox past `3,600s` total lifetime)
    - **Ephemeral only** (`--persistent` / `"persistent": true` is refused with `403 trial_persistent_restricted` so promo trials stay single-use)
    - **Max `1` concurrent active sandbox** per account (`429 trial_concurrency_limit`) and **max `3` promo-trial launches per rolling 24 hours** (`429 trial_daily_account_limit`), plus per-subnet hourly rate limits (`429 trial_subnet_rate_limit`) and a global daily circuit breaker (`503 trial_global_cap_reached`).
+   - **Past `trial_daily_account_limit`:** a real-money top-up of `$1` or more moves the account to Full GA and lifts the limit. `hippius billing free-tier` can still report `paid_no_allowance` afterwards: that field does not reflect the sandbox tier (tracked in [hippius-cli#241](https://github.com/thenervelab/hippius-cli/issues/241)).
 3. **Full GA Tier (all sizes, concurrency & persistent `stop`/`start`)** — unlocked when your account holds **`>= $1.00` in settled, non-disputed, non-refunded real-money credit purchases** (`x402` USDC on Base, SN75 Gamma, TAO, hAlpha, Stripe card, Apple/Google Pay, or BTCPay Bitcoin) combined with positive [24-hour compute credit runway](/use/compute/billing#the-24-hour-balance-requirement) (`402 compute_runway` once past your monthly free hours).
 :::
 
@@ -164,6 +165,8 @@ curl -sS -X DELETE "$API/sbx_0123456789abcdef01234567/" \
 
 ## Reach a port inside a sandbox {#ports}
 
+A sandbox's ports are not reachable from the internet. `hippius sandbox get` shows no public address, and a service bound to `0.0.0.0:8080` inside the sandbox does not answer from the internet, neither on the sandbox's outbound (NAT) address nor on its private-network (`wt0`) address, on port 8080 or 8443.
+
 To reach a service running inside a sandbox, such as a dev server on port 8000, forward a port on your own machine to it:
 
 ```bash
@@ -171,7 +174,7 @@ hippius sandbox forward sbx_0123456789abcdef01234567 8080:8000
 curl http://127.0.0.1:8080/
 ```
 
-The forward relays to `127.0.0.1:8000` inside the sandbox over the same attested end-to-end mTLS session that `exec` uses. It is not a general TCP tunnel:
+The forward relays to `127.0.0.1:8000` inside the sandbox over the same attested end-to-end mTLS session that `exec` uses, so it also reaches a service bound to `0.0.0.0`. It is not a general TCP tunnel:
 
 <Unordered>
   <li><strong>Your machine only.</strong> The listener binds to <code>127.0.0.1</code>, or <code>::1</code> with <code>--bind ::1</code>. Any other address is refused. Every program and every user of your machine can connect to it, and their requests reach the sandbox as you.</li>
@@ -217,7 +220,7 @@ All templates boot a read-only `dm-verity` verified squashfs root filesystem pai
 | Size (`flavor`) | vCPUs | Memory | Encrypted NVMe Disk | Hourly Rate | Per-Second Rate | Trial Eligibility |
 |---|---|---|---|---|---|---|
 | `nano` | 1 vCPU | 2 GiB | 4 GiB | **`10 h/mo` free**, then **`$0.020 / hr`** (`$0.019589 / hr` exact) | **`$0.0000054 / sec`** | `$1+` Free Starter Allowance (`10 h/mo`), Promo-Credit Trial & Full GA |
-| `small` *(default)* | 1 vCPU | 4 GiB | 6 GiB | **`$0.039 / hr`** | **`$0.0000108 / sec`** | Promo-Credit Trial (up to 1h) & `$1+` Full GA |
+| `small` *(default)* | 1 vCPU | 4 GiB | 6 GiB | **`$0.039 / hr`** (`$0.039178 / hr` exact) | **`$0.0000108 / sec`** | Promo-Credit Trial (up to 1h) & `$1+` Full GA |
 | `medium` | 2 vCPUs | 8 GiB | 8 GiB | **`$0.078 / hr`** | **`$0.0000217 / sec`** | `$1+` Full GA |
 | `large` | 4 vCPUs | 16 GiB | 8 GiB | **`$0.155 / hr`** | **`$0.0000431 / sec`** | `$1+` Full GA |
 
@@ -264,7 +267,7 @@ hippius sandbox delete sbx_0123456789abcdef01234567 --yes
 ```
 
 <Unordered>
-  <li><strong>Pauses CPU billing on <code>stop</code>:</strong> unlike standard <a href="/use/virtual-machines#start-stop-and-reboot">Virtual Machines</a> (which remain billed at their full rate while stopped), calling <code>hippius sandbox stop &lt;id&gt;</code> (<code>POST /api/compute/sandboxes/&lt;id&gt;/stop/</code>) closes the active compute billing interval, sets <code>status: "paused"</code> and <code>expires_at: null</code>, and retains your encrypted disk across turns.</li>
+  <li><strong>Pauses CPU billing on <code>stop</code>:</strong> unlike standard <a href="/use/virtual-machines#start-stop-and-reboot">Virtual Machines</a> (which remain billed at their full rate while stopped), calling <code>hippius sandbox stop &lt;id&gt;</code> (<code>POST /api/compute/sandboxes/&lt;id&gt;/stop/</code>) closes the active compute billing interval, sets <code>status: "paused"</code> and <code>expires_at: null</code>, and retains your encrypted disk across turns. A file written before <code>stop</code> was still there after a <code>start</code> about 28 seconds later.</li>
   <li><strong>Auto-pause on TTL expiry:</strong> if a <code>persistent: true</code> sandbox in <code>ready</code> reaches <code>expires_at</code>, the platform reaper automatically pauses it (<code>status: "paused"</code>) rather than deleting your workspace. Only <code>hippius sandbox delete &lt;id&gt; --yes</code> (<code>DELETE /api/compute/sandboxes/&lt;id&gt;/</code>) permanently destroys a persistent sandbox and its disk.</li>
   <li><strong>Console controls:</strong> persistent sandboxes display a <strong>Persistent</strong> badge on <a href="https://console.hippius.com/dashboard/sandboxes">console.hippius.com/dashboard/sandboxes</a> with one-click <strong>Pause</strong> and <strong>Start</strong> actions.</li>
 </Unordered>
@@ -365,6 +368,7 @@ console.log("Connect with:", promoted.ssh_command); // hippius compute vms ssh <
 <Unordered>
   <li><strong>Moves:</strong> <code>/workspace</code> to <code>/workspace</code>, and <code>/home/sandbox</code> to the login user's home directory, except <code>/home/sandbox/.ssh</code>.</li>
   <li><strong>Does not move:</strong> <code>/tmp</code>, running processes, detached <code>jobs</code>, and secrets you passed with <code>--env</code> or <code>--env-file</code>. Set those again on the VM.</li>
+  <li><strong>File modes:</strong> migrated files currently arrive with mode <code>0600</code>, not their original mode (tracked in <a href="https://github.com/thenervelab/hippius-cli/issues/240">hippius-cli#240</a>). Run <code>chmod</code> on the VM for files that need another mode, such as scripts.</li>
   <li><strong>Size limit:</strong> the compressed archive is downloaded the same way as <code>hippius sandbox cp</code>, which refuses files over <strong>512 MiB</strong>. The archive is made and downloaded before the VM is launched. To move more, pass <code>--skip-files</code> and copy your data another way, for example through <a href="/use/quickstart">Object Storage</a>.</li>
 </Unordered>
 
@@ -372,14 +376,26 @@ console.log("Connect with:", promoted.ssh_command); // hippius compute vms ssh <
 
 The new VM is billed like any [VM](/use/compute/billing), from its first run until you delete it, running or stopped. Without `--flavor`, a `nano` sandbox ($0.020 an hour) becomes a Small VM (1 vCPU, 4 GB, 40 GB disk) at **$0.0438 an hour**, about $32 a month. With `--keep-sandbox` you pay for both until you delete the sandbox.
 
+Converting a `nano` sandbox holding one file with `--keep-sandbox` took about 115 seconds and returned `files_migrated: true`.
+
 ### If it fails part way {#convert-failures}
 
 <Unordered>
   <li><strong>The source sandbox could not be deleted:</strong> the conversion itself finished. The command exits with <code>partial_failure</code>; run <code>hippius sandbox delete &lt;sandbox_id&gt; --yes</code>.</li>
   <li><strong>The files could not be restored on the VM:</strong> the VM keeps running and is billed, and the sandbox is kept. Delete the VM with <code>hippius compute vms delete &lt;vm_id&gt; --yes</code> and convert again, or copy the files yourself.</li>
   <li><strong>A sealed VM could not be unlocked on first boot:</strong> the VM is launched and waits for its key. Run <code>hippius compute vms unlock &lt;vm_id&gt;</code>.</li>
+  <li><strong><code>--sealed</code> lands on a host below the firmware (TCB) floor:</strong> the unlock is refused and the VM stays in <code>awaiting_guardian</code>. The sandbox is kept and nothing is lost. Delete the VM with <code>hippius compute vms delete &lt;vm_id&gt; --yes</code> and convert again (tracked in <a href="https://github.com/thenervelab/hippius-cli/issues/241">hippius-cli#241</a>).</li>
   <li><strong><code>409 already_converted</code>:</strong> the sandbox was already converted to a VM that is still active. Its id is <code>converted_vm_id</code> in <code>hippius sandbox get &lt;sandbox_id&gt;</code>. Use that VM, or pass <code>--force-new</code> to launch another VM.</li>
 </Unordered>
+
+:::warning Do not interrupt a conversion
+If you stop `convert-to-vm` with Ctrl-C, it exits `130` and prints no `vm_id`, but the VM it launched can keep running and be billed. A plaintext copy of your files can also stay on your machine in `/tmp/hippius-promote-<uuid>/promote.tgz`. To clean up:
+
+1. Find the VM with `hippius compute vms list` and delete it with `hippius compute vms delete <vm_id> --yes`.
+2. Delete the `/tmp/hippius-promote-<uuid>/` directory.
+
+Tracked in [hippius-cli#239](https://github.com/thenervelab/hippius-cli/issues/239).
+:::
 
 All flags are in the [`convert-to-vm` reference](/use/compute/sandboxes/cli-and-api#hippius-sandbox-convert-to-vm).
 

@@ -125,7 +125,8 @@ with Sandbox.create(template="python-3.12", flavor="medium", ttl=3600) as sbx:
     )
 
 # Verify the saved receipt completely offline (no API token or network needed)
-verdict = Sandbox.verify_receipt("./exec-receipt.json")
+# expected_owner_pk is required: the owner's owner_ed25519_pk (hippius sandbox get), not taken from the receipt
+verdict = Sandbox.verify_receipt("./exec-receipt.json", expected_owner_pk="<OWNER_ED25519_PK>")
 assert verdict.verified is True
 print("verified measurement:", verdict.measurement, "stdout sha256:", verdict.stdout_sha256)
 ```
@@ -181,7 +182,7 @@ print("SSH command:", promoted["ssh_command"])  # hippius compute vms ssh <vm_id
 |---|---|
 | `Sandbox.create(*, template="python-3.12", flavor="small", region=None, ttl=None, persistent=False, env=None, idempotency_key=None, wait=True, wait_timeout=None, ...)` | Provisions and locally attests a new SEV-SNP sandbox VM (`persistent=True` enables `.stop()` / `.start()` on Full GA accounts); supports `with Sandbox.create(...) as sbx:` automatic teardown on exit. |
 | `Sandbox.get(sandbox_id, ...)` / `Sandbox.list(*, status=None, limit=None, ...)` | Fetches an existing sandbox or lists sandboxes on the account (`status` includes `"paused"`). |
-| `Sandbox.verify_receipt(receipt_file, *, expected_measurement=None, expected_owner_pk=None)` | Offline verification (`auth: none`) of a `hippius.sandbox-exec-receipt.v1` JSON file; returns `ReceiptVerification`. |
+| `Sandbox.verify_receipt(receipt_file, *, expected_owner_pk, expected_measurement=None)` | Offline verification (`auth: none`) of a `hippius.sandbox-exec-receipt.v1` JSON file; returns `ReceiptVerification`. |
 | `sbx.exec(cmd, *, cwd=None, env=None, timeout=None, shell=False, receipt_out=None, check=True)` | Runs a foreground command over end-to-end `:8443` RA-TLS mTLS and returns `ExecResult` (`exit_code`, `stdout`, `stderr`, `duration_ms`, `timed_out`, `truncated`, `signal`). Pass `check=False` to return non-zero exit results without raising `HippiusError`. |
 | `sbx.exec_detach(cmd, *, cwd=None, env=None, shell=False)` | Launches a detached background job inside `/tmp/.hippius-jobs/` and returns `DetachedJob` (`job_id`, `sandbox_id`, `pid`, `status`). |
 | `sbx.jobs()` / `sbx.get_job(job_id)` | Lists all detached background jobs (`list[DetachedJob]`) or inspects a single job's live status and `exit_code`. |
@@ -239,7 +240,8 @@ try {
 }
 
 // Verify the saved receipt offline without an API token
-const verdict = await Sandbox.verifyReceipt("./receipt.json");
+// expectedOwnerPk is required: the owner's owner_ed25519_pk (hippius sandbox get), not taken from the receipt
+const verdict = await Sandbox.verifyReceipt("./receipt.json", { expectedOwnerPk: "<OWNER_ED25519_PK>" });
 console.log(verdict.verified, verdict.measurement);
 ```
 
@@ -292,7 +294,7 @@ console.log("SSH command:", promoted.ssh_command); // hippius compute vms ssh <v
 |---|---|
 | `Sandbox.create(options?)` | Provisions and attests a new SEV-SNP sandbox (`template`, `flavor`, `region`, `ttl`, `persistent`, `env`, `idempotencyKey`, `wait`, `waitTimeout`). Implements `[Symbol.asyncDispose]()` for `await using`. |
 | `Sandbox.get(sandboxId, options?)` / `Sandbox.list(options?)` | Fetches an existing sandbox or lists sandboxes (`status`, `limit`). |
-| `Sandbox.verifyReceipt(receiptFile, options?)` | Offline verification (`auth: none`) of a `hippius.sandbox-exec-receipt.v1` JSON file (`expectedMeasurement`, `expectedOwnerPk`). |
+| `Sandbox.verifyReceipt(receiptFile, options)` | Offline verification (`auth: none`) of a `hippius.sandbox-exec-receipt.v1` JSON file (`expectedOwnerPk` required, `expectedMeasurement` optional). |
 | `sbx.exec(cmd, options?)` | Executes `cmd` (`readonly string[] \| string`) in the foreground over `:8443` mTLS (`cwd`, `env`, `timeout`, `shell`, `receiptOut`, `check`) and returns `ExecResult` (`exit_code`, `stdout`, `stderr`, `duration_ms`). |
 | `sbx.execDetach(cmd, options?)` | Starts a detached background job inside `/tmp/.hippius-jobs/` and returns `DetachedJob` (`job_id`, `sandbox_id`, `pid`, `status`). |
 | `sbx.jobs()` / `sbx.getJob(jobId)` | Lists detached background jobs (`DetachedJob[]`) or fetches one job's live status. |
