@@ -221,7 +221,8 @@ Manage detached background jobs started with `hippius sandbox exec <sandbox_id> 
 # List all detached jobs in the sandbox (job_id, pid, status, exit_code, cmd, cwd, started_at, log byte sizes)
 hippius sandbox jobs list <sandbox_id> [--owner-key-file <PATH>] [--direct]
 
-# Inspect live status (running | succeeded | failed | killed) and exit_code of one job
+# Inspect live status (running | succeeded | failed | killed | lost) and exit_code of one job
+# (lost: the job is gone with no exit code and was not stopped by `jobs kill`; CLI 0.31.0+)
 hippius sandbox jobs get <sandbox_id> <job_id> [--owner-key-file <PATH>] [--direct]
 
 # Read captured stdout.log (or stderr.log with --stderr), optionally limited to the last N lines
