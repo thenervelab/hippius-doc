@@ -76,7 +76,7 @@ To serve only a folder or host a single-page application, include `"prefix": "pu
 <TabItem value="console" label="Console">
 
 <Ordered>
-  <li>Open <strong>CDN</strong> in the sidebar and click <BgStyledText>New zone</BgStyledText>.</li>
+  <li>Open <strong>CDN &amp; WAF</strong> in the sidebar and click <BgStyledText>New zone</BgStyledText>.</li>
   <li>Pick the <strong>Bucket</strong>. Optionally enter a <strong>prefix</strong>, a folder such as <code>public/</code>, to serve only the objects under it.</li>
   <li>Give the zone a name, choose the shield region and the <strong>monthly spend cap</strong> ($20 by default, from $1 to $100,000).</li>
   <li>Create it. The default hostname serves within a few seconds.</li>
@@ -123,7 +123,7 @@ To publish a site:
   <li>Create a zone on it, with the folder as its prefix, such as <code>build/</code>.</li>
   <li>Turn on the index document and, for a single-page app, the fallback.</li>
   <li>Add your own domain: HTML on the default hostname is sandboxed, so serve the site from a custom domain.</li>
-  <li>After each deploy, purge what changed, or everything, on the <strong>Purge</strong> tab.</li>
+  <li>After each deploy, purge what changed, or everything, in the <strong>Purge the cache</strong> section of the <strong>Caching</strong> tab.</li>
 </Ordered>
 
 To publish a new version, purge `/index.html` (or a prefix that contains it, such as `/`), not the path `/` alone. The index document is cached under its object path, so a path purge of `/` leaves the old `/index.html` in the cache. The same goes for folders: purge the path `/docs/index.html`, or the prefix `/docs/`.
@@ -241,7 +241,7 @@ curl -sS -X POST "https://api.hippius.com/api/cdn/zones/$ZONE_ID/hostnames/socia
 </TabItem>
 <TabItem value="console" label="Console">
 
-On the zone's **Hostnames** tab, click <BgStyledText>Add domain</BgStyledText> and enter `social.example.com`. The console shows the exact DNS values for your domain, ready to copy (or offers **Set up automatically** for Cloudflare and Route 53).
+On the zone's **Domains** tab, click <BgStyledText>Add domain</BgStyledText> and enter `social.example.com`. The console shows the exact DNS values for your domain, ready to copy (or offers **Set up automatically** for Cloudflare and Route 53).
 
 </TabItem>
 </Tabs>
@@ -299,7 +299,7 @@ The console detects your DNS provider from your domain's nameservers and shows i
 
 ### Checking the records
 
-The domain is checked every minute for the first hour, every 10 minutes for a day, then hourly until 7 days after the first check. On the **Hostnames** tab, each of the three records has its own line:
+The domain is checked every minute for the first hour, every 10 minutes for a day, then hourly until 7 days after the first check. On the **Domains** tab, each of the three records has its own line:
 
 <Unordered>
   <li>✓: the record is in place.</li>
@@ -314,7 +314,7 @@ If a domain stops proving ownership (neither the CNAME nor the TXT points at the
 
 ### One-click setup (Cloudflare and Route 53)
 
-If your DNS is at Cloudflare or Route 53, <BgStyledText>Set up automatically</BgStyledText> on the **Hostnames** tab writes the records for you with a credential you paste:
+If your DNS is at Cloudflare or Route 53, <BgStyledText>Set up automatically</BgStyledText> on the **Domains** tab writes the records for you with a credential you paste:
 
 <Unordered>
   <li>The credential is used <strong>once</strong>, during that request, to write the records, then dropped. Hippius never stores it, logs it or shows it back.</li>
@@ -367,9 +367,9 @@ The two reminders respect the email notifications switch in your account setting
 
 **By default**, a zone caches successful responses (200 and 206) for 1 hour and 404s for 1 minute. Redirects (3xx) and server errors (5xx) aren't cached. Visitors get `Cache-Control: public, max-age=3600`. The origin's own `Cache-Control` and `Expires` are ignored. The query string isn't part of the cache key, and isn't sent to the bucket: a file is cached once per path.
 
-The **Cache rules** tab holds an ordered list of up to 50 rules. Each rule matches a path prefix, a glob or a list of file extensions, and sets one or more actions: how long the cache keeps a file (`edge_ttl`, in seconds, or `"origin"` to follow the object's own `Cache-Control` or `Expires`), how long browsers keep it (`browser_ttl`), which query parameters are part of the cache key, whether to bypass the cache, and whether to ignore `Set-Cookie`. Rules are evaluated top to bottom and the first match wins, whole: put specific rules first. Click <BgStyledText>Save rules</BgStyledText> to save the list.
+The **Cache rules** section of the zone's **Caching** tab holds an ordered list of up to 50 rules. Each rule matches a path prefix, a glob or a list of file extensions, and sets one or more actions: how long the cache keeps a file (`edge_ttl`, in seconds, or `"origin"` to follow the object's own `Cache-Control` or `Expires`), how long browsers keep it (`browser_ttl`), which query parameters are part of the cache key, whether to bypass the cache, and whether to ignore `Set-Cookie`. Rules are evaluated top to bottom and the first match wins, whole: put specific rules first. Click <BgStyledText>Save rules</BgStyledText> to save the list.
 
-The **Purge** tab invalidates what you name on every cache node: paths, folders (prefixes ending in `/`), or everything. The next request for it is fetched from the origin. A purge usually reaches every node in under a minute. A request names up to 1,000 paths or prefixes. You can purge up to 100 times a minute per zone, and everything once a minute.
+The **Purge the cache** section of the same tab invalidates what you name on every cache node: paths, folders (prefixes ending in `/`), or everything. The next request for it is fetched from the origin. A purge usually reaches every node in under a minute. A request names up to 1,000 paths or prefixes. You can purge up to 100 times a minute per zone, and everything once a minute.
 
 Through the CLI or REST API:
 
@@ -389,7 +389,7 @@ curl -sS -X POST "https://api.hippius.com/api/cdn/zones/$ZONE_ID/purge/" \
 
 ## Traffic stats
 
-The zone's **Stats** tab shows what it served over the last 24 hours, 7 days or 30 days: bytes, requests and cache hit ratio, a chart over time, a breakdown by the region of the cache node that answered, responses by status class, the bytes fetched from the bucket, and the requests refused and not billed (such as those of a paused zone). Traffic shows there within a few minutes.
+The zone's **Traffic** tab shows what it served over the last 24 hours, 7 days or 30 days: bytes, requests and cache hit ratio, a chart over time, a breakdown by the region of the cache node that answered, responses by status class, the bytes fetched from the bucket, and the requests refused and not billed (such as those of a paused zone). Traffic shows there within a few minutes.
 
 ## Prices
 

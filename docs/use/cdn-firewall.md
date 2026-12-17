@@ -14,11 +14,11 @@ import TabItem from '@theme/TabItem';
 
 The WAF decides on each cache node which requests to a [CDN zone](/use/cdn) are served. Use it to enable 1-click protection against autonomous offensive AI frameworks, block scrapers or whole countries, restrict an admin path to your office's addresses, or slow down a client that hammers the zone. It runs inside hardware-attested CDN confidential VMs before CORS, the HTTPS redirect, the cache and the bucket, so a blocked request never reaches any of them, and a blocked request is never billed. The WAF itself is a paid add-on: see [Tiers and prices](#tiers-and-prices).
 
-The WAF is available on every CDN zone, from the zone's **Security** tab.
+The WAF is available on every CDN zone, from the zone's **Firewall** tab (open **CDN & WAF** in the console sidebar, then the zone).
 
 ## How it works
 
-The WAF is an add-on per zone, on the zone's **Security** tab. It has three modes:
+The WAF is an add-on per zone, on the zone's **Firewall** tab. It has three modes:
 
 | Mode | What happens |
 |---|---|
@@ -26,7 +26,7 @@ The WAF is an add-on per zone, on the zone's **Security** tab. It has three mode
 | **Log only** | Every rule is evaluated and its matches are counted, but no request is refused. Use it to try rules on real traffic. |
 | **On** | Rules are enforced: matching requests are blocked, allowed or logged. |
 
-Each save publishes a new **version** of the zone's WAF. The **Overview** shows on how many live cache nodes the version is deployed, usually within 10 seconds. A zone can publish once every 5 seconds and 200 times a day.
+Each save publishes a new **version** of the zone's WAF. The **Firewall** section at the top of the **Firewall** tab shows on how many live cache nodes the version is deployed, usually within 10 seconds. A zone can publish once every 5 seconds and 200 times a day.
 
 Custom rules run first, then the five managed [Agentic Offensive Frameworks (AOF) Shield](#agentic-offensive-frameworks-aof-shield) signature and IoC rules (skipped when a custom **Allow** rule matched), then rate limits (custom rate limits and, when enabled, `aof_rl_enum`).
 
@@ -163,9 +163,9 @@ curl -sS -X PATCH "https://api.hippius.com/api/cdn/zones/<zone_id>/waf/" \
 <TabItem value="console" label="Console">
 
 <Ordered>
-  <li>Open <strong>CDN</strong> &rarr; select your zone &rarr; <strong>Security</strong> &rarr; <strong>Overview</strong>.</li>
+  <li>Open <strong>CDN &amp; WAF</strong> &rarr; select your zone &rarr; <strong>Firewall</strong>.</li>
   <li>Ensure the WAF mode is set to <strong>On</strong> (or <strong>Log only</strong> to audit without refusing requests).</li>
-  <li>Under <strong>Agentic Offensive Frameworks (AOF) Shield</strong>, choose <strong>Block</strong> (or <strong>Log</strong>) and optionally enable the <strong>Anti-enumeration burst limit</strong> (<code>180 req/min</code> per <code>ip+host</code>, <code>300s</code> ban).</li>
+  <li>Under <strong>Attack shield (Managed AOF Shield)</strong>, choose <strong>Block</strong> (or <strong>Log</strong>) and optionally tick <strong>Slow down path scanning</strong> (<code>180 req/min</code> per <code>ip+host</code>, <code>300s</code> ban).</li>
   <li>Save to publish the updated policy to all live edge CVMs within seconds.</li>
 </Ordered>
 
@@ -220,21 +220,23 @@ A list holds IP addresses and networks (`203.0.113.7`, `198.51.100.0/24`, `2001:
 
 ## Block page
 
-A request blocked by a custom rule gets `403 Forbidden` (the default) or `429 Too Many Requests`, as you choose, with a static body of at most 4 KB in plain text (the default), HTML or JSON. Rate-limited requests always get `429`, with the same body. Set it on the **Overview**.
+A request blocked by a custom rule gets `403 Forbidden` (the default) or `429 Too Many Requests`, as you choose, with a static body of at most 4 KB in plain text (the default), HTML or JSON. Rate-limited requests always get `429`, with the same body. Set it in **Block page**, under **Lists, block page and tools** on the **Firewall** tab.
 
 `{ref}` in the body is replaced by the request's reference, the same one the sampled events show, so a visitor can quote it to you.
 
 ## Analytics and sampled events
 
+Both are under **Firewall activity** on the zone's **Traffic** tab.
+
 <Unordered>
   <li><strong>Analytics</strong>: matches over the last 24 hours, 7 days or 30 days, grouped by rule, action or country. Counters are kept 35 days.</li>
   <li><strong>Events</strong>: a sample of the requests that matched a rule, with the time, the request's reference, the rule and action, the visitor's IP address, country and AS number, the method, host and path, the names of the query parameters (never their values), the user agent and the HTTP version. Requests that match no rule are never recorded.</li>
-  <li>Events are kept 24 hours on Standard and 7 days on Advanced, and are visible to CDN operators and admins only. Turn off <strong>Keep sampled events</strong> on the <strong>Overview</strong> to stop sampling.</li>
+  <li>Events are kept 24 hours on Standard and 7 days on Advanced, and are visible to CDN operators and admins only. Untick <strong>Keep samples of matched requests</strong> in the <strong>Firewall</strong> section of the <strong>Firewall</strong> tab to stop sampling.</li>
 </Unordered>
 
 ## Versions and rollback
 
-The last 50 published versions are listed on **Versions**. **Roll back** publishes a copy of an older version as the newest one, so the history is never rewritten.
+The last 50 published versions are listed under **Version history**, in **Lists, block page and tools** on the **Firewall** tab. **Roll back** publishes a copy of an older version as the newest one, so the history is never rewritten.
 
 ## Tiers and prices
 
