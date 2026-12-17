@@ -162,6 +162,35 @@ curl -sS -X DELETE "$API/sbx_0123456789abcdef01234567/" \
 `hippius auth login --web` does **not** request `sandbox` by default, and tokens with `compute` or `read` scopes are refused on `/api/compute/sandboxes/`. Always include `sandbox` (or `sandbox:read` for read-only status checks) in `--scopes`. With zero-install mode (CLI `0.29+`), a least-privilege token carrying **only** `--scopes sandbox` is sufficient for full lifecycle and workload execution. See [Authentication and Opt-In PAT Scopes](/use/compute/sandboxes/cli-and-api#authentication-and-opt-in-pat-scopes).
 :::
 
+## Reach a port inside a sandbox {#ports}
+
+To reach a service running inside a sandbox, such as a dev server on port 8000, forward a port on your own machine to it:
+
+```bash
+hippius sandbox forward sbx_0123456789abcdef01234567 8080:8000
+curl http://127.0.0.1:8080/
+```
+
+The forward relays to `127.0.0.1:8000` inside the sandbox over the same attested end-to-end mTLS session that `exec` uses. It is not a general TCP tunnel:
+
+<Unordered>
+  <li><strong>Your machine only.</strong> The listener binds to <code>127.0.0.1</code>, or <code>::1</code> with <code>--bind ::1</code>. Any other address is refused. Every program and every user of your machine can connect to it, and their requests reach the sandbox as you.</li>
+  <li><strong>One request per connection.</strong> Each connection carries one HTTP/1.x request of up to 4 MiB (or one burst of raw bytes) and one answer of up to 16 MiB, within 60 seconds. There is no keep-alive.</li>
+  <li><strong>What does not work.</strong> WebSockets and other <code>Upgrade</code> requests (answered <code>501</code>), and protocols where the server speaks first, such as SSH or MySQL.</li>
+  <li><strong>Host check.</strong> An HTTP request whose <code>Host</code> is not <code>localhost</code>, an address in <code>127.0.0.0/8</code> or <code>::1</code> is answered <code>403</code>. Pass <code>--allow-host app.localhost</code> (repeatable) to allow another name.</li>
+  <li><strong>Errors.</strong> A request that cannot be relayed is answered <code>502</code>, or <code>504</code> when it runs out of time, and the forward keeps running.</li>
+  <li><strong>In tests.</strong> <code>--max-connections N</code> exits <code>0</code> after <code>N</code> relayed requests. A connection that sends nothing, or is refused, does not count.</li>
+</Unordered>
+
+To put a service on the internet, [convert the sandbox to a VM](#converting-a-sandbox-to-a-vm), then publish its port on an HTTPS address:
+
+```bash
+hippius sandbox convert-to-vm sbx_0123456789abcdef01234567 --yes
+hippius compute exposures create <vm_id> --port 8000 --yes
+```
+
+See [Publish a web service on an HTTPS address](/use/compute/networking#publish-a-web-service-on-an-https-address) and the [`forward` reference](/use/compute/sandboxes/cli-and-api#hippius-sandbox-forward).
+
 ## How Control Plane and Data Plane Separate
 
 1. **Owner key generation (`hippius`):** on first use, `hippius` generates a local Ed25519 key pair at `~/.config/hippius/sandbox_owner.key` (`0600`, overridable via `--owner-key-file`) and sends only the 64-hex public key (`owner_ed25519_pk`) when calling `POST /api/compute/sandboxes/`.
@@ -249,14 +278,14 @@ Start fast in a sandbox when an AI agent or developer is prototyping untrusted c
 | **Cold boot &amp; root filesystem** | **`< 18s`** from a read-only `dm-verity` verified squashfs rootfs + 4–8 GiB writable LUKS2 volume (`/workspace`, `/home/sandbox`, `/tmp`). | Full writable LUKS2 root disk (40 GiB+ by size) booting Ubuntu 24.04 LTS (`~2–4 min` initial provisioning). |
 | **Privileges &amp; system packages** | Locked-down unprivileged user — **no `root`, no `sudo`, no `sshd`**, immutable system binaries. | Full **`root` / `sudo`** (`apt`, systemd services, [Docker &amp; Compose](/use/compute/docker), custom daemons). |
 | **Interactive access** | `hippius sandbox exec`, `jobs`, `cp`, and loopback `forward` over `:8443` RA-TLS mTLS. | Full **OpenSSH** (zero-install `hippius compute vms ssh <vm_id>` or public/private IP) and browser **Web Terminal**. |
-| **Lifetime, backups &amp; networking** | Active window up to `24h` (`86,400s`; pauses CPU billing on `--persistent` `stop`); no public IP or published ports. | **No 24-hour TTL**, scheduled encrypted [VM backups](/use/compute/vm-backups) &amp; [failover](/use/compute/vm-failover), optional public IPv4 &amp; firewall, published HTTPS ports, and optional [Zero-KBS Sealed customer-held disk keys (`--sealed`)](/use/compute/sealed-customer-keys). |
+| **Lifetime, backups &amp; networking** | Active window up to `24h` (`86,400s`; pauses CPU billing on `--persistent` `stop`); no public IP or published ports; reach a port with [`hippius sandbox forward`](#ports). | **No 24-hour TTL**, scheduled encrypted [VM backups](/use/compute/vm-backups) &amp; [failover](/use/compute/vm-failover), optional public IPv4 &amp; firewall, published HTTPS ports, and optional [Zero-KBS Sealed customer-held disk keys (`--sealed`)](/use/compute/sealed-customer-keys). |
 
 `hippius sandbox convert-to-vm <sandbox_id>` (CLI `0.29+`) promotes any `ready` or `paused` sandbox into a matching Ubuntu 24.04 LTS Confidential VM **end-to-end without Hippius ever seeing your plaintext files**:
 
 <Ordered>
   <li><strong>Hardware-attested archive export (<code>SHA-256</code> verified):</strong> if the sandbox is <code>paused</code>, <code>hippius</code> automatically resumes it (<code>POST /api/compute/sandboxes/&lt;sandbox_id&gt;/start/</code>) and waits for <code>ready</code>. It then opens the hardware-attested RA-TLS mTLS (<code>:8443</code>) session using your local <code>owner_ed25519</code> key, streams a deterministic <code>.tgz</code> archive of <code>/workspace</code> and <code>/home/sandbox</code> into a mode-<code>0600</code> local temporary directory, deletes the temporary staging archive inside the sandbox, and verifies that the local <code>SHA-256</code> digest matches the enclave's <code>sha256sum</code>.</li>
   <li><strong>Confidential VM provisioning (<code>POST /api/compute/sandboxes/&lt;sandbox_id&gt;/convert-to-vm/</code>):</strong> <code>hippius</code> ensures an OpenSSH key for the new VM (using <code>--ssh-key-id</code>, reading <code>--ssh-identity-file</code>, or auto-generating <code>~/.config/hippius/vm_ssh/id_ed25519</code> with mode <code>0600</code> when absent) and provisions an active non-sandbox Ubuntu 24.04 LTS Confidential VM matching or exceeding the sandbox's vCPU, RAM, disk, and region (a <code>nano</code> sandbox promotes to a <code>small</code> Confidential VM — <code>1 vCPU / 4 GiB / 40 GiB</code> — by default when <code>--flavor</code> is omitted). When <code>--sealed</code> is passed, <code>hippius</code> binds the VM to your local 24-word BIP-39 vault (<a href="/use/compute/sealed-customer-keys"><code>key_mode="customer"</code></a>, <code>guardian_pubkey</code>) and automatically executes all 6 local SEV-SNP + anti-rollback verification gates to unlock the LUKS2 disk over HPKE on first boot.</li>
-  <li><strong>End-to-end encrypted OpenSSH restore &amp; cleanup:</strong> once the new VM reaches <code>running</code>, <code>hippius</code> mints a single-use 60-second SSH relay ticket via <code>POST /api/compute/vms/&lt;vm_id&gt;/ssh-ticket/</code> (<code>hippius compute vms ssh-proxy</code>), streams the archive over end-to-end encrypted OpenSSH, verifies the archive <code>SHA-256</code> inside the new VM, restores <code>/workspace</code> (owned by <code>ubuntu:ubuntu</code>) and <code>/home/sandbox</code> into <code>/home/ubuntu</code> (preserving <code>/home/ubuntu/.ssh/authorized_keys</code>), runs a best-effort runtime check for <code>python-3.12</code> or <code>node-22</code> templates, and tears down the source sandbox (<code>DELETE /api/compute/sandboxes/&lt;sandbox_id&gt;/</code>) so you are not double-billed — unless <code>--keep-sandbox</code> is passed.</li>
+  <li><strong>End-to-end encrypted OpenSSH restore &amp; cleanup:</strong> once the new VM reaches <code>running</code>, <code>hippius</code> mints a single-use 60-second SSH relay ticket via <code>POST /api/compute/vms/&lt;vm_id&gt;/ssh-ticket/</code> (<code>hippius compute vms ssh-proxy</code>), streams the archive over end-to-end encrypted OpenSSH, verifies the archive <code>SHA-256</code> inside the new VM, restores <code>/workspace</code> (owned by the VM's login user, <code>ubuntu</code> on Ubuntu images) and <code>/home/sandbox</code> into that user's home directory (preserving <code>~/.ssh/authorized_keys</code>), runs a best-effort runtime check for <code>python-3.12</code> or <code>node-22</code> templates, and tears down the source sandbox (<code>DELETE /api/compute/sandboxes/&lt;sandbox_id&gt;/</code>) so you are not double-billed — unless <code>--keep-sandbox</code> is passed.</li>
 </Ordered>
 
 <Tabs groupId="sandbox-convert-client">
@@ -330,6 +359,29 @@ console.log("Connect with:", promoted.ssh_command); // hippius compute vms ssh <
 
 </TabItem>
 </Tabs>
+
+### What moves to the VM, and what does not {#convert-what-moves}
+
+<Unordered>
+  <li><strong>Moves:</strong> <code>/workspace</code> to <code>/workspace</code>, and <code>/home/sandbox</code> to the login user's home directory, except <code>/home/sandbox/.ssh</code>.</li>
+  <li><strong>Does not move:</strong> <code>/tmp</code>, running processes, detached <code>jobs</code>, and secrets you passed with <code>--env</code> or <code>--env-file</code>. Set those again on the VM.</li>
+  <li><strong>Size limit:</strong> the compressed archive is downloaded the same way as <code>hippius sandbox cp</code>, which refuses files over <strong>512 MiB</strong>. The archive is made and downloaded before the VM is launched. To move more, pass <code>--skip-files</code> and copy your data another way, for example through <a href="/use/quickstart">Object Storage</a>.</li>
+</Unordered>
+
+### What it costs {#convert-cost}
+
+The new VM is billed like any [VM](/use/compute/billing), from its first run until you delete it, running or stopped. Without `--flavor`, a `nano` sandbox ($0.020 an hour) becomes a Small VM (1 vCPU, 4 GB, 40 GB disk) at **$0.0438 an hour**, about $32 a month. With `--keep-sandbox` you pay for both until you delete the sandbox.
+
+### If it fails part way {#convert-failures}
+
+<Unordered>
+  <li><strong>The source sandbox could not be deleted:</strong> the conversion itself finished. The command exits with <code>partial_failure</code>; run <code>hippius sandbox delete &lt;sandbox_id&gt; --yes</code>.</li>
+  <li><strong>The files could not be restored on the VM:</strong> the VM keeps running and is billed, and the sandbox is kept. Delete the VM with <code>hippius compute vms delete &lt;vm_id&gt; --yes</code> and convert again, or copy the files yourself.</li>
+  <li><strong>A sealed VM could not be unlocked on first boot:</strong> the VM is launched and waits for its key. Run <code>hippius compute vms unlock &lt;vm_id&gt;</code>.</li>
+  <li><strong><code>409 already_converted</code>:</strong> the sandbox was already converted to a VM that is still active. Its id is <code>converted_vm_id</code> in <code>hippius sandbox get &lt;sandbox_id&gt;</code>. Use that VM, or pass <code>--force-new</code> to launch another VM.</li>
+</Unordered>
+
+All flags are in the [`convert-to-vm` reference](/use/compute/sandboxes/cli-and-api#hippius-sandbox-convert-to-vm).
 
 :::info Scopes, billing runway & Console provenance
 - **Scopes & paid VM runway:** because converting launches a standard Compute VM, your token must carry both `sandbox` and `compute` scopes (`vms` `admin` role in shared accounts), and your balance must satisfy the standard [24-hour compute balance requirement](/use/compute/billing#the-24-hour-balance-requirement) (promo-credit trial accounts without settled balance/runway are refused with `402`). Remember that once launched, a full Compute VM remains billed while stopped until deleted.

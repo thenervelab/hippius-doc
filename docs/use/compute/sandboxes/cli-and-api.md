@@ -249,17 +249,19 @@ hippius sandbox forward <sandbox_id> 8080:8000 \
   [--owner-key-file <PATH>] \
   [--direct]
 
-# Explicit flags (--local-port 0 lets the OS assign a free local loopback port; --guest-port aliases --remote-port; --max-requests aliases --max-connections)
+# Explicit flags (--local-port 0 lets the OS assign a free local loopback port)
 hippius sandbox forward <sandbox_id> \
   --local-port 0 \
   --remote-port 8000 \
-  [--max-requests 10]
+  [--max-connections 10]
 ```
 
-- `<LOCAL_PORT>:<REMOTE_PORT>` *(or `--local-port <0..65535> --remote-port <1..65535>` / `--guest-port`)*: local loopback port (`0` picks an ephemeral OS port) mapped to `127.0.0.1:<REMOTE_PORT>` inside the sandbox.
+- `<LOCAL_PORT>:<REMOTE_PORT>` *(or `--local-port <0..65535> --remote-port <1..65535>`)*: local loopback port (`0` picks an ephemeral OS port) mapped to `127.0.0.1:<REMOTE_PORT>` inside the sandbox.
 - `--bind`: local loopback IP address (`127.0.0.1` default, or `::1`; non-loopback addresses are refused so forwarded services are never exposed to your LAN).
-- `--max-connections` *(alias `--max-requests`)*: stop cleanly and exit `0` after forwarding `N` local connections (`1..1,000,000`), ideal for automated tests and agent health probes.
+- `--max-connections`: stop and exit `0` after relaying `N` requests (`1..1,000,000`); a connection that sends nothing or is refused does not count. Useful in tests and health probes.
 - `--allow-host` *(repeatable)*: an HTTP request is relayed only when its `Host` is `localhost`, an address in `127.0.0.0/8`, or `::1` (any port), or a name given here, such as `app.localhost`; any other `Host` gets `403`. Requests with no `Host` and non-HTTP bytes are relayed.
+
+Each connection carries one request and one answer (up to 4 MiB in, 16 MiB out, within 60 seconds), with no keep-alive; WebSockets get `501`, and SSH or MySQL do not work. See [Reach a port inside a sandbox](/use/compute/sandboxes#ports).
 
 ### `hippius sandbox verify-receipt`
 
@@ -357,6 +359,11 @@ hippius sandbox convert-to-vm <sandbox_id> \
   [--passphrase-stdin] \
   [--keep-sandbox] \
   [--skip-files] \
+  [--force-new] \
+  [--no-wait] \
+  [--wait-timeout <1..3600>] \
+  [--owner-key-file <PATH>] \
+  [--direct] \
   --yes
 ```
 
@@ -366,14 +373,22 @@ hippius sandbox convert-to-vm <sandbox_id> \
 - `--sealed` / `--passphrase-stdin`: launch the new VM in [Zero-KBS Customer-Held Key mode](/use/compute/sealed-customer-keys) (`key_mode="customer"`, `guardian_pubkey` from `~/.config/hippius/seal_vault.json`) and automatically run the 6-gate local SEV-SNP + anti-rollback HPKE unlock when the VM reaches `awaiting_guardian`.
 - `--keep-sandbox`: keep the source sandbox instead of calling `DELETE /api/compute/sandboxes/<sandbox_id>/` after file restoration completes.
 - `--skip-files`: provision the matching Confidential VM without exporting or restoring `/workspace` and `/home/sandbox`.
+- `--force-new`: launch a new VM even if this sandbox was already converted to a VM that is still active (otherwise the API answers `409 already_converted`).
+- `--no-wait`: return right after the VM is requested, without waiting for `running` or deleting the source sandbox. It **requires `--skip-files`**, because moving the files needs a running VM; without it the command exits `2` (`usage`).
+- `--wait-timeout`: how many seconds to wait for the new VM to reach `running`, `1` to `3600` (default `300`).
+- `--owner-key-file`: the mode-`0600` sandbox owner key used to export the files (default `~/.config/hippius/sandbox_owner.key`).
+- `--direct`: export the files over your enrolled private network (`https://<wt0_ip>:8443`) instead of the default L4 tunnel.
 
-Unless `--skip-files` is set, `hippius` automatically starts a `paused` sandbox, exports a deterministic `.tgz` archive of `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS (`:8443`), verifies the archive `SHA-256` locally inside a `0600` temp directory, deletes the temporary archive in the sandbox, waits for the new VM to reach `running`, streams the archive over end-to-end encrypted OpenSSH (`ProxyCommand="hippius compute vms ssh-proxy <vm_id>"` via single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/`), verifies `sha256sum` inside the new VM, extracts `/workspace` (`chown -R ubuntu:ubuntu /workspace`) and `/home/sandbox` into `/home/ubuntu` (preserving `/home/ubuntu/.ssh/authorized_keys`), checks `python-3.12` / `node-22` runtime availability, and outputs:
+What moves, what it costs and what to do when a step fails: see [Converting a sandbox to a VM](/use/compute/sandboxes#converting-a-sandbox-to-a-vm). The compressed archive must be 512 MiB or less, the same limit as `hippius sandbox cp`.
+
+Unless `--skip-files` is set, `hippius` automatically starts a `paused` sandbox, exports a deterministic `.tgz` archive of `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS (`:8443`), verifies the archive `SHA-256` locally inside a `0600` temp directory, deletes the temporary archive in the sandbox, waits for the new VM to reach `running`, streams the archive over end-to-end encrypted OpenSSH (`ProxyCommand="hippius compute vms ssh-proxy <vm_id>"` via single-use `POST /api/compute/vms/<vm_id>/ssh-ticket/`), verifies `sha256sum` inside the new VM, extracts `/workspace` (owned by the VM's login user, `ubuntu` on Ubuntu images) and `/home/sandbox` into that user's home directory (preserving `~/.ssh/authorized_keys`), checks `python-3.12` / `node-22` runtime availability, and outputs:
 
 ```json title="Output — hippius sandbox convert-to-vm --output json"
 {
   "sandbox_id": "sbx_0123456789abcdef01234567",
   "vm_id": "hipc-12-9a8b7c6d",
   "status": "running",
+  "key_mode": "hippius",
   "files_migrated": true,
   "archive_sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
   "sandbox_deleted": true,

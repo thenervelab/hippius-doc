@@ -430,11 +430,11 @@ The fields a verification uses:
     "nonce_param": "nonce",
     "status_url": "http://203.0.113.7:9080/status",
     "bound_to_connection": false,
-    "verify_command": "hipc compute app-engine verify --url http://203.0.113.7:9080 --compose-file docker-compose.yaml",
+    "verify_command": "hippius compute app-engine verify --url http://203.0.113.7:9080 --compose-file docker-compose.yaml",
     "tls_url": "tls://203.0.113.7:9443",
     "app_tls_url": "tls://203.0.113.7:443",
-    "tls_verify_command": "hipc compute app-engine verify --url tls://203.0.113.7:443 --compose-file docker-compose.yaml",
-    "push_secrets_command": "hipc compute app-engine apps push-secrets hipc-12-1a2b3c4d --compose-file docker-compose.yaml --owner-key-file owner.pem --secrets-file secrets.json --yes"
+    "tls_verify_command": "hippius compute app-engine verify --url tls://203.0.113.7:443 --compose-file docker-compose.yaml",
+    "push_secrets_command": "hippius compute app-engine apps push-secrets hipc-12-1a2b3c4d --compose-file docker-compose.yaml --owner-key-file owner.pem --secrets-file secrets.json --yes"
   },
   "evidence_proxy": {
     "url": "/api/compute/app-engine/apps/hipc-12-1a2b3c4d/evidence/",
