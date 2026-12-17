@@ -71,6 +71,8 @@ A failure prints one JSON object as the last line of stderr: `{"error":{"code","
 
 When a failed command still printed a document on stdout, keep it: it is what was done, and may hold a new id or a one-time secret. When `side_effects` is `partial`, read the resource before running the write again; it may have happened. `hippius` never retries on its own.
 
+A signal ends `hippius` the default way (exit 130 for Ctrl-C, 143 for SIGTERM). Once its launch may have been sent, `hippius sandbox create` first prints an `unavailable` error with `side_effects` `partial` (no answer yet) or a `partial_failure` with the launch answer on stdout, then dies by the signal. A sandbox may be running and billed: run `hippius sandbox list` before launching again, or repeat with the same `--idempotency-key`, which the API deduplicates on.
+
 ## Safety rules
 
 - **The user signs in, or an autonomous agent uses its own wallet key.** `hippius auth login`, in the user's own terminal, signs in through their browser with a device code, and `hippius auth login --paste` asks for an API token at a hidden prompt. An autonomous agent with no human generates and stores its own 12-word key in a mode-`0600` file via `hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes`. Never ask a user for their token, a 12-word access key, a seed phrase, or a password in the chat, and never put one on a command line, where it lands in the shell history. `hippius` refuses a seed phrase, and a token it already holds, on its command line; don't rely on that. In CI, the token is the runner's `HIPPIUS_TOKEN` secret.

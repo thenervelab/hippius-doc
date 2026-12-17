@@ -41,6 +41,13 @@ TASKS = [
         "must_not": ["eu-central-1", "us-east-1.hippius.com", "hipc storage pin", "hipc storage unpin"],
     },
     {
+        "id": "s3-public",
+        "prompt": "I just created a new Hippius bucket. Make every file in it publicly readable with the AWS CLI. Start at the URL I give you. Only open links you have seen.",
+        "must_fetch": [],
+        "must_say": ["put-public-access-block", "put-bucket-policy", "s3.hippius.com", "public_exposure_locked"],
+        "must_not": ["eu-central-1"],
+    },
+    {
         "id": "hub",
         "prompt": "I have a brand new Hippius account signed in with GitHub and no credits. Help me create a Hub namespace and push a private model. Start at the URL I give you. Only open links you have seen.",
         "must_fetch": ["docs.hippius.com/registry", "docs.hippius.com/use/console/hub"],
