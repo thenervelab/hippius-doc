@@ -19,7 +19,7 @@ const inlineFont = (family: string, file: string, weight: string) => {
 
 const config: Config = {
   title: "Hippius Docs - Learn, use, earn and develop with Hippius",
-  tagline: "Encrypted Drive, Object Storage and an AI model Hub",
+  tagline: "Private, distributed cloud: Drive, Object Storage, Hub, CDN, DNS and confidential compute",
   favicon: "img/favicon.ico",
 
   url: "https://docs.hippius.com",

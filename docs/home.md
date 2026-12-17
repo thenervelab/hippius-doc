@@ -1,13 +1,13 @@
 # Welcome to Hippius
 
-Hippius is a **transparent, distributed, anonymous cloud storage platform** built on a custom Substrate blockchain, leveraging Arion distributed storage and S3-compatible endpoints for seamless integration.
+Hippius is a private, distributed cloud. One account and one balance for Drive, Object Storage, the Hub, CDN, DNS and confidential compute.
 
-## Why Choose Hippius?
+## Why Hippius?
 
-- **Distributed Storage**: Store files on our distributed Arion network via S3-compatible endpoints for enterprise-grade compatibility.
-- **Blockchain-Powered**: Our Substrate blockchain ensures transparency and trust, with staking and rewards for network participants.
-- **Anonymous & Secure**: Protect your data with anonymous storage solutions, backed by cryptographic guarantees.
-- **Easy to Use**: Host websites, publish apps, manage accounts, and bridge assets—all with simple tools.
+- **Private**: your files are encrypted on your device, and your VMs' memory can't be read by the host.
+- **Distributed**: independent servers in several countries, not one provider.
+- **Fair**: no egress fees, start everything for $1.
+- **Agent-ready**: one command line and an MCP server run the whole account.
 
 ## Get Started
 
