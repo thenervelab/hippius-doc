@@ -12,7 +12,7 @@ name: llms
 # Deprecated public repos are named in static/llms.txt and have no llms.txt:
 #   the IPFS-era hipc (0.0.x, 0.1.x), hippius-storage-miner, the hippius SDKs
 #   (Python, TypeScript, Rust), hippius-sync-engine, and other IPFS-era tools.
-# The current hipc (thenervelab/hippius-cli, 0.17+) is live: the index links its
+# The Hippius command line (thenervelab/hippius-cli) is live: the index links its
 # docs/agents.md.
 # Hippius VMs are listed under Coming soon. hippius-cvm is not client-facing
 # and is not in the index.
@@ -31,8 +31,10 @@ on:
     paths:
       - "static/llms.txt"
       - "static/llms-full.txt"
+      - "static/llms-drive.txt"
       - "docs/**"
       - "scripts/llms_check.py"
+      - "scripts/sync_hip_agents.py"
       - "scripts/llms_agent_eval.py"
       - "scripts/llms_live_smoke.py"
       - ".github/workflows/llms.yml"
@@ -54,6 +56,15 @@ jobs:
       - name: Check links (strict once the leaves are merged)
         if: github.event_name != 'pull_request'
         run: python scripts/llms_check.py --mode strict
+      # docs/cli/agents.md and docs/cli/agents/*.md mirror docs/agents.md and docs/agents/*.md
+      # of the CLI repository; the check fails when a page differs from the regenerated one.
+      # Lenient warns while a source page is not on the CLI repository's main yet, strict fails.
+      - name: Check the CLI agent pages are in sync (lenient on pull requests)
+        if: github.event_name == 'pull_request'
+        run: python scripts/sync_hip_agents.py --check --mode lenient
+      - name: Check the CLI agent pages are in sync (strict)
+        if: github.event_name != 'pull_request'
+        run: python scripts/sync_hip_agents.py --check --mode strict
 
   agent:
     if: github.event_name != 'pull_request'

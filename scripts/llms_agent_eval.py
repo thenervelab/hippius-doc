@@ -5,8 +5,8 @@ The agent may fetch a URL it has already seen in a fetched page. Guessing a
 URL fails the task. Needs LLM_API_KEY. LLM_BASE_URL defaults to the xAI API
 and LLM_MODEL defaults to grok-4-fast.
 
-Until the docs PR and the leaf PRs are merged, the live file is still the old
-S3 manual. This script skips, with a warning, until that file is the index.
+Until the docs PR and the leaf PRs are merged, the live file may still be the
+previous version. This script skips, with a warning, until Free Plan v3 is live.
 """
 
 import json
@@ -35,27 +35,43 @@ TASKS = [
     {
         "id": "s3",
         "prompt": "I have never used Hippius. Show me how to upload one file with the AWS CLI. Start at the URL I give you. Only open links you have seen.",
-        "must_fetch": ["hippius-s3"],
+        "must_fetch": ["hippius-s3", "docs.hippius.com/use/quickstart"],
+        "must_fetch_mode": "any",
         "must_say": ["s3.hippius.com", "hip_"],
-        "must_not": ["eu-central-1", "us-east-1.hippius.com", "brew install hipc"],
+        "must_not": ["eu-central-1", "us-east-1.hippius.com", "hipc storage pin", "hipc storage unpin"],
+    },
+    {
+        "id": "s3-public",
+        "prompt": "I just created a new Hippius bucket. Make every file in it publicly readable with the AWS CLI. Start at the URL I give you. Only open links you have seen.",
+        "must_fetch": [],
+        "must_say": ["put-public-access-block", "put-bucket-policy", "s3.hippius.com", "public_exposure_locked"],
+        "must_not": ["eu-central-1"],
     },
     {
         "id": "hub",
-        "prompt": "I have a brand new Hippius account with no credits. Help me create a Hub namespace and push a model. Start at the URL I give you. Only open links you have seen.",
-        "must_fetch": ["hippius-hub"],
-        "must_say": ["10 credit", "provision"],
-        "must_not": ["eu-central-1"],
+        "prompt": "I have a brand new Hippius account signed in with GitHub and no credits. Help me create a Hub namespace and push a private model. Start at the URL I give you. Only open links you have seen.",
+        "must_fetch": ["docs.hippius.com/registry", "docs.hippius.com/use/console/hub"],
+        "must_fetch_mode": "any",
+        "must_say": ["huggingface_hub", "hub.hippius.com", "10 gib"],
+        "must_not": ["eu-central-1", "balance of at least $10", "10 credit", "pip install hippius_hub", "hippius-hub upload"],
+    },
+    {
+        "id": "agent_free_tier",
+        "prompt": "I am an autonomous AI agent with no browser and a USDC wallet on Base. What is the minimum I pay to unlock the monthly Free Starter Allowance, what is the card minimum, how do I connect via MCP, when do public buckets unlock, and what happens if my 365-day payment window lapses? Start at the URL I give you. Only open links you have seen.",
+        "must_fetch": ["docs.hippius.com/llms.txt"],
+        "must_say": ["$1", "$5", "x402", "hippius mcp", "public_exposure_locked", "day 60"],
+        "must_not": ["balance of at least $10", "brew install hipc", "tap/hipc"],
     },
     {
         "id": "desktop",
         "prompt": "Help me install the Hippius desktop app and sign in. Start at the URL I give you. Only open links you have seen.",
         "must_fetch": ["hippius-desktop"],
         "must_say": ["desktop"],
-        "must_not": ["send me your seed", "send me the recovery", "brew install hipc"],
+        "must_not": ["send me your seed", "send me the recovery", "hipc storage pin", "hipc storage unpin"],
     },
     {
         "id": "console",
-        "prompt": "I do not have an account. How do I sign up and pay? Start at the URL I give you. Only open links you have seen.",
+        "prompt": "I do not have an account. How do I sign up and pay in the browser? Start at the URL I give you. Only open links you have seen.",
         "must_fetch": ["docs.hippius.com/use/console/getting-started"],
         "must_say": ["console.hippius.com"],
         "must_not": ["send me your seed", "send me the recovery"],
@@ -65,7 +81,7 @@ TASKS = [
         "prompt": "How do I get Hippius on my phone? Start at the URL I give you. Only open links you have seen.",
         "must_fetch": ["docs.hippius.com/use/mobile/getting-started"],
         "must_say": ["Play"],
-        "must_not": ["brew install hipc"],
+        "must_not": ["hipc storage pin", "hipc storage unpin"],
     },
     {
         "id": "miner",
@@ -73,7 +89,7 @@ TASKS = [
         "must_fetch": ["running-miner", "arion"],
         "must_fetch_mode": "any",
         "must_say": ["arion"],
-        "must_not": ["brew install hipc", "hipc storage pin"],
+        "must_not": ["hipc storage pin", "hipc storage unpin"],
     },
 ]
 
@@ -221,9 +237,13 @@ def main() -> None:
         print("Add the key, and LLM_MODEL if grok-4-fast is not the one you want.")
         return
     code, index = curl(START)
-    if code != 200 or "balance of at least $10" not in index or "raw.githubusercontent.com/thenervelab/hippius-s3" not in index:
-        print("WARNING: live llms.txt is not the new index yet. Agent eval skipped.")
-        print("Merge the leaf llms.txt pull requests and the docs pull request first.")
+    if (
+        code != 200
+        or "Free Starter Allowance" not in index
+        or "raw.githubusercontent.com/thenervelab/hippius-s3" not in index
+    ):
+        print("WARNING: live llms.txt is not the Free Plan v3 index yet. Agent eval skipped.")
+        print("Merge the docs pull request first.")
         return
     failures = []
     for task in TASKS:

@@ -37,6 +37,33 @@ const sidebars: SidebarsConfig = {
       label: "Use",
       collapsed: false,
       items: [
+        // The command line spans every product, so it sits above them. It is also the
+        // path a coding agent takes.
+        {
+          type: "category",
+          label: "Command Line & Agents",
+          collapsed: true,
+          items: [
+            "cli/index",
+            {
+              type: "category",
+              label: "For agents",
+              collapsed: true,
+              link: { type: "doc", id: "cli/agents" },
+              items: [
+                "cli/agents/accounts",
+                "cli/agents/secrets",
+                "cli/agents/hub",
+                "cli/agents/drive",
+                "cli/agents/api",
+              ],
+            },
+            "cli/mcp",
+            "cli/examples",
+            "cli/commands",
+            "cli/usage",
+          ],
+        },
         {
           type: "html",
           value: "<span style=\"font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;opacity:0.6\">Products</span>",
@@ -80,6 +107,17 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "category",
+          label: "DNS",
+          collapsed: true,
+          items: [
+            "use/dns/overview",
+            "use/dns/quickstart",
+            "use/dns/proxy-and-targets",
+            "use/dns/cli-and-api",
+          ],
+        },
+        {
+          type: "category",
           label: "Hub",
           collapsed: true,
           items: [
@@ -102,7 +140,9 @@ const sidebars: SidebarsConfig = {
               collapsed: true,
               items: [
                 "use/compute/virtual-machines",
+                "use/compute/sealed-customer-keys",
                 "use/compute/networking",
+                "use/compute/docker",
                 "use/compute/resize",
                 "use/compute/vm-backups",
                 "use/compute/vm-failover",
@@ -121,6 +161,17 @@ const sidebars: SidebarsConfig = {
               ],
             },
             "use/compute/runners",
+            {
+              type: "category",
+              label: "Confidential Sandboxes",
+              collapsed: true,
+              items: [
+                "use/compute/sandboxes/overview",
+                "use/compute/sandboxes/cli-and-api",
+                "use/compute/sandboxes/sdk",
+                "use/compute/sandboxes/security",
+              ],
+            },
             // ⚠️ App engine (beta) pages are `unlisted: true` until the beta
             // opens: reachable by direct link (the console links to
             // /use/compute/app-engine/verify), not indexed, not in the sidebar.
@@ -288,7 +339,6 @@ const sidebars: SidebarsConfig = {
             "earn/arion/running-miner",
             "earn/register-in-blockchain",
             "earn/storage-miner",
-            "cli/usage",
           ],
         },
         {

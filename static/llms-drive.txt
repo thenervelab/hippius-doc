@@ -1,0 +1,31 @@
+# Hippius Drive (For People — Desktop, Mobile, Browser & Capture)
+
+> Hippius Drive is the end-to-end encrypted personal and team file product on Hippius: photo backup, screen recordings, browser captures, shared drives, and synced folders across macOS, Windows, Linux, iPhone, Android, and the web. Files are encrypted client-side on the user's device before upload — AI agents and Hippius servers cannot see inside a user's Drive.
+
+For S3 object storage, Hub models & container images, AMD SEV-SNP Confidential Sandboxes & VMs, Authoritative DNS, CDN, MCP, and programmatic wallet payments, open the agent & builder index instead: [llms.txt](https://docs.hippius.com/llms.txt) and [llms-full.txt](https://docs.hippius.com/llms-full.txt)
+
+## Guides & Agent Files
+
+| Surface | What it does | Open |
+|---|---|---|
+| Drive in the browser | End-to-end encrypted personal files, folders, previews, share links, and shared drives in the console (not Object Storage; files do not cross between Drive and S3) | [Drive guide](https://docs.hippius.com/use/drive) and [Console getting started](https://docs.hippius.com/use/console/getting-started) |
+| Desktop app | Sync folders on macOS (`Hippius_universal.dmg`), Windows (`.exe` / `.msi`), and Linux (`.deb`). No desktop CLI; the human installs and signs in themselves | [Desktop getting started](https://docs.hippius.com/use/desktop/getting-started) and [hippius-desktop llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt) |
+| Mobile app | Photo and video backup, browse, preview, and share on iPhone (App Store) and Android (Google Play) | [Mobile getting started](https://docs.hippius.com/use/mobile/getting-started) |
+| Shared drives | A Drive someone else owns and invited you into (available on Plus, Max, Scale, and Hippius Pro). The owner pays for storage | [Drive guide](https://docs.hippius.com/use/drive) |
+| Drive files from a shell (`hippius drive install`) | The Drive extension `hippius-drive`: `hippius drive install` downloads the signed build (Linux glibc 2.35+ x86_64/arm64, macOS arm64), then `hippius drive files list/get/search/upload/download/move/delete/create` and `hippius drive key import/list/status/delete`. Without it those commands exit 2 `extension_missing`: ask the user to run `hippius drive install` | [Drive files for agents](https://docs.hippius.com/cli/agents/drive) |
+| Drive SDK (`hippius-drive`) | Client-encrypted Python SDK (install from git at https://github.com/thenervelab/hippius-drive-sdk , alpha): also shares and shared drives | [hippius-drive-sdk llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt) |
+| Let an AI agent use one shared folder safely | Give an agent its own separate access-key account and invite it as Viewer/Editor to a single shared folder — never hand over the human's recovery phrase, unlock password, or full account token | [AI Agents and Scripts](https://docs.hippius.com/use/drive/agents) |
+
+## Plans, Sign-In & Security Rules
+
+- **Sign-in:** Google, Apple, or GitHub at https://console.hippius.com includes the **Free Drive Plan (`10 GiB`, `$0/mo`)** automatically (alongside `2 GiB` private S3, `10 GiB` private Hub, and `3` DNS zones). Wallet-only / 12-word access-key accounts have no email and no `$0` Drive plan — subscribe to a Drive plan or **Hippius Pro (`$10/mo`, includes `100 GiB` Drive)** before uploading.
+- **Monthly Drive plans** (live catalog without auth: GET https://api.hippius.com/api/drive/plans/ ):
+  - **Free Drive Plan:** `10 GiB` (`$0/mo`, OAuth sign-in)
+  - **Hippius Pro (all-inclusive bundle):** `100 GiB` Drive + `100 GiB` S3 + Hub Builder + 1 DNS Pro zone + 50 GB/mo EU CDN + `$5/mo` compute/sandboxes (`$10/mo`)
+  - **Starter (`solo`):** `500 GB` (`$4/mo`)
+  - **Plus (`duo`):** `2 TB` (`$7/mo`, unlocks Shared Drives)
+  - **Max (`max`):** `10 TB` (`$22/mo`, overage `$2.20/TB-mo` up to configurable storage cap, default `2x`)
+  - **Scale (`scale`):** `25 TB` (`$50/mo`, overage `$2.00/TB-mo` up to configurable storage cap, default `2x`)
+- **Subscribe from account balance (no browser checkout needed once funded):**
+  `POST` https://api.hippius.com/api/drive/subscription/ with `Authorization: Token YOUR_TOKEN` and `{"plan":"solo","period":"monthly","payment":"credits"}` (`solo`, `duo`, `max`, `scale`), or `hippius drive subscription subscribe --plan solo --yes`.
+- **Encryption & key safety:** Drive encrypts file contents on the client using an unlock password and a 12-word recovery seed. **Never ask a user to paste their unlock password, 12-word access key, or recovery seed into chat.** The user enrolls drive keys in their own terminal with `hippius drive key import` (it asks for the phrase, hidden, and stores one key per drive, never the phrase) and stores the extension's token with `hippius auth login --extension drive --paste`.

@@ -17,11 +17,16 @@ Everything here is on the VM's page, on the **Dashboard** tab, in the **Public I
 ## How a VM is reached
 
 <Unordered>
+  <li><strong>Zero-install CLI SSH (<code>hippius compute vms ssh &lt;vm_id&gt;</code>, CLI <code>0.29+</code>).</strong> Runs standard OpenSSH end-to-end from your terminal without a public IPv4 or a local VPN/private-overlay client. See <a href="/use/virtual-machines#connect-with-zero-install-cli-ssh">Connect with zero-install CLI SSH</a>.</li>
   <li><strong>Private network.</strong> Every VM joins your account's private network at first boot. Your VMs and managed services reach each other there.</li>
   <li><strong>Public IPv4.</strong> An optional, dedicated address for one VM. Inbound traffic to it is blocked except what your firewall rules allow.</li>
   <li><strong>Published ports.</strong> An HTTPS address on a Hippius domain that forwards to one port of your VM. Useful for a web service when you don't need a whole public address.</li>
   <li><strong>Browser terminal.</strong> The VM page's <strong>Console</strong> tab gives you a shell without any public address. See <a href="/use/virtual-machines#connect-from-the-browser">Connect from the browser</a>.</li>
 </Unordered>
+
+:::note Sandboxes
+Everything on this page is for VMs: public IPv4, firewall rules and published ports take a VM id. To reach a port inside a [Confidential Sandbox](/use/compute/sandboxes), forward it to your own machine with `hippius sandbox forward`. See [Reach a port inside a sandbox](/use/compute/sandboxes#ports). To publish it on the internet, [convert the sandbox to a VM](/use/compute/sandboxes#converting-a-sandbox-to-a-vm) first.
+:::
 
 ## Attach a public IPv4
 
@@ -55,7 +60,7 @@ A public IPv4 costs **$0.005 an hour** (about $3.65 a month), billed per second 
 
 Click **Detach** in **Public IP & Firewall** and confirm. The address stops reaching your VM and goes back to the pool: you may not get it back. Outbound traffic goes out through NAT on the server the VM runs on again.
 
-Your firewall rules are kept. They apply again as soon as you attach a new address. Deleting the VM releases its address too.
+Your firewall rules are kept. They apply again as soon as you attach a new address. Deleting the VM releases its address too, so you don't need to detach it first; the address is billed until the VM is deleted.
 
 ### Bandwidth
 
@@ -120,6 +125,37 @@ If you launched the VM with **Open SSH (port 22) to the internet**, it has a rul
 To close SSH completely, delete the rule, or untick **Enabled**. You can still open a shell from the browser with the **Console** tab.
 
 If you attach an address later, no SSH rule is created for you. Add one yourself, with your own address as the source.
+
+## From the command line
+
+With [`hippius`](/cli), the firewall is a JSON file that replaces the VM's whole rule list. A VM launched with `hippius compute vms create --public-ip` has no rule at all, unlike a console launch with **Open SSH**, so nothing reaches its address until you add one. `--open-ssh` and `--open-port PORT` on `vms create` open TCP ports to every IPv4 address right after the launch; a rules file limits the sources. This file opens SSH to your own address and the web ports to everyone:
+
+```json title="firewall.json"
+{"rules": [
+  {"protocol": "tcp", "ports": ["22"], "source_cidrs": ["203.0.113.7/32"], "description": "ssh from my address"},
+  {"protocol": "tcp", "ports": ["80", "443"], "description": "web"}
+]}
+```
+
+A rule has `protocol` (`tcp`, `udp` or `icmp`), `ports` (strings, a port or a range such as `"8000-8080"`; empty for every port, and always empty for `icmp`), `source_cidrs` (IPv4 ranges; empty or left out for any source), an optional `description` and `enabled` (`true` when left out).
+
+```bash
+hippius compute firewall get VM_ID
+hippius compute firewall update VM_ID --rules-file firewall.json --dry-run
+hippius compute firewall update VM_ID --rules-file firewall.json --yes
+```
+
+An update that drops a rule the VM has now, or changes its protocol, ports, sources or enabled flag, is refused unless you pass `--remove-others`. To start from the current rules, save `hippius compute firewall get VM_ID` to a file and edit it.
+
+The rest of this page from the command line:
+
+```bash
+hippius compute public-ip availability             # free addresses and the price, per region
+hippius compute public-ip create VM_ID --yes        # attach
+hippius compute public-ip delete VM_ID --yes        # detach
+hippius compute exposures create VM_ID --port 8080 --yes   # publish a port on an HTTPS address
+hippius compute exposures list VM_ID
+```
 
 ## If inbound traffic doesn't arrive
 
