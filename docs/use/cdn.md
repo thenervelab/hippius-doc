@@ -123,7 +123,7 @@ To publish a site:
   <li>Create a zone on it, with the folder as its prefix, such as <code>build/</code>.</li>
   <li>Turn on the index document and, for a single-page app, the fallback.</li>
   <li>Add your own domain: HTML on the default hostname is sandboxed, so serve the site from a custom domain.</li>
-  <li>After each deploy, purge what changed, or everything, in the <strong>Purge</strong> section of the <strong>Caching</strong> tab.</li>
+  <li>After each deploy, purge what changed, or everything, in the <strong>Purge the cache</strong> section of the <strong>Caching</strong> tab.</li>
 </Ordered>
 
 To publish a new version, purge `/index.html` (or a prefix that contains it, such as `/`), not the path `/` alone. The index document is cached under its object path, so a path purge of `/` leaves the old `/index.html` in the cache. The same goes for folders: purge the path `/docs/index.html`, or the prefix `/docs/`.
@@ -369,7 +369,7 @@ The two reminders respect the email notifications switch in your account setting
 
 The **Cache rules** section of the zone's **Caching** tab holds an ordered list of up to 50 rules. Each rule matches a path prefix, a glob or a list of file extensions, and sets one or more actions: how long the cache keeps a file (`edge_ttl`, in seconds, or `"origin"` to follow the object's own `Cache-Control` or `Expires`), how long browsers keep it (`browser_ttl`), which query parameters are part of the cache key, whether to bypass the cache, and whether to ignore `Set-Cookie`. Rules are evaluated top to bottom and the first match wins, whole: put specific rules first. Click <BgStyledText>Save rules</BgStyledText> to save the list.
 
-The **Purge** section of the same tab invalidates what you name on every cache node: paths, folders (prefixes ending in `/`), or everything. The next request for it is fetched from the origin. A purge usually reaches every node in under a minute. A request names up to 1,000 paths or prefixes. You can purge up to 100 times a minute per zone, and everything once a minute.
+The **Purge the cache** section of the same tab invalidates what you name on every cache node: paths, folders (prefixes ending in `/`), or everything. The next request for it is fetched from the origin. A purge usually reaches every node in under a minute. A request names up to 1,000 paths or prefixes. You can purge up to 100 times a minute per zone, and everything once a minute.
 
 Through the CLI or REST API:
 
@@ -389,7 +389,7 @@ curl -sS -X POST "https://api.hippius.com/api/cdn/zones/$ZONE_ID/purge/" \
 
 ## Traffic stats
 
-The zone's **Traffic** tab (**Traffic & Logs** when the zone has the WAF) shows what it served over the last 24 hours, 7 days or 30 days: bytes, requests and cache hit ratio, a chart over time, a breakdown by the region of the cache node that answered, responses by status class, the bytes fetched from the bucket, and the requests refused and not billed (such as those of a paused zone). Traffic shows there within a few minutes.
+The zone's **Traffic** tab shows what it served over the last 24 hours, 7 days or 30 days: bytes, requests and cache hit ratio, a chart over time, a breakdown by the region of the cache node that answered, responses by status class, the bytes fetched from the bucket, and the requests refused and not billed (such as those of a paused zone). Traffic shows there within a few minutes.
 
 ## Prices
 
