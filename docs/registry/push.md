@@ -15,10 +15,11 @@ You push models with the stock Hugging Face client, `huggingface_hub` and its `h
 ```bash
 pip install -U huggingface_hub
 export HF_ENDPOINT=https://hub.hippius.com
-export HF_TOKEN='<hub-key>'              # your Hub key, hip_<id>:<secret>
+# Paste your Hub key (hip_<id>:<secret>) and press Enter: read -rs keeps it out of your shell history
+read -rs HF_TOKEN && export HF_TOKEN
 ```
 
-Set both before Python starts: `huggingface_hub` reads them when it is imported. To keep the key out of your shell history, type `read -rs HF_TOKEN && export HF_TOKEN` and paste it instead.
+Set both before Python starts: `huggingface_hub` reads them when it is imported. `export HF_TOKEN=...` with the key on the command line works too, but it leaves the key in your shell history.
 
 ---
 

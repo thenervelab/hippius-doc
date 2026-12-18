@@ -71,6 +71,7 @@ jobs:
         # `$`, which bash would expand if the value were pasted into the script.
         REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
         REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+        SHORT_SHA: ${{ steps.sha.outputs.SHORT_SHA }}
       run: |
         
         # Create namespace if it doesn't exist
@@ -85,7 +86,7 @@ jobs:
           --dry-run=client -o yaml | kubectl apply -f -
         
         # Update deployment file with the current image tag
-        sed -i "s|\${IMAGE}|registry.starkleytech.com/hippius/docs:${{ steps.sha.outputs.SHORT_SHA }}|g" k8s/deployment.yaml
+        sed -i "s|\${IMAGE}|registry.starkleytech.com/hippius/docs:${SHORT_SHA}|g" k8s/deployment.yaml
         
         # Apply the deployment with validation disabled
         kubectl apply -f k8s/deployment.yaml --validate=false
