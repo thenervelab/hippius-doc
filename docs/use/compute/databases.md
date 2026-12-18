@@ -24,7 +24,7 @@ Open it from the sidebar: **Confidential Computing** → **Databases**. Managed 
 
 Today all three plans are backed up the same way, described in [Backups](#backups).
 
-Every plan comes in four sizes. On High availability, each of the three instances gets the size you choose, and the price covers all three.
+Every plan comes in six sizes. On High availability, each of the three instances gets the size you choose, and the price covers all three.
 
 | Size | Usable storage | Max connections |
 |---|---|---|
@@ -32,10 +32,12 @@ Every plan comes in four sizes. On High availability, each of the three instance
 | **Medium** | 60 GB | 204 |
 | **Large** | 120 GB | 300 |
 | **Extra large** | 240 GB | 300 |
+| **2X large** | 480 GB | 300 |
+| **4X large** | 960 GB | 300 |
 
 The create form shows the vCPUs and memory of each size, with its price. Usable storage is what you can fill: a quarter of the volume is held back for write-ahead logs and maintenance. Max connections follows the instance's memory, and 3 of them are reserved for maintenance, so your applications can open 3 fewer.
 
-You choose **PostgreSQL 18**, **17** or **16** at creation. 18 is the default. A database can't be resized or upgraded to a new major version after it is created, so pick a size with room to grow.
+You choose **PostgreSQL 18**, **17** or **16** at creation. 18 is the default. A database can't be resized in place or upgraded to a new major version. To get a bigger one, [restore it](#restore-a-database) into a larger size.
 
 ## Create a database
 
@@ -198,9 +200,19 @@ Backups are billed as Object Storage in your account, at your Object Storage pri
 
 ## Restore a database
 
-A restore creates a **new database** from the backups of an existing one. The original keeps running and is never written to. You can restore to the latest point in the backups, or to a point in time.
+A restore creates a **new database** from the backups of an existing one. The original keeps running and is never written to. You can restore to the latest point in the backups, or to a point in time, and pick a larger size to scale up.
 
-Restore isn't in the console yet. Use [`hippius`](/cli), whose answer is the new database's one-time credentials. `--credentials-dir` writes them to the same five private files as [a create](#from-the-command-line) (`.env`, `credentials.json`, `ca.crt`, `client.crt`, `client.key`), and stdout names the files:
+<Ordered>
+  <li>On the database's page, in the <strong>Backups</strong> panel, click <BgStyledText>Restore / Scale Up</BgStyledText>.</li>
+  <li><strong>Recovery point</strong>: <strong>Latest available WAL</strong>, or <strong>Specific point in time (UTC)</strong>.</li>
+  <li><strong>Target plan</strong>: Production or Starter.</li>
+  <li><strong>Target size</strong>: the current size or a larger one, up to 960 GB. Smaller sizes are disabled, so the data always fits.</li>
+  <li><strong>New instance name</strong> (optional), then click <BgStyledText>Restore instance</BgStyledText>.</li>
+</Ordered>
+
+The new database's credentials are then shown once, as after a create: [store them](#store-your-credentials) before you leave the page.
+
+From the command line, use [`hippius`](/cli), whose answer is the new database's one-time credentials. `--credentials-dir` writes them to the same five private files as [a create](#from-the-command-line) (`.env`, `credentials.json`, `ca.crt`, `client.crt`, `client.key`), and stdout names the files:
 
 ```bash
 mkdir -m 700 ~/db-restored
@@ -219,13 +231,13 @@ curl -X POST https://api.hippius.com/api/databases/DATABASE_ID/restore/ \
   -o restored-credentials.json
 ```
 
-`DATABASE_ID` is the number after `id=` in the address of the database's page. Leave out `target_time` to restore to the latest point. You can also pass `"name"` and `"size"` (`s`, `m`, `l` or `xl`). The new database has the same plan and PostgreSQL version, and its own new credentials and backup repository.
+`DATABASE_ID` is the number after `id=` in the address of the database's page. Leave out `target_time` to restore to the latest point. You can also pass `"name"`, `"size"` (`s`, `m`, `l`, `xl`, `2xl` or `4xl`) and `"tier"` (`production` or `starter`). The new database has the same PostgreSQL version, and its own new credentials and backup repository.
 
 :::danger The response holds the new database's one-time credentials
 Save the response, as the command above does with `-o`, and store it like any other credentials. It is the only copy of the new password, certificates and backup key.
 :::
 
-A restore can take a while for a big database. A High availability database can't be restored yet, and a database that has been deleted can't be restored this way.
+A restore can take a while for a big database. A restore is always a single instance: the backups of a High availability database restore into a standalone Production (or Starter) database, and the cluster keeps running untouched. A database that has been deleted can't be restored this way.
 
 ## High availability and failover
 
