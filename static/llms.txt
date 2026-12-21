@@ -68,7 +68,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Publish or pull a model or a container image (`10 GiB` private free, `100 GiB` public once the exposure gate passes) | [Hub quickstart](https://docs.hippius.com/registry): stock `huggingface_hub` with `HF_ENDPOINT` set to https://hub.hippius.com and a `hip_` key, or `docker`. Keys and plans: `hippius hub` |
 | Run untrusted code, builds, or agent tasks in an isolated VM (`10 h/month` `nano` free after `$1`, then from $0.020/hour) | [Confidential Sandboxes](https://docs.hippius.com/use/compute/sandboxes), [CLI and API](https://docs.hippius.com/use/compute/sandboxes/cli-and-api), [Python and TypeScript SDKs](https://docs.hippius.com/use/compute/sandboxes/sdk), [security](https://docs.hippius.com/use/compute/sandboxes/security): `hippius sandbox` |
 | Reach a web app inside a sandbox (loopback only, one request per connection, no WebSocket) | [Sandbox ports](https://docs.hippius.com/use/compute/sandboxes#ports): `hippius sandbox forward <id> 8080:8000` |
-| Run a VM, managed PostgreSQL, managed Kubernetes, or GitHub Actions runners | [Compute guide](https://docs.hippius.com/use/compute): `hippius compute` |
+| Run a VM, managed PostgreSQL or Kubernetes, GitHub Actions runners, or a Hermes AI agent | [Compute guide](https://docs.hippius.com/use/compute), [Hermes](https://docs.hippius.com/use/compute/hermes): `hippius compute`, `hippius hermes` |
 | Run a VM whose disk key only you hold | [Sealed VMs](https://docs.hippius.com/use/compute/sealed-customer-keys): `hippius compute seal` |
 | Deploy a `docker-compose.yaml` with attested RA-TLS (HTTP/1.1, HTTP/2 & gRPC via `x-hippius.tls.alpn`) that others can verify | [App Engine](https://docs.hippius.com/use/compute/app-engine), [deploy](https://docs.hippius.com/use/compute/app-engine/deploy), [verify](https://docs.hippius.com/use/compute/app-engine/verify), [compose rules](https://docs.hippius.com/use/compute/app-engine/compose-rules): `hippius compute app-engine` |
 | Host a DNS zone (`3` zones free, `50` at `$5+` paid, or DNS Pro `$5/mo`) | [Authoritative DNS](https://docs.hippius.com/use/dns), [quickstart](https://docs.hippius.com/use/dns/quickstart), [targets](https://docs.hippius.com/use/dns/proxy-and-targets), [CLI and API](https://docs.hippius.com/use/dns/cli-and-api): `hippius dns` |
@@ -142,9 +142,9 @@ HF_ENDPOINT=https://hub.hippius.com hf download archive/Qwen3-0.6B --local-dir .
 
 # 2. Sandbox: a fresh AMD SEV-SNP VM booted for you (under 18 s cold boot, once), never a pre-booted one
 hippius sandbox create --flavor nano --persistent --ttl 3600 --yes
-hippius sandbox exec $ID -- python step1.py    # 0.3-0.7 s per command
-hippius sandbox stop $ID --yes                 # keeps the encrypted disk, pauses CPU billing
-hippius sandbox convert-to-vm $ID --yes        # promote to a full Confidential VM
+hippius sandbox exec $ID -- python step1.py  # 0.3-0.7 s per command
+hippius sandbox stop $ID --yes  # keeps the encrypted disk, pauses CPU billing
+hippius sandbox convert-to-vm $ID --yes  # promote to a full Confidential VM
 
 # 3. S3: credentials and a bucket, then upload
 hippius s3 tokens create --kind master --secret-file ~/.config/hippius/s3.secret --yes
