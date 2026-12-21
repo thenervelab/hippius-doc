@@ -5,7 +5,7 @@ sidebar_label: Compose rules
 slug: /use/compute/app-engine/compose-rules
 unlisted: true
 displayed_sidebar: docsSidebar
-description: Every rule of the Hippius app engine compose grammar v1, with what it means. The restricted YAML gate, the compose grammar, workload guest socket and zero-knowledge owner secrets rules, accepted values, and bundle, launch, update and runner codes. Beta.
+description: Every rule of the Hippius app engine compose grammar v1, with what it means. The restricted YAML gate, the compose grammar, attested RA-TLS HTTP/2 and gRPC ALPN, workload guest socket and zero-knowledge owner secrets rules, accepted values, and bundle, launch, update and runner codes. Beta.
 ---
 
 The [app engine](/use/compute/app-engine) checks every compose file against grammar v1. The console, the control plane, the runner inside the VM and the verifier all apply the same rules, and refuse the same file with the same rule id.
@@ -73,8 +73,8 @@ These rules check what the file says.
 | `service-count` | More than 64 services. |
 | `x-hippius-missing` | No `x-hippius` block. |
 | `x-hippius-version` | `x-hippius.version` is missing or not `1`. |
-| `x-hippius-key` | An unknown key in `x-hippius` (allowed: `version`, `secrets`, `secrets_source`, `secrets_persistence`, `logs`, `owner_keys`, `publish_compose`, `upgrade_from`, `tls`, `guest_socket`), in `x-hippius.tls` (allowed: `port`, `upstream`), or in `x-hippius.guest_socket.<service>` (allowed: `quote`, `derive_key`). |
-| `x-hippius-value` | An `x-hippius` value out of form: `secrets_source` outside `"bundle"` \| `"owner"`, or `"owner"` without at least one secret in `x-hippius.secrets`; `secrets_persistence` outside `"sealed"` \| `"memory"`, or set without `secrets_source: "owner"`; `logs` outside `"none"` \| `"public"` \| `"owner"`; `publish_compose` not `true` or `false`; `upgrade_from` empty or not distinct 64-character lowercase hex hashes; `tls` not a map; `owner_keys` not `1` to `16` distinct `"ed25519:<64 lowercase hex>"` strings where each decodes to a large-order Ed25519 public key; `owner_keys` present without `logs: "owner"` or `secrets_source: "owner"`, or missing with either; `logs: "owner"` without `x-hippius.tls` or `secrets_source: "owner"`; or `guest_socket` empty, not a map of service capability maps, or a service entry without `quote: true` or `derive_key: true`. |
+| `x-hippius-key` | An unknown key in `x-hippius` (allowed: `version`, `secrets`, `secrets_source`, `secrets_persistence`, `logs`, `owner_keys`, `publish_compose`, `upgrade_from`, `tls`, `guest_socket`), in `x-hippius.tls` (allowed: `port`, `upstream`, `alpn`), or in `x-hippius.guest_socket.<service>` (allowed: `quote`, `derive_key`). |
+| `x-hippius-value` | An `x-hippius` value out of form: `secrets_source` outside `"bundle"` \| `"owner"`, or `"owner"` without at least one secret in `x-hippius.secrets`; `secrets_persistence` outside `"sealed"` \| `"memory"`, or set without `secrets_source: "owner"`; `logs` outside `"none"` \| `"public"` \| `"owner"`; `publish_compose` not `true` or `false`; `upgrade_from` empty or not distinct 64-character lowercase hex hashes; `tls` not a map, or `tls.alpn` empty or not a list of distinct strings from `"h2"` and `"http/1.1"`; `owner_keys` not `1` to `16` distinct `"ed25519:<64 lowercase hex>"` strings where each decodes to a large-order Ed25519 public key; `owner_keys` present without `logs: "owner"` or `secrets_source: "owner"`, or missing with either; `logs: "owner"` without `x-hippius.tls` or `secrets_source: "owner"`; or `guest_socket` empty, not a map of service capability maps, or a service entry without `quote: true` or `derive_key: true`. |
 | `secret-name` | A secret name outside `[A-Z][A-Z0-9_]{0,63}`. |
 | `secret-duplicate` | A secret declared twice. |
 | `service-name` | A service name outside `[a-z0-9][a-z0-9_-]{0,62}`. |
@@ -162,7 +162,73 @@ A service may use: `image`, `command`, `entrypoint`, `environment`, `ports`, `ex
 | `networks` (service) | A list of distinct declared networks, or `"default"`. |
 | `extra_hosts` | A list of `"<host>=<ip>"`, with the IP in its canonical form. |
 | `secrets` (service) | A list of distinct names from `x-hippius.secrets`, except `APP_MASTER_SEED` (reserved in runner memory for `x-hippius.guest_socket.<service>.derive_key: true`). |
-| `x-hippius` | `version: 1` (required); `secrets` (distinct `[A-Z][A-Z0-9_]{0,63}`, required when `secrets_source` is `"owner"`; `APP_MASTER_SEED` allowed if and only if a service sets `guest_socket.<service>.derive_key: true`); `secrets_source` (`"bundle"` default, or `"owner"` for zero-knowledge owner secrets pushed to `:9443` over RA-TLS with `hippius compute app-engine apps push-secrets`); `secrets_persistence` (`"sealed"` default under AMD PSP VCEK `GUEST_POLICY \| MEASUREMENT`, or `"memory"`; allowed only with `secrets_source: "owner"`); `logs` (`"none"`, `"public"` or `"owner"`); `owner_keys` (`1` to `16` distinct `"ed25519:<64 lowercase hex>"` large-order Ed25519 public keys; required with `logs: "owner"` or `secrets_source: "owner"` and refused otherwise); `tls` (`port`: integer `1` to `65535`, not reserved and not in `ports`; `upstream`: `"<declared service>:<port>"`; `logs: "owner"` requires `tls` or `secrets_source: "owner"`); `guest_socket` (non-empty map of `<declared service>: { quote: <bool>, derive_key: <bool> }` with at least one `true`, mounting `/run/hippius/guest.sock` for `GET /v1/info`, `POST /v1/quote` over `HIPPIUS_APP_WORKLOAD_QUOTE_V1` verified by `hippius compute app-engine verify-quote`, and `POST /v1/derive-key` `HKDF-SHA256` over `APP_MASTER_SEED`); `publish_compose` (bool); `upgrade_from` (non-empty list of distinct SHA-256 hashes, 64 lowercase hex). |
+| `x-hippius` | `version: 1` (required); `secrets` (distinct `[A-Z][A-Z0-9_]{0,63}`, required when `secrets_source` is `"owner"`; `APP_MASTER_SEED` allowed if and only if a service sets `guest_socket.<service>.derive_key: true`); `secrets_source` (`"bundle"` default, or `"owner"` for zero-knowledge owner secrets pushed to `:9443` over RA-TLS with `hippius compute app-engine apps push-secrets`); `secrets_persistence` (`"sealed"` default under AMD PSP VCEK `GUEST_POLICY \| MEASUREMENT`, or `"memory"`; allowed only with `secrets_source: "owner"`); `logs` (`"none"`, `"public"` or `"owner"`); `owner_keys` (`1` to `16` distinct `"ed25519:<64 lowercase hex>"` large-order Ed25519 public keys; required with `logs: "owner"` or `secrets_source: "owner"` and refused otherwise); `tls` (`port`: integer `1` to `65535`, not reserved `9080`/`9443`/`51820` and not equal to any published host port in `services.*.ports`; `upstream`: `"<declared service>:<port>"` on the internal project network; optional `alpn`: non-empty list of distinct protocol identifiers from `"h2"` and `"http/1.1"` in server preference order; `logs: "owner"` requires `tls` or `secrets_source: "owner"`); `guest_socket` (non-empty map of `<declared service>: { quote: <bool>, derive_key: <bool> }` with at least one `true`, mounting `/run/hippius/guest.sock` for `GET /v1/info`, `POST /v1/quote` over `HIPPIUS_APP_WORKLOAD_QUOTE_V1` verified by `hippius compute app-engine verify-quote`, and `POST /v1/derive-key` `HKDF-SHA256` over `APP_MASTER_SEED`); `publish_compose` (bool); `upgrade_from` (non-empty list of distinct SHA-256 hashes, 64 lowercase hex). |
+
+### Attested RA-TLS, HTTP/2 and gRPC (`x-hippius.tls`) {#attested-ra-tls-and-alpn}
+
+`x-hippius.tls` configures the in-CVM `app-runner` RA-TLS terminator on a public TCP port while keeping the generated ECDSA P-256 private key inside non-dumpable `app-runner` memory (`PR_SET_DUMPABLE=0`, `LimitCORE=0`, TLS 1.3 only, no session tickets and no 0-RTT).
+
+| Key | Required | Accepted |
+|---|---|---|
+| `port` | yes | Integer `1` to `65535`, not reserved (`9080`, `9443`, `51820`) and not equal to any published host port under `services.*.ports` (`tls-port`). |
+| `upstream` | yes | `"<declared service>:<port>"` (`1..65535`) on the internal Compose project network (`tls-upstream`). |
+| `alpn` | no | Non-empty block list of distinct double-quoted protocol identifiers from `"h2"` and `"http/1.1"`, in server preference order (`x-hippius-value`). Write block-style list items (`- "h2"`), never inline `[...]` (`yaml-flow-collection`). |
+
+How `x-hippius.tls.alpn` controls TLS 1.3 ALPN negotiation on `tls.port`:
+
+- **Omitted (default):** `app-runner` negotiates TLS 1.3 with no ALPN extension, so browsers and standard HTTPS clients default to HTTP/1.1 (including WebSocket upgrades).
+- **`["h2", "http/1.1"]` (HTTP/2 with HTTP/1.1 fallback):** `app-runner` advertises HTTP/2 (`h2`) first and falls back to `http/1.1` for HTTP/1.1-only clients, using the same attested ECDSA P-256 RA-TLS key in `app-runner` memory.
+- **`["h2"]` (HTTP/2 / gRPC ALPN):** `app-runner` advertises only `h2` in ALPN — negotiating HTTP/2 with `h2`-capable clients and rejecting clients that advertise ALPN without `"h2"` (such as HTTP/1.1-only ALPN clients) with `no_application_protocol`, while clients that omit the ALPN extension altogether (such as the `hippius` verifier's SPKI check) still complete the TLS 1.3 handshake with no negotiated ALPN. Ideal for **gRPC-over-RA-TLS** (`tonic`, `grpc-go`) or pure `h2c` upstreams.
+
+:::warning Upstream container requirement: `app-runner` is an L4 TLS-to-TCP terminator
+`app-runner` never parses HTTP/2 frames itself — after completing the TLS 1.3 handshake, it forwards the decrypted plaintext TCP stream directly to `tls.upstream`:
+
+- When `h2` is negotiated, the client sends an HTTP/2 connection preface (`PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n`, RFC 9113 section 3.4 `h2c` prior-knowledge) directly to `tls.upstream`.
+- With `alpn` set to `"h2"` and `"http/1.1"`, your upstream container **must accept both plaintext `h2c` (prior-knowledge) and HTTP/1.1** on that port (for example Rust `hyper-util` `auto::Builder`, Go `golang.org/x/net/http2/h2c`, Caddy `protocols h1 h2c`, or Envoy `http_inspector`). Do **not** include `"h2"` in `alpn` if your upstream container only speaks HTTP/1.1 (such as plain Uvicorn, Gunicorn, or Express without an `h2c`-capable listener).
+- With `alpn` set to `"h2"` alone, your upstream container only needs a plaintext HTTP/2 (`h2c`) or gRPC server (for example `tonic`, `grpc-go`, or NGINX `listen 8080; http2 on;`).
+:::
+
+Attestation and verification isolation:
+
+- Port `:9443` continues to require `ALPN = hippius-evidence/1`, and `tls.port` unconditionally rejects any handshake offering `hippius-evidence/1` (preserving redirect-relay isolation between the application port and the evidence/owner channel).
+- `hippius compute app-engine verify --url tls://<public_ip>:<tls.port> --compose-file docker-compose.yaml` (and `hipc`) as well as the console browser verifier work unchanged whether `alpn` is omitted, `["h2", "http/1.1"]`, or `["h2"]`.
+
+Example — HTTP/2 with HTTP/1.1 fallback (`h2` + `http/1.1` on a dual-protocol upstream) and gRPC-only (`h2`):
+
+```yaml title="docker-compose.yaml (HTTP/2 + HTTP/1.1 over attested RA-TLS)"
+services:
+  web:
+    image: "ghcr.io/acme/h2c-web@sha256:4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c4c"
+    expose:
+      - "8080"
+    restart: "unless-stopped"
+x-hippius:
+  version: 1
+  tls:
+    port: 443
+    upstream: "web:8080"
+    alpn:
+      - "h2"
+      - "http/1.1"
+  publish_compose: true
+```
+
+```yaml title="docker-compose.yaml (gRPC / h2-only over attested RA-TLS)"
+services:
+  grpc:
+    image: "ghcr.io/acme/tonic-api@sha256:9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a"
+    expose:
+      - "50051"
+    restart: "unless-stopped"
+x-hippius:
+  version: 1
+  tls:
+    port: 443
+    upstream: "grpc:50051"
+    alpn:
+      - "h2"
+  publish_compose: true
+```
 
 ## API, bundle and runner refusal codes
 
@@ -193,6 +259,7 @@ Beyond grammar v1, the API and the runner inside the VM return stable refusal co
 | 400 | `app-field-not-allowed` | A generic VM create field not accepted on an app (`image`, `app`, `app_config`, `ssh_key_ids`, `ssh_key_id`, `ssh_public_key`, `open_ssh`, `dedicated_disks`, `pinned_ack`, `pinned_ack_version`). |
 | 400 | `app-key-mode-unsupported` | Customer-held key fields (`key_mode`, `guardian_pk`, `guardian_ep`, `customer_keys`) are not available for apps in this phase. |
 | 400 | `app-tls-unavailable` | `x-hippius.tls` is not enabled on this account or guest release (`tls` in `hippius compute app-engine get`). |
+| 400 | `app-tls-alpn-unavailable` | `x-hippius.tls.alpn` is not enabled on this account or guest release yet (`tls_alpn` in `hippius compute app-engine get`). |
 | 400 | `app-guest-socket-unavailable` | `x-hippius.guest_socket` is not enabled on this account or guest release yet (`guest_socket` in `hippius compute app-engine get`). |
 | 400 | `app-owner-secrets-unavailable` | `x-hippius.secrets_source: "owner"` is not enabled on this account or guest release yet (`owner_secrets` in `hippius compute app-engine get`). |
 | 400 | `app-fix-too-large`, `app-fix-unparseable` | `POST fix/` input exceeds 64 KiB (or expands past 256 KiB), or cannot be parsed as single-document YAML without tags or duplicate keys. |

@@ -27,7 +27,7 @@ hippius s3 buckets --help            # the verbs of one resource
 hippius s3 buckets create --help     # one command: what it sends, reads first, refuses; examples
 ```
 
-`hippius schema` gives the same tree as JSON. Pass a path to keep it small: `hippius schema s3 buckets` lists only the commands under it, each with its `about` line, `effect` (`read_only`, `idempotent`, or `non_idempotent`), `confirmation`, `guards`, `args`, and `flags`. The whole document is large; don't read it unfiltered.
+`hippius schema` gives the same tree as JSON. Pass a path, as the whole document is large: `hippius schema s3 buckets` lists only the commands under it, each with its `about` line, `effect` (`read_only`, `idempotent`, or `non_idempotent`), `confirmation`, `guards`, `args`, and `flags`.
 
 A wrong guess is cheap: an unknown name exits 2 `usage`, and the message lists the names that exist there.
 
@@ -71,7 +71,7 @@ A failure prints one JSON object as the last line of stderr: `{"error":{"code","
 
 When a failed command still printed a document on stdout, keep it: it is what was done, and may hold a new id or a one-time secret. When `side_effects` is `partial`, read the resource before running the write again; it may have happened. `hippius` never retries on its own.
 
-A signal ends `hippius` the default way (exit 130 for Ctrl-C, 143 for SIGTERM). Once its launch may have been sent, `hippius sandbox create` first prints an `unavailable` error with `side_effects` `partial` (no answer yet) or a `partial_failure` with the launch answer on stdout, then dies by the signal. A sandbox may be running and billed: run `hippius sandbox list` before launching again, or repeat with the same `--idempotency-key`, which the API deduplicates on.
+A signal ends `hippius` the default way (exit 130 on Ctrl-C, 143 on SIGTERM). Once its launch may have been sent, `hippius sandbox create` prints `unavailable` with `side_effects` `partial` (no answer yet) or a `partial_failure` with the answer on stdout, then dies by the signal. A sandbox may be billed: run `hippius sandbox list` before a retry, or reuse the same `--idempotency-key`. A stopped `hippius sandbox convert-to-vm` prints no `vm_id`, yet its VM may run, billed: see `hippius compute vms list`, and delete its plaintext archive, `/tmp/hippius-promote-*/`. An interrupted `hippius sandbox exec` says how to stop its command, which may still run.
 
 ## Safety rules
 
@@ -111,7 +111,7 @@ hippius support tickets list
 
 ## Read on only when the task needs it
 
-- The product guides at https://docs.hippius.com explain each service with step-by-step recipes (S3, CDN, compute, Hub); its index for agents is https://docs.hippius.com/llms.txt. A group's `--help`, such as `hippius cdn --help`, ends with a `Guide:` line naming the guide page for that group.
+- The guides at https://docs.hippius.com explain each service; their index for agents is https://docs.hippius.com/llms.txt. A group's `--help`, such as `hippius cdn --help`, ends with a `Guide:` line naming the guide page for that group.
 
 - [Accounts, projects, and billing accounts](/cli/agents/accounts): acting in a shared account or a project, and the `*_scope_unsupported` refusals.
 - [Secrets](/cli/agents/secrets): S3 and Hub keys, database credentials, and DNS and App Engine secrets.
