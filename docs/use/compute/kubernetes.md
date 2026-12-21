@@ -55,7 +55,7 @@ The create form shows each size's vCPUs, memory, disk and price per master.
 
 ## The cluster key file
 
-When you create a cluster, the console generates a key file in your browser: `hippius-cluster-NAME.key`. It holds two key pairs: an Ed25519 pair that signs your requests, and an X25519 pair that secrets are sealed to. Hippius only ever receives the two public keys, each sent as the base64 of 32 bytes.
+When you create a cluster, the console generates a key file in your browser: `hippius-cluster-NAME.key`. [`hippius`](#from-the-command-line) generates it on your machine instead. It holds two key pairs: an Ed25519 pair that signs your requests, and an X25519 pair that secrets are sealed to. Hippius only ever receives the two public keys, each sent as the base64 of 32 bytes.
 
 Through the API, send them as `client_sign_pubkey` (the Ed25519 key) and `client_box_pubkey` (the X25519 key) on `POST /api/kubernetes/clusters/`: each is the standard base64 of the raw 32-byte public key, 44 characters with the padding. A hex key is refused with **must decode to 32 bytes**.
 
@@ -91,6 +91,29 @@ The cluster's page shows its progress: **Masters booted**, **Private network joi
 
 The quota and [24-hour balance](/use/compute/billing#the-24-hour-balance-requirement) checks apply to the three masters and their public IPv4 addresses. A cluster uses three of your public IPv4 quota.
 
+### From the command line
+
+With [`hippius`](/cli) 0.33.0 or later:
+
+```bash
+hippius compute kubernetes versions     # the supported RKE2 versions and the default
+mkdir -m 700 ~/k8s-keys
+hippius compute kubernetes clusters create --name prod-eu --region FR \
+  --api-source-cidr 203.0.113.7/32 \
+  --output-file ~/k8s-keys/hippius-cluster-prod-eu.key --yes
+```
+
+`hippius` generates the [cluster key](#the-cluster-key-file) on your machine, sends only its two public keys, and writes the key file to `--output-file` with mode 0600. The file must not exist yet, and its directory must be private to you. Repeat `--api-source-cidr` for each [allowed range](#restrict-api-access). Optional flags:
+
+<Unordered>
+  <li><code>--mode compact</code> or <code>standard</code> (default compact).</li>
+  <li><code>--cp-size</code>: <code>s</code>, <code>m</code>, <code>l</code>, <code>xl</code> or <code>2xl</code>, the master sizes Small to 2XL above (default <code>s</code>).</li>
+  <li><code>--k8s-version</code>: a version from <code>hippius compute kubernetes versions</code>, such as <code>v1.36.7+rke2r1</code>. Without it, the server's default.</li>
+  <li><code>--backups false</code> turns off automatic backups, which are on by default.</li>
+</Unordered>
+
+Run it with `--dry-run` in place of `--yes` first. `hippius compute kubernetes clusters get CLUSTER_ID` shows the new cluster's status.
+
 ## Restrict API access
 
 Only the IPv4 ranges you list can reach the Kubernetes API on port 6443. Everything else is blocked, both at the network edge and on the masters.
@@ -120,6 +143,22 @@ The masters seal the kubeconfig to your key 5 to 10 minutes after they are up.
 The signature is checked and the file is decrypted in your browser. Neither your key nor the kubeconfig is sent anywhere. You can download the kubeconfig again whenever you need it, as long as you have the key file.
 
 To rotate it, load the same key file and click <BgStyledText>Re-issue kubeconfig</BgStyledText>. The control plane creates and seals a fresh kubeconfig; the console verifies and decrypts it in your browser, ready to copy or download. Clusters with an older control-plane agent do not support this yet.
+
+From the command line, `hippius` does the same on your machine and writes the kubeconfig to a new file with mode 0600:
+
+```bash
+hippius compute kubernetes clusters kubeconfig CLUSTER_ID \
+  --cluster-key-file hippius-cluster-NAME.key --output-file NAME-kubeconfig.yaml
+```
+
+To rotate it with `hippius` 0.33.0 or later, sign a re-issue with the key file, wait until the operation is `done` in `hippius compute kubernetes operations list CLUSTER_ID`, then run `clusters kubeconfig` again to a new file:
+
+```bash
+hippius compute kubernetes clusters reissue-kubeconfig CLUSTER_ID \
+  --cluster-key-file hippius-cluster-NAME.key --yes
+```
+
+The key file must be readable only by you (`chmod 600`).
 
 Then use it:
 

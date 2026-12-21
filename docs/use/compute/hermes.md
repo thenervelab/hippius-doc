@@ -26,13 +26,13 @@ hippius hermes launch --name research-agent --secret-file hermes-pass.txt --yes
 <Unordered>
   <li><strong>Size</strong>: <code>small</code>, <code>medium</code> (the default) or <code>large</code> (<code>--size</code>).</li>
   <li><strong>Region</strong>: a two-letter country code such as <code>FR</code> (<code>--region</code>), or leave it out for any region.</li>
-  <li><strong>Model</strong>: the console defaults to <code>claude-opus-5-5</code>; <code>hippius</code> 0.32 defaults to <code>claude-sonnet-5-5</code> (<code>--model</code>). You can switch it later.</li>
+  <li><strong>Model</strong>: <code>claude-opus-5-5</code> by default, in the console and in <code>hippius</code> 0.33.0 and later (0.32 defaulted to <code>claude-sonnet-5-5</code>); pick another with <code>--model</code>. You can switch it later, from the instance's page or with <code>hippius hermes model VM_ID MODEL_ID</code>.</li>
   <li><strong>Spend caps</strong>: optional monthly and daily caps in USD (<code>--monthly-cap</code>, <code>--daily-cap</code>). See <a href="#inference-and-spend-caps">Inference and spend caps</a>.</li>
   <li><strong>Backups</strong>: a snapshot every hour, 6 hours (the default) or 24 hours, or manual only (<code>--backup-every 1h|6h|24h|off</code>).</li>
   <li><strong>Disk key</strong>: held by Hippius's key service, or only by you with <code>--sealed</code>, as for a <a href="/use/compute/sealed-customer-keys">Sealed VM</a>.</li>
 </Unordered>
 
-The launch spends money, so `hippius` asks for `--yes`. Its answer holds the dashboard password, **shown once**: `--secret-file` writes it to a new private file, and `--reveal` prints it instead. If you lose it, rotate it from the instance's page or with `hippius hermes rotate-password <vm_id> --secret-file new-pass.txt --yes`.
+The launch spends money, so `hippius` asks for `--yes`. Its answer holds the one-time dashboard credential, **shown once**: from `hippius` 0.33.0, the `session_token` (or the `dashboard_password`, when that is the only one the instance sends), and the instance's `public_url` when direct access is on. `--secret-file` writes the credential to a new private file, and `--reveal` prints it instead. If you lose it, rotate it from the instance's page or with `hippius hermes rotate-password VM_ID --secret-file new-pass.txt --yes`.
 
 ## Connect to it
 

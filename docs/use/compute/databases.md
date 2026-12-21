@@ -221,6 +221,16 @@ hippius compute databases restore DATABASE_ID --target-time 2026-10-05T09:30:00Z
 hippius compute databases get NEW_DATABASE_ID
 ```
 
+With `hippius` 0.33.0 or later, `--size` (`s`, `m`, `l`, `xl`, `2xl` or `4xl`), `--tier` (`production` or `starter`) and `--name` choose the new database's size, plan and name, for example to scale up:
+
+```bash
+mkdir -m 700 ~/db-bigger
+hippius compute databases restore DATABASE_ID --tier production --size 2xl \
+  --name staging-2xl --yes --credentials-dir ~/db-bigger
+```
+
+Without them, the new database keeps the source's size and plan (Production for a High availability source) and is named after the source with `-restore` added.
+
 Or call the API, with your account's API token from [Settings](/use/console/settings):
 
 ```bash
