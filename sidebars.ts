@@ -150,6 +150,7 @@ const sidebars: SidebarsConfig = {
               ],
             },
             "use/compute/databases",
+            "use/compute/hermes",
             {
               type: "category",
               label: "Kubernetes",
