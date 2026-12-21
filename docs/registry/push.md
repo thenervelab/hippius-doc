@@ -114,6 +114,21 @@ Repo names may use upper and lower case, as on Hugging Face, and are case-insens
 
 ---
 
+## Container image malware status
+
+Every config and layer in an image repo is scanned for malware after it is pushed. The scan reports a verdict; it does not block the push or a later pull.
+
+`GET /api/images/<namespace>/<repo>?securityStatus=true` returns each tag's `securityStatus` and the repo's `securityRepoStatus`:
+
+```bash
+curl -H "Authorization: Bearer $HF_TOKEN" \
+  "https://hub.hippius.com/api/images/my-namespace/my-app?securityStatus=true"
+```
+
+A tag's overall `status` is `safe`, `unsafe` or `unscanned`. Its `avScan.status` can also be `queued` while the scan waits. An image is `safe` only when every blob it contains was read and found clean; encrypted or zstd-compressed layers, blobs over 2,000 MiB and scan failures are `unscanned`, not safe. `securityRepoStatus.scansDone` tells whether the whole repo has finished scanning, and `filesWithIssues` names tags where malware was found.
+
+---
+
 ## Mirror a Hugging Face model
 
 To keep a copy of a huggingface.co model in your own namespace, download it from huggingface.co and upload it here, with the same `hf` CLI pointed at each hub in turn. The short version:
