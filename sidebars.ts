@@ -174,7 +174,7 @@ const sidebars: SidebarsConfig = {
             },
             {
               type: "category",
-              label: "App Engine (Beta)",
+              label: "App Engine",
               collapsed: true,
               items: [
                 "use/compute/app-engine/overview",

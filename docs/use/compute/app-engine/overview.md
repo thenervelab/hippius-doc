@@ -1,10 +1,10 @@
 ---
 id: overview
-title: App engine (beta)
+title: App Engine
 sidebar_label: Overview
 slug: /use/compute/app-engine
 displayed_sidebar: docsSidebar
-description: Deploy a docker compose file into an AMD SEV-SNP confidential VM, and let anyone verify that the VM runs exactly that compose. Integrity of what runs, rooted in AMD. Beta.
+description: Deploy a docker compose file into an AMD SEV-SNP confidential VM, and let anyone verify that the VM runs exactly that compose. Integrity of what runs, rooted in AMD.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -13,15 +13,15 @@ The app engine runs a `docker-compose.yaml` you give it inside an AMD SEV-SNP co
 
 What the app engine gives you is **"integrity of what runs, rooted in AMD"**.
 
-:::warning Beta: integrity by default, owner-managed secrets optional
-The app engine is in beta. By default (`secrets_source: "bundle"`), Hippius stores and delivers your secrets in the launch bundle, so **Hippius can read bundle secrets and unencrypted volume contents**. To keep secrets out of Hippius's reach, set `x-hippius.secrets_source: "owner"` (on accounts and releases where `owner_secrets` is enabled in `hippius compute app-engine get`) and push them directly into the attested VM over RA-TLS, and encrypt sensitive volume data in your app (for example with keys derived from `/run/hippius/guest.sock`).
+:::warning Integrity by default, owner-managed secrets optional
+By default (`secrets_source: "bundle"`), Hippius stores and delivers your secrets in the launch bundle, so **Hippius can read bundle secrets and unencrypted volume contents**. To keep secrets out of Hippius's reach, set `x-hippius.secrets_source: "owner"` (on accounts and releases where `owner_secrets` is enabled in `hippius compute app-engine get`) and push them directly into the attested VM over RA-TLS, and encrypt sensitive volume data in your app (for example with keys derived from `/run/hippius/guest.sock`).
 
 The checks still leave a few things open, listed as [residuals](/use/compute/app-engine/verify#residuals) in every verdict. Until the first two are closed there is no public "verifiable" claim: treat a verdict as a strong signal, not a guarantee.
 :::
 
 ## Who can use it
 
-The beta is open to the accounts taking part in it. If your account is one of them, the console shows **Apps** under **Confidential Computing** in the sidebar, and `hippius compute app-engine get` (`GET /api/compute/app-engine/info/`) returns `enabled: true` along with the capabilities active on your account and guest release (`tls`, `tls_alpn`, `guest_socket`, `owner_secrets`). If you don't see **Apps**, the app engine isn't available on your account yet.
+App Engine appears as **Apps** under **Confidential Computing** in the console sidebar when enabled on your account, and `hippius compute app-engine get` (`GET /api/compute/app-engine/info/`) returns `enabled: true` along with the capabilities active on your account and guest release (`tls`, `tls_alpn`, `guest_socket`, `owner_secrets`). If you don't see **Apps**, the app engine isn't available on your account yet.
 
 An app is a [compute VM](/use/compute) like any other, with two fixed minimums:
 
