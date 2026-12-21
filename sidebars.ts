@@ -173,21 +173,18 @@ const sidebars: SidebarsConfig = {
                 "use/compute/sandboxes/security",
               ],
             },
-            // ⚠️ App engine (beta) pages are `unlisted: true` until the beta
-            // opens: reachable by direct link (the console links to
-            // /use/compute/app-engine/verify), not indexed, not in the sidebar.
-            // To publish, drop `unlisted` from the four pages and enable this:
-            // {
-            //   type: "category",
-            //   label: "App engine (Beta)",
-            //   collapsed: true,
-            //   items: [
-            //     "use/compute/app-engine/overview",
-            //     "use/compute/app-engine/deploy",
-            //     "use/compute/app-engine/verify",
-            //     "use/compute/app-engine/compose-rules",
-            //   ],
-            // },
+            {
+              type: "category",
+              label: "App Engine",
+              collapsed: true,
+              items: [
+                "use/compute/app-engine/overview",
+                "use/compute/app-engine/deploy",
+                "use/compute/app-engine/verify",
+                "use/compute/app-engine/compose-rules",
+                "use/compute/app-engine/migrate-from-phala",
+              ],
+            },
             "use/compute/billing",
             "use/compute/troubleshooting",
           ],

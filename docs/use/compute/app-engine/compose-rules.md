@@ -3,9 +3,8 @@ id: compose-rules
 title: Compose rules reference
 sidebar_label: Compose rules
 slug: /use/compute/app-engine/compose-rules
-unlisted: true
 displayed_sidebar: docsSidebar
-description: Every rule of the Hippius app engine compose grammar v1, with what it means. The restricted YAML gate, the compose grammar, attested RA-TLS HTTP/2 and gRPC ALPN, workload guest socket and zero-knowledge owner secrets rules, accepted values, and bundle, launch, update and runner codes. Beta.
+description: Every rule of the Hippius App Engine compose grammar v1, with what it means. The restricted YAML gate, the compose grammar, attested RA-TLS HTTP/2 and gRPC ALPN, workload guest socket and zero-knowledge owner secrets rules, accepted values, and bundle, launch, update and runner codes.
 ---
 
 The [app engine](/use/compute/app-engine) checks every compose file against grammar v1. The console, the control plane, the runner inside the VM and the verifier all apply the same rules, and refuse the same file with the same rule id.

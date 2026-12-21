@@ -3,9 +3,8 @@ id: verify
 title: Verifying an app
 sidebar_label: Verifying an app
 slug: /use/compute/app-engine/verify
-unlisted: true
 displayed_sidebar: docsSidebar
-description: Check that a Hippius app engine VM runs exactly a given docker compose, from a report signed by the AMD chip. Browser WebAssembly verifier, Hippius CLI RA-TLS verification, workload quote verification, owner logs and zero-knowledge owner secrets over RA-TLS, raw API relays, verdicts, residuals, and a procedure for AI agents. Beta.
+description: Check that a Hippius App Engine VM runs exactly a given docker compose, from a report signed by the AMD chip. Browser WebAssembly verifier, Hippius CLI RA-TLS verification, workload quote verification, owner logs and zero-knowledge owner secrets over RA-TLS, raw API relays, verdicts, residuals, and a procedure for AI agents.
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -14,7 +13,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 Anyone can check what an [app engine](/use/compute/app-engine) VM runs: the app's owner, its users or an auditor. The check rests on the AMD root keys, the published Hippius app image and the compose file you expect. It doesn't rest on Hippius's word or on the word of the server's owner.
 
-:::warning Beta
+:::warning Integrity and residuals
 A verdict proves **integrity of what runs, rooted in AMD**. With the default `secrets_source: "bundle"`, Hippius can still read bundle secrets and unencrypted volume contents; to keep secret values out of Hippius's reach, use [`x-hippius.secrets_source: "owner"`](#zero-knowledge-owner-secrets-over-ra-tls) and encrypt sensitive volume data in your app (for example with keys derived via `/run/hippius/guest.sock`). Every verdict also lists its [residuals](#residuals), the attacks the checks don't close yet.
 :::
 
@@ -23,7 +22,7 @@ A verdict proves **integrity of what runs, rooted in AMD**. With the default `se
 | Way | For | Needs | Independent of Hippius |
 |---|---|---|---|
 | [In the browser](#in-the-browser) | The app's owner, on the console | A console login on the app's account | The checks run in your browser in WebAssembly against pinned AMD and release keys, though the page itself comes from Hippius |
-| [The CLI, `hippius`](#with-the-cli) | Anyone: owner, users, auditors, CI | `hippius`, the app's public IP (or a workload quote), the compose you expect | Yes (`hippius compute app-engine verify` and `verify-quote` need no Hippius account), apart from the release key you pin and, while the manifest bucket is private during the beta hold, the manifest and firmware you fetch through the relay. Over `tls://` it also binds your TLS 1.3 connection to the attested VM |
+| [The CLI, `hippius`](#with-the-cli) | Anyone: owner, users, auditors, CI | `hippius`, the app's public IP (or a workload quote), the compose you expect | Yes (`hippius compute app-engine verify` and `verify-quote` need no Hippius account), apart from the release key you pin and, while the manifest bucket is private, the manifest and firmware you fetch through the relay. Over `tls://` it also binds your TLS 1.3 connection to the attested VM |
 | [The raw API, with curl](#with-the-raw-api) | Scripts and AI agents that collect the inputs | An API token on the app's account | Collects inputs only: a verdict still needs a verifier |
 
 Hippius never computes a verdict. Anything the API or the console fetches for you from the VM or from AMD is marked **not verified by Hippius** (`"verified": false` on `/runtime/` and `/evidence/` JSON responses, and `X-Hippius-Relay: unverified` on `/manifests/` and `/kds/` blob relays). Only a verifier, in the browser or on the command line, turns those documents into a verdict.
@@ -168,7 +167,7 @@ A verdict uses only the app image manifests you trust. With `hippius compute app
 | `--manifests <dir or url>` | Nothing on its own | Where pinned or indexed manifests are read: a folder of `<sha256>.json` files, or a base URL. |
 | `--trust-index <url or path>` with `--release-key <hex or path>` | Every non-revoked manifest in the signed index whose entry is signed by a pinned release key | Verifies the signed index head (`--index-head`, default `index-head.json` next to the index; 7-day `--index-max-age` enforced by default unless `--no-index-max-age` is paired with a populated rollback cache, `--index-min-seq`, or `--index-tofu`; monotonic `(seq, head_version)` floor persisted per release key in `--cache-dir`, defaulting to `~/.hippius/app-engine`) and refuses withdrawn manifests. Weaker than pinning: the summary prints the matched manifest first so you can pin `--manifest-file`. With a local index file, pass `--manifests <dir>` too. |
 
-While the manifest bucket is private during the beta hold, fetch the manifest (`GET .../manifests/<sha256>.json`) and firmware (`GET .../manifests/artefacts/<ovmf.sha256>`) through the [authenticated relays](#4-get-the-image-index-and-signed-head) and pass `--manifest-file <path> --ovmf-file <path>` (or run `hippius compute app-engine apps verify <vm_id> --compose-file docker-compose.yaml`, which fetches and SHA-256-verifies them for you).
+While the manifest bucket is private, fetch the manifest (`GET .../manifests/<sha256>.json`) and firmware (`GET .../manifests/artefacts/<ovmf.sha256>`) through the [authenticated relays](#4-get-the-image-index-and-signed-head) and pass `--manifest-file <path> --ovmf-file <path>` (or run `hippius compute app-engine apps verify <vm_id> --compose-file docker-compose.yaml`, which fetches and SHA-256-verifies them for you).
 
 ### Other flags
 
@@ -348,7 +347,7 @@ The CLI prints one of three exact `RUNNING` summary headers depending on how the
 
 ## Residuals
 
-Every verdict lists its residuals: what it still leaves open. This is a beta, and there is no public "verifiable" claim until the first two are closed.
+Every verdict lists its residuals: what it still leaves open. There is no public "verifiable" claim until the first two are closed.
 
 | Residual | Meaning |
 |---|---|
@@ -366,7 +365,7 @@ Every verdict also carries two `notes` while they apply: `tcb-floor-provisional`
   <li><strong>The history of the volume data.</strong> A verdict covers what runs, not what the volumes hold or who wrote it.</li>
   <li><strong>What the containers do at runtime.</strong> Code an image downloads, or loads from its volumes, is the app's own behaviour. Read the compose and its images to judge that.</li>
   <li><strong>Plain-HTTP and browser connection binding.</strong> Verifying <code>:9080</code> or verifying in the browser leaves <code>channel_bound: false</code>; use <code>x-hippius.tls</code> with <code>hippius compute app-engine verify --url tls://&lt;ip&gt;:&lt;port&gt;</code> for <code>channel_bound: true</code>.</li>
-  <li><strong>Public manifest bucket and on-chain anchor.</strong> During the beta publish hold, manifests, <code>index-head.json</code> and boot artefacts are served through the authenticated backend relay rather than an anonymous bucket, and the on-chain index anchor isn't live yet.</li>
+  <li><strong>Public manifest bucket and on-chain anchor.</strong> While the public manifest bucket hold is active, manifests, <code>index-head.json</code> and boot artefacts are served through the authenticated backend relay rather than an anonymous bucket, and the on-chain index anchor isn't live yet.</li>
 </Unordered>
 
 ## With the raw API
