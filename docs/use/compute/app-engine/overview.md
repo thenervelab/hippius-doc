@@ -72,4 +72,5 @@ Power operations (`start`, `stop`, `reboot`), power policy, resize and deletion 
   <li><a href="/use/compute/app-engine/deploy">Deploying an app</a>: compose requirements, <code>x-hippius</code> (RA-TLS with HTTP/2 and gRPC ALPN, owner logs, zero-knowledge owner secrets and workload guest socket), validation and <strong>Fix it</strong>, firewall, runtime states, updates and guest components.</li>
   <li><a href="/use/compute/app-engine/verify">Verifying an app</a>: browser WebAssembly verification, <code>hippius compute app-engine</code> CLI verification, workload quote verification, owner logs and owner secrets over RA-TLS, raw API relays, verdicts and residuals.</li>
   <li><a href="/use/compute/app-engine/compose-rules">Compose rules reference</a>: every grammar rule and API refusal code.</li>
+  <li><a href="/use/compute/app-engine/migrate-from-phala">Migrating from Phala Cloud (dstack)</a>: side-by-side mapping of <code>dstack.sock</code> / <code>tappd.sock</code>, quotes, key derivation, zero-knowledge owner secrets, RA-TLS, and custom UKI / raw-disk appliances to App Engine.</li>
 </Unordered>

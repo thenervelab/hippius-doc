@@ -181,6 +181,7 @@ const sidebars: SidebarsConfig = {
                 "use/compute/app-engine/deploy",
                 "use/compute/app-engine/verify",
                 "use/compute/app-engine/compose-rules",
+                "use/compute/app-engine/migrate-from-phala",
               ],
             },
             "use/compute/billing",

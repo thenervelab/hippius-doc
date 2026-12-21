@@ -12,7 +12,7 @@ import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
 import Screenshot from '@site/src/components/Screenshot';
 
-This page covers deploying and updating an app in the console, with `hippius` and over the API. Read the [App engine overview](/use/compute/app-engine) first for what the app engine proves, and what it doesn't.
+This page covers deploying and updating an app in the console, with `hippius` and over the API. Read the [App engine overview](/use/compute/app-engine) first for what the app engine proves, and what it doesn't — or jump to [Migrating from Phala Cloud (dstack)](/use/compute/app-engine/migrate-from-phala) if you are moving an existing `dstack` / `tappd` compose or custom UKI appliance.
 
 :::warning Bundle secrets and unencrypted volumes are readable by Hippius
 With the default `secrets_source: "bundle"`, Hippius stores and delivers secret values in the launch bundle, and Hippius can read unencrypted volume contents. To keep secret values out of Hippius's reach, use [zero-knowledge owner secrets](#zero-knowledge-owner-secrets) (`x-hippius.secrets_source: "owner"`, where `owner_secrets` is enabled in `hippius compute app-engine get`), and encrypt sensitive volume data in your app (for example with keys derived via the [workload guest socket](#workload-guest-socket)).
