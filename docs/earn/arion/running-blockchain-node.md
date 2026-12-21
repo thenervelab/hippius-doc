@@ -217,34 +217,33 @@ When the node starts, it will log its Node Identity. Look for a line like:
 
 The key type ID for miners is `hips`:
 
-#### Option A: Using curl
+Run this **on the node itself**. You are prompted for the mnemonic; replace `<your_public_key>` with your account's public key in hex.
+
+:::warning Keep the mnemonic off the command line
+Don't paste the mnemonic into a `curl -d '{...}'` command. The shell saves the whole command in its history file, and while it runs every user on the host can read it in the process list (`ps`). The commands below read it without echoing it, write the request to a file that only you can read, send it with `curl -d @file`, and shred the file.
+:::
 
 ```bash
-curl -H "Content-Type: application/json" \
-  -d '{
-    "jsonrpc": "2.0",
-    "method": "author_insertKey",
-    "params": [
-      "hips",
-      "<your_mnemonic_phrase>",
-      "<your_public_key>"
-    ],
-    "id": 1
-  }' \
-  http://localhost:9944
+# Read the mnemonic: it is not echoed and not saved in the shell history
+read -rs -p "Miner mnemonic: " MINER_MNEMONIC; echo
+
+umask 077                # files created from here on are readable by you only
+PAYLOAD="$(mktemp)"
+
+# printf is a shell builtin, so the mnemonic never shows up in the process list
+printf '{"jsonrpc":"2.0","id":1,"method":"author_insertKey","params":["hips","%s","%s"]}\n' \
+  "$MINER_MNEMONIC" "<your_public_key>" > "$PAYLOAD"
+
+curl -sS -H "Content-Type: application/json" -d @"$PAYLOAD" http://localhost:9944
+echo
+
+shred -u "$PAYLOAD"      # overwrite, then delete, the request file
+unset MINER_MNEMONIC
 ```
 
-#### Option B: Using Polkadot.js Apps
-
-1. Navigate to [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=ws%3A%2F%2Flocalhost%3A9944#/rpc)
-2. Connect to your local node: `ws://localhost:9944`
-3. Go to **Developer → RPC Calls**
-4. Select `author` → `insertKey`
-5. Fill in the parameters:
-   - **keyType**: `hips`
-   - **suri**: Your mnemonic phrase or seed
-   - **publicKey**: Your account's public key (hex format)
-6. Submit the call
+:::danger Don't type the mnemonic into a hosted web UI
+Hosted pages such as Polkadot.js Apps (`polkadot.js.org/apps`) can also call `author_insertKey`, but then your mnemonic is typed into a page served by a third party, where the browser and every extension in it can read it, and the node's RPC has to be reachable from that browser. Insert the key from the node's own shell, as above.
+:::
 
 ### Verify Key Insertion
 
