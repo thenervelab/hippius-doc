@@ -5,7 +5,7 @@ sidebar_label: Deploying an app
 slug: /use/compute/app-engine/deploy
 unlisted: true
 displayed_sidebar: docsSidebar
-description: Deploy a docker compose file with the Hippius app engine (beta). Compose requirements, RA-TLS, owner logs, zero-knowledge owner secrets, workload guest socket, validation and Fix it, sealed firewall, runtime states, updates, guest component upgrades and backups.
+description: Deploy a docker compose file with the Hippius app engine (beta). Compose requirements, RA-TLS with HTTP/2 and gRPC ALPN, owner logs, zero-knowledge owner secrets, workload guest socket, validation and Fix it, sealed firewall, runtime states, updates, guest component upgrades and backups.
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -41,7 +41,7 @@ The [compose rules reference](/use/compute/app-engine/compose-rules) lists every
 
 ### The `x-hippius` block
 
-`x-hippius` is part of the file, so it is measured with the rest: a verifier sees it too. Check which optional capabilities (`tls`, `guest_socket`, `owner_secrets`) are active on your account and guest release with `hippius compute app-engine get` (`GET /api/compute/app-engine/info/`).
+`x-hippius` is part of the file, so it is measured with the rest: a verifier sees it too. Check which optional capabilities (`tls`, `tls_alpn`, `guest_socket`, `owner_secrets`) are active on your account and guest release with `hippius compute app-engine get` (`GET /api/compute/app-engine/info/`).
 
 | Key | Required | What it does |
 |---|---|---|
@@ -49,7 +49,7 @@ The [compose rules reference](/use/compute/app-engine/compose-rules) lists every
 | `secrets` | when `secrets_source: "owner"` | The names of the [secrets](#secrets) the app receives. Each is `[A-Z][A-Z0-9_]{0,63}`, for example `"DB_PASSWORD"`. `APP_MASTER_SEED` is reserved for `guest_socket.<service>.derive_key: true` and cannot be mounted in `services.<name>.secrets`. |
 | `secrets_source` | no | `"bundle"` (the default: values sent to Hippius at launch/update) or `"owner"` ([zero-knowledge owner secrets](#zero-knowledge-owner-secrets): Hippius never receives or stores values; pushed directly to `:9443` over RA-TLS with `hippius compute app-engine apps push-secrets`, requires `secrets` and `owner_keys`). `"owner"` requires `owner_secrets: true` in `hippius compute app-engine get` (`400 app-owner-secrets-unavailable` otherwise). |
 | `secrets_persistence` | no | Allowed only with `secrets_source: "owner"`: `"memory"` (**recommended** while measured-ACPI firmware is not yet the fleet default: held in zeroizing guest RAM and `/run/secrets` tmpfs only, requiring an attested `push-secrets` after every reboot) or `"sealed"` (the default: hardware-sealed to the VM's data disk under the AMD PSP's VCEK-derived key, surviving normal reboots of the same compose and `owner_keys` without a verifier in the loop). |
-| `tls` | no | `{ port: <1..65535>, upstream: "<service>:<port>" }`. Turns on RA-TLS: the runner generates a TLS key inside the VM, terminates TLS 1.3 on `tls.port` and forwards decrypted HTTP/TCP to `upstream` (a declared service and container port), and serves RA-TLS evidence on port `9443` with the same key. `tls.port` cannot be reserved (`9080`, `9443`, `51820`) or also listed in `ports`. Port `9443` RA-TLS also runs automatically when `secrets_source: "owner"` is set without `tls`. |
+| `tls` | no | `{ port: <1..65535>, upstream: "<service>:<port>", alpn?: ["h2" \| "http/1.1", ...] }`. Turns on RA-TLS: the runner generates a non-dumpable ECDSA P-256 TLS key inside the VM, terminates TLS 1.3 on `tls.port` (no ALPN by default for HTTP/1.1 and WebSockets, or negotiating HTTP/2 and gRPC via optional `alpn` in server preference order), forwards the decrypted plaintext TCP stream to `upstream` (a declared service and container port on the internal project network), and serves RA-TLS evidence on port `9443` (`ALPN = hippius-evidence/1`) with the same key. `tls.port` cannot be reserved (`9080`, `9443`, `51820`) or equal to any published host port in `services.*.ports`. Port `9443` RA-TLS also runs automatically when `secrets_source: "owner"` is set without `tls`. See [HTTP/2 and gRPC over attested RA-TLS](#http2-and-grpc-over-attested-ra-tls). |
 | `logs` | no | `"none"` (the default), `"public"`, or `"owner"`. `"public"` serves the recent logs of each service to anyone on port `9080`. `"owner"` serves container logs only over RA-TLS on port `9443` to holders of `owner_keys`; it requires `owner_keys` and either `tls` or `secrets_source: "owner"`. |
 | `owner_keys` | when `logs: "owner"` or `secrets_source: "owner"` | `1` to `16` distinct `"ed25519:<64 lowercase hex>"` strings, each a valid Ed25519 public key of large order. Required when `logs` is `"owner"` or `secrets_source` is `"owner"`, and refused otherwise. See [Owner logs over RA-TLS](/use/compute/app-engine/verify#owner-logs-over-ra-tls) and [Zero-knowledge owner secrets](#zero-knowledge-owner-secrets). |
 | `guest_socket` | no | Map of `<declared service>: { quote: <bool>, derive_key: <bool> }`, mounting a dedicated Unix socket at `/run/hippius/guest.sock` inside each opted-in service (`quote` or `derive_key` must be `true`). Requires `guest_socket: true` in `hippius compute app-engine get` (`400 app-guest-socket-unavailable` otherwise). See [Workload guest socket](#workload-guest-socket). |
@@ -99,6 +99,34 @@ x-hippius:
 ```
 
 The container sees `PLAN_PRICE` as `$5 a month`. Replace the example digests and owner key with your own. If you don't use RA-TLS, expose your service directly under `ports` (for example `- "8080:80"`) and omit `tls` and `owner_keys`.
+
+### HTTP/2 and gRPC over attested RA-TLS (`x-hippius.tls.alpn`) {#http2-and-grpc-over-attested-ra-tls}
+
+By default (when `x-hippius.tls.alpn` is omitted), `app-runner` negotiates TLS 1.3 on `tls.port` with no ALPN extension, so browsers and standard HTTPS clients default to HTTP/1.1 (including WebSockets). Set `x-hippius.tls.alpn` to a non-empty block list of distinct protocol identifiers from `"h2"` and `"http/1.1"` (in server preference order) to negotiate HTTP/2 or gRPC while keeping the non-dumpable ECDSA P-256 RA-TLS key inside `app-runner` memory (`PR_SET_DUMPABLE=0`, `LimitCORE=0`, TLS 1.3 only, no session tickets or 0-RTT):
+
+<Unordered>
+  <li><strong>HTTP/2 with HTTP/1.1 fallback (<code>alpn</code> listing <code>"h2"</code> then <code>"http/1.1"</code>):</strong> negotiates <code>h2</code> with capable clients and falls back to <code>http/1.1</code> otherwise.</li>
+  <li><strong>gRPC or HTTP/2 ALPN (<code>alpn</code> listing <code>"h2"</code> alone):</strong> advertises only <code>h2</code> in ALPN — negotiating HTTP/2 with <code>h2</code>-capable clients and rejecting clients that advertise ALPN without <code>"h2"</code> (such as HTTP/1.1-only ALPN clients) with <code>no_application_protocol</code>, while clients that omit ALPN altogether (such as the <code>hippius</code> verifier's SPKI check) complete the TLS 1.3 handshake with no negotiated ALPN. Ideal for <strong>gRPC-over-RA-TLS</strong> (<code>tonic</code>, <code>grpc-go</code>) or pure <code>h2c</code> upstreams.</li>
+  <li><strong>Upstream container requirement (L4 TLS-to-TCP forwarding):</strong> <code>app-runner</code> is a protocol-agnostic L4 TLS-to-TCP terminator — it never parses HTTP/2 frames itself and forwards the decrypted plaintext TCP stream directly to <code>tls.upstream</code>. When <code>h2</code> is negotiated, the client sends the HTTP/2 connection preface (<code>PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n</code>, RFC 9113 section 3.4 <code>h2c</code> prior-knowledge) directly to your container. With <code>["h2", "http/1.1"]</code>, your upstream port must accept <strong>both</strong> plaintext <code>h2c</code> (prior-knowledge) and HTTP/1.1 (for example Rust <code>hyper-util</code> <code>auto::Builder</code>, Go <code>golang.org/x/net/http2/h2c</code>, Caddy <code>protocols h1 h2c</code>, or Envoy <code>http_inspector</code>) — do <strong>not</strong> include <code>"h2"</code> in <code>alpn</code> if your container only speaks HTTP/1.1 (such as plain Uvicorn, Gunicorn, or Express without an <code>h2c</code>-capable listener). With <code>["h2"]</code> alone, your container only needs a plaintext <code>h2c</code> or gRPC listener (<code>tonic</code>, <code>grpc-go</code>, NGINX <code>listen 8080; http2 on;</code>).</li>
+  <li><strong>Attestation and verification unchanged:</strong> port <code>:9443</code> continues to require <code>ALPN = hippius-evidence/1</code> and <code>tls.port</code> unconditionally rejects <code>hippius-evidence/1</code>, while <code>hippius compute app-engine verify --url tls://&lt;public_ip&gt;:&lt;tls.port&gt; --compose-file docker-compose.yaml</code> (and <code>hipc</code>) and the console browser verifier work unchanged across all <code>alpn</code> settings. See <a href="/use/compute/app-engine/compose-rules#attested-ra-tls-and-alpn">Attested RA-TLS, HTTP/2 and gRPC</a> for full examples.</li>
+</Unordered>
+
+```yaml title="docker-compose.yaml (gRPC over attested RA-TLS)"
+services:
+  grpc:
+    image: "ghcr.io/acme/tonic-api@sha256:9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a9a"
+    expose:
+      - "50051"
+    restart: "unless-stopped"
+x-hippius:
+  version: 1
+  tls:
+    port: 443
+    upstream: "grpc:50051"
+    alpn:
+      - "h2"
+  publish_compose: true
+```
 
 ### Validating and fixing a compose
 
