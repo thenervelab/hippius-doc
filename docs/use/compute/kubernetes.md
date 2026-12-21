@@ -19,7 +19,7 @@ Open it from the sidebar: **Confidential Computing** → **Kubernetes**.
 <Unordered>
   <li><strong>Three masters.</strong> Every cluster has three control-plane nodes ("masters") running RKE2 with embedded etcd, each on its own confidential VM. There is no single-master option. Each master has its own public IPv4 address for the Kubernetes API, on port 6443.</li>
   <li><strong>One region.</strong> All three masters run in the country you choose. etcd commits every write on a majority of the masters, so they have to be close to each other.</li>
-  <li><strong>Kubernetes version.</strong> New clusters run RKE2 <code>v1.34.3+rke2r1</code>.</li>
+  <li><strong>Kubernetes version.</strong> Pick one of the supported RKE2 versions when you create the cluster. The form marks the recommended default.</li>
   <li><strong>Networking.</strong> The nodes talk to each other over your private network, with the Canal network plugin.</li>
 </Unordered>
 
@@ -37,6 +37,8 @@ Open it from the sidebar: **Confidential Computing** → **Kubernetes**.
 | **Small** (default) | Medium |
 | **Medium** | Large |
 | **Large** | X-Large |
+| **XL** | 2X-Large |
+| **2XL** | 4X-Large |
 
 The create form shows each size's vCPUs, memory, disk and price per master.
 
@@ -46,7 +48,7 @@ The create form shows each size's vCPUs, memory, disk and price per master.
 <Unordered>
   <li><strong>No load balancers and no ingress controller.</strong> <code>Service type=LoadBalancer</code> isn't supported, no ingress controller is installed, and worker nodes have no public IP. There is no built-in way yet to publish a workload to the internet.</li>
   <li><strong>No default storage class.</strong> Bring your own storage manager, such as Longhorn, on the nodes' local disks. <code>/var/lib/longhorn</code> is already on each node's encrypted data disk. Larger nodes give better storage performance.</li>
-  <li><strong>No upgrades yet.</strong> A cluster stays on the version it was created with, and the kubeconfig can't be reissued.</li>
+  <li><strong>No upgrades yet.</strong> A cluster stays on the version it was created with.</li>
   <li><strong>API access ranges are set at creation.</strong> They can't be changed afterwards.</li>
 </Unordered>
 :::
@@ -77,7 +79,7 @@ Click <BgStyledText>New cluster</BgStyledText>. The form is one page in five ste
 
 <Ordered>
   <li><strong>Name and region.</strong> A name of lowercase letters, digits and hyphens, up to 40 characters, for example <code>prod-eu</code>. It names the key file too. Then pick the country all three masters run in. The form tells you if no server there can take a master of the size you chose.</li>
-  <li><strong>Control plane.</strong> Choose <strong>Compact</strong> or <strong>Standard</strong>, and the <strong>Master size</strong>. Prices are for the three masters and their three public IPv4 addresses.</li>
+  <li><strong>Control plane.</strong> Choose <strong>Compact</strong> or <strong>Standard</strong>, the <strong>Kubernetes version</strong> and the <strong>Master size</strong>. Prices are for the three masters and their three public IPv4 addresses.</li>
   <li><strong>API access.</strong> Add the IPv4 ranges allowed to reach the Kubernetes API. See <a href="#restrict-api-access">Restrict API access</a>.</li>
   <li><strong>Cluster key.</strong> Click <BgStyledText>Download hippius-cluster-NAME.key</BgStyledText>, store the file, and tick the box to confirm you stored it.</li>
   <li><strong>Add-ons.</strong> Leave <strong>Automatic backups to your Hippius Object Storage</strong> on, unless you have your own backups. Backups can only be turned on at creation. They need an Object Storage account; see <a href="/use/compute/kubernetes-backups">Kubernetes backups</a>.</li>
@@ -117,6 +119,8 @@ The masters seal the kubeconfig to your key 5 to 10 minutes after they are up.
 
 The signature is checked and the file is decrypted in your browser. Neither your key nor the kubeconfig is sent anywhere. You can download the kubeconfig again whenever you need it, as long as you have the key file.
 
+To rotate it, load the same key file and click <BgStyledText>Re-issue kubeconfig</BgStyledText>. The control plane creates and seals a fresh kubeconfig; the console verifies and decrypts it in your browser, ready to copy or download. Clusters with an older control-plane agent do not support this yet.
+
 Then use it:
 
 ```bash
@@ -131,7 +135,7 @@ kubectl config use-context m1
 ```
 
 :::warning Treat the kubeconfig as a root password
-It can't be revoked or reissued yet. Anyone who has it, and can reach the API from an allowed address, is cluster administrator.
+Re-issue it if it may have leaked. Anyone who has a valid kubeconfig, and can reach the API from an allowed address, is cluster administrator.
 :::
 
 ## Delete a cluster
