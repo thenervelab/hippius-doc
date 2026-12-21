@@ -1,0 +1,48 @@
+version: 2
+updates:
+  # The docs site's dependencies (pnpm, read through the npm ecosystem). Security fixes the
+  # resolver cannot reach directly are pinned under `pnpm.overrides` in package.json.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # A release is taken only once it is two weeks old.
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: deps
+    groups:
+      # Minor and patch releases together; a major comes on its own, so one breaking package
+      # does not hold back the rest.
+      npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  # The Node base image of Dockerfile, Dockerfile.alt and Dockerfile.custom.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: deps
+    groups:
+      docker:
+        patterns: ["*"]
+        update-types: [minor, patch]
+  # The workflows, and the local kube-login action.
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/*"]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
