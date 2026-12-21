@@ -3,7 +3,6 @@ id: overview
 title: App engine (beta)
 sidebar_label: Overview
 slug: /use/compute/app-engine
-unlisted: true
 displayed_sidebar: docsSidebar
 description: Deploy a docker compose file into an AMD SEV-SNP confidential VM, and let anyone verify that the VM runs exactly that compose. Integrity of what runs, rooted in AMD. Beta.
 ---

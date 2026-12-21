@@ -3,7 +3,6 @@ id: verify
 title: Verifying an app
 sidebar_label: Verifying an app
 slug: /use/compute/app-engine/verify
-unlisted: true
 displayed_sidebar: docsSidebar
 description: Check that a Hippius app engine VM runs exactly a given docker compose, from a report signed by the AMD chip. Browser WebAssembly verifier, Hippius CLI RA-TLS verification, workload quote verification, owner logs and zero-knowledge owner secrets over RA-TLS, raw API relays, verdicts, residuals, and a procedure for AI agents. Beta.
 ---

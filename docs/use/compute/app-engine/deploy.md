@@ -3,7 +3,6 @@ id: deploy
 title: Deploying an app
 sidebar_label: Deploying an app
 slug: /use/compute/app-engine/deploy
-unlisted: true
 displayed_sidebar: docsSidebar
 description: Deploy a docker compose file with the Hippius app engine (beta). Compose requirements, RA-TLS with HTTP/2 and gRPC ALPN, owner logs, zero-knowledge owner secrets, workload guest socket, validation and Fix it, sealed firewall, runtime states, updates, guest component upgrades and backups.
 ---

@@ -25,6 +25,7 @@ Everything lives in the console under **Confidential Computing** in the sidebar.
 | **Kubernetes** | Managed Kubernetes (RKE2) with three confidential control-plane nodes and worker pools. | [Managed Kubernetes](/use/compute/kubernetes) |
 | **Runners** | Single-use VMs for your GitHub Actions jobs. | [GitHub Actions runners](/use/compute/runners) |
 | **Confidential Sandboxes** | On-demand ephemeral or persistent (`--persistent`, `stop`/`start`) SEV-SNP VMs for AI agents and untrusted code with end-to-end TLS 1.3 mTLS and zero-knowledge promotion to a full VM (`hippius sandbox convert-to-vm`, `0.29+`). | [Confidential Sandboxes](/use/compute/sandboxes) |
+| **App Engine (Beta)** | Deploy a digest-pinned `docker-compose.yaml` into a sealed AMD SEV-SNP VM with attested RA-TLS (including HTTP/2 and gRPC via `x-hippius.tls.alpn`) that anyone can verify. | [App Engine](/use/compute/app-engine) · [Deploying](/use/compute/app-engine/deploy) · [Verifying](/use/compute/app-engine/verify) |
 | **Compute Usage** | What your compute costs, hour by hour, and the current price list. | [Billing and quotas](/use/compute/billing) |
 
 ## Which one do I use?
@@ -111,5 +112,6 @@ The details, including examples and what happens if your balance runs out, are i
   <li><a href="/use/compute/databases">Launch a managed PostgreSQL database</a>.</li>
   <li><a href="/use/compute/kubernetes">Create a Kubernetes cluster</a>.</li>
   <li><a href="/use/compute/sandboxes">Launch a Confidential Sandbox</a> with end-to-end mTLS, no VPN needed.</li>
+  <li><a href="/use/compute/app-engine">Deploy a verifiable app with App Engine</a> (beta).</li>
   <li><a href="/use/compute/troubleshooting">Troubleshooting</a>: what each refusal means and what to do.</li>
 </Unordered>
