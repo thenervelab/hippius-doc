@@ -183,14 +183,12 @@ Robot logins (`robot$<namespace>+<name>`) from the old registry were retired on 
 
 Your plan sets how much you can store and how many projects you can have. These are the plans at the time of writing. The console (and `hippius hub plans` / `GET /api/registry/plans/`) always shows the current ones.
 
-| Plan        | Private storage | Public storage | Projects | Fair-use pulls / month | Price       |
-| ----------- | --------------- | -------------- | -------- | ---------------------- | ----------- |
-| **Free**    | **10 GiB**      | **100 GiB** *(after public exposure gate)* | 1 | ~100 GiB | Free |
-| **Builder** | **75 GiB**      | **200 GiB**    | 1        | 500 GiB                | $5 / month *(also included in **Hippius Pro `$10/mo`**)* |
-| **Pro**     | **250 GiB**     | **500 GiB**    | 3        | 1 TiB                  | $19 / month |
-| **Team**    | **2 TiB**       | **5 TiB**      | 20       | 5 TiB                  | $99 / month |
-
-<Screenshot src="/img/console/hub/plans.png" alt="Hub plans" dark raw />
+| Plan        | Private storage | Public storage | Projects | Price       |
+| ----------- | --------------- | -------------- | -------- | ----------- |
+| **Free**    | **10 GiB**      | **100 GiB** *(after public exposure gate)* | 1 | Free |
+| **Builder** | **75 GiB**      | **200 GiB**    | 1        | $5 / month *(also included in **Hippius Pro `$10/mo`**)* |
+| **Pro**     | **250 GiB**     | **500 GiB**    | 3        | $19 / month |
+| **Team**    | **2 TiB**       | **5 TiB**      | 20       | $99 / month |
 
 **Public exposure gate (`public_exposure_locked`).** On the Free plan, `10 GiB` of private storage is available immediately (`$0` on Google, GitHub, or Apple sign-in, or after `$1` on wallet/hotkey accounts), while the **`100 GiB` public storage** allowance unlocks once your account reaches **`$5` in total real payments** OR **`$1` in real payments plus `7 days` of account age** (the same gate as public S3 buckets and custom CDN domains). Bittensor subnet teams publishing open models can also apply for public Hub access.
 

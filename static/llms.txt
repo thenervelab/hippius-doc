@@ -114,7 +114,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Hippius Pro (`$10/mo` all-inclusive) | `100 GiB` | Hub Builder (`75/200 GiB`) | `$5/mo` compute and sandboxes envelope | `1` DNS Pro zone | `1` custom domain + `50 GB/mo` | `100 GiB` |
 
 - One allowance per payer: keyed to the card fingerprint, the sending wallet, or the hotkey. Status: `hippius billing free-tier` or GET /api/billing/free-tier/ on api.hippius.com.
-- Public exposure gate (`public_exposure_locked`): public S3 buckets, public Hub repos, and custom CDN domains need `$5` in real payments, or 7 days after the first `$1` payment. Private presigned S3 URLs work at once.
+- Public exposure gate (`public_exposure_locked`): public S3 buckets, public Hub repos, and custom CDN domains need `$5` in real payments, or any real payment once the account is 7 days old. Private presigned S3 URLs work at once.
 - Hippius Pro: `hippius billing pro subscribe --yes` or POST /api/billing/pro/ on api.hippius.com.
 - VMs, PostgreSQL, Kubernetes and runners have no free tier: prototype in a sandbox (`convert-to-vm`), or use the welcome match or the Pro envelope.
 - Lapse: when the 365-day payment window ends with less than `$1` real balance (or a `$0` OAuth account is idle 12 months), Day 0 a notice, and allowance data turns read-only; Day 30 a second notice; Day 60 data above the current allowance is deleted. Paying `$1` restores access at once.
