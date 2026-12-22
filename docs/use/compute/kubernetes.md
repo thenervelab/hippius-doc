@@ -89,7 +89,7 @@ Check the **Summary** and click <BgStyledText>Create cluster</BgStyledText>. Wor
 
 The cluster's page shows its progress: **Masters booted**, **Private network joined**, **RKE2 installed**, **Masters found each other**, **Kubernetes API ready**, **Kubeconfig sealed to your key** and **Masters ready**.
 
-The quota and [24-hour balance](/use/compute/billing#the-24-hour-balance-requirement) checks apply to the three masters and their public IPv4 addresses. A cluster uses three of your public IPv4 quota. A new account has room for one cluster of up to 8 vCPU, so Medium and Large masters need [higher limits](/use/compute/billing#quotas).
+The quota and [24-hour balance](/use/compute/billing#the-24-hour-balance-requirement) checks apply to the three masters and their public IPv4 addresses. A cluster uses three of your public IPv4 quota. A new account has room for one cluster of up to 8 vCPU, so masters larger than Small need [higher limits](/use/compute/billing#quotas).
 
 ### From the command line
 
