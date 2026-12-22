@@ -18,9 +18,9 @@ Installing it is the user's call: ask first, or ask them to run:
 hippius drive install --yes
 ```
 
-It downloads and verifies the build for this machine into `~/.hippius/extensions/drive/`. Without `--yes`, where nobody can be asked, it exits 2 `confirmation_required`; `--dry-run` downloads or checks nothing; `--version X.Y.Z` pins a release; rerunning upgrades (`was`, `changed`).
+It downloads and verifies the build for this machine into `~/.hippius/extensions/drive/`. Without `--yes`, where nobody can be asked, it exits 2 `confirmation_required`; `--dry-run` downloads or checks nothing; `--version X.Y.Z` pins a release; rerunning upgrades (`was`, `changed`). With no build for this machine it exits 2 `usage`; the hint names the source to build.
 
-Both groups run the installed program with the same words. Not installed, they exit 2 `extension_missing`, send nothing, and the hint names `hippius drive install` (`details.platform_supported` says whether a build exists). `hippius schema drive files` shows `extensions[0].installed` and the commands; when false, `extensions[0].problem` is null (not there: ask for the install) or has a `kind`: `unsafe` (another owner, or writable by every user), `broken` (does not answer as the contract says), or `incompatible` (another contract, or needs a newer `hippius`). Then ask the user to fix it, reinstall, or upgrade `hippius`. Run on its own (`hippius-drive files list`), it gets no token.
+Both groups run the installed program with the same words. Not installed, they exit 2 `extension_missing`, send nothing, and the hint names `hippius drive install` (`details.platform_supported` says whether a build exists). `hippius schema drive files` shows `extensions[0].installed` and the commands; when false, `extensions[0].problem` is null (not there: ask for the install) or has a `kind`: `unsafe` (another owner, or writable by every user), `broken` (does not answer as the contract says), or `incompatible` (another contract, or needs a newer `hippius`). Then ask the user to fix, reinstall, or upgrade. Run on its own (`hippius-drive files list`), it gets no token.
 
 ## What the user sets up, not you
 
@@ -28,7 +28,7 @@ Both groups run the installed program with the same words. Not installed, they e
 - **Keys are per drive.** The user runs `hippius drive key import` in their own terminal: it asks for the phrase with hidden input, the user picks the drives an agent may use, and it stores one key per drive under `~/.hippius/drive/`, never the phrase. `key import` refuses to run where nobody can be asked (exit 2 `usage`), so you cannot run it. `key list` and `key status` show what is enrolled; `key delete --drive <label> --yes` removes a drive's key.
 - **The limit is real but partial.** A drive key lets you decrypt and sign for that drive only. The token can still list, delete, and unregister every drive of the account until Drive binds tokens to drives, so treat every delete as account-wide.
 - Several drives enrolled: pass `--drive <label>` on each files command; with one, it is the default.
-- **The extension has its own token.** The user runs `hippius auth login --extension drive --paste` in their own terminal and pastes the account's console token (Drive does not accept a scoped `hipc_pat_` token yet, so it is account-wide); it goes into the profile's drive slot, never the profile's own token, and `hippius` hands the extension only that one. `hippius auth tokens list` shows what is stored, never a value. `hippius auth status` checks the profile's own token: with only the drive slot set it exits 1 `auth`, but its hint says the drive commands run without a login and its `details.extensions` shows the slot, so do not ask the user to sign in for Drive work. `hippius auth logout --extension drive --yes` removes it from this machine (a console token stays valid until the user rotates it in the console); a plain `hippius auth logout` does too.
+- **The extension has its own token.** The user runs `hippius auth login --extension drive --paste` in their own terminal and pastes the account's console token (Drive does not accept a scoped `hipc_pat_` token yet, so it is account-wide); it goes into the profile's drive slot, never the profile's own token, and `hippius` hands the extension only that one. `hippius auth tokens list` shows what is stored, never a value. `hippius auth status` checks the profile's own token: with only the drive slot set it exits 1 `auth`, but its hint says the drive commands run without a login and its `details.extensions` shows the slot, so do not ask the user to sign in for Drive work. `hippius auth logout --extension drive --yes` removes it from this machine (a console token stays valid until rotated in the console); a plain `hippius auth logout` does too.
 
 ## Commands
 
@@ -46,7 +46,7 @@ Both groups run the installed program with the same words. Not installed, they e
 | Delete | `hippius drive files delete work/a.pdf --yes` |
 | Enrolled keys | `hippius drive key list`, `hippius drive key status` |
 
-`hippius`'s global flags (`--output`, `--json`, `--profile`, `--yes`, `--dry-run`, and the rest of `hippius --help`) mean the same in the extension's commands and nothing else: an output file is the positional argument, never `--output`. The extension acts in the token's own account only: `--account`, `--project`, or `--billing` naming another, or one stored with `hippius account use`, is refused before it runs; pass `--account self` to override a stored one.
+`hippius`'s global flags (`--output`, `--json`, `--yes`, and the rest of `hippius --help`) mean the same in the extension's commands and nothing else: an output file is the positional argument, never `--output`. The extension acts in the token's own account only: `--account`, `--project`, or `--billing` naming another, or one stored with `hippius account use`, is refused before it runs; pass `--account self` to override a stored one.
 
 Paths are relative and use `/`, with no `..`. A file path with a leading `/` is refused (`usage`); `files list` drops a `/` at either end. Paths are stored in Unicode NFC, so a decomposed (macOS) name is sent as other bytes than given. The server sees paths, sizes, and times in plaintext, so a sensitive name belongs in the file, not its path.
 
@@ -55,7 +55,7 @@ Paths are relative and use `/`, with no `..`. A file path with a leading `/` is 
 The extension speaks as `hippius` does: JSON on a pipe or with `CI` or `AI_AGENT` set, a list as `{"items":[...],"next_page_token":null}`, one JSON error object on stderr, exit codes 0, 1, and 2 only, and the error codes of `hippius schema`'s `errors` array.
 
 - `files delete` and `files upload --overwrite` need `--yes` (`confirmation_required`, exit 2). Ask the user before each: the server keeps no history, so a deleted or replaced file is gone.
-- An overwrite is compare-and-swap: if another writer changed the file meanwhile, it fails with `conflict` (exit 1). Look before you rerun.
-- `--dry-run` prints the plan, `{"dry_run":true,"plan":[...]}`, and sends nothing.
+- An overwrite is compare-and-swap: if another writer changed the file meanwhile, it fails with `conflict` (exit 1). Look, then rerun.
+- `--dry-run` prints the plan and sends nothing.
 - `extension_incompatible` (exit 2): `hippius` and `hippius-drive` are out of step; the hint says what to run.
 - No output, error, or `--debug` line holds the token, the phrase, or a key. Sharing files needs the phrase, so the extension has no shares commands; the user shares from the Drive apps.

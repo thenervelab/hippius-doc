@@ -3,9 +3,8 @@ id: verify
 title: Verifying an app
 sidebar_label: Verifying an app
 slug: /use/compute/app-engine/verify
-unlisted: true
 displayed_sidebar: docsSidebar
-description: Check that a Hippius app engine VM runs exactly a given docker compose, from a report signed by the AMD chip. Browser WebAssembly verifier, Hippius CLI RA-TLS verification, workload quote verification, owner logs and zero-knowledge owner secrets over RA-TLS, raw API relays, verdicts, residuals, and a procedure for AI agents. Beta.
+description: Check that a Hippius App Engine VM runs exactly a given docker compose, from a report signed by the AMD chip. Browser WebAssembly verifier, Hippius CLI RA-TLS verification, workload quote verification, owner logs and zero-knowledge owner secrets over RA-TLS, raw API relays, verdicts, residuals, and a procedure for AI agents.
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -14,7 +13,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 Anyone can check what an [app engine](/use/compute/app-engine) VM runs: the app's owner, its users or an auditor. The check rests on the AMD root keys, the published Hippius app image and the compose file you expect. It doesn't rest on Hippius's word or on the word of the server's owner.
 
-:::warning Beta
+:::warning Integrity and residuals
 A verdict proves **integrity of what runs, rooted in AMD**. With the default `secrets_source: "bundle"`, Hippius can still read bundle secrets and unencrypted volume contents; to keep secret values out of Hippius's reach, use [`x-hippius.secrets_source: "owner"`](#zero-knowledge-owner-secrets-over-ra-tls) and encrypt sensitive volume data in your app (for example with keys derived via `/run/hippius/guest.sock`). Every verdict also lists its [residuals](#residuals), the attacks the checks don't close yet.
 :::
 
@@ -23,7 +22,7 @@ A verdict proves **integrity of what runs, rooted in AMD**. With the default `se
 | Way | For | Needs | Independent of Hippius |
 |---|---|---|---|
 | [In the browser](#in-the-browser) | The app's owner, on the console | A console login on the app's account | The checks run in your browser in WebAssembly against pinned AMD and release keys, though the page itself comes from Hippius |
-| [The CLI, `hippius`](#with-the-cli) | Anyone: owner, users, auditors, CI | `hippius`, the app's public IP (or a workload quote), the compose you expect | Yes (`hippius compute app-engine verify` and `verify-quote` need no Hippius account), apart from the release key you pin and, while the manifest bucket is private during the beta hold, the manifest and firmware you fetch through the relay. Over `tls://` it also binds your TLS 1.3 connection to the attested VM |
+| [The CLI, `hippius`](#with-the-cli) | Anyone: owner, users, auditors, CI | `hippius`, the app's public IP (or a workload quote), the compose you expect | Yes (`hippius compute app-engine verify` and `verify-quote` need no Hippius account), apart from the release key you pin and, while the manifest bucket is private, the manifest and firmware you fetch through the relay. Over `tls://` it also binds your TLS 1.3 connection to the attested VM |
 | [The raw API, with curl](#with-the-raw-api) | Scripts and AI agents that collect the inputs | An API token on the app's account | Collects inputs only: a verdict still needs a verifier |
 
 Hippius never computes a verdict. Anything the API or the console fetches for you from the VM or from AMD is marked **not verified by Hippius** (`"verified": false` on `/runtime/` and `/evidence/` JSON responses, and `X-Hippius-Relay: unverified` on `/manifests/` and `/kds/` blob relays). Only a verifier, in the browser or on the command line, turns those documents into a verdict.
@@ -133,7 +132,7 @@ How `tls://` works:
 
 <Unordered>
   <li>The CLI completes a full TLS 1.3 handshake (no resumption, no 0-RTT), verifies the server's <code>CertificateVerify</code> handshake signature under the self-signed end-entity certificate's key, and extracts that key's DER SubjectPublicKeyInfo SHA-256 (<code>spki_sha256</code>).</li>
-  <li>When you pass <code>--url tls://&lt;ip&gt;:&lt;tls.port&gt;</code>, the CLI first handshakes with your app's TLS port to record its <code>spki_sha256</code>, then handshakes with the RA-TLS evidence port (<code>9443</code> by default via <code>--evidence-port</code>, requiring ALPN <code>hippius-evidence/1</code>, which the app's port refuses), fetches fresh evidence on that connection, checks the certificate's RA-TLS extension (<code>2.23.133.5.4.9</code>), and requires both ports' keys and the AMD report's bound SPKI to match.</li>
+  <li>When you pass <code>--url tls://&lt;ip&gt;:&lt;tls.port&gt;</code>, the CLI first handshakes with your app's TLS port to record its <code>spki_sha256</code>, then handshakes with the RA-TLS evidence port (<code>9443</code> by default via <code>--evidence-port</code>, requiring ALPN <code>hippius-evidence/1</code>, which <code>tls.port</code> unconditionally rejects to preserve redirect-relay isolation), fetches fresh evidence on that connection, checks the certificate's RA-TLS extension (<code>2.23.133.5.4.9</code>), and requires both ports' keys and the AMD report's bound SPKI to match. Both <code>hippius compute app-engine verify --url tls://&lt;ip&gt;:&lt;tls.port&gt; --compose-file docker-compose.yaml</code> (and <code>hipc</code>) and the console browser verifier work unchanged whether <code>x-hippius.tls.alpn</code> is omitted, <code>["h2", "http/1.1"]</code>, or <code>["h2"]</code>.</li>
   <li>A proxy or relay that terminates and re-encrypts TLS with another key fails at <code>binding</code>; a relay that forwards the VM's certificate without holding its private key fails the TLS 1.3 handshake.</li>
 </Unordered>
 
@@ -168,7 +167,7 @@ A verdict uses only the app image manifests you trust. With `hippius compute app
 | `--manifests <dir or url>` | Nothing on its own | Where pinned or indexed manifests are read: a folder of `<sha256>.json` files, or a base URL. |
 | `--trust-index <url or path>` with `--release-key <hex or path>` | Every non-revoked manifest in the signed index whose entry is signed by a pinned release key | Verifies the signed index head (`--index-head`, default `index-head.json` next to the index; 7-day `--index-max-age` enforced by default unless `--no-index-max-age` is paired with a populated rollback cache, `--index-min-seq`, or `--index-tofu`; monotonic `(seq, head_version)` floor persisted per release key in `--cache-dir`, defaulting to `~/.hippius/app-engine`) and refuses withdrawn manifests. Weaker than pinning: the summary prints the matched manifest first so you can pin `--manifest-file`. With a local index file, pass `--manifests <dir>` too. |
 
-While the manifest bucket is private during the beta hold, fetch the manifest (`GET .../manifests/<sha256>.json`) and firmware (`GET .../manifests/artefacts/<ovmf.sha256>`) through the [authenticated relays](#4-get-the-image-index-and-signed-head) and pass `--manifest-file <path> --ovmf-file <path>` (or run `hippius compute app-engine apps verify <vm_id> --compose-file docker-compose.yaml`, which fetches and SHA-256-verifies them for you).
+While the manifest bucket is private, fetch the manifest (`GET .../manifests/<sha256>.json`) and firmware (`GET .../manifests/artefacts/<ovmf.sha256>`) through the [authenticated relays](#4-get-the-image-index-and-signed-head) and pass `--manifest-file <path> --ovmf-file <path>` (or run `hippius compute app-engine apps verify <vm_id> --compose-file docker-compose.yaml`, which fetches and SHA-256-verifies them for you).
 
 ### Other flags
 
@@ -348,7 +347,7 @@ The CLI prints one of three exact `RUNNING` summary headers depending on how the
 
 ## Residuals
 
-Every verdict lists its residuals: what it still leaves open. This is a beta, and there is no public "verifiable" claim until the first two are closed.
+Every verdict lists its residuals: what it still leaves open. There is no public "verifiable" claim until the first two are closed.
 
 | Residual | Meaning |
 |---|---|
@@ -366,7 +365,7 @@ Every verdict also carries two `notes` while they apply: `tcb-floor-provisional`
   <li><strong>The history of the volume data.</strong> A verdict covers what runs, not what the volumes hold or who wrote it.</li>
   <li><strong>What the containers do at runtime.</strong> Code an image downloads, or loads from its volumes, is the app's own behaviour. Read the compose and its images to judge that.</li>
   <li><strong>Plain-HTTP and browser connection binding.</strong> Verifying <code>:9080</code> or verifying in the browser leaves <code>channel_bound: false</code>; use <code>x-hippius.tls</code> with <code>hippius compute app-engine verify --url tls://&lt;ip&gt;:&lt;port&gt;</code> for <code>channel_bound: true</code>.</li>
-  <li><strong>Public manifest bucket and on-chain anchor.</strong> During the beta publish hold, manifests, <code>index-head.json</code> and boot artefacts are served through the authenticated backend relay rather than an anonymous bucket, and the on-chain index anchor isn't live yet.</li>
+  <li><strong>Public manifest bucket and on-chain anchor.</strong> While the public manifest bucket hold is active, manifests, <code>index-head.json</code> and boot artefacts are served through the authenticated backend relay rather than an anonymous bucket, and the on-chain index anchor isn't live yet.</li>
 </Unordered>
 
 ## With the raw API
@@ -449,7 +448,7 @@ The three `_command` values are ready-made CLI commands. If one starts with `hip
 
 `compose_sha256` and `compose` are Hippius's record. Check your own file against the evidence, not against these.
 
-`tls` is `null` and `evidence.{app_tls_url, tls_verify_command}` are `null` when the compose sets no `x-hippius.tls`; `evidence.tls_url` is set whenever `x-hippius.tls` or `x-hippius.secrets_source: "owner"` is active, and `evidence.push_secrets_command` is set only when `secrets_source` is `"owner"`. `evidence` is `null` and `verifiable_publicly` is `false` whenever the VM currently has no public IPv4 (while attachment is in progress, if automatic attachment retries were exhausted, or if unpaid arrears detached the address).
+`tls` is `null` and `evidence.{app_tls_url, tls_verify_command}` are `null` when the compose sets no `x-hippius.tls` (when `x-hippius.tls.alpn` is configured, `tls` also includes `"alpn": [...]`); `evidence.tls_url` is set whenever `x-hippius.tls` or `x-hippius.secrets_source: "owner"` is active, and `evidence.push_secrets_command` is set only when `secrets_source` is `"owner"`. `evidence` is `null` and `verifiable_publicly` is `false` whenever the VM currently has no public IPv4 (while attachment is in progress, if automatic attachment retries were exhausted, or if unpaid arrears detached the address).
 
 ### Runtime: what Hippius sees
 
@@ -660,7 +659,7 @@ All API routes sit under `https://api.hippius.com/api/compute/app-engine/` and r
 
 | Method and path | Returns | Rate |
 |---|---|---|
-| `GET info/` | Account availability, limits, `min_flavor`, `tls`, `guest_socket`, `owner_secrets`, `ra_tls_port`, `max_owner_keys`, `kds_base`, `manifest_base`, `evidence_port`, `image_available`, `image_name` | |
+| `GET info/` | Account availability, limits, `min_flavor`, `tls`, `tls_alpn`, `guest_socket`, `owner_secrets`, `ra_tls_port`, `max_owner_keys`, `kds_base`, `manifest_base`, `evidence_port`, `image_available`, `image_name` | |
 | `POST validate/` | Grammar v1 check on `{"compose"}`: parsed summary + `"issues": []`, or `400` with `issues[]` | 30/min (write pool) |
 | `POST fix/` | Deterministic grammar v1 rewrite (`fixed_compose`, `valid`, `changes`, `unresolved`, `images`, `issues`) | 20/min |
 | `GET apps/` | Array of apps on the account | |
@@ -682,5 +681,5 @@ All API routes sit under `https://api.hippius.com/api/compute/app-engine/` and r
 | `GET http://<public_ip>:9080/.well-known/hippius/app-evidence?nonce=<64 hex>` | Direct plain-HTTP evidence on the VM, no token | VM: 5/s |
 | `GET http://<public_ip>:9080/status` | Direct runner state on the VM, no secrets, no token | |
 | `tls://<public_ip>:9443` | Direct RA-TLS evidence (ALPN `hippius-evidence/1`), owner `/logs/nonce` + `/logs`, and owner `/secrets/nonce` + `/secrets`, no Hippius token | VM: 5/s |
-| `tls://<public_ip>:<tls.port>` | Direct app TLS 1.3 port terminated inside the VM with the attested RA-TLS key | |
+| `tls://<public_ip>:<tls.port>` | Direct app TLS 1.3 port terminated inside the VM with the attested RA-TLS key (no ALPN by default, or HTTP/2 and gRPC via `x-hippius.tls.alpn`, forwarding decrypted TCP directly to `x-hippius.tls.upstream`) | |
 | `/run/hippius/guest.sock` | Per-service workload Unix socket inside opted-in containers (`GET /v1/info`, `POST /v1/quote`, `POST /v1/derive-key`) | `quote`: 2/s (burst 8) |

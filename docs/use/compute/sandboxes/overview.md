@@ -388,13 +388,16 @@ Converting a `nano` sandbox holding one file with `--keep-sandbox` took about 11
   <li><strong><code>409 already_converted</code>:</strong> the sandbox was already converted to a VM that is still active. Its id is <code>converted_vm_id</code> in <code>hippius sandbox get &lt;sandbox_id&gt;</code>. Use that VM, or pass <code>--force-new</code> to launch another VM.</li>
 </Unordered>
 
-:::warning Do not interrupt a conversion
-If you stop `convert-to-vm` with Ctrl-C, it exits `130` and prints no `vm_id`, but the VM it launched can keep running and be billed. A plaintext copy of your files can also stay on your machine in `/tmp/hippius-promote-<uuid>/promote.tgz`. To clean up:
+:::warning If you interrupt a conversion
+A Ctrl-C or SIGTERM after the VM launch was sent leaves a VM that can keep running and be billed. Since `hippius` 0.33.0 the command reports it before it exits (`130` on Ctrl-C, `143` on SIGTERM):
 
-1. Find the VM with `hippius compute vms list` and delete it with `hippius compute vms delete <vm_id> --yes`.
-2. Delete the `/tmp/hippius-promote-<uuid>/` directory.
+<Unordered>
+  <li><strong>Before the launch answers:</strong> an <code>unavailable</code> error with <code>side_effects: partial</code>. Find the VM with <code>hippius compute vms list</code> and delete it with <code>hippius compute vms delete &lt;vm_id&gt; --yes</code>.</li>
+  <li><strong>After it:</strong> the conversion document with the new VM's <code>vm_id</code> on stdout, and a <code>partial_failure</code> naming the VM, with the same commands in its hint.</li>
+  <li><strong>While the source sandbox is being deleted:</strong> the sandbox may already be gone, and the VM may hold the only copy of your files, so don't delete the VM. The report gives <code>sandbox_deleted: null</code> and points to <code>hippius sandbox list</code> and <code>hippius compute vms get &lt;vm_id&gt;</code>.</li>
+</Unordered>
 
-Tracked in [hippius-cli#239](https://github.com/thenervelab/hippius-cli/issues/239).
+The plaintext copy of your files in `$TMPDIR/hippius-promote-<uuid>/` is removed on the signal too, and the error names it if it can't be. Older versions exit without a report: look for the VM in `hippius compute vms list` and delete `/tmp/hippius-promote-<uuid>/` yourself. Fixed in [hippius-cli#239](https://github.com/thenervelab/hippius-cli/issues/239).
 :::
 
 All flags are in the [`convert-to-vm` reference](/use/compute/sandboxes/cli-and-api#hippius-sandbox-convert-to-vm).

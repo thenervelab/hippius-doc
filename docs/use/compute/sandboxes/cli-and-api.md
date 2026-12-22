@@ -216,6 +216,8 @@ hippius sandbox exec <sandbox_id> \
 - `--receipt-out` *(alias `--receipt-file`)*: writes a mode-`0600` Ed25519-signed `hippius.sandbox-exec-receipt.v1` JSON receipt to a new local path (exclusive create, refuses existing files and symlinks; conflicts with `--detach`).
 - `--owner-key-file` / `--direct`: Ed25519 owner key path and optional direct private-network transport.
 
+Interrupting a foreground `exec` (Ctrl-C or SIGTERM) does not stop the command: it keeps running in the sandbox until it exits or `--timeout` ends it. Since `hippius` 0.33.0 the CLI says so before it exits: an `unavailable` error with `side_effects: partial`, `sandbox_id` and `timeout_s` in `details`, and a hint to find the command with `hippius sandbox exec <sandbox_id> -- ps -eo pid,etime,args` and stop it with `hippius sandbox exec <sandbox_id> -- kill <pid>`. Older versions exit silently.
+
 ### `hippius sandbox jobs` (`list` | `get` | `logs` | `kill`)
 
 Manage detached background jobs started with `hippius sandbox exec <sandbox_id> --detach` inside `/tmp/.hippius-jobs/` over end-to-end TLS 1.3 mTLS:
