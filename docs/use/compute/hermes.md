@@ -63,6 +63,12 @@ Only the account owner can change them, on the Hermes page (**Edit Spend Caps**)
 
 You can also bring your own SayGM, Anthropic or OpenAI key from the instance's page. It is kept only in the instance's memory, and calls made with it carry no Hippius inference charge.
 
+## Upgrade the runtime
+
+When **Update available** appears, click <BgStyledText>Upgrade Now</BgStyledText>. Your current agent stays online while Hippius captures an encrypted snapshot, boots a new confidential VM, verifies its AMD SEV-SNP attestation and switches traffic with zero downtime (about 3 minutes). Your exact URL, spend caps, S3 backups and Session Token are preserved.
+
+If an older VM cannot capture the live pre-upgrade snapshot, it stays online and unchanged. Nothing is erased unless you explicitly choose **Upgrade with Clean Disk (Keep URL)**. That starts the new VM with a clean `/var/lib/hermes` disk and a new one-time Session Token, while keeping your exact URL, spend caps, default model and existing S3 snapshots.
+
 ## Backups and restore
 
 Snapshots of the agent's state (`/var/lib/hermes`) are encrypted and stored in Hippius Object Storage. They are kept when you delete the instance.
