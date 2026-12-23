@@ -25,8 +25,8 @@ hippius hermes launch --name research-agent --secret-file hermes-pass.txt --yes
 
 <Unordered>
   <li><strong>Size</strong>: <code>small</code>, <code>medium</code> (the default) or <code>large</code> (<code>--size</code>).</li>
-  <li><strong>Region</strong>: a two-letter country code such as <code>FR</code> (<code>--region</code>), or leave it out for any region.</li>
-  <li><strong>Model</strong>: <code>claude-opus-5-5</code> by default, in the console and in <code>hippius</code> 0.33.0 and later (0.32 defaulted to <code>claude-sonnet-5-5</code>); pick another with <code>--model</code>. You can switch it later, from the instance's page or with <code>hippius hermes model VM_ID MODEL_ID</code>.</li>
+  <li><strong>Region</strong>: leave <strong>Automatic (any region)</strong> selected for any region, or pick a country with free capacity; the console shows free units and marks sizes that cannot launch there <strong>Unavailable in CC</strong>. From the CLI, use a two-letter country code such as <code>FR</code> (<code>--region</code>), or leave it out for any region. After launch, the instance page shows the country where it was placed.</li>
+  <li><strong>Model</strong>: the console defaults to <code>claude-sonnet-5-5</code> (<strong>Recommended</strong>); <code>hippius hermes launch</code> in <code>hippius</code> 0.33.0 and later defaults to <code>claude-opus-5-5</code> (0.32 defaulted to <code>claude-sonnet-5-5</code>). Pick another with <code>--model</code>. You can switch it later, from the instance's page or with <code>hippius hermes model VM_ID MODEL_ID</code>.</li>
   <li><strong>Spend caps</strong>: optional monthly and daily caps in USD (<code>--monthly-cap</code>, <code>--daily-cap</code>). See <a href="#inference-and-spend-caps">Inference and spend caps</a>.</li>
   <li><strong>Backups</strong>: a snapshot every hour, 6 hours (the default) or 24 hours, or manual only (<code>--backup-every 1h|6h|24h|off</code>).</li>
   <li><strong>Disk key</strong>: held by Hippius's key service, or only by you with <code>--sealed</code>, as for a <a href="/use/compute/sealed-customer-keys">Sealed VM</a>.</li>
@@ -36,7 +36,7 @@ The launch spends money, so `hippius` asks for `--yes`. Its answer holds the one
 
 ## Connect to it
 
-The instance is only reachable through Hippius. Its **Connect** tab shows the **Server URL**. With **Direct Web & Desktop URL** on, click <BgStyledText>Open Hermes Web UI</BgStyledText> and sign in with username `admin` and the one-time session token as the password. For the Hermes Desktop or Mobile App, copy the same Server URL and Session Token. You can turn direct access off with the same toggle. Wait for the **Hermes is starting** status to clear before opening the Web UI.
+The public web link passes through Hippius's secure HTTPS gateway. Its **Connect** tab shows the **Server URL**. With **Direct Web & Desktop URL** on, click <BgStyledText>Open Hermes Web UI</BgStyledText> and sign in with username `admin` and the one-time session token as the password. For the Hermes Desktop or Mobile App, copy the same Server URL and Session Token. You can turn direct access off with the same toggle. Wait for the **Hermes is starting** status to clear before opening the Web UI.
 
 For a local tunnel instead, run on your machine:
 
@@ -63,9 +63,19 @@ Only the account owner can change them, on the Hermes page (**Edit Spend Caps**)
 
 You can also bring your own SayGM, Anthropic or OpenAI key from the instance's page. It is kept only in the instance's memory, and calls made with it carry no Hippius inference charge.
 
+## Upgrade the runtime
+
+When **Update available** appears, click <BgStyledText>Upgrade Now</BgStyledText>. Your current agent stays online while Hippius captures an encrypted snapshot, boots a new confidential VM, verifies its AMD SEV-SNP attestation and switches traffic with zero downtime (about 3 minutes). Your exact URL, spend caps, S3 backups and Session Token are preserved.
+
+If an older VM cannot capture the live pre-upgrade snapshot, it stays online and unchanged. Nothing is erased unless you explicitly choose **Upgrade with Clean Disk (Keep URL)**. That starts the new VM with a clean `/var/lib/hermes` disk and a new one-time Session Token, while keeping your exact URL, spend caps, default model and existing S3 snapshots.
+
+On instances that support it, the upgrade banner also offers **Upgrade target region**. It defaults to **Keep current**; choose another country only if you want the replacement VM placed there. The console checks capacity for the current size before starting.
+
 ## Backups and restore
 
 Snapshots of the agent's state (`/var/lib/hermes`) are encrypted and stored in Hippius Object Storage. They are kept when you delete the instance.
+
+The console shows the last backup's age, **First backup pending** or **Manual backups only**. A late scheduled backup gets a **Backup overdue** warning; click **Create Snapshot Now** to capture a restore point immediately.
 
 <Unordered>
   <li><strong>Take one now</strong>: <BgStyledText>Create Snapshot Now</BgStyledText>, or <code>hippius hermes backup create VM_ID --yes</code>.</li>
