@@ -138,13 +138,30 @@ The first miner of a family is free, once. Every further miner reserves a deposi
 
 A family can run up to 35 miners.
 
+### Link the Child Account
+
+Create a fresh account for the miner in your wallet: one child per miner. The family must add it as a **proxy** before it can register it. This is free apart from the transaction fee.
+
+1. Open [Polkadot.js Apps → Extrinsics](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/extrinsics) and select your **family (coldkey) account**.
+2. Choose `proxy` → `addProxy`.
+3. Set `delegate` to the child account, `proxyType` to `NonTransfer` and `delay` to `0`.
+4. Sign and submit.
+
+![Add the child account as a proxy](/img/arion/register-proxy.png)
+
+:::warning
+Choose `NonTransfer`, not `Any`. With `Any`, whoever holds the child's key can move the family's funds. Keep the child's key safe in either case: it can sign other calls for the family.
+:::
+
+Then register the miner in one of three ways.
+
 ### Option A: Provider Dashboard
 
 The [provider dashboard](/operators/getting-started#adding-a-node) checks the limits for you, and you sign in your wallet extension.
 
 ### Option B: Command Line
 
-You need `miner-cli` ([build from source](#build-from-source)) and a child account address that has never been registered. Put the family's seed phrase in a file only you can read, so it stays out of your shell history:
+You need `miner-cli` ([build from source](#build-from-source)) and the child account's address. Put the family's seed phrase in a file only you can read, so it stays out of your shell history:
 
 ```bash
 cd /var/lib/hippius/miner
@@ -190,6 +207,7 @@ cargo build --release -p tools --bin generate_registration_data
 | Error | Cause | What to do |
 |---|---|---|
 | `FamilyNotRegistered` | The family has no registered main node | [Register it](/earn/register-in-blockchain) |
+| `ProxyVerificationFailed` | The child is not a proxy of the family | [Add it as a proxy](#link-the-child-account) |
 | `TooManyFamilies` | All family slots are taken | Wait for a free slot |
 | `TooManyChildrenTotal`, `TooManyChildrenInFamily` | The network or your family is at its miner limit | Wait, or deregister a miner |
 | `InsufficientDeposit` | The family's free balance is below the deposit | Add hALPHA to the family account |
@@ -308,6 +326,8 @@ To check if your unbonding period has ended, you can query the chain state in Po
 - Select **childRegistrations(AccountId32)** storage
 - Enter your child account address to check the `unbonding_end` block number
 :::
+
+If you will not use the child account again, remove its rights: sign `proxy` → `removeProxy` with the family account, with the same values you used to add it.
 
 When the miner is deregistered, stop it and remove its data. Keep the keypair backup if you may register it again:
 
