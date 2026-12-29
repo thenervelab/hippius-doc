@@ -32,10 +32,8 @@ You're signed in when **Overview** opens.
 | --- | --- |
 | "Couldn't open the Google sign-in page. Check that this computer has a default browser, then try again." (or Apple, or GitHub) | Set a default web browser in your system settings, then press the button again. |
 | "Invalid access key. Please ensure you've entered a valid 12-word mnemonic phrase." | Check each word's spelling and order, with one space between words. |
-| "You're offline. Connect to the internet and try again." | Connect, then press **Sign in** again. |
-| "This computer was unlinked" | The computer was removed from your account on another device. Sign in again to link it back. |
 
-For more fixes, see the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#sign-in-problems */}.
+For other sign-in messages, such as being offline or "This computer was unlinked", see the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#sign-in-problems */}.
 
 ## Recover files with your recovery seed {#recover-an-account}
 
@@ -58,21 +56,16 @@ This copies files to a folder. It doesn't sign you in or set up sync.
 
 ## The first-run tour {#first-run-tour}
 
-After your first sign-in, the app shows five short screens about what it does: **Get started**, **Sync**, **Capture**, **Sharing** and **Security**. Press **Next** to go on, **Back** to go back, or **Skip** at the top right to leave the tour. The last screen's button is **Start using Hippius**. If you signed in with an access key, the tour reminds you that those 12 words are also your recovery seed, so keep a copy somewhere safe and offline.
+After your first sign-in, the app shows up to five short screens about what it does: **Get started**, **Sync**, **Capture**, **Sharing** and **Security**. **Capture** is left out on a computer that can't take screenshots or recordings. Press **Next** to go on, **Back** to go back, or **Skip** at the top right to leave the tour. The last screen's button is **Start using Hippius**. If you signed in with an access key, the tour reminds you that those 12 words are also your recovery seed, so keep a copy somewhere safe and offline.
 
 <Screenshot src="/img/desktop/onboarding-welcome.png" alt="The first screen of the first-run tour" dark />
 {/* shot-todo: onboarding-1 | harness */}
 
 ## Protect your account with an unlock password {#protect-your-account}
 
-Your unlock password lets you open your encrypted files on your other computers and on the web. The app asks you to set one with a dialog called **Protect your account**, around your first sign-in.
+Your unlock password lets you open your encrypted files on your other computers and on the web. After you first sign in with Apple, Google or GitHub, the app asks you to set one in a dialog called **Protect your account**. It can't be skipped: type a password in **Create unlock password** and again in **Confirm password** (at least 10 characters, and the strength meter must read **Strong**), then press **Save password**. The app then says "Unlock password set. Your account is now protected." If you sign in with an access key, set one later in **Settings**, **Security**, **Unlock password**, **Set**.
 
-1. Type a password in **Create unlock password**. It needs at least 10 characters, and the strength meter must read **Strong**. A few unrelated words work well.
-2. Press **Save password**.
-
-You're done when the app says "Unlock password set. Your account is now protected."
-
-On a computer where you've already set one, the app asks for it instead, in **Unlock your account**: type it and press **Unlock**. If you've forgotten it, press **Forgot your password?** and use your recovery seed to set a new one. We never see your unlock password, so we can't reset it. For how it works and how to change it, see [Unlock password](/use/desktop/drive#unlock-password).
+On a computer where you've already set one, the app asks for it instead, in **Unlock your account**. We never see your unlock password, so we can't reset it. For how it works, how to change it and what to do if you forget it, see [Unlock password](/use/desktop/drive#unlock-password).
 
 ## Overview {#overview}
 
@@ -87,7 +80,7 @@ The sidebar on the left has three groups:
 | Group | Items |
 | --- | --- |
 | ESSENTIALS | **Overview**, **My Drive** |
-| FILES | **Shared**, **Captures**, **Starred**, **Trash** |
+| FILES | **Shared**, **Captures** (only on a computer that can capture), **Starred**, **Trash** |
 | ACCOUNT | **Storage & Plan**, **Settings** |
 
 **New** sits at the top of the sidebar, and your account menu (your name) at the bottom.
@@ -114,9 +107,9 @@ Syncing a folder keeps it the same on this computer and in your Hippius Drive. I
 2. In the **Sync a folder** dialog, press **Choose a folder, or drop one here**, or drag a folder onto it.
 3. Press **Sync a folder**.
 
-The first time, the app may ask you to **Set up sync** with the password that protects your files. See [Encryption](/use/desktop/drive#encryption).
+If this computer has no password for sync yet, the app first shows a separate dialog, **Set up sync**: type a password of at least 8 characters in **Password** and again in **Confirm password**, then press **Set up sync**. This password protects the files you sync. See [Encryption](/use/desktop/drive#encryption).
 
-You're done when the app says the folder was added to sync, and **My Drive** shows it with **On this computer** under its name. The sync panel at the bottom right shows the upload.
+You're done when the app says the folder was added to sync (for example "Photos added to sync"), and **My Drive** shows it with **On this computer** under its name. The sync panel at the bottom right shows the upload.
 
 <Screenshot src="/img/desktop/set-up-your-first-sync-folder.png" alt="My Drive before any folder is synced" dark />
 {/* shot-todo: mydrive-empty-no-folders | harness */}
@@ -130,7 +123,7 @@ To sync more folders, do the same again. Each folder syncs on its own. On a Mac,
 
 You can upload to any of your drives without syncing a folder for it.
 
-1. Press **New** (or ⌘N on a Mac, Ctrl+N on Windows and Linux).
+1. Press **New** (or ⌘N, Ctrl+N on Windows and Linux).
 2. Choose **Upload files** or **Upload folder**.
 3. Pick the files or folder, and the drive to upload to, then press **Upload**.
 
@@ -144,7 +137,7 @@ If a file with the same name is already in that folder, the upload fails. Rename
 
 ## Make a folder {#new-folder}
 
-Press **New** and choose **New folder**. Type a name (it starts as "Untitled folder"), pick the drive, and press **Create**. If the app says "You have no drive to put a folder in yet. Sync a folder first.", [sync a folder](#set-up-your-first-sync-folder) first.
+Press **New** and choose **New folder**. Pick the drive under **Drive**, type a name, and press **Create**. If the app says "You have no drive to put a folder in yet. Sync a folder first.", [sync a folder](#set-up-your-first-sync-folder) first.
 
 ## Follow sync progress {#sync-status}
 
@@ -165,17 +158,17 @@ Settings has its own search: open **Settings** and press ⌘K (Ctrl+K).
 
 ## The menu bar or tray window {#menu-bar-window}
 
-The app keeps a small window in the menu bar on macOS and in the system tray on Windows and Linux. Click the Hippius icon to open it. It has:
+On macOS (menu bar) and Windows (system tray), the app keeps a small window you open by clicking the Hippius icon. It has:
 
-- **Record**, **Screenshot** and **Upload** tiles.
-- A **Search Files** field.
-- **Your uploads**, with **Captures** and **All files** tabs. Point at a row and press **Copy link** to copy a link to it.
-- **Open Hippius Drive**, to bring the main window to the front.
-- A **More** menu with your balance, your plan, **Open captures folder**, **Settings**, **Help & Support** and **Quit Hippius Drive**.
+- **Record**, **Screenshot** and **Upload** tiles (only **Upload** on a computer that can't capture).
+- A **Search your files** field, which opens search in the main window.
+- Your recent uploads, under **Captures** and **All files** tabs (or **Your uploads** where captures are off). Point at a row and press **Copy link** to copy a link to it.
+- A **More** menu with your balance, your plan, **Open Hippius Drive**, **Open captures folder**, **Settings**, **Help & Support** and **Quit Hippius Drive**.
+- Your account at the bottom, with an **Open Hippius Drive** button that brings the main window to the front.
 
 Links made with **Copy link** expire after 30 days unless you change it in Settings, under **Links expire after**{/* link-todo: /use/desktop/settings#files-and-links */}.
 
-Right-click the Hippius icon for a short menu with **Open Drive** and **Quit Hippius Drive**. On Linux, where clicking the icon doesn't open the window, this menu also starts with **Open Hippius Drive**.
+Right-click the Hippius icon for a short menu with **Open Drive** and **Quit Hippius Drive**. On Linux there is no small window: clicking the icon opens this menu, which starts with **Open Hippius Drive**.
 
 <Screenshot src="/img/desktop/menu-bar-window.png" alt="The menu bar window" dark />
 {/* shot-todo: tray-panel | harness */}
@@ -183,18 +176,18 @@ Right-click the Hippius icon for a short menu with **Open Drive** and **Quit Hip
 
 ## Keyboard shortcuts {#keyboard-shortcuts}
 
-On Windows and Linux, use Ctrl in place of ⌘.
+Mac keys first, then Windows and Linux in brackets.
 
 | Shortcut | What it does |
 | --- | --- |
-| ⌘N | Open **New** |
-| ⌘F | Search all your drives |
-| ⌘K | Search Settings (on the Settings page) |
+| ⌘N (Ctrl+N) | Open **New** |
+| ⌘F (Ctrl+F) | Search all your drives |
+| ⌘K (Ctrl+K) | Search Settings (on the Settings page) |
 | F2 | Rename the selected item |
 | Arrow keys, Enter | Move through files, open the selected one |
-| Delete, or ⌘⌫ on a Mac | Move the selection to Trash |
-| Shift+Delete, or ⌘⌥⌫ on a Mac | Delete the selection forever, after asking |
-| ⌘= or ⌘+, ⌘-, ⌘0 | Zoom in, zoom out, reset to 100% |
+| ⌘⌫ (Delete) | Move the selection to Trash |
+| ⌘⌥⌫ (Shift+Delete) | Delete the selection forever, after asking |
+| ⌘= or ⌘+, ⌘-, ⌘0 (Ctrl with the same keys) | Zoom in, zoom out, reset to 100% |
 | ⌘⇧2 (Ctrl+Shift+2) | Take a screenshot of an area, from any app |
 | ⌘⌥⇧2 (Ctrl+Alt+Shift+2) | Open the capture bar, ready to record |
 
@@ -205,7 +198,7 @@ Zoom goes from 50% to 160% in steps of 10%, and the app remembers your choice. Y
 The app can take a screenshot or record your screen, save it to your captures drive and copy a link to it. Start one from:
 
 - the keyboard shortcuts above, from any app;
-- the **Record** and **Screenshot** tiles in the menu bar or tray window;
+- the **Record** and **Screenshot** tiles in the menu bar or tray window (macOS and Windows);
 - **New**, under **Capture**: **Record screen** or **Take screenshot**;
 - the buttons at the top of **Captures** in the sidebar.
 
