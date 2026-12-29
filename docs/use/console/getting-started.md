@@ -111,7 +111,7 @@ The arrow beside the logo switches between **Hippius Console** and **Hippius Dri
 
 **Settings**, the theme, your accounts and **Log out** are in the account menu: click your identity card in the top right corner.
 
-Something not loading? Check the [status page](/use/console/status) first.
+Something not loading? Check the [status page](/use/status) first.
 
 ## Theme
 

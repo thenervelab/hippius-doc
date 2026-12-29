@@ -220,7 +220,6 @@ const sidebars: SidebarsConfig = {
             "use/console/team",
             "use/console/projects",
             "use/console/support",
-            "use/console/status",
           ],
         },
         {
@@ -318,6 +317,8 @@ const sidebars: SidebarsConfig = {
           label: "Pricing",
           href: "https://hippius.com/pricing",
         },
+        // Covers every product and needs no account, so it isn't under Console.
+        "use/status",
       ],
     },
 

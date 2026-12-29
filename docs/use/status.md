@@ -1,8 +1,8 @@
 ---
 id: status
-title: Status Page
-sidebar_label: Status Page
-slug: /use/console/status
+title: Service Status
+sidebar_label: Service Status
+slug: /use/status
 description: Check whether Hippius is up at status.hippius.com. What each service covers, what the states mean, how to follow incidents by RSS, and how a script or an agent reads the status as JSON.
 ---
 

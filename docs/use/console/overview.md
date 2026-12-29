@@ -75,7 +75,7 @@ This means the absence of a banner on a page is itself information: that product
 
 A banner can be dismissed once you have read it. It comes back if the situation changes.
 
-Banners are about your own account's products. For the network as a whole, including planned maintenance, open the [status page](/use/console/status).
+Banners are about your own account's products. For the network as a whole, including planned maintenance, open the [status page](/use/status).
 
 <Screenshot src="/img/console/overview/service-status-banner.png" alt="A service status banner on the Object Storage page" dark raw />
 

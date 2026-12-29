@@ -20,7 +20,7 @@ An agent with the account API token can open a ticket directly: `POST https://ap
 
 To get there, click the **?** in the top bar, then **Support**. The address is `console.hippius.com/dashboard/support`.
 
-Is something down for everyone? Check the [status page](/use/console/status) before you write.
+Is something down for everyone? Check the [status page](/use/status) before you write.
 
 <Screenshot src="/img/console/support/overview.png" alt="The My Tickets page with a list of support tickets" dark raw />
 
