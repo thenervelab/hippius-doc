@@ -5,6 +5,7 @@ WORKDIR /app
 # Copy package.json and lock files
 COPY package*.json ./
 COPY pnpm-lock.yaml ./
+COPY patches ./patches
 
 # Install dependencies
 RUN npm install -g pnpm@9.12.3
