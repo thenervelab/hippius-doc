@@ -1,247 +1,212 @@
 ---
 id: using-the-app
-title: Using the App
+title: Sign in and find your way around
 sidebar_label: Using the App
 slug: /use/desktop/using-the-app
+description: Sign in to the Hippius Drive desktop app, recover files with your recovery seed, set your unlock password, sync your first folder, upload files and learn the keyboard shortcuts.
 ---
 
-import Ordered from '@site/src/components/Ordered';
-import Unordered from '@site/src/components/Unordered';
-import BgStyledText from '@site/src/components/BgStyledText';
-import BgStyledIconWithText from '@site/src/components/BgStyledIconWithText';
-import Icon from '@site/src/components/Icon';
 import Screenshot from '@site/src/components/Screenshot';
 
-## Get Started with the App
+This page takes you from a fresh install to your first synced folder, then shows where everything is in the app. If you haven't installed the app yet, start with [Install Hippius Drive on your computer](/use/desktop/getting-started).
 
-<Ordered>
-  <li>Click the <Icon /> icon to open the app.</li>
-  <li>On the login screen, choose one of the available login methods: <BgStyledText>Continue with Google</BgStyledText>, <BgStyledText>Continue with GitHub</BgStyledText>, <BgStyledText>Continue with Apple</BgStyledText>, or <BgStyledText>Continue with Access Key</BgStyledText>.</li>
-  <li>For <strong>Google</strong>, <strong>GitHub</strong>, or <strong>Apple</strong>, you will be redirected to the provider's login page in your browser. Once authenticated, you will be returned to the app automatically.</li>
-  <li>For <strong>Access Key</strong>, enter your 12-word recovery phrase and click <BgStyledText>Log In</BgStyledText>.</li>
-</Ordered>
+## Sign in {#sign-in}
 
-<Screenshot src="/img/desktop/login-screen.png" alt="Google, Continue with GitHub, Continue with Apple, and Continue with Access Key Login Screen" dark />
+When the app opens, it shows **Sign in to Hippius Drive** with four options, in this order:
 
-:::tip
-If you are a new user, your account will be created automatically when you sign in for the first time. No separate sign up step is required.
-:::
+- **Continue with Apple**
+- **Continue with Google**
+- **Continue with GitHub**
+- **Continue with access key**
 
-## Onboarding
+For Apple, Google and GitHub, the app opens your web browser. Sign in there, and the browser hands you back to the app. If you don't have a Hippius account yet, signing in this way makes one, with the Free plan and 10 GB.
 
-After signing in for the first time, you will be guided through a **5-step onboarding wizard** that introduces the key features of Hippius Desktop:
+For an access key, choose **Continue with access key**. The form is called **Sign in with your access key**: paste your 12 words into **Access key** and press **Sign in**. An account that signs in with an access key has no free storage: subscribe in [Storage & Plan](/use/desktop/billing) before your first upload.
 
-<Ordered>
-  <li><strong>Welcome to Hippius</strong>: Overview of your personal cloud, with files encrypted on your device before upload and distributed across a global network of independent nodes.</li>
-  <li><strong>Billing</strong>: How your balance and Drive plans work, and how sync simply pauses if you run out of storage. You can top up by card, Bitcoin, USDC, TAO, hAlpha or <a href="/use/pay-with-gamma">gamma</a>, see <a href="/use/console/billing">Billing</a>.</li>
-  <li><strong>Files &amp; Actions</strong>: Browse, preview, and manage files from one place, with right-click actions to download, reveal in Finder, view details, rename, or track files on the Hipstats explorer.</li>
-  <li><strong>Unlock Password</strong>: Understand how one unlock password encrypts your files locally and gives you access across all your devices and the web console.</li>
-  <li><strong>Mnemonic Seed</strong>: Understand the importance of your mnemonic seed and how to back it up securely. Tips include writing it on paper, storing it safely, never sharing it, and keeping copies in multiple places.</li>
-</Ordered>
+You're signed in when **Overview** opens.
 
-You can click <BgStyledText>Skip</BgStyledText> at any time to bypass the remaining onboarding steps. Use the <BgStyledText>Back</BgStyledText> and <BgStyledText>Next</BgStyledText> buttons to navigate between steps. On the final step, click <BgStyledText>Start Syncing</BgStyledText> to back up your mnemonic seed and enter the app.
+<Screenshot src="/img/desktop/login-screen.png" alt="The desktop app's sign-in screen" dark />
+{/* shot-todo: login-welcome | harness */}
 
-<Screenshot src="/img/desktop/onboarding-welcome.png" alt="The onboarding wizard showing the &quot;Welcome to Hippius&quot; screen with the feature highlights and the app preview illustration" dark />
+| What you see | What to do |
+| --- | --- |
+| "Couldn't open the Google sign-in page. Check that this computer has a default browser, then try again." (or Apple, or GitHub) | Set a default web browser in your system settings, then press the button again. |
+| "Invalid access key. Please ensure you've entered a valid 12-word mnemonic phrase." | Check each word's spelling and order, with one space between words. |
+| "You're offline. Connect to the internet and try again." | Connect, then press **Sign in** again. |
+| "This computer was unlinked" | The computer was removed from your account on another device. Sign in again to link it back. |
 
-## Set Your Unlock Password
+For more fixes, see the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#sign-in-problems */}.
 
-After your first sign-in, the app will prompt you to set an **unlock password**. This password protects your account and encrypts your files.
+## Recover files with your recovery seed {#recover-an-account}
 
-<Ordered>
-  <li>Enter a strong password: at least 10 characters, and the strength meter must read <strong>Strong</strong>.</li>
-  <li>Confirm the password.</li>
-  <li>Click <BgStyledText>Save Password</BgStyledText>.</li>
-</Ordered>
+If you can't sign in but you have your 12-word recovery seed, you can still download your files to this computer. Use this when you've lost access to the Apple, Google or GitHub account you signed in with.
 
-Once set, the app handles file encryption automatically. You can start adding sync folders without any additional setup. See [Unlock Password](/use/desktop/drive#unlock-password) for more details.
+1. On the sign-in screen, choose **Recover an account with your recovery seed**.
+2. Enter your 12 words and press **Find my accounts**.
+3. Choose the account, press **Choose folder** and pick where the files should go.
+4. Press **Recover files**. The dialog counts the files as they arrive, such as "12 of 340 files". Press **Stop** to end early.
 
-## Set Up Your First Sync Folder
+You're done when the dialog says **Recovery complete** with the number of files recovered. Press **Done**.
 
-When you first open the **Drive** page, you will see the sync setup screen, known as the **Local** view. It is organized into two sections:
+| What you see | What to do |
+| --- | --- |
+| "No account found for these words. ..." | If the 12 words are your access key, close the dialog and choose **Continue with access key** instead. If they are your recovery seed, open Hippius on a computer where you're still signed in, then try again. |
+| "Enter your recovery seed." | The field is empty. Type or paste your 12 words. |
+| "You're offline. Connect to the internet and try again." | Connect, then press **Find my accounts** again. |
 
-<Unordered>
-  <li><strong>Local Sync Folders</strong>: Folders on this device that sync to the Hippius network. This is where you add your first folder.</li>
-  <li><strong>Sync from Other Devices</strong>: Folders already synced from your other devices, which you can download and keep in sync on this device.</li>
-</Unordered>
+This copies files to a folder. It doesn't sign you in or set up sync.
 
-To add your first folder:
+## The first-run tour {#first-run-tour}
 
-<Ordered>
-  <li>Click the <BgStyledText>Add Folder</BgStyledText> button under <strong>Local Sync Folders</strong>.</li>
-  <li>Select any folder from your device using the file picker.</li>
-  <li>Your folder is added and syncing begins automatically.</li>
-</Ordered>
+After your first sign-in, the app shows five short screens about what it does: **Get started**, **Sync**, **Capture**, **Sharing** and **Security**. Press **Next** to go on, **Back** to go back, or **Skip** at the top right to leave the tour. The last screen's button is **Start using Hippius**. If you signed in with an access key, the tour reminds you that those 12 words are also your recovery seed, so keep a copy somewhere safe and offline.
 
-<Screenshot src="/img/desktop/set-up-your-first-sync-folder.png" alt="The FilesOnboarding screen showing the Local Sync Folders section with the Add Folder button and Sync from Other Devices section" dark />
+<Screenshot src="/img/desktop/onboarding-welcome.png" alt="The first screen of the first-run tour" dark />
+{/* shot-todo: onboarding-1 | harness */}
 
-Any files you add to this folder will be encrypted on your device and synced to the Hippius network. Setting up sync here is optional — you can add folders later from Settings or by returning to this screen at any time.
+## Protect your account with an unlock password {#protect-your-account}
 
-:::info Encryption is automatic
-Your unlock password was set during first login, so file encryption is configured automatically. No additional password setup is needed when adding a sync folder.
-:::
+Your unlock password lets you open your encrypted files on your other computers and on the web. The app asks you to set one with a dialog called **Protect your account**, around your first sign-in.
 
-Once a folder begins syncing, the **Drive** page opens directly into that folder's contents. To return to the sync setup screen, click **Local** in the breadcrumb at the top of the page.
+1. Type a password in **Create unlock password**. It needs at least 10 characters, and the strength meter must read **Strong**. A few unrelated words work well.
+2. Press **Save password**.
 
-<Screenshot src="/img/desktop/folder-contents.png" alt="Folder Contents" dark />
+You're done when the app says "Unlock password set. Your account is now protected."
 
-From the **Local** view you can add more sync folders, sync folders from your other devices, and manage existing ones. These are the same actions available under **Settings → Sync & Storage**. You can therefore manage syncing in whichever way is more convenient: directly from the Drive page, or from Settings.
+On a computer where you've already set one, the app asks for it instead, in **Unlock your account**: type it and press **Unlock**. If you've forgotten it, press **Forgot your password?** and use your recovery seed to set a new one. We never see your unlock password, so we can't reset it. For how it works and how to change it, see [Unlock password](/use/desktop/drive#unlock-password).
 
-## Adding More Sync Folders
+## Overview {#overview}
 
-We support syncing **multiple folders** simultaneously. You can add additional folders at any time from either the **Drive** page or the **Settings** page — both open the same **Add Local Folder** dialog:
+**Overview** is the first page you see after you sign in. It shows how much storage you use, split into Images, Videos, Docs and Others, with **Upgrade** or **Manage** to change your plan. **Upload sources** shows how much came from each place you upload from: Desktop, Web, Mobile and Other. **Recent files** lists what you uploaded last, from all your devices. If your account has no plan or is over its storage, a banner here says so and links to **Storage & Plan**.
 
-<Unordered>
-  <li><strong>From the Drive page</strong>: click <BgStyledText>Local</BgStyledText> in the breadcrumb to open the Local view, then click <BgStyledText>Add Folder</BgStyledText> under <strong>Local Sync Folders</strong>.</li>
-  <li><strong>From Settings</strong>: click <BgStyledIconWithText text="Settings" icon="Settings" /> in the sidebar, then click <BgStyledText>Add Folder</BgStyledText> in the <strong>Sync & Storage</strong> section.</li>
-</Unordered>
+{/* shot-todo: overview | harness */}
 
-In the **Add Local Folder** dialog:
+## My Drive and the sidebar {#my-drive}
 
-<Ordered>
-  <li>Click <BgStyledText>Select Folder</BgStyledText> and choose the folder you want to sync from your device.</li>
-  <li>Click <BgStyledText>Add Folder</BgStyledText> to confirm. Syncing starts automatically.</li>
-</Ordered>
+The sidebar on the left has three groups:
 
-<Screenshot src="/img/desktop/add-local-folder.png" alt="Add More Folders " dark />
+| Group | Items |
+| --- | --- |
+| ESSENTIALS | **Overview**, **My Drive** |
+| FILES | **Shared**, **Captures**, **Starred**, **Trash** |
+| ACCOUNT | **Storage & Plan**, **Settings** |
 
-Each folder syncs independently and shows its own status (**Syncing**, **Paused**, or **Error**).
+**New** sits at the top of the sidebar, and your account menu (your name) at the bottom.
 
-:::tip
-You can manage all your synced folders from either the **Drive** page (via the **Local** breadcrumb) or the **Settings → Sync & Storage** page. See the [App Settings](settings) guide for full details on pausing, resuming, removing folders, and syncing from other devices.
-:::
+**My Drive** lists your folders. Each synced folder is a drive, and the line under its name says where it lives:
 
-## Uploading Files
+- **On this computer**: synced with a folder on this computer.
+- **On** followed by a device name: synced from another of your computers.
+- **Not synced here**: in your Hippius Drive, but not on this computer.
 
-<Ordered>
-  <li>Click the <Icon /> icon to open the app.</li>
-  <li>Click on <BgStyledIconWithText text="Drive" icon="Category" /> in the sidebar.</li>
-  <li>Click the <BgStyledText>+ New File</BgStyledText> button.</li>
-  <li>If you have multiple sync folders, select the destination folder from the dropdown.</li>
-  <li>Drag and drop or click to select one or more files to upload.</li>
-  <li>Click <BgStyledText>Upload File</BgStyledText> in the modal to start the upload.</li>
-</Ordered>
+<Screenshot src="/img/desktop/switching-between-sync-folders.png" alt="My Drive with the list of your folders" dark />
+{/* shot-todo: mydrive-your-folders | harness */}
 
-<Screenshot src="/img/desktop/upload-file-with-folder-select.png" alt="The upload dialog showing the folder selector dropdown (visible when 2+ folders exist " dark />
+Open a folder to see its files.
 
-:::info
-If syncing is stopped for a folder, you will see an alert prompting you to resume syncing before files can be uploaded.
-:::
+<Screenshot src="/img/desktop/folder-contents.png" alt="A synced folder open in My Drive" dark />
+{/* shot-todo: folder | harness */}
 
-## Uploading Folders
+## Sync your first folder {#set-up-your-first-sync-folder}
 
-<Ordered>
-  <li>Click on <BgStyledIconWithText text="Drive" icon="Category" /> in the sidebar.</li>
-  <li>Click the <BgStyledText>+ New Folder</BgStyledText> button.</li>
-  <li>If you have multiple sync folders, select the destination folder from the dropdown.</li>
-  <li>Click <BgStyledText>Select Folder</BgStyledText> and choose the folder you want to upload from your device.</li>
-  <li>Click <BgStyledText>Upload Folder</BgStyledText> in the modal to start the upload.</li>
-</Ordered>
+Syncing a folder keeps it the same on this computer and in your Hippius Drive. Its files are encrypted on this computer before they are uploaded.
 
-## Monitoring Sync Progress
+1. Press **New** at the top of the sidebar and choose **Sync a folder**. With no folders yet, **My Drive** shows **No folders yet** with the same button.
+2. In the **Sync a folder** dialog, press **Choose a folder, or drop one here**, or drag a folder onto it.
+3. Press **Sync a folder**.
 
-The **Sync Queue** widget lives in the **sidebar footer**, at the bottom-left of the app. It appears automatically whenever files are being synced and shows real-time progress.
+The first time, the app may ask you to **Set up sync** with the password that protects your files. See [Encryption](/use/desktop/drive#encryption).
 
-Its header always displays the **overall progress** — a percentage and progress bar with a live status, such as the current transfer speed while syncing or **Complete** when finished. Hover the progress bar for more detail, including the estimated time remaining and a count of files synced.
+You're done when the app says the folder was added to sync, and **My Drive** shows it with **On this computer** under its name. The sync panel at the bottom right shows the upload.
 
-The widget has three forms:
+<Screenshot src="/img/desktop/set-up-your-first-sync-folder.png" alt="My Drive before any folder is synced" dark />
+{/* shot-todo: mydrive-empty-no-folders | harness */}
 
-<Unordered>
-  <li><strong>Collapsed</strong> (default): Shows only the <strong>Sync Queue</strong> header with the overall progress bar and status.</li>
-  <li><strong>Expanded</strong>: Click the header (or the chevron) to reveal the full file list. Each row shows the file name, its size or byte-level transfer progress, and a status badge such as <strong>Pending</strong>, <strong>Encrypting</strong>, a live percentage, <strong>Synced</strong>, <strong>Downloaded</strong>, or <strong>Error</strong>.</li>
-  <li><strong>Minified</strong>: Click the <strong>✕</strong> to shrink the widget into a compact circular progress ring. The ring keeps tracking progress and shows a checkmark when complete; click it to restore the full widget.</li>
-</Unordered>
+<Screenshot src="/img/desktop/add-local-folder.png" alt="The Sync a folder dialog" dark />
+{/* shot-todo: dialog-sync-folder | harness */}
 
-<Screenshot src="/img/desktop/syncing-progress-widget.png" alt="The Sync Queue widget expanded, showing the per-file list with status badges" dark />
+To sync more folders, do the same again. Each folder syncs on its own. On a Mac, folders inside iCloud Drive, Google Drive or Dropbox, and the Desktop, Documents and Downloads folders, may not get Finder badges: see "Finder badges or Share with Hippius missing" in the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#finder-problems */}.
 
-:::tip
-Dismissing the widget with **✕** does not stop syncing — it only minimizes the widget to the progress ring. The ring also appears whenever the sidebar is collapsed, and the full card reopens automatically when a new sync starts.
-:::
+## Upload files or folders {#upload}
 
-## Drag and Drop
+You can upload to any of your drives without syncing a folder for it.
 
-You can drag and drop files directly onto the **Drive** page to upload them. This works both in the root folder and inside subfolders.
+1. Press **New** (or ⌘N on a Mac, Ctrl+N on Windows and Linux).
+2. Choose **Upload files** or **Upload folder**.
+3. Pick the files or folder, and the drive to upload to, then press **Upload**.
 
-<Ordered>
-  <li>Navigate to the folder where you want to upload files.</li>
-  <li>Drag files from your file manager (Finder on macOS, Explorer on Windows) onto the file list area.</li>
-  <li>A drop zone overlay appears. Release to start the upload.</li>
-  <li>If you have multiple sync folders, you will be prompted to select the destination folder.</li>
-</Ordered>
+You can also drop files onto an open drive. Files are encrypted on your computer before they are uploaded.
 
-## Zoom Controls
+If a file with the same name is already in that folder, the upload fails. Rename the file and upload it again.
 
-Hippius Desktop supports keyboard-driven zoom to adjust the interface size. The entire UI scales proportionally, including text, buttons, charts, and spacing.
+<Screenshot src="/img/desktop/upload-file-with-folder-select.png" alt="The Upload files dialog" dark />
+{/* shot-todo: new-menu | harness */}
+{/* shot-todo: dialog-upload-files | harness */}
 
-| Shortcut                    | Action                     |
-| --------------------------- | -------------------------- |
-| **Cmd/Ctrl + =** (or **+**) | Zoom in (increase by 10%)  |
-| **Cmd/Ctrl + -**            | Zoom out (decrease by 10%) |
-| **Cmd/Ctrl + 0**            | Reset to 100%              |
+## Make a folder {#new-folder}
 
-The zoom range is **50% to 200%**. Your zoom preference is saved and restored across sessions. A brief percentage indicator appears on screen when you change the zoom level.
+Press **New** and choose **New folder**. Type a name (it starts as "Untitled folder"), pick the drive, and press **Create**. If the app says "You have no drive to put a folder in yet. Sync a folder first.", [sync a folder](#set-up-your-first-sync-folder) first.
 
-:::tip
-If the app feels too large or too small for your display, use zoom controls to find your ideal size. The layout adapts gracefully at any zoom level.
-:::
+## Follow sync progress {#sync-status}
 
-## Switching Between Sync Folders
+While files sync, a sync panel shows at the bottom right of the window. Its title says what is happening, such as **Preparing sync**, **Uploading 12 files**, **Sync complete**, **2 failed** or **Retrying sync**. Press **Show files** to see each file and **Hide files** to fold the list away. Point at the panel to see counts, speed and time left.
 
-Hippius Desktop shows one sync folder at a time. The folder you are currently viewing appears in the breadcrumb at the top of the **Drive** page (for example, **Local › my-folder**), and your selection is remembered the next time you open the app.
+If files fail, see "Sync problems" in the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#sync-problems */}.
 
-When you have more than one sync folder, switch between them from the **Local** view:
+<Screenshot src="/img/desktop/syncing-progress-widget.png" alt="The sync panel with its list of files" dark />
+{/* shot-todo: upload-queue-open | harness */}
 
-<Ordered>
-  <li>Click <BgStyledText>Local</BgStyledText> in the breadcrumb to open the Local view.</li>
-  <li>Under <strong>Local Sync Folders</strong>, click the folder you want to view.</li>
-  <li>The Drive page opens that folder, and the breadcrumb updates to show your location.</li>
-</Ordered>
+## Find files {#search}
 
-<Screenshot src="/img/desktop/switching-between-sync-folders.png" alt="The Local view showing the synced folder cards used to switch between folders" dark />
+- **Search all your drives:** press **Search Files** in the top bar, or ⌘F (Ctrl+F). Before you type, it shows your **Last uploads**.
+- **Search one folder:** open the folder and press its search button.
+- **Narrow the list:** use the filters above the files: file type, size and date range. In a shared drive you can also filter by **Added by**.
 
-:::tip
-To narrow down the files within the folder you are viewing, use the **File Type**, **Size**, and **Date Range** filters or the search box at the top of the Drive page.
-:::
+Settings has its own search: open **Settings** and press ⌘K (Ctrl+K).
 
-## Menu Bar Window
+## The menu bar or tray window {#menu-bar-window}
 
-Hippius Desktop keeps a compact **menu bar window** in your system tray (the menu bar on macOS, the notification area on Windows). Click the Hippius tray icon to open it for a quick glance at your account without bringing the full app to the front.
+The app keeps a small window in the menu bar on macOS and in the system tray on Windows and Linux. Click the Hippius icon to open it. It has:
 
+- **Record**, **Screenshot** and **Upload** tiles.
+- A **Search Files** field.
+- **Your uploads**, with **Captures** and **All files** tabs. Point at a row and press **Copy link** to copy a link to it.
+- **Open Hippius Drive**, to bring the main window to the front.
+- A **More** menu with your balance, your plan, **Open captures folder**, **Settings**, **Help & Support** and **Quit Hippius Drive**.
 
-<Screenshot src="/img/desktop/menu-bar-window.png" alt="The Hippius menu bar window showing your balance, the notification bell, file search, and recent uploads" dark />
+Links made with **Copy link** expire after 30 days unless you change it in Settings, under **Links expire after**{/* link-todo: /use/desktop/settings#files-and-links */}.
 
-The window has these parts:
+Right-click the Hippius icon for a short menu with **Open Drive** and **Quit Hippius Drive**. On Linux, where clicking the icon doesn't open the window, this menu also starts with **Open Hippius Drive**.
 
-<Unordered>
-  <li><strong>Balance</strong>: at the top right, your balance in dollars, next to the notification bell with a badge for unread notifications.</li>
-  <li><strong>The menu (three dots)</strong>: your balance with <strong>Top up</strong>, your plan and how much of it you use, and shortcuts to <strong>Open Hippius</strong>, your captures folder, <strong>Settings</strong>, <strong>Help &amp; Support</strong> and <strong>Quit Hippius</strong>.</li>
-  <li><strong>Record, Screenshot and Upload</strong>: three tiles side by side. See <a href="#screenshots-and-recordings">Screenshots and recordings</a> below.</li>
-  <li><strong>Search Files</strong>: a search box with the <BgStyledText>⌘F</BgStyledText> shortcut.</li>
-  <li><strong>Captures and All files</strong>: your latest captures, or all your recent files, a tab apart, grouped by when they were added, with a one-line sync status beside the tabs.</li>
-  <li><strong>Your account</strong>: at the bottom, the email (or GitHub handle) you signed in with and your account address.</li>
-</Unordered>
+<Screenshot src="/img/desktop/menu-bar-window.png" alt="The menu bar window" dark />
+{/* shot-todo: tray-panel | harness */}
+{/* shot-todo: menu-bar | user */}
 
-Each control is a shortcut into the full app:
+## Keyboard shortcuts {#keyboard-shortcuts}
 
-<Unordered>
-  <li>Click the <strong>Search Files</strong> box to open Hippius Desktop with the search bar focused, ready for you to find a file.</li>
-  <li>Click the <strong>notification bell</strong> to open your <a href="/use/desktop/notifications">Notifications</a> in the app.</li>
-  <li>Click a screenshot, a recording or any file Hippius can preview to open it in the Hippius viewer. Point at a row for <strong>Copy link</strong> and <strong>Edit</strong>. Copy link reuses a public link this computer already made for the file, if it still has time left, or makes a new public link that never expires, and copies it. Right click a row, or open its menu, to view, download, share, rename or delete it, show it in Hippius or in your file manager, or, for a capture, see its <a href="/use/captures/insights#from-the-menu-bar">Insights</a>.</li>
-  <li>Click <BgStyledText>Open Hippius →</BgStyledText> at the bottom to bring the full Hippius Desktop window to the front.</li>
-</Unordered>
+On Windows and Linux, use Ctrl in place of ⌘.
 
-Right click the Hippius icon itself for a short menu: <strong>Open Drive</strong> and <strong>Quit Hippius</strong>. On Linux, where clicking the icon doesn't open the menu bar window, this menu also starts with <strong>Open Hippius</strong>.
+| Shortcut | What it does |
+| --- | --- |
+| ⌘N | Open **New** |
+| ⌘F | Search all your drives |
+| ⌘K | Search Settings (on the Settings page) |
+| F2 | Rename the selected item |
+| Arrow keys, Enter | Move through files, open the selected one |
+| Delete, or ⌘⌫ on a Mac | Move the selection to Trash |
+| Shift+Delete, or ⌘⌥⌫ on a Mac | Delete the selection forever, after asking |
+| ⌘= or ⌘+, ⌘-, ⌘0 | Zoom in, zoom out, reset to 100% |
+| ⌘⇧2 (Ctrl+Shift+2) | Take a screenshot of an area, from any app |
+| ⌘⌥⇧2 (Ctrl+Alt+Shift+2) | Open the capture bar, ready to record |
 
-{/* The screenshot above shows an older layout of the menu bar window. Replace it with a capture of the current one. */}
+Zoom goes from 50% to 160% in steps of 10%, and the app remembers your choice. You can change the two capture shortcuts in [Settings](/use/desktop/settings#screenshots--recording).
 
-## Screenshots and Recordings {#screenshots-and-recordings}
+## Screenshots and recordings {#screenshots-and-recordings}
 
-Hippius can take a screenshot or record your screen, save it to your **Hippius Captures** drive, and copy a share link for it, all in one go. The full guide is [Screenshots and Screen Recording](/use/captures); here is where to find it in the app.
+The app can take a screenshot or record your screen, save it to your captures drive and copy a link to it. Start one from:
 
-<Unordered>
-  <li><strong>The menu bar window</strong>: click the Hippius icon, then the <BgStyledText>Screenshot</BgStyledText> or <BgStyledText>Record</BgStyledText> tile. Each starts on the mode you used last, and the small arrow in its corner lets you pick an area, a window or the entire screen, or choose where captures are kept. The Screenshot tile's arrow also has <strong>Annotate an image</strong>, which opens any picture in the editor. The third tile, <BgStyledText>Upload</BgStyledText>, opens the upload dialog, and you can drop files anywhere on the window to upload them.</li>
-  <li><strong>Drive</strong>: the <BgStyledText>Screenshot</BgStyledText> and <BgStyledText>Record</BgStyledText> buttons in the page header, and inside every drive, including drives shared with you. On a narrow window they shrink to icons.</li>
-  <li><strong>Captures</strong>: in the sidebar, the list of all your screenshots and recordings, newest first, with the same buttons at the top. On the Free plan it also shows how many of your 25 free recordings you have used.</li>
-  <li><strong>Keyboard shortcuts</strong>: <BgStyledText>⌘ Shift 2</BgStyledText> (<BgStyledText>Ctrl Shift 2</BgStyledText> on Windows and Linux) takes an area screenshot in one step from any app, and <BgStyledText>⌥ ⇧ ⌘ 2</BgStyledText> (<BgStyledText>Ctrl Alt Shift 2</BgStyledText> on Windows and Linux) opens the capture bar ready to record. Change them in <a href="/use/desktop/settings#screenshots--recording">Settings</a>.</li>
-</Unordered>
+- the keyboard shortcuts above, from any app;
+- the **Record** and **Screenshot** tiles in the menu bar or tray window;
+- **New**, under **Capture**: **Record screen** or **Take screenshot**;
+- the buttons at the top of **Captures** in the sidebar.
 
-Screenshots and screen recording work on macOS, Windows and Linux. Your capture shortcuts, captures folder and what happens after each capture are in [Settings, under Screenshots &amp; Recording](/use/desktop/settings#screenshots--recording).
+The full guide is [Screenshots and screen recording](/use/captures). Your capture shortcuts, captures folder and what happens after each capture are in [Settings, under Screenshots & Recording](/use/desktop/settings#screenshots--recording).
