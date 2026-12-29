@@ -76,7 +76,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Store encrypted files in the browser, or work in a drive someone shared with you | [Drive guide](https://docs.hippius.com/use/drive), [llms-drive.txt](https://docs.hippius.com/llms-drive.txt) |
 | Let an agent or a script use Drive, encrypted on the client | `hippius drive install`, then `hippius drive files`: [Drive files](https://docs.hippius.com/cli/agents/drive), [Drive for AI agents](https://docs.hippius.com/use/drive/agents), [hippius-drive-sdk llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt) |
 | Sync folders on a computer, or back up a phone's photos | [Desktop](https://docs.hippius.com/use/desktop/getting-started), [hippius-desktop llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt), [Mobile](https://docs.hippius.com/use/mobile/getting-started) (App Store and Google Play) |
-| Sign up, pay, or manage keys in the browser | [Console getting started](https://docs.hippius.com/use/console/getting-started), [Billing](https://docs.hippius.com/use/console/billing) |
+| Sign up, pay, or manage keys in the browser | [Console getting started](https://docs.hippius.com/use/console/getting-started), [Billing](https://docs.hippius.com/use/console/billing). Same path: `settings` (API tokens), `projects`, `migrations` (from another S3), `wallet`, `staking`, `bridge`, `support` |
 | Pay or call the API with a Bittensor subnet 75 hotkey, no browser | [Pay with Gamma](https://docs.hippius.com/use/pay-with-gamma) |
 | Turn subnet 75 Alpha into balance | [Fund with Alpha](https://docs.hippius.com/use/console/fund-with-alpha) |
 | Give a team access to your account, or work in someone else's | [Shared accounts](https://docs.hippius.com/use/console/team): `hippius account` |
@@ -162,4 +162,4 @@ Hippius moved from IPFS to Arion. Don't use the IPFS-era tools: the old `hipc` 0
 
 Chain registration of a miner still needs `hippius==0.2.77`, in its own virtual environment: https://docs.hippius.com/earn/register-in-blockchain
 
-[Docs home](https://docs.hippius.com) · [Status](https://status.hippius.com) · [LinkedIn](https://www.linkedin.com/company/hippius)
+[Docs home](https://docs.hippius.com) · [Status](https://docs.hippius.com/use/console/status) · [LinkedIn](https://www.linkedin.com/company/hippius)

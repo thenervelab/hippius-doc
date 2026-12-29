@@ -220,6 +220,7 @@ const sidebars: SidebarsConfig = {
             "use/console/team",
             "use/console/projects",
             "use/console/support",
+            "use/console/status",
           ],
         },
         {

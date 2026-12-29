@@ -30,7 +30,7 @@ The Hippius command line, with its Drive extension (`hippius drive install`), up
   <li>On a new account the console shows <strong>Choose your mode</strong>. Pick <BgStyledText>I just want the basics.</BgStyledText> or <BgStyledText>I'm a pro.</BgStyledText>. You can switch later in Settings.</li>
 </Ordered>
 
-<Screenshot src="/img/console/getting-started/login.png" alt="The console login screen" dark />
+<Screenshot src="/img/console/getting-started/login.png" alt="The console login screen" dark raw />
 
 Your account is created the first time you sign in, and it comes with the **Free Drive Plan**: 10 GB of encrypted storage, with no payment details needed.
 

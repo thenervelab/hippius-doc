@@ -85,6 +85,13 @@ Canonical docs URLs. Prefer these when linking or fetching.
 - Management API: https://docs.hippius.com/use/api
 - Console Object Storage: https://docs.hippius.com/use/console/s3
 - Console S3 Migrations: https://docs.hippius.com/use/console/migrations
+- Console Settings (API tokens, sign-in methods, delete the account): https://docs.hippius.com/use/console/settings
+- Plans & Billing (top up, auto-reload, invoices): https://docs.hippius.com/use/console/billing
+- Projects and billing accounts: https://docs.hippius.com/use/console/projects
+- hAlpha wallet: https://docs.hippius.com/use/console/wallet, staking: https://docs.hippius.com/use/console/staking, bridge to Bittensor: https://docs.hippius.com/use/console/bridge
+- Referrals: https://docs.hippius.com/use/console/referrals
+- Help and support tickets: https://docs.hippius.com/use/console/support
+- Status page and its JSON API: https://docs.hippius.com/use/console/status
 - Product index: https://docs.hippius.com/llms.txt
 
 Old URLs that still resolve:
@@ -433,7 +440,7 @@ Safest setup for an agent: its own access-key account, joined to one folder the 
 
 ### Console
 
-There is no console CLI. Card checkout stays in the browser at https://console.hippius.com. An agent that holds the key signs the hAlpha buy and the bridge: https://docs.hippius.com/use/console/fund-with-alpha. Call https://api.hippius.com with `Authorization: Token <token>`.
+The console is a website: https://console.hippius.com. Its CLI equivalent is `hippius` (see Hippius CLI above). Card checkout and S3 migrations stay in the browser. Every console page with its address: https://docs.hippius.com/use/console/getting-started. Is Hippius up: GET https://status.hippius.com/api/status (no token), see https://docs.hippius.com/use/console/status. An agent that holds the key signs the hAlpha buy and the bridge: https://docs.hippius.com/use/console/fund-with-alpha. Call https://api.hippius.com with `Authorization: Token <token>`.
 
 ```bash
 curl -sS -H "Authorization: Token $HIPPIUS_TOKEN" https://api.hippius.com/api/billing/credits/balance/
