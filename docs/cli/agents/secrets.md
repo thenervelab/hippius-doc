@@ -14,7 +14,7 @@ An issued S3 or Hub secret is printed once and never again: a later read shows `
 
 Don't print a secret to stdout you read. Send it to a file:
 
-- **`--secret-file <path>`.** Taken by the commands that issue an S3 token, a Hub key, or a Hub robot secret; their `--help` shows it. It writes the secret alone to a new file of mode 0600 and prints the path in its place. It counts as the reveal, so `--reveal` isn't needed beside it.
+- **`--secret-file <path>`.** Taken by the commands that issue an S3 token, a Hub key, a Hub robot secret, or a Hermes dashboard session token; their `--help` shows it. It writes the secret alone to a new file of mode 0600 and prints the path in its place, and conflicts with `--reveal`.
 - **`--credentials-dir <dir>`.** Taken by the database create and restore. It writes `client.crt`, `client.key`, `ca.crt`, `credentials.json`, and a `.env` with the `PG*` variables into an existing private directory. Load the variables with `set -a; . <dir>/.env; set +a`.
 
 `--secret-file` refuses a path where anything exists. `--credentials-dir` refuses a symlink or a directory that already holds one of the five files. Both refuse a directory others can write. If writing fails after the secret was issued, the whole answer goes to stdout so the secret is not lost: that output then holds it.
