@@ -20,21 +20,20 @@ Hippius uses **Nominated Proof of Stake (NPoS)**. You stake hAlpha tokens by nom
 
 <Unordered>
   <li>No minimum stake required</li>
-  <li>Rewards are distributed per era (roughly every 24 hours)</li>
-  <li>Unstaking triggers an unbonding period before funds are available</li>
+  <li>Rewards are distributed per era (every 6 hours)</li>
+  <li>After you unstake, funds stay locked for 48 hours</li>
 </Unordered>
 
 ## Stake from the Console
 
 <Ordered>
   <li>Go to <a href="https://console.hippius.com">console.hippius.com</a> and sign in</li>
-  <li>Navigate to <strong>Wallet → Staking</strong></li>
-  <li>Click <BgStyledText>Stake hAlpha</BgStyledText></li>
-  <li>Enter the amount and choose a validator to nominate</li>
-  <li>Confirm the transaction</li>
+  <li>Open <strong>Wallet</strong></li>
+  <li>Click <BgStyledText>Stake hAlpha</BgStyledText> and enter the amount. The Console handles the nomination for you</li>
+  <li>Sign the transaction in your wallet extension</li>
 </Ordered>
 
-The **Stake hAlpha** widget on the Wallet Overview page shows your current staking status at a glance.
+See [Console → Staking](/use/console/staking) for details.
 
 ## Stake from the Desktop App
 
@@ -50,7 +49,7 @@ See [Desktop App → Staking](/use/desktop/staking) for details.
 ## Unstaking
 
 <Ordered>
-  <li>Go to <strong>Wallet → Staking</strong> in the console</li>
+  <li>Open <strong>Wallet</strong> in the console</li>
   <li>Click <BgStyledText>Unstake</BgStyledText></li>
   <li>Confirm — your tokens enter the <strong>unbonding period</strong></li>
 </Ordered>
@@ -58,15 +57,15 @@ See [Desktop App → Staking](/use/desktop/staking) for details.
 During the unbonding period, tokens are locked and earn no rewards. After the period ends, they appear in your wallet as available to withdraw.
 
 :::info Unbonding period
-The unbonding period duration is set by the chain governance. Check the current value in [Polkadot.js Apps → Chain State → staking → unbondingDuration](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate).
+The unbonding period is 8 eras of 6 hours, 48 hours in total. It is the constant `staking.bondingDuration` in [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate/constants).
 :::
 
 ## hAlpha vs Alpha
 
 | Token | Where | Use |
 |---|---|---|
-| **Alpha** | Native Hippius chain | Staking, governance, miner rewards |
-| **hAlpha** | EVM-compatible | DeFi, bridges, EVM apps |
+| **Alpha** | Bittensor, subnet 75 | Held and staked on Bittensor |
+| **hAlpha** | Hippius chain, its native token | Staking, transaction fees, miner rewards |
 
 Use the [Token Bridge](/use/bridge) to move between the two.
 
@@ -84,7 +83,7 @@ Use the [Token Bridge](/use/bridge) to move between the two.
 Yes. Your staking wallet and your S3 access keys are separate — staking uses your on-chain account, Object Storage uses `hip_*` keys.
 
 **What happens if my nominated validator goes offline?**
-Your stake is not slashed for validator downtime on Hippius (unlike some other chains). You can re-nominate at any time.
+It earns nothing while it is offline. Your stake can be slashed if the validator breaks the consensus rules, for example by signing two blocks for the same slot.
 
 **Is there a minimum staking amount?**
 No minimum. But very small amounts may earn negligible rewards due to transaction fees.

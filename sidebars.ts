@@ -361,7 +361,9 @@ const sidebars: SidebarsConfig = {
         "use/api-prices",
         "use/wallet-login",
         "use/pay-with-gamma",
+        "blockchain/intro",
         "blockchain/api",
+        "blockchain/pallets",
         {
           type: "category",
           label: "HCFS",
