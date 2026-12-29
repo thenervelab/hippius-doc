@@ -63,8 +63,6 @@ Only the kinds you turn on show in the bell and on the Notifications page. See [
 
 Emails go to the address of your Apple, Google or GitHub sign-in. If you signed in with an access key, there is no address to write to, and the section says "Sign in with Apple, Google or GitHub to manage email notifications."
 
-<Screenshot src="/img/desktop/settings/email-preference.png" alt="Settings, Notifications scrolled down: the Email notifications switch with Low account balance alerts, Zero balance alerts and Marketing emails and newsletter below it, followed by Emails about your links" dark raw />
-
 ### Emails about your links {#emails-about-your-links}
 
 Hippius can email you about your share links and their [insights](/use/captures/insights):
