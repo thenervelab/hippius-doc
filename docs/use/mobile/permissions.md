@@ -39,7 +39,7 @@ When you set up Camera Uploads, Android asks whether Hippius may access your pho
   <li><strong>Don't allow</strong> gives no access. Camera Uploads can't be turned on.</li>
 </Unordered>
 
-On Android 13 and earlier, the choice is simply **Allow** or **Don't allow**.
+On Android 13 and earlier, the choice is **Allow** or **Don't allow**.
 
 To change it later:
 
@@ -78,6 +78,7 @@ Turning off battery optimization for Hippius lets backups keep going in the back
 Each of them opens Android's own prompt, which asks whether to let Hippius always run in the background. Tap <BgStyledText>Allow</BgStyledText>. **Continuous camera uploads** then reads **On**.
 
 <Screenshot src="/img/mobile/permissions/battery-optimization.png" alt="The Camera uploads may stop syncing dialog" dark raw phone />
+{/* shot-todo: Battery optimisation dialog, retake only if changed (mobile/permissions/battery-optimization) | user */}
 
 :::tip Some phones add their own battery saver
 Turning off battery optimization is enough on many phones, but not all. Some phone makers add a battery manager of their own that can still stop Hippius. See [When your phone stops backups anyway](#phone-battery-managers).
@@ -100,12 +101,14 @@ While this setting is on for Hippius, the app reminds you every time you open th
 To find **App info**, open your phone's **Settings → Apps → Hippius Drive**.
 
 <Screenshot src="/img/mobile/permissions/unused-app.png" alt="The dialog asking to turn off Manage app if unused" dark raw phone />
+{/* shot-todo: Unused app dialog, retake only if changed (mobile/permissions/unused-app) | user */}
 
 ### Keep camera uploads running {#keep-camera-uploads-running}
 
 If both battery optimization and the unused app setting still need changing, the warning triangle in your backup folder opens a sheet called **Keep camera uploads running**. It lists what is left, each with a button that takes you to the right place. As you finish them they disappear, and the sheet says **You're all set** when there is nothing left to do.
 
 <Screenshot src="/img/mobile/permissions/keep-running.png" alt="The Keep camera uploads running sheet" dark raw phone />
+{/* shot-todo: Keep camera uploads running sheet, retake only if changed (mobile/permissions/keep-running) | user */}
 
 ### How Android runs backups in the background {#android-background}
 
@@ -206,8 +209,8 @@ The fastest way through a big backup on iPhone is [Fast backup](/use/mobile/came
 ## Things that need no permission {#no-permission-needed}
 
 <Unordered>
-  <li><strong>Sending files from other apps.</strong> Hippius Drive appears in your phone's share sheet. See <a href="/use/mobile/drive">Your Files</a>.</li>
-  <li><strong>Opening Hippius links.</strong> Share links and drive invites from console.hippius.com open in the app by themselves.</li>
+  <li><strong>Sending files from other apps.</strong> Hippius Drive appears in your phone's share sheet. See <a href="/use/mobile/drive#from-other-apps">From other apps</a>.</li>
+  <li><strong>Opening Hippius links.</strong> Share links and drive invites from drive.hippius.com open in the app by themselves, and so do older links from console.hippius.com.</li>
 </Unordered>
 
 ## Where to next
