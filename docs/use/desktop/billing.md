@@ -12,8 +12,8 @@ import Screenshot from '@site/src/components/Screenshot';
 
 Open it from **Storage & Plan** in the sidebar, under **ACCOUNT**. Two other places show your plan and take you to the same page:
 
-- The plan name in the top bar, which reads "No plan" when you have none. When you need more space, an **Upgrade** button appears beside it. When your account balance won't cover the next renewal, a **Top up** button appears instead.
-- The storage card at the bottom of the sidebar, with **Upgrade plan** or **Manage plan**. If it says "Couldn't load storage", the app could not reach our servers; check your connection and try again.
+- The plan name in the top bar, which reads "No plan" when you have none (shown in capitals, "NO PLAN"). When you need more space, an **Upgrade** button appears beside it. When your account balance won't cover the next renewal, a **Top up** button appears instead.
+- The storage card at the bottom of the sidebar, with **Upgrade plan**, **Top up** or **Manage plan**. If it says "Couldn't load storage", the app could not reach our servers; check your connection and try again.
 
 <Screenshot src="/img/desktop/billing-settings.png" alt="The Storage & Plan page in the desktop app" dark />
 {/* shot-todo: storage-plan | harness */}
@@ -22,7 +22,7 @@ Your plan gives you storage. Your account balance is money you can pay with. Top
 
 ## Before you start {#before-you-start}
 
-- You're signed in to the desktop app. If you haven't installed it yet, see [Get started with the desktop app](/use/desktop/getting-started).
+- You're signed in to the desktop app. If you haven't installed it yet, see [Install Hippius Drive on your computer](/use/desktop/getting-started).
 - If you signed in with Apple, Google or GitHub, you start on the **Free** plan with 10 GB.
 - If you signed in with an access key, your account has no free storage. You need a paid plan before your first upload, and the Free plan is not shown to you.
 - Paying by card opens Stripe Checkout in your web browser. Paying from your account balance needs enough money on it first (see [Top up your account balance](#top-up)).
@@ -61,7 +61,7 @@ The card of the paid plan you're on also has a menu (the ⋮ button beside its n
 1. On **Storage & Plan**, find the plan you want and press **Choose**.
 2. If you don't have a paid plan yet, choose how to pay under **Pay with**:
    - **Card**: Stripe Checkout opens in your browser. Your card is saved at Stripe and pays each renewal.
-   - **Account Balance**: the plan is paid from your account balance, and so is each renewal. If your balance is too low, the dialog says "Not enough in your account balance for this plan. Top up, or pay by card." and offers a **Top up** link.
+   - **Account Balance**: the plan is paid from your account balance, and so is each renewal. If your balance is too low, the dialog says "Not enough in your account balance for this plan. Top up, or pay by card." and offers **Top up**, which opens the top up on drive.hippius.com in your browser. To top up by card inside the app, close the dialog and use **Top up** on the **Account Balance** card.
 3. Press **Pay** (new plan) or **Confirm** (moving up or down from a paid plan).
 
 <Screenshot src="/img/desktop/billing-subscribe.png" alt="Choosing how to pay for a plan" dark />
@@ -70,14 +70,14 @@ The card of the paid plan you're on also has a menu (the ⋮ button beside its n
 What happens next:
 
 - **Card**: the app shows "Finish your payment in the browser". Finish the payment on Stripe. You can close the dialog; your plan appears in the app once Stripe confirms the payment.
-- **Account Balance**: the app shows "Processing your plan" while the plan is set up. This usually takes a few seconds. If it takes longer than a minute, the app says "Still confirming on chain. This page will catch up shortly." Your payment is not lost.
+- **Account Balance**: the app shows "Processing your plan" while the plan is set up. This usually takes a few seconds. If it takes longer than a minute, a dialog titled "Something went wrong" says "Still confirming on chain. This page will catch up shortly. Refresh if it has not in a minute." Your payment is not lost, so don't pay again: press **Back** and open the page again in a minute.
 
 You're done when the app says "You're subscribed to" with your plan name, and **Current plan** shows on that plan's card. Press **Continue** to go back to the page.
 
 <Screenshot src="/img/desktop/billing-subscribed.png" alt="Plan subscribed confirmation" dark />
 {/* shot-todo: storage-plan | harness */}
 
-Moving to a bigger plan takes effect once it's paid. When a move to a smaller plan is booked for the end of your paid period, the app says "Your plan changes to &lt;plan&gt; on &lt;date&gt;", and the smaller plan's card shows **Scheduled** until then. To stay on your current plan, press **Choose** on it again.
+Moving to a bigger plan takes effect once it's paid. When a move to a smaller plan is booked for the end of your paid period, the app says "Your plan changes to &lt;plan&gt; on &lt;date&gt;", and the smaller plan's card shows **Scheduled** until then. To stay on your current plan, press **Choose** on it again. A downgrade is refused if you are already storing more than the smaller plan holds: delete files and empty Trash first.
 
 ## Top up your account balance {#top-up}
 
@@ -85,7 +85,7 @@ The **Account Balance** card shows how much money is on your account. When your 
 
 1. On the **Account Balance** card, press **Top up**.
 2. Under **Method**, choose **Card**, **BTC**, **USDC**, **TAO** or **hAlpha**.
-3. For **Card**, choose **One time** under **Frequency**, then an amount ($10, $25, $50, $100, or **Custom**). A card payment can be from $10 to $10,000. Press **Pay $N**.
+3. For **Card**, choose **One time** under **Frequency**, then an amount ($10, $25, $50, $100, or **Custom**; $25 is chosen to start). A card payment can be from $10 to $10,000. Press **Pay**, which shows the amount, for example **Pay $25.00**.
 4. Finish the payment on Stripe in your browser.
 
 For **BTC**, **USDC**, **TAO** and **hAlpha**, your wallet has to connect in a browser, so the dialog offers **Continue in browser**. It opens Storage & Plan on drive.hippius.com with the top up open. Sign in there with the same account and finish the payment.
@@ -113,7 +113,7 @@ To turn it on:
 
 You're done when the card reads "Auto top up: On, $N a month".
 
-To raise the amount, open the **Auto top up** dialog again, choose a new amount under "Raise it to", and press **Save**.
+To raise the amount, open the **Auto top up** dialog again, choose a new amount under "Raise it to", and press **Save**. The dialog only offers higher amounts; to lower the amount, press **Manage on Stripe** and change it there.
 
 To change the card or turn auto top up off, open the **Auto top up** dialog and press **Manage on Stripe**. Both happen on Stripe's billing page in your browser. After you turn it off, the card reads "Ends &lt;date&gt;" until the last paid month is over, then "Off".
 
@@ -167,9 +167,9 @@ The app tells you in a banner on Overview and My Drive, and in a dialog when an 
 | "Storage full. Upgrade or subscribe to sync a folder." | A folder can't be added for sync because your storage is full. | Choose a bigger plan or free up space, then add the folder again. |
 | "Setting up your Drive plan" | Your payment went through and the plan is being set up. This usually takes two to three minutes. | Wait. Nothing else is needed. |
 | "Your Drive plan could not be renewed" | The last payment did not go through. | Press **Top up** and add money to your account balance. If you pay by card, you can also choose **Update card** in your plan's menu. |
-| "Your Drive plan has been cancelled" | Your files are still here, but you need an active plan to upload. | Press **See storage plans** and choose a plan when you're ready. |
+| "Your Drive plan has been cancelled" | Your plan ended. Apple, Google and GitHub accounts are back on Free. An account that signs in with an access key has no storage, and its files are deleted 30 days after the plan ends. | Press **See storage plans** and choose a plan. |
 | "Couldn't load the plans right now." or "Couldn't load your plan right now." | The app could not reach our servers. | Press **Try again**. |
-| A plan button is greyed out with "Managed in your Stripe billing portal" (or the App Store, or Google Play) | Your plan was bought somewhere else, so the desktop app can't change it. | Change or cancel the plan where you bought it. The app picks up the change. |
+| A plan button is greyed out with "Managed in your Stripe billing portal" (or Hippius Console, the App Store, Google Play or another store) | Your plan was bought somewhere else, so the desktop app can't change it. | Change or cancel the plan where you bought it. The app picks up the change. |
 | A plan button is greyed out with "A plan payment is still being charged" | A payment for your plan is still going through. | Wait a few minutes and open the page again. |
 
 <Screenshot src="/img/desktop/billing-no-plan-banner.png" alt="The banner shown when an account has no storage plan" dark />
