@@ -59,7 +59,7 @@ Two caps stop a runaway agent loop. They apply across all your Hermes instances:
 | **Monthly** | $50, and at most $500 |
 | **Daily** (scheduled routines) | $15 |
 
-Only the account owner can change them, on the Hermes page (**Edit Spend Caps**) or with `hippius hermes caps --monthly 100 --daily 25 --yes`. `hippius hermes caps` alone shows the current caps.
+Only the account owner can change them, on the Hermes page (**Edit Spend Caps**) or with `hippius hermes caps --monthly 100 --daily 25 --yes`. `hippius hermes caps` alone shows the current caps. The daily cap cannot exceed the monthly cap.
 
 You can also bring your own SayGM, Anthropic or OpenAI key from the instance's page. It is kept only in the instance's memory, and calls made with it carry no Hippius inference charge.
 
@@ -82,6 +82,7 @@ The console shows the last backup's age, **First backup pending** or **Manual ba
   <li><strong>List them</strong>: <code>hippius hermes backup list</code>, across live and deleted instances.</li>
   <li><strong>Restore in place</strong>: overwrites a running instance's state with a snapshot. <code>hippius hermes restore VM_ID SNAPSHOT_ID --yes</code>.</li>
   <li><strong>Restore to a new instance</strong>: from the console, or <code>hippius hermes launch --restore-from SNAPSHOT_ID ...</code>.</li>
+  <li><strong>Delete one</strong>: <BgStyledText>Delete</BgStyledText> beside the snapshot in the console, for live and archived instances. This permanently removes its encrypted backup from Hippius Object Storage and cannot be undone.</li>
 </Unordered>
 
 ## Stop and delete
