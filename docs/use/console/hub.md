@@ -57,7 +57,8 @@ Once your namespace exists, the console shows these steps with your namespace al
 ```bash
 pip install -U huggingface_hub
 export HF_ENDPOINT=https://hub.hippius.com
-export HF_TOKEN='<hub-key>'
+# Paste your Hub key (hip_<id>:<secret>) and press Enter: read -rs keeps it out of your shell history
+read -rs HF_TOKEN && export HF_TOKEN
 ```
 
 **3. Upload a folder.** This creates the repository if it doesn't exist yet. Add `--private` to keep it private.

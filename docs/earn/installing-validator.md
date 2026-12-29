@@ -126,27 +126,39 @@ sudo systemctl stop hippius
     --node-key-file /opt/hippius/data/chains/hippius_mainnet/network/secret_ed25519
 ```
 
-3. In a new terminal, inject your validator keys. Replace `SEED_PHRASE_HOTKEY` with your actual seed phrase and `pubkey_in_hex_format` with your public key:
+3. In a new terminal **on the validator host**, inject your validator keys. Each key is one `author_insertKey` call to the node's local RPC. Replace `pubkey_in_hex_format` with the public key of each key; you are prompted for the seed phrase.
+
+:::warning Keep the seed phrase off the command line
+Don't paste the seed phrase into a `curl -d '{...}'` command. The shell saves the whole command in its history file, and while it runs every user on the host can read it in the process list (`ps`). The commands below read the phrase without echoing it, write each request to a file that only you can read, send it with `curl -d @file`, and shred the file. Run them on the validator itself, against `localhost` only, and never type the phrase into a web page.
+:::
 
 ```bash
-# Inject IMON key
-curl -H "Content-Type: application/json" -d '{ "jsonrpc":"2.0", "id":1, "method":"author_insertKey", "params": [ "imon", "SEED_PHRASE_HOTKEY", "pubkey_in_hex_format" ] }' http://localhost:9944/
+# Read the hotkey seed phrase: it is not echoed and not saved in the shell history
+read -rs -p "Hotkey seed phrase: " HOTKEY_SEED; echo
 
-# Inject BABE key
-curl -H "Content-Type: application/json" -d '{ "jsonrpc":"2.0", "id":1, "method":"author_insertKey", "params": [ "babe", "SEED_PHRASE_HOTKEY", "pubkey_in_hex_format" ] }' http://localhost:9944/
+umask 077                # files created from here on are readable by you only
+PAYLOAD="$(mktemp)"
 
-# Inject ROLE key
-curl -H "Content-Type: application/json" -d '{ "jsonrpc":"2.0", "id":1, "method":"author_insertKey", "params": [ "role", "SEED_PHRASE_HOTKEY", "pubkey_in_hex_format" ] }' http://localhost:9944/
+insert_key() {           # usage: insert_key <key type> <public key in hex>
+  # printf is a shell builtin, so the phrase never shows up in the process list
+  printf '{"jsonrpc":"2.0","id":1,"method":"author_insertKey","params":["%s","%s","%s"]}\n' \
+    "$1" "$HOTKEY_SEED" "$2" > "$PAYLOAD"
+  curl -sS -H "Content-Type: application/json" -d @"$PAYLOAD" http://localhost:9944/
+  echo
+}
 
-# Inject ACCO key
-curl -H "Content-Type: application/json" -d '{ "jsonrpc":"2.0", "id":1, "method":"author_insertKey", "params": [ "acco", "SEED_PHRASE_HOTKEY", "pubkey_in_hex_format" ] }' http://localhost:9944/
+insert_key imon pubkey_in_hex_format   # IMON key
+insert_key babe pubkey_in_hex_format   # BABE key
+insert_key role pubkey_in_hex_format   # ROLE key
+insert_key acco pubkey_in_hex_format   # ACCO key
+insert_key gran pubkey_in_hex_format   # GRAN key
+insert_key hips pubkey_in_hex_format   # HIPS key
 
-# Inject GRAN key
-curl -H "Content-Type: application/json" -d '{ "jsonrpc":"2.0", "id":1, "method":"author_insertKey", "params": [ "gran", "SEED_PHRASE_HOTKEY", "pubkey_in_hex_format" ] }' http://localhost:9944/
-
-# Inject HIPS key
-curl -H "Content-Type: application/json" -d '{ "jsonrpc":"2.0", "id":1, "method":"author_insertKey", "params": [ "hips", "SEED_PHRASE_HOTKEY", "pubkey_in_hex_format" ] }' http://localhost:9944/
+shred -u "$PAYLOAD"      # overwrite, then delete, the request file
+unset HOTKEY_SEED
 ```
+
+Each call answers `{"jsonrpc":"2.0","id":1,"result":null}` when the key is stored.
 
 4. After successfully injecting all keys, stop the temporary node (Ctrl+C in the terminal running Hippius)
 

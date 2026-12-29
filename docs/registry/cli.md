@@ -49,15 +49,16 @@ Hub keys are rolling out in the console. Until you have them, an S3 master token
 
 The API token from console **Settings** is not a Hub key, and the Hub refuses it. It opens your whole account, so never use it in its place. Keep it off dev machines and CI. If it leaked, regenerate it under **Settings**.
 
-Set the key in your environment, as the console shows it:
+Set the key in your environment:
 
 ```bash
 export HF_ENDPOINT=https://hub.hippius.com
-export HF_TOKEN='<hub-key>'
+# Paste your Hub key (hip_<id>:<secret>) and press Enter: read -rs keeps it out of your shell history
+read -rs HF_TOKEN && export HF_TOKEN
 hf auth whoami                     # which account the key belongs to
 ```
 
-To keep the key out of your shell history, type `read -rs HF_TOKEN && export HF_TOKEN` and paste it instead. On your own machine you can also save it with `hf auth login` (choose "Paste an access token"); it is kept under `HF_HOME`.
+The console shows a ready-made `HF_TOKEN` line; pasting that works too, but it leaves the key in your shell history. On your own machine you can also save it with `hf auth login` (choose "Paste an access token"); it is kept under `HF_HOME`.
 
 The same key works as:
 
