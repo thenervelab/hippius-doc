@@ -3,7 +3,7 @@ id: troubleshooting
 title: Troubleshooting
 sidebar_label: Troubleshooting
 slug: /use/mobile/troubleshooting
-description: Fix common problems in the Hippius Drive mobile app, with the exact message you see and what to do: Camera Uploads that stop, full storage, getting more space, sign-in errors and files deleted by mistake.
+description: Fix common problems in the Hippius Drive mobile app, such as Camera Uploads that stop, full storage, getting more space, sign-in errors and files deleted by mistake, with the exact message you see and what to do.
 ---
 
 import Ordered from '@site/src/components/Ordered';

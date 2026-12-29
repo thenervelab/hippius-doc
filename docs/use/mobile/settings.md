@@ -265,7 +265,7 @@ If you try to upload, turn on Camera Uploads, resume or retry while you are on m
 
 ### Skip Trash when deleting {#confirm-before-deleting}
 
-Off by default, so deleting moves things to [Trash](/use/mobile/drive#trash) with no question, and you can get them back for 30 days. The row reads **Skip Trash when deleting**, with **Delete for good, after asking** under it.
+Off by default, so deleting moves things to Trash {/* link-todo: /use/mobile/drive#trash */} with no question, and you can get them back for 30 days. The row reads **Skip Trash when deleting**, with **Delete for good, after asking** under it.
 
 Turn it on if you would rather deletes were permanent. Then the menu reads **Delete File** or **Delete Folder**, and the app always asks first, for example **Delete "Holiday.jpg" forever?** with **This can't be undone.** Tap <BgStyledText>Delete forever</BgStyledText> to go ahead or <BgStyledText>Cancel</BgStyledText> to keep it. Nothing deleted this way can be restored.
 
