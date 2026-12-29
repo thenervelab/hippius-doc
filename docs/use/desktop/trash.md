@@ -15,7 +15,7 @@ When you delete a file or folder in Hippius Drive, it goes to Trash first. You h
 - Trash holds files and folders from your own drives and from drives shared with you. A whole drive never goes to Trash.
 :::
 
-{/* shot-todo: trash | harness */}
+<Screenshot src="/img/desktop/trash/trash.png" alt="The Trash page: a line saying items in Trash are deleted forever after 30 days with a Trash settings link, an Empty Trash button, and a list of deleted files and a folder with their location, size, the date deleted, the days left in Deleted in, and Delete forever and Restore buttons on each row" dark raw />
 
 ## Move something to Trash, and undo it {#move-to-trash}
 
@@ -23,7 +23,7 @@ Choose **Move to Trash** in a file's or folder's menu, or select items and press
 
 A file you delete from a synced folder in Finder, Explorer or your file manager also goes to Trash on Hippius, so you can restore it here (unless you turned on [Skip Trash when deleting](#skip-trash)).
 
-{/* shot-todo: toast-moved-to-trash | harness */}
+<Screenshot src="/img/desktop/trash/moved-to-trash.png" alt="A folder in My Drive after a delete, with the message Moved Timeline.pdf to Trash and an Undo button at the bottom of the window" dark raw />
 
 If **Undo** can't put an item back because something with the same name is there now, it stays in Trash and the message says so ("1 item stayed in Trash because its name is taken. Restore it from Trash.").
 
@@ -52,7 +52,7 @@ Delete forever removes an item for good. It can't be undone, so the app always a
 
 The dialog **Delete forever?** says `“<name>” will be deleted. This can't be undone.` (or "These N items will be deleted." for several). Press **Delete forever**.
 
-{/* shot-todo: trash-delete-forever-confirm | harness */}
+<Screenshot src="/img/desktop/trash/delete-forever.png" alt="The Delete forever dialog, which says Q3 Board Deck.pdf will be deleted and this can't be undone, with Cancel and Delete forever buttons" dark raw />
 
 When you delete a screenshot or recording forever from your drives (not from Trash), and it has share links, the dialog also offers **Also turn off its links**, ticked. Leave it ticked to turn the links off as well. Untick it and the links keep working. To turn off a capture's links once it is in Trash, revoke them on **Shared**, **Shared links**.
 

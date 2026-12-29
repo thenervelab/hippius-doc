@@ -36,8 +36,7 @@ The app asks for it right after your first sign-in, in a dialog called **Protect
 2. Type it again to confirm it.
 3. Press **Save password**.
 
-<Screenshot src="/img/desktop/settings/set-unlock-password-dialog.png" alt="The Protect your account dialog, where you create an unlock password" dark />
-{/* shot-todo: passcode-first-password | harness */}
+<Screenshot src="/img/desktop/settings/set-unlock-password-dialog.png" alt="The Protect your account dialog: a note that your files are encrypted with your recovery seed, not this password, fields for Create unlock password and Confirm password, and a Save password button" dark raw />
 
 If the app never asked (for example, you signed in with an access key), set it from **Settings**, **Security**, **Encryption**: the **Unlock password** row shows **Set**, and the dialog's button reads **Create password**. Until it is set, the row says "Not set yet. Without it you can't open your files on the web."
 
@@ -48,8 +47,7 @@ If the app never asked (for example, you signed in with an access key), set it f
 3. In the **Change unlock password** dialog, enter your **Current password**, then a **New password** and **Confirm new password**. The new password must be different from the current one.
 4. Press **Change password**.
 
-<Screenshot src="/img/desktop/change-unlock-password-dialog.png" alt="The Change unlock password dialog" dark />
-{/* shot-todo: settings-change-password | harness */}
+<Screenshot src="/img/desktop/change-unlock-password-dialog.png" alt="The Change unlock password dialog with fields for Current password, New password and Confirm new password, a Forgot current password link, and Cancel and Change password buttons" dark raw />
 
 You're done when you see "Password updated." Sometimes the message reads "Password updated. It finishes applying to your synced folders the next time you open the app." That is normal: quit and open the app again when it suits you. Your files are not re-encrypted and stay as they are. Use the new password the next time you unlock on another computer or on the web.
 
@@ -61,16 +59,15 @@ Open **Settings**, **Security**, and under **Encryption** press **Back up** on t
 
 ## Browse your files {#browse}
 
-Open **My Drive** in the sidebar. The list shows every drive on your account, and the line under each name says where it lives:
+Open **My Drive** in the sidebar. The list shows every drive on your account, and each row tells you where the drive lives:
 
-- **On this computer**: the drive is synced here, in the folder you chose.
-- **On** followed by a computer's name: another of your computers syncs it.
+- A drive synced here shows its sync state, such as **Syncing** or **Paused**, and the line under its name is the folder on this computer, for example `/Users/alex/Work`.
+- **On** followed by a computer's name, for example **On STUDIO-PC**: another of your computers syncs it.
 - **Not synced here**: it is online only.
 
 Open a drive to see its files. You can open a drive that lives on another computer too: it reads from Hippius, so nothing downloads to this computer until you download a file or sync the drive here.
 
-<Screenshot src="/img/desktop/drive/sync-from-other-devices.png" alt="A drive from another computer, opened on the My Drive page" dark />
-{/* shot-todo: mydrive-your-folders | harness */}
+<Screenshot src="/img/desktop/drive/sync-from-other-devices.png" alt="The Studio Projects drive, which another computer syncs, opened from My Drive: its folders and files with their size and date added, read from Hippius" dark raw />
 
 Inside a drive:
 
@@ -79,14 +76,11 @@ Inside a drive:
 - Narrow the list with the **File Type**, **Size** and **Date Range** filters. Shared drives add **Added by**.
 - Search the drive you are in with the search button next to **Files**, or every drive at once with **Search Files** in the top bar, ⌘F (Ctrl+F). How search works is in Sign in and find your way around, Search{/* link-todo: /use/desktop/using-the-app#search */}.
 
-<Screenshot src="/img/desktop/file-view-modes.png" alt="A drive's files in Card View" dark />
-{/* shot-todo: folder-grid | harness */}
+<Screenshot src="/img/desktop/file-view-modes.png" alt="A folder's files in Card View: a grid of cards with a preview or file type icon, the name, and who changed it and when, with the list and card view buttons at the top right" dark raw />
 
-<Screenshot src="/img/desktop/drive-search-folder.png" alt="Searching inside one drive" dark />
-{/* shot-todo: folder-search | harness */}
+<Screenshot src="/img/desktop/drive-search-folder.png" alt="Searching inside the Projects folder: the search field next to Files holds the word floor, and the list shows the one matching file" dark raw />
 
-<Screenshot src="/img/desktop/drive-search-global.png" alt="The Search Files palette, which searches every drive" dark />
-{/* shot-todo: search-palette | harness */}
+<Screenshot src="/img/desktop/drive-search-global.png" alt="The Search Files palette open over the app, with the word floor typed and one matching file listed with its size and age" dark raw />
 
 ## What you can do with a file {#file-menu}
 
@@ -108,8 +102,7 @@ Right click a file or folder, or press its **⋯** button, to open its menu. The
 
 When a submenu would hold only one item, that item shows on its own instead, so you may see **Download** or **Share via link** directly in the menu.
 
-<Screenshot src="/img/desktop/file-context-menu.png" alt="A file's menu with the Share and Save submenus" dark />
-{/* shot-todo: item-menu | harness */}
+<Screenshot src="/img/desktop/file-context-menu.png" alt="A PDF's menu in a folder, listing View, Share via link, Rename, Move to, Save (a submenu), File details and Move to Trash" dark raw />
 
 ### File details {#file-details}
 
@@ -148,8 +141,7 @@ Videos the viewer can't play directly, such as MKV, AVI or WMV, are converted fi
 
 To rename a file or folder, select it and press F2, or choose **Rename** in its menu. Edit the name and press **Save**. For a file, only the part before the extension is selected, so typing replaces just the name. If you change the extension, the dialog warns that the file may open in a different app.
 
-<Screenshot src="/img/desktop/rename-file-dialog.png" alt="The Rename dialog" dark />
-{/* shot-todo: dialog-rename | harness */}
+<Screenshot src="/img/desktop/rename-file-dialog.png" alt="The Rename dialog for Timeline.pdf, with only the name before .pdf selected, and Cancel and Save buttons" dark raw />
 
 A name can't be empty, contain `/`, `\` or `:`, end with `.`, use a name the operating system reserves, or be longer than 255 bytes. **Rename** is greyed out while an item is still uploading or downloading, or failed to sync, with the hint "This item is still syncing. Try again when sync finishes." Wait for sync to finish and try again.
 
@@ -211,8 +203,7 @@ Star files, folders and drives you come back to, and find them all in one place.
 
 Open **Starred** in the sidebar, under **FILES**, to see everything you starred, from your own drives and the drives shared with you. Each item says where it is, and **Search Starred** finds items by name.
 
-<Screenshot src="/img/desktop/drive/starred.png" alt="The Starred page with starred drives, folders and files" dark raw />
-{/* shot-todo: starred | harness */}
+<Screenshot src="/img/desktop/drive/starred.png" alt="The Starred page listing a starred drive, a folder and three files, each with its location, size and date added" dark raw />
 
 Your stars belong to your account, so they are the same in the desktop app, the [mobile app](/use/mobile/drive#starred) and on the web. In a drive someone shared with you, your stars are your own. You can star up to 1,000 items. Past that, the app says "You can star up to 1,000 items. Unstar some to add more."
 
@@ -317,8 +308,7 @@ Pause a drive when you don't want it to upload or download for a while, for exam
 
 You'll see `Sync paused for "<name>"`, and the drive shows **Paused**. Your files on this computer are not touched. To start again, choose **Resume syncing** in the same menu. You'll see `Sync resumed for "<name>"`.
 
-<Screenshot src="/img/desktop/pause-sync-dialog.png" alt="The Pause syncing dialog" dark />
-{/* shot-todo: dialog-pause-sync | harness */}
+<Screenshot src="/img/desktop/pause-sync-dialog.png" alt="The Pause syncing Work dialog, which says nothing is uploaded or downloaded until you resume, with Cancel and Pause syncing buttons" dark raw />
 
 ## When you're offline {#offline}
 
