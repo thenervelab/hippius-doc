@@ -6,6 +6,8 @@ slug: /use/drive/web/storage-and-plan
 description: Choose, change or cancel your Hippius Drive plan on the web (drive.hippius.com), pay by Card or from your Account Balance, top up, turn auto top up on or off, get invoices, and learn what happens without a plan or over your storage. Mobile app users subscribe here too.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 **Storage & Plan** on drive.hippius.com is where you see how much space you use, choose or change your Drive plan, top up your Account Balance, and find your payments and invoices. Open it from the sidebar, under **Account**, or from the storage card in the sidebar.
 
 If you use the mobile app, subscribe here with the same sign-in. The app sells nothing itself, and picks up your plan once you've paid. If you use the desktop app, you can also do all of this in its own Storage & Plan page (see [Storage & Plan in the desktop app](/use/desktop/billing)). It's the same account and the same plan.
@@ -16,7 +18,7 @@ If you use the mobile app, subscribe here with the same sign-in. The app sells n
 - If you signed up with Apple, Google or GitHub, you start on the Free plan with 10 GB. An account that signs in with an access key has no free storage and must choose a paid plan before its first upload.
 - Paying by card opens Stripe, our payment provider, and brings you back here when it's done. Paying from your Account Balance needs enough balance for the plan (see [Top up your account balance](#top-up)).
 
-{/* shot-todo: storage-and-plan | drive-harness (balances are mock $12.48) */}
+<Screenshot src="/img/drive-web/storage/storage-and-plan.png" alt="Storage & Plan on drive.hippius.com: a storage card showing 92.8 GB of 500 GB used with an Upgrade button, an Account Balance card with a Top up button, plan cards for Free, Starter (the current plan), Plus, Max and Scale with their prices, storage and a Choose button, and History, Invoices and Billing details tabs below" dark raw />
 
 ## Plans {#plans}
 
@@ -67,7 +69,7 @@ Your Account Balance pays for plans, and for Cloud products if you use them. Pre
 
 You're done when you see "Payment received. Your balance will update in a moment." If you cancel on Stripe you see "Card payment cancelled. Nothing was charged."
 
-{/* shot-todo: top-up-card | drive-harness */}
+<Screenshot src="/img/drive-web/storage/top-up-card.png" alt="The Top up dialog on drive.hippius.com with Card chosen as the method, One time as the frequency and $25 as the amount, Balance after top up $37.48, and Cancel and Pay $25 buttons" dark raw />
 
 ## Turn auto top up on or off {#auto-top-up}
 
