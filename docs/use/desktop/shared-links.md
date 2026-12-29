@@ -50,7 +50,7 @@ If the file or folder already has a live link, **Share via link** first shows "T
 
 ### Links the app makes for you
 
-Some links are made in one press, without the dialog: **Copy link** on a recent upload in the menu bar (tray) panel, **Create link** in a file's Insights, and links made after a screenshot or recording. These are public and last as long as **Links expire after** says, in **Settings**, **General**, **Files and links**: **1 day**, **7 days**, **30 days** (the default) or **Never**. This setting does not change the **Share link** dialog, which starts on **1 day**.
+Some links are made in one press, without the dialog: **Copy link** on a recent upload in the menu bar (tray) panel, **Create link** in a capture's Insights on the Captures page, and links made after a screenshot or recording. These are public and last as long as **Links expire after** says, in **Settings**, **General**, **Files and links**: **1 day**, **7 days**, **30 days** (the default) or **Never**. This setting does not change the **Share link** dialog, which starts on **1 day**.
 
 ### Add a password {#requiring-a-password}
 
@@ -59,6 +59,8 @@ Turn on **Require a password** before you press **Create share link**. The app f
 :::warning Copy the password now
 The password is shown once, in this dialog. It can't be recovered or changed later. Send it to the person separately from the link, for example in a different app. If you lose it, revoke the link and make a new one.
 :::
+
+The **Show a preview in chats** switch is only in the dialog where you make the link, before and right after you press **Create share link**. Once you close that dialog, the preview can only go by revoking the link.
 
 A password link never gets a chat preview, can't have comments (they could only be read on the link's page), and can't have an NDA.
 
@@ -150,11 +152,11 @@ You're done when you see "Share link revoked" and the link moves to **History** 
 
 You can revoke links made on any device. To stop a single person's link from [Links per person](#links-per-person), revoke just that one.
 
-To remove a link's chat preview, turn off **Show a preview in chats** in the link's dialog.
+To remove a link's chat preview, turn off **Show a preview in chats** before you close the dialog you made the link in. After that, revoke the link and make a new one with the switch off.
 
 ### Deleting a file does not turn off its links
 
-Each file link is its own encrypted copy, so it keeps working after you delete or replace the original, until you revoke it or it expires. The delete confirmation reminds you: "Share links made from it keep working. Turn them off in Shared Links." When you delete a screenshot or recording, the confirmation has **Also turn off its links**, ticked, to revoke them at the same time. See [Captures](/use/captures/share-links).
+Each file link is its own encrypted copy, so it keeps working after you delete or replace the original, until you revoke it or it expires. Moving a file to Trash asks nothing. When you delete forever, the confirmation reminds you: "Share links made from it keep working. Turn them off in Shared Links." When you delete a screenshot or recording forever, the confirmation has **Also turn off its links**, ticked, to revoke them at the same time. See [Captures](/use/captures/share-links).
 
 ## What recipients see {#what-recipients-see}
 
@@ -173,7 +175,7 @@ The page is the same whichever app made the link. {/* link-todo: /use/drive/web/
 
 With **Insights** on, you can see how many people opened a link and how much they saw. **Comments** and **Reactions** let people respond under it. These switches are in the **Share link** dialog for each file you share, and need a paid Drive plan. On the Free plan, turning one on shows an upgrade prompt.
 
-Open a link's Insights from its row on the **Shared links** tab, or from Captures. They open in a panel with **Comments**, **Viewers** and **Reactions** tabs, and the link's rules behind the gear. A comment that tags you with `@` says **Mentioned you**. See [Insights, comments and reactions](/use/captures/insights).
+Open a link's Insights from its row on the **Shared links** tab, or from Captures. They open in a panel with **Comments**, **Viewers** and **Reactions** tabs (plus **People**, **Pages** and **NDA** when they apply), and the link's rules behind the gear. A comment that tags you with `@` says **Mentioned you**. See [Insights, comments and reactions](/use/captures/insights).
 
 - **Viewers** lists everyone who opened the link, with their visits and how much they saw. On a paid plan, click a viewer to see each visit.
 - **Pages** shows, for a PDF, Word document or PowerPoint, where people stopped reading and how long they spent on each page.
@@ -182,20 +184,13 @@ Open a link's Insights from its row on the **Shared links** tab, or from Capture
 
 ### Get notified about new views {#link-activity}
 
-While the app is running, it checks your file links every couple of minutes and notifies you of new views, one notification per link, for example *3 new views on Series A deck.pdf*. Click it to open that link's Insights. New views also appear under **Link activity** in the menu bar (tray) panel, with **See all** to open your links.
+While the app is running, it checks your file links every couple of minutes and notifies you of new views, one notification per link, for example *3 new views on Series A deck.pdf*. When more than three links have new views at once, you get one notification for all of them. Click it to open that link's Insights. New views also appear under **Link activity** in the menu bar (tray) panel, with **See all** to open your links.
 
 To stop these, untick **Link activity** in [Settings, Notifications](/use/desktop/settings#notifications).
 
 ### Get emails about your links {#link-emails}
 
-Notifications only reach you while the app is open. Emails reach you anywhere. Choose them in [Settings, Notifications](/use/desktop/settings#emails-about-your-links), under **Emails about your links**. They are the same emails as on drive.hippius.com, so a change in one place applies in the other.
-
-- **First views**: when one of your links is opened for the first time.
-- **Return visits**: when people come back to a link a day or more later.
-- **New comments**: when people comment. Comments are encrypted, so the email says how many, not what they say.
-- **NDA accepted**: when someone accepts the NDA on one of your links.
-- **Refused viewers**: when your allow list turns someone away, with a link to let them in.
-- **Summary**: a round-up of views and comments across your links, **Weekly**, **Daily** or **Off**.
+Notifications only reach you while the app is open. Emails reach you anywhere. Choose them in **Settings**, **Notifications**, under **Emails about your links**: First views, Return visits, New comments, NDA accepted, Refused viewers and a Summary. What each one sends is in [Settings, Emails about your links](/use/desktop/settings#emails-about-your-links). They are the same emails as on drive.hippius.com, so a change in one place applies in the other.
 
 The **Share link** dialog also has **Email me when any of my links is first opened**, shown while **Insights** is on. It's the same switch as **First views**, for your whole account.
 
@@ -223,6 +218,7 @@ A link to a folder in your drives uploads nothing and uses no extra storage. Rev
 | "Modified moments ago. If it is still downloading, wait for it to finish before sharing." | The file changed seconds ago and may not be complete. | Wait until it has finished downloading or saving, then share it. |
 | **Unlock to copy link** in a file's menu | The link's key is locked. | Choose it and enter your unlock password. |
 | "This link was made on another device or in the browser, so its key isn't on this computer." | This computer can't rebuild the link. | Copy it on the device that made it, or use **Share via link** to make a new one. |
+| "Your account has as many links asking for an email as it can have. Remove one to add another." | You reached the limit of links with **Ask for email** on. | Turn off **Ask for email** on a link you no longer need, or revoke it. |
 | "Couldn't load shared links" | The list could not be read. "Links you sent still work." | Press the refresh button, or try again in a moment. |
 | "Could not revoke share link: ..." | The revoke did not go through. | Check your connection and try again. |
 | An upgrade prompt on a rule or switch | That feature needs a paid Drive plan. | Choose a plan on [Storage & Plan](/use/desktop/billing), or leave it off. |

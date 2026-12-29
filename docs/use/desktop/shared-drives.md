@@ -20,7 +20,7 @@ A shared drive is for people who sign in and keep working in the same files with
 
 - **To share a drive you own**, you need the **Plus**, **Max** or **Scale** plan. On Free and Starter, the app shows "Sharing is available on Plus, Max and Scale plans." See [Storage & Plan](/use/desktop/billing).
 - **The app must be unlocked** to send email invites and to show invite links. If it's locked, it asks for your unlock password.
-- **The person you invite needs a Hippius account** (Apple, Google, GitHub or an access key). They open the invite on drive.hippius.com and sign in there with the address you invited.
+- **The person you invite needs a Hippius account.** An email invite needs an account with that email address (Apple, Google or GitHub); they open it on drive.hippius.com and sign in with the address you invited. Someone who signs in with an access key has no email address, so they join with an invite link instead.
 - **Joining is free on every plan.** "Joining is free. The drive's owner pays for its storage."
 
 ## Who can do what {#roles}
@@ -89,6 +89,8 @@ On **By link**, pick the role the link gives and how long it lasts, then press *
 |---|---|---|
 | **Viewer** or **Editor** link | Up to 50 people, and no more than the drive holds | **24 hours**, **7 days**, **30 days** or **Never expires** (works until you revoke it) |
 | **Manager** link | One person | 24 hours |
+
+A new link starts on **7 days**.
 
 :::warning Treat an invite link like a password
 Anyone holding the full link can join. The secret that lets them in is the part after the `#`. The app hides that part on screen, but **Copy** copies the whole link. Send it only to the people it's meant for, and revoke it when you no longer need it.
@@ -173,7 +175,7 @@ What you can change depends on your role. Anything you upload counts toward the 
 
 In a shared drive, the **Added by** column shows who put each file there. Files added before we recorded this show as **Owner**; the **Added by** filter lists them as **Not recorded (shown as Owner)**.
 
-If the owner's account runs into a billing limit, the drive is marked **Frozen**. You can still open and download files, but nobody can change anything until the owner sorts out their plan.
+If the owner's account runs into a billing limit, the drive is marked **Frozen** ("This drive is frozen. Files can be opened but not changed."). You can still open and download files, but nobody can change anything until the owner sorts out their plan.
 
 A folder shared with you on its own gets its own row, marked **Folder in a drive**. Click it to open the folder. A single folder can't be synced to your computer, so you always open it from the network.
 

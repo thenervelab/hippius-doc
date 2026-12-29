@@ -43,7 +43,7 @@ A folder that is in one of your drives is shared as a live link: people see the 
 
 - If the app isn't running, or you're signed out, the menu shows **Open Hippius to share** instead. Choose it, sign in if asked, then right-click the file again.
 - Files in your drives also show Hippius badges in Finder: **Synced**, **Syncing**, **Shared** and **Failed**.
-- Folders inside another sync app's folder, such as iCloud Drive or Dropbox, don't get badges or **Share with Hippius**, because macOS gives that folder to the other app. Move the file into your home folder, or share it from inside the Hippius app.
+- Folders inside another sync app's folder, such as iCloud Drive or Dropbox, don't get badges or **Share with Hippius**, because macOS gives that folder to the other app. Move the file to a folder outside that app, such as a new folder in your home folder, or share it from inside the Hippius app.
 
 ### Turn the Finder item on or off
 
@@ -63,7 +63,7 @@ After you install or update the app, restart your file manager so it picks up th
 nautilus -q
 ```
 
-**Caja** (MATE) and **Thunar** (XFCE) need a one-time step for your user. Run the script the package installs, then restart the file manager:
+**Caja** (MATE) and **Thunar** (XFCE) need a one-time step for your user. Run the script the package installs, then restart the file manager. Run it only on MATE or Xfce: it also adds copies for GNOME Files, Dolphin and Nemo, so on those you would see the item twice.
 
 ```bash
 /usr/share/hippius/shell-integration/install-shell-integration.sh
