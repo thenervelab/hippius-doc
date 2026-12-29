@@ -6,6 +6,8 @@ slug: /use/drive/web/shared-drives
 description: Share a drive or one folder with teammates from Hippius Drive on the web (drive.hippius.com), invite them by email or with a link, choose Viewer, Editor or Manager, join a drive someone shared with you, manage or remove members, and leave a drive. Plus 3, Max 8, Scale 20 people per drive.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 A shared drive is a drive in your Drive that other people with a Hippius account can open and work in with you, with the role you give them. Files stay end-to-end encrypted: only the people you let in can read them. This page covers Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com).
 
 If you only want to send someone a file or folder to look at, with no account needed, use a [share link](/use/drive/web/share-links) instead.
@@ -48,8 +50,9 @@ You're done when you see Created "(the drive's name)" and the drive is in the li
 
 To share a drive you already have, press **Share a drive you already have** in the same dialog and pick it from your drives.
 
-{/* shot-todo: shared-drives-empty | drive-harness */}
-{/* shot-todo: shared-drives-rows | drive-harness */}
+<Screenshot src="/img/drive-web/shared-drives/shared-drives-empty.png" alt="The Shared drives tab before you have any shared drives: A place for teamwork, with a New shared drive button and a How shared drives work link" dark raw />
+
+<Screenshot src="/img/drive-web/shared-drives/shared-drives-rows.png" alt="The Shared drives tab with three drives, each with its owner and your role, the number of members, size and date, and a New shared drive button at the top right" dark raw />
 
 ## Share a drive you already have {#share-a-drive}
 
@@ -74,7 +77,7 @@ On **By link**, choose **Access** (the role the link gives) and when it expires 
 - A Manager link works once and expires in 24 hours.
 - The drive's people limit still applies: when the drive is full, the link lets nobody new in.
 
-{/* shot-todo: share-dialog-email-link | drive-harness */}
+<Screenshot src="/img/drive-web/shared-drives/share-dialog-email-link.png" alt="The Share dialog for a drive on the By link tab: Access set to Editor, Link expires set to 7 days, a Create link button, and the people with access with their roles" dark raw />
 
 ## Share one folder {#sharing-a-single-folder}
 
@@ -97,7 +100,7 @@ You're done when you see "You joined \{name\}" and the drive opens. It's in **Sh
 
 If you see "Waiting to join", the owner's browser needs to hand over the drive's key: you'll join as soon as they approve, so keep the page open or come back to the link later. The page shows your invite key fingerprint. If the owner asks before approving, read it out: they should see the same account and fingerprint. You can find it any time in Settings, Security, **Invite key** {/* link-todo: /use/drive/web/settings */}.
 
-{/* shot-todo: invite-page | drive-harness (via /dev/ui/invite) */}
+<Screenshot src="/img/drive-web/shared-drives/invite-page.png" alt="The You're invited to a shared drive page: it says joining is free and the owner pays for storage, shows the drive's name and who invited you, and has a Join drive button" dark raw />
 
 ## Manage members {#members}
 
@@ -109,7 +112,7 @@ Open the drive and choose the **Members** tab, or choose **Manage access** from 
 
 Search with "Search people, invites and links".
 
-{/* shot-todo: members-tab | drive-harness */}
+<Screenshot src="/img/drive-web/shared-drives/members-tab.png" alt="The Members tab of a shared drive: the people with access with their roles and Remove buttons, Pending invites with a Cancel button, and Invite links, locked until you enter your unlock password, with a New invite link button and Revoke" dark raw />
 
 ## Leave a shared drive {#leave}
 

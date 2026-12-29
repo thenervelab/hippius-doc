@@ -6,6 +6,8 @@ slug: /use/drive/web/share-links
 description: Share a file or folder from Hippius Drive on the web (drive.hippius.com) with a link anyone can open, choose when it expires, add a password or rules like Ask for email and NDA, change or turn off the link, and see what the people you send it to will see.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 A share link lets anyone open a file or folder from your Drive in their browser, with no Hippius account. You choose how long the link works, whether it needs a password, and on a paid plan, rules such as asking for an email or an NDA first. This page covers Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com).
 
 If you want people to sign in and work in the same files with you, share a drive instead. See [Shared drives](/use/drive/web/shared-drives).
@@ -46,7 +48,7 @@ For a file, the finished dialog also shows the link's **Expires** row, any rules
 A screenshot or recording you take in Drive on the web gets its link the moment it's saved, and that link never expires until you turn it off. A link you make with **Share** starts on 1 day. See [Share links for captures](/use/captures/share-links).
 :::
 
-{/* shot-todo: share-new-link | drive-harness */}
+<Screenshot src="/img/drive-web/sharing/share-new-link.png" alt="The Share link dialog on drive.hippius.com before the link is made: Expires with Never, 1 day, 7 days and 30 days, the Require a password and Email me when any link is first opened switches, and Cancel and Create share link buttons" dark raw />
 
 ### When it already has a link {#existing-link}
 
@@ -76,7 +78,7 @@ A folder link can count views, ask for an email and ask people to accept an NDA.
 Some older folder links carry your drive's key, and anyone who has such a link holds that key, even after the link stops working. In **Shared links** these rows have an **Old link** badge. Choose **Reshare without the drive key** from the row's menu, press **Create new link** and send the new link. The old one is turned off once the new one exists.
 :::
 
-{/* shot-todo: folder-recipient | drive-harness */}
+<Screenshot src="/img/drive-web/sharing/folder-recipient.png" alt="A shared folder opened from its link by someone without an account: the folder's name, a Search this folder field, a Download all button, and its folders and files with their size and upload date" dark raw />
 
 ## Control what people can do {#control-what-people-can-do}
 
@@ -84,7 +86,7 @@ Sending a contract, a pitch deck or a draft? A file link can do more than hand o
 
 On the Free plan these rules carry a **Paid** label and pressing one offers an upgrade instead. Turning a rule off always works on any plan, so a link never gets stuck. On the Free plan, a switch you turn back to its free setting can't be changed again without upgrading, and the app warns you under the switch first.
 
-{/* shot-todo: share-done-rules | drive-harness */}
+<Screenshot src="/img/drive-web/sharing/share-done-rules.png" alt="The Share link dialog after a file link is made: the link with open and copy buttons, Expires, the Insights, Comments and Reactions switches, and the Rules list with Ask for email, Allow list, NDA, Watermark, Download and Password, each with its setting" dark raw />
 
 ### Ask for an email first {#ask-for-email}
 
@@ -163,7 +165,7 @@ To copy a link again, choose **Copy link** from the row's menu. The key is kept 
 
 Below your live links, **History** lists links that ended, on this device only: Expired, Revoked, or Revoked elsewhere (on another device or app).
 
-{/* shot-todo: shared-links-tab | drive-harness */}
+<Screenshot src="/img/drive-web/sharing/shared-links-tab.png" alt="The Shared links tab of the Shared page: each link with its name, address and copy button, rules, an Insights button, views, when it expires, and a menu" dark raw />
 
 ## Change the expiry {#change-the-expiry}
 
@@ -202,10 +204,13 @@ Depending on the link, they may see one of these first:
 
 A folder link opens a page where they can browse, **Search this folder**, preview files, and press **Download all** to save the folder as a zip that's built in their own browser. The page lists up to 10,000 files.
 
-{/* shot-todo: recipient-ended | live */}
-{/* shot-todo: recipient-password | drive-harness */}
-{/* shot-todo: recipient-email-code | drive-harness */}
-{/* shot-todo: recipient-nda | drive-harness (via /dev/ui/gates) */}
+<Screenshot src="/img/drive-web/sharing/recipient-password.png" alt="The This link is password protected page, with a Password field and an Unlock button" dark raw />
+
+<Screenshot src="/img/drive-web/sharing/recipient-email-code.png" alt="The Enter your email to view page after an email is entered: it says a code was sent to that address, with a Code field, a Verify and open button, and Send a new code and Use another email links" dark raw />
+
+<Screenshot src="/img/drive-web/sharing/recipient-nda.png" alt="The Review and accept to continue page: the non-disclosure agreement text, an optional Full name field, the I've read and agree to these terms tick box and an Accept and Open button" dark raw />
+
+<Screenshot src="/img/drive-web/sharing/recipient-ended.png" alt="The This link is no longer available page, which says to ask the person who shared it for a new link" dark raw />
 
 ## Storage {#storage}
 

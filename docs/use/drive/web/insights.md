@@ -6,6 +6,8 @@ slug: /use/drive/web/insights
 description: See who opened a share link from Hippius Drive on the web (drive.hippius.com), how long they spent and how far they read or watched, export the numbers as CSV, check NDA acceptances, change the link's settings and get emails when links are opened.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 You sent a proposal. Did they open it, did they read past page two, did they come back? A link's insights page answers that. It shows views, who viewed, how far people got, comments and reactions, and it's where you change the link's settings.
 
 ## Before you start {#before-you-start}
@@ -24,7 +26,7 @@ Use any of these:
 
 A file link opens its own page, with **Shared links** at the top to go back. A folder link opens a panel on the right instead (see [Insights for folder links](#folder-links)).
 
-{/* shot-todo: insights-page | drive-harness */}
+<Screenshot src="/img/drive-web/sharing/insights-page.png" alt="The insights page for a shared PDF: Export CSV, Link settings and Copy link buttons, totals for views, unique viewers, read time and comments, a How far people got chart, Time per page, and the comments" dark raw />
 
 ## Read the numbers {#numbers}
 
