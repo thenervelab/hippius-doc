@@ -11,7 +11,7 @@ import Screenshot from '@site/src/components/Screenshot';
 **My Drive** is where your files live in the desktop app. Everything you sync from this computer, and every drive you sync on your other computers, is listed there. This page covers what you can do with those files once they are in Hippius Drive: open and preview them, keep them tidy, decide what syncs to this computer, and clean up when you no longer need something.
 
 :::info Before you start
-- The Hippius Drive desktop app is installed and you are signed in. See [Install the desktop app](/use/desktop/getting-started) and [Sign in and find your way around](/use/desktop/using-the-app).
+- The Hippius Drive desktop app is installed and you are signed in. See [Install Hippius Drive on your computer](/use/desktop/getting-started) and [Sign in and find your way around](/use/desktop/using-the-app).
 - You have set an unlock password (the app asks for it after your first sign-in).
 - To add files, see [Sync your first folder](/use/desktop/using-the-app#set-up-your-first-sync-folder) and the upload steps on the same page{/* link-todo: /use/desktop/using-the-app#upload */}.
 :::
@@ -30,7 +30,7 @@ We never see your unlock password, so we can't reset it. If you forget it, your 
 
 ### Set your unlock password
 
-The app asks for it right after your first sign-in, in a dialog called **Protect your account**.
+The app asks for it right after your first sign-in, in a dialog called **Protect your account**. After an Apple, Google or GitHub sign-in this step can't be skipped: the app stays on it until you save a password.
 
 1. In **Create unlock password**, type a password of at least 10 characters. The strength meter under it must read **Strong** before you can go on.
 2. Type it again to confirm it.
@@ -39,7 +39,7 @@ The app asks for it right after your first sign-in, in a dialog called **Protect
 <Screenshot src="/img/desktop/settings/set-unlock-password-dialog.png" alt="The Protect your account dialog, where you create an unlock password" dark />
 {/* shot-todo: passcode-first-password | harness */}
 
-If you skipped it, set it later from **Settings**, **Security**, **Encryption**: the **Unlock password** row shows **Set**. Until it is set, the row says "Not set yet. Without it you can't open your files on the web."
+If the app never asked (for example, you signed in with an access key), set it from **Settings**, **Security**, **Encryption**: the **Unlock password** row shows **Set**, and the dialog's button reads **Create password**. Until it is set, the row says "Not set yet. Without it you can't open your files on the web."
 
 ### Change your unlock password
 
@@ -57,7 +57,7 @@ Forgot the current one? This computer is already unlocked, so press **Forgot cur
 
 ### Find your recovery seed
 
-Open **Settings**, **Security**, and under **Encryption** press **Back up** on the **Recovery seed** row{/* link-todo: /use/desktop/settings#security */}. The app shows the 12 words after a warning, and lets you copy them or save them as a password-protected file. If you lose the recovery seed and forget your unlock password, nobody can recover your files, not even us.
+Open **Settings**, **Security**, and under **Encryption** press **Back up** on the **Recovery seed** row. If you lose the recovery seed and forget your unlock password, nobody can recover your files, not even us. The steps are in Settings, Recovery seed{/* link-todo: /use/desktop/settings#recovery-seed */}.
 
 ## Browse your files {#browse}
 
@@ -77,7 +77,7 @@ Inside a drive:
 - Switch between **List View** and **Card View** with the buttons at the top right of the file list.
 - Sort from the menu on the drive or folder name, under **Sort by**: **Name**, **Size**, **Date Added** or **File Type**.
 - Narrow the list with the **File Type**, **Size** and **Date Range** filters. Shared drives add **Added by**.
-- Search the drive you are in with the search button next to **Files**, or search every drive at once with **Search Files** in the top bar (Cmd+F on macOS, Ctrl+F on Windows and Linux). Search finds files on your other computers too{/* link-todo: /use/desktop/using-the-app#search */}.
+- Search the drive you are in with the search button next to **Files**, or every drive at once with **Search Files** in the top bar, ⌘F (Ctrl+F). How search works is in Sign in and find your way around, Search{/* link-todo: /use/desktop/using-the-app#search */}.
 
 <Screenshot src="/img/desktop/file-view-modes.png" alt="A drive's files in Card View" dark />
 {/* shot-todo: folder-grid | harness */}
@@ -101,7 +101,7 @@ Right click a file or folder, or press its **⋯** button, to open its menu. The
 | **Rename** | Renames the item. See [Rename and make folders](#rename). |
 | **Star** or **Unstar** | Adds the item to [Starred](#starred), or takes it off. |
 | **Move to…** | Moves the item to another folder or drive. See [Move files and folders](#moving-files-and-folders). |
-| **Save** | A submenu: **Download**, **Save to Desktop** (captures) and **Reveal in Finder** (**Show in Explorer** on Windows, **Show in folder** on Linux). |
+| **Save** | A submenu: **Download**, **Save to Desktop** (files on this computer) and **Reveal in Finder** (**Show in Explorer** on Windows, **Show in folder** on Linux). |
 | **Retry sync** | Tries a file that failed to sync again. |
 | **File details** or **Folder details** | Shows the item's details. See [File details](#file-details). |
 | **Move to Trash** | Moves the item to Trash, with **Undo**. See [Delete files](#delete). |
@@ -129,8 +129,8 @@ Choose **View** to open a file in the built-in viewer without leaving the app. A
 
 | Type | Formats |
 | --- | --- |
-| Images | JPG, PNG, GIF, WebP, AVIF, BMP, ICO, HEIC/HEIF, SVG |
-| Videos | MP4, WebM, MOV |
+| Images | JPG, PNG, GIF, WebP, AVIF, BMP, ICO, HEIC/HEIF, TIFF, SVG |
+| Videos | MP4, MOV, WebM, and most other video formats (MKV, AVI, WMV and more are converted first) |
 | PDFs | PDF |
 | Word documents | DOCX (the first 500 pages) |
 | Spreadsheets | XLSX, CSV |
@@ -142,7 +142,7 @@ Choose **View** to open a file in the built-in viewer without leaving the app. A
 
 Very large files can't be previewed: download them instead. Older Office formats (DOC, XLS, PPT) and OpenDocument files don't preview either. Save them as DOCX, XLSX or PPTX to preview them.
 
-If the viewer can't play or show a file, for example an MKV or HEVC video, or a PDF on Linux, it offers **Open with system viewer** for a file on this computer, or a download.
+Videos the viewer can't play directly, such as MKV, AVI or WMV, are converted first: the viewer shows "Preparing preview…" while it works. If the viewer still can't show a file, for example a PDF on Linux, it offers **Open with system viewer** for a file on this computer, or a download.
 
 ## Rename and make folders {#rename}
 
@@ -153,7 +153,7 @@ To rename a file or folder, select it and press F2, or choose **Rename** in its 
 
 A name can't be empty, contain `/`, `\` or `:`, end with `.`, use a name the operating system reserves, or be longer than 255 bytes. **Rename** is greyed out while an item is still uploading or downloading, or failed to sync, with the hint "This item is still syncing. Try again when sync finishes." Wait for sync to finish and try again.
 
-To make a folder, press **New** at the top of the sidebar, or right click an empty part of the file list, and choose **New folder**. Pick the drive, type a name (it starts as "Untitled folder") and press **Create**. You'll see `Created "<name>"`. If you have no drive yet, the dialog says "You have no drive to put a folder in yet. Sync a folder first."{/* link-todo: /use/desktop/using-the-app#new-folder */}
+To make a folder, choose **New folder** from **New** at the top of the sidebar, pick the drive under **Drive**, type a name, and press **Create**. The steps and messages are in Sign in and find your way around, New folder{/* link-todo: /use/desktop/using-the-app#new-folder */}.
 
 ## Move files and folders {#moving-files-and-folders}
 
@@ -209,7 +209,7 @@ Star files, folders and drives you come back to, and find them all in one place.
 - Choose **Star** in an item's menu, press the star in the viewer, or select several items and choose **Star** in the selection bar.
 - Choose **Unstar** to take a star off.
 
-Open **Starred** in the sidebar, under **FILES**, to see everything you starred, from your own drives and the drives shared with you. Each item says where it is, and **Search Starred** finds items by name. A starred drive offers only **Open** and **Unstar**, since its other actions would act on the whole drive.
+Open **Starred** in the sidebar, under **FILES**, to see everything you starred, from your own drives and the drives shared with you. Each item says where it is, and **Search Starred** finds items by name.
 
 <Screenshot src="/img/desktop/drive/starred.png" alt="The Starred page with starred drives, folders and files" dark raw />
 {/* shot-todo: starred | harness */}
@@ -287,7 +287,7 @@ A conflict happens when the same file changed in two places before they could sy
 2. For each conflict, choose which version to keep, or answer them all at once with the bar above the list:
    - **Keep local** keeps the version on this computer.
    - **Keep online** keeps the version on Hippius and replaces the one here.
-   - **Keep both** keeps your version as a copy with `.conflict` in its name and downloads the online version.
+   - **Keep both** keeps your version as a renamed copy and downloads the online version.
    - **Skip for now** leaves it. It comes back on the next sync.
 3. Press **Sync now**. It is available once every conflict has an answer.
 
@@ -305,7 +305,7 @@ To go on syncing without deciding, close the banner ("Dismiss and go on syncing"
 If a lot of files disappear from a synced drive at once, for example because an external disk was unplugged or a folder was moved, the app stops before it deletes anything on the other side and shows a banner. It reads like "1,500 of 2,000 files in “Photos” are missing from this Mac" (files gone from this computer) or "12 files in “Photos” are missing from Hippius" (files gone online), and says nothing has been deleted yet.
 
 - **Restore files** puts the missing files back. Choose it if you didn't mean to delete them. If a disk was unplugged, reconnect it first.
-- **Remove from Hippius** (or **Remove from this computer**) deletes them on the other side too, after one more question. Files removed from Hippius this way go to Trash (unless **Skip Trash when deleting** is on), so you can still restore them there.
+- **Remove from Hippius** (or **Remove from this Mac**, **Remove from this computer** on Windows and Linux) deletes them on the other side too, after one more question. Files removed from Hippius this way go to Trash (unless **Skip Trash when deleting** is on), so you can still restore them there.
 - **Decide later** hides the banner for now. Nothing is deleted.
 
 ## Pause and resume syncing {#pause-and-resume}

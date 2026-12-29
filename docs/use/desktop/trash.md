@@ -50,9 +50,11 @@ Delete forever removes an item for good. It can't be undone, so the app always a
 - In Trash, press **Delete forever** on an item's row, or select items and use the selection bar.
 - In your drives, skip Trash for one delete: hold Option (Alt on Windows and Linux) while the menu is open, so **Move to Trash** turns into **Delete forever**, or press Shift+Delete (⌘⌥⌫ on macOS).
 
-The dialog **Delete forever?** says the item will be deleted and that this can't be undone. Press **Delete forever**.
+The dialog **Delete forever?** says `“<name>” will be deleted. This can't be undone.` (or "These N items will be deleted." for several). Press **Delete forever**.
 
-When you delete a screenshot or recording that has share links, the dialog also offers **Also turn off its links**, ticked. Leave it ticked to turn the links off as well. Untick it and the links keep working.
+{/* shot-todo: trash-delete-forever-confirm | harness */}
+
+When you delete a screenshot or recording forever from your drives (not from Trash), and it has share links, the dialog also offers **Also turn off its links**, ticked. Leave it ticked to turn the links off as well. Untick it and the links keep working. To turn off a capture's links once it is in Trash, revoke them on **Shared**, **Shared links**.
 
 ## Empty Trash {#empty-trash}
 
@@ -60,8 +62,6 @@ When you delete a screenshot or recording that has share links, the dialog also 
 2. The dialog **Empty Trash?** says "All N items in Trash will be deleted. This can't be undone." Press **Empty Trash**.
 
 You're done when you see "Trash emptied" and the page says "Trash is empty".
-
-{/* shot-todo: trash-delete-forever-confirm | harness */}
 
 ## Trash in shared drives {#shared-drives}
 
@@ -82,7 +82,7 @@ Share links made from a file keep working while it is in Trash, and after you de
 
 ## Turn Trash off {#skip-trash}
 
-If you'd rather delete for good every time, open **Settings**, **General**, and under **Files and links** turn on **Skip Trash when deleting**{/* link-todo: /use/desktop/settings#files-and-links */}. The setting says "Items you delete from your own drives are removed for good." Every delete then asks first and can't be undone. Deletes in shared drives still go to Trash.
+If you'd rather delete for good every time, open **Settings**, **General**, and under **Files and links** turn on **Skip Trash when deleting**{/* link-todo: /use/desktop/settings#files-and-links */}. The setting says "Items you delete from your own drives are removed for good." Every delete in the app then asks first and can't be undone. A file you delete from a synced folder in Finder or Explorer is removed for good too, with no question. Deletes in shared drives still go to Trash.
 
 Turn it off again to go back to Trash. The setting is for your account on this computer.
 
