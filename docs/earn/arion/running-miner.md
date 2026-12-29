@@ -128,10 +128,6 @@ Until you complete the next step, the log shows `FAMILY_REJECTED`: the validator
 
 Your family (coldkey) adds the miner to the chain as a **child account**. The family account signs, and must already have a registered main node: see [Registering in the Hippius Blockchain](/earn/register-in-blockchain).
 
-:::warning New families cannot join at the moment
-As of December 2026 all 600 family slots are taken. The first miner of a new family fails with `TooManyFamilies` until a slot frees up. Check `arion` → `familyCount` in [Chain state](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate).
-:::
-
 ### Deposit
 
 The first miner of a family is free, once. Every further miner reserves a deposit from the family account, currently **50,000 hALPHA**. The price is shared by the whole network: it doubles after each paid registration and halves every 24 hours, down to a floor of 50,000 hALPHA. You get the deposit back after you [deregister the miner](#deregister-a-miner).
@@ -208,7 +204,7 @@ cargo build --release -p tools --bin generate_registration_data
 |---|---|---|
 | `FamilyNotRegistered` | The family has no registered main node | [Register it](/earn/register-in-blockchain) |
 | `ProxyVerificationFailed` | The child is not a proxy of the family | [Add it as a proxy](#link-the-child-account) |
-| `TooManyFamilies` | All family slots are taken | Wait for a free slot |
+| `TooManyFamilies` | The network accepts no more families right now | Ask in the [Hippius Discord](https://discord.hippius.com) |
 | `TooManyChildrenTotal`, `TooManyChildrenInFamily` | The network or your family is at its miner limit | Wait, or deregister a miner |
 | `InsufficientDeposit` | The family's free balance is below the deposit | Add hALPHA to the family account |
 | `ChildAlreadyRegistered`, `NodeIdAlreadyRegistered` | The account or the miner key is in use | Use a new child account, or deregister the old miner |

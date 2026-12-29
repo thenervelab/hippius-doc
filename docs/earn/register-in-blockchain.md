@@ -8,15 +8,6 @@ Registration links your node's identity (its peer ID) to your coldkey account. T
 
 Storage miners can also do this in the browser: see [Create your family](/operators/getting-started#create-your-family-arion-storage).
 
-:::warning Check these limits first
-As of December 2026:
-
-- **Validator registration is switched off** on chain. It fails with `NodeTypeDisabled`.
-- **All 600 storage family slots are taken.** You can register a coldkey node, but adding the first miner of a new family fails with `TooManyFamilies` until a slot frees up. Existing families are not affected.
-
-See [Check the current limits](#check-the-current-limits) for live values.
-:::
-
 ## Prerequisites
 
 - A running [blockchain node](/earn/arion/running-blockchain-node) or [validator](/earn/installing-validator)
@@ -145,23 +136,13 @@ What happens depends on the node type:
 
 To take a storage family out of service, [deregister its miners](/earn/arion/running-miner#deregister-a-miner). That stops the work and releases their deposits.
 
-## Check the current limits
-
-In [Chain state](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate):
-
-| Question | Query |
-|---|---|
-| Is a node type switched off? | `registration` → `disabledNodeTypes` |
-| Is there a registration fee? | `registration` → `feeChargingEnabled` |
-| How many storage families exist? | `arion` → `familyCount`. The limit is the constant `arion` → `maxFamilies` |
-
 ## Errors
 
 | Error | Cause | What to do |
 |---|---|---|
 | `NodeNotInUids` | The coldkey is not on subnet 75, or the chain has not copied it yet | Register on the subnet, then wait a few minutes |
 | `NodeTypeMismatch` | Your subnet 75 role does not match `--node-type` | Use the type that matches your role |
-| `NodeTypeDisabled` | This node type is switched off | Wait until it is enabled. There is no workaround |
+| `NodeTypeDisabled` | The chain does not accept new nodes of this type right now | Ask in the [Hippius Discord](https://discord.hippius.com) |
 | `OwnerAlreadyRegistered` | The account already has a main node | Use another account. A storage node [cannot be removed](#unregister-a-node) from the account, only moved to a new owner |
 | `NodeAlreadyRegistered` | The peer ID is already registered | Check that you copied the right node's key |
 | `ChallengeExpired` | The transaction landed too late | Run the command again, or raise `--expires-in` |

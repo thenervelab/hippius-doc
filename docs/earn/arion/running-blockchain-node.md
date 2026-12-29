@@ -253,7 +253,7 @@ After inserting keys, register your **main (coldkey) node** on the **Registratio
 
 Follow the dedicated guide on the machine that runs the node. It reads the **peer ID** and the **Ed25519 node key** for you.
 
-**[Registering in the Hippius Blockchain](/earn/register-in-blockchain)** — coldkey registration with `--node-type StorageMiner`, how to verify it, and the limits on new registrations. Validator-only staking steps stay in **[Register a validator in the chain](/earn/register-validator-in-chain)**.
+**[Registering in the Hippius Blockchain](/earn/register-in-blockchain)** — coldkey registration with `--node-type StorageMiner` and how to verify it. Validator-only staking steps stay in **[Register a validator in the chain](/earn/register-validator-in-chain)**.
 
 Pallet-level behavior (challenge domain, storage maps) is summarized in **[Registration pallet](/pallets/registration)**.
 

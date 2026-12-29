@@ -28,10 +28,6 @@ Miners must provide at least **2TB of storage** and a **static public IP**. Mach
 
 ## Before You Start
 
-:::warning New families cannot join at the moment
-As of December 2026 all 600 storage family slots are taken, so the first miner of a new family is rejected with `TooManyFamilies`. Existing families can still add miners. See [how to check the current limits](/earn/register-in-blockchain#check-the-current-limits) before you buy hardware.
-:::
-
 - Your family (coldkey) account must be registered as a miner on **Bittensor subnet 75**
 - The first miner of a family needs no deposit. Each further one reserves a [refundable deposit](/earn/arion/running-miner#deposit), currently 50,000 hALPHA
 

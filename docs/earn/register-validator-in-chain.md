@@ -2,10 +2,6 @@
 
 This guide will walk you through the process of registering your validator node in the Hippius blockchain.
 
-:::warning Validator registration is switched off
-As of December 2026 the chain rejects step 1 for new validators with `NodeTypeDisabled`, and the active validator set is limited to one. Ask in the [Hippius Discord](https://discord.hippius.com) before you set up a validator. See [how to check the current state](/earn/register-in-blockchain#check-the-current-limits).
-:::
-
 ## Prerequisites
 
 Before proceeding, ensure you have:

@@ -8,10 +8,6 @@ A validator node is a crucial component of the Hippius network that helps secure
 
 This guide will walk you through the process of setting up and running a validator node using our professional-grade Ansible deployment.
 
-:::warning Check before you buy hardware
-As of December 2026, new validators cannot register: the chain rejects them with `NodeTypeDisabled`, and the active set is limited to one validator. Ask in the [Hippius Discord](https://discord.hippius.com) first. See [how to check the current state](/earn/register-in-blockchain#check-the-current-limits).
-:::
-
 ## Prerequisites
 
 - Target host running Ubuntu 24.04
