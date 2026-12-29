@@ -268,15 +268,15 @@ Ephemeral or persistent (`--persistent`, `stop`/`start`) hardware-isolated AMD E
 - Security, Receipts & SEV-SNP Trust Model: https://docs.hippius.com/use/compute/sandboxes/security
 
 Architecture & Transparent Per-Second Pricing:
-- **Dedicated VM isolation & "create once, run many" reuse:** every sandbox is a fresh AMD EPYC SEV-SNP confidential VM booted specifically for you (under 18 s cold boot, once per sandbox), with your Ed25519 owner key bound in the measured kernel launch (`hippius.sandbox_owner_pk`) — Hippius never hands out pre-booted warm-pool machines. Once `ready`, each `hippius sandbox exec` call takes **`0.3–0.7 s`**, and `--persistent` (`stop`/`start`) retains your encrypted `/workspace` disk across idle turns while pausing CPU billing.
+- **Dedicated VM isolation & "create once, run many" reuse:** every sandbox is a fresh AMD EPYC SEV-SNP confidential VM booted specifically for you (about 30-75 s cold boot, once per sandbox), with your Ed25519 owner key bound in the measured kernel launch (`hippius.sandbox_owner_pk`) — Hippius never hands out pre-booted warm-pool machines. Once `ready`, each `hippius sandbox exec` call takes **`0.3–0.7 s`**, and `--persistent` (`stop`/`start`) retains your encrypted `/workspace` disk across idle turns while pausing CPU billing.
 - **Persistent Sandboxes (`--persistent`, `stop` & `start`, CLI `0.29+`, Full GA):** pass `--persistent` (`"persistent": true` on `POST /api/compute/sandboxes/`, `persistent=True` in Python, `{ persistent: true }` in TypeScript; refused on promo trials with `403 trial_persistent_restricted`). `hippius sandbox stop <sandbox_id> --yes` (`POST /api/compute/sandboxes/<id>/stop/`, `.stop()`) stops the VM, closes the active compute billing interval (**pausing CPU billing while retaining the encrypted disk**), sets `status: "paused"`, `paused_at`, and `expires_at: null` (TTL expiry on a `ready` persistent sandbox auto-pauses instead of deleting). `hippius sandbox start <sandbox_id> --yes` (`POST /api/compute/sandboxes/<id>/start/`, `.start()`) boots the VM, re-attests SEV-SNP, and sets `expires_at = now + ttl_seconds`. `hippius sandbox delete <sandbox_id> --yes` (`DELETE`) permanently destroys the VM and disk.
 - **Zero-Knowledge Promotion to a Full Confidential VM (`hippius sandbox convert-to-vm`, CLI `0.29+`, requires `sandbox` + `compute` PAT scopes & 24h paid VM runway):** promotes any `ready` or `paused` sandbox into a full Ubuntu 24.04 LTS Confidential VM (`root`/`sudo`, OpenSSH, Web Terminal, backups, port exposure, no 24h TTL; a `nano` sandbox promotes to a `small` Confidential VM `1 vCPU / 4 GiB / 40 GiB` by default when `--flavor` is omitted) without Hippius ever seeing plaintext files: (1) streams & `SHA-256`-verifies `/workspace` and `/home/sandbox` over hardware-attested RA-TLS mTLS (`:8443`) using your local `owner_ed25519` key, (2) provisions a matching VM via `POST /api/compute/sandboxes/{sandbox_id}/convert-to-vm/` (auto-generating `~/.config/hippius/vm_ssh/id_ed25519` `0600` when needed, or binding your 24-word vault with `--sealed` and auto-unlocking all 6 local SEV-SNP gates), and (3) restores `/workspace` + `/home/sandbox` (into `/home/ubuntu`) end-to-end encrypted over OpenSSH via `POST /api/compute/vms/{vm_id}/ssh-ticket/` (`hippius compute vms ssh-proxy`), verifies `sha256sum` inside the new VM, and tears down the source sandbox unless `--keep-sandbox` is passed. Connect immediately via zero-install `hippius compute vms ssh <vm_id>`.
 - **Templates:** `ubuntu-24.04` (default), `python-3.12`, `node-22`.
 - **Sizes & Public Rates (`GET https://api.hippius.com/api/compute/public-prices/` `"sandboxes"` array, no auth):**
   - `nano`: `1 vCPU / 2 GiB RAM / 4 GiB encrypted NVMe` — **`10 h/month` free** after `$1` payment, then **`$0.020 / hr`** (`$0.019589 / hr` exact, **`$0.0000054 / sec`**, `$14.30 / mo` — half the price of `small`)
-  - `small` *(default)*: `1 vCPU / 4 GiB RAM / 6 GiB encrypted NVMe` — **`$0.039 / hr`** (`$0.039178 / hr` exact, `$0.0000108 / sec`)
-  - `medium`: `2 vCPUs / 8 GiB RAM / 8 GiB encrypted NVMe` — **`$0.078 / hr`** (`$0.0000217 / sec`)
-  - `large`: `4 vCPUs / 16 GiB RAM / 8 GiB encrypted NVMe` — **`$0.155 / hr`** (`$0.0000431 / sec`)
+  - `small` *(default)*: `1 vCPU / 4 GiB RAM / 6 GiB encrypted NVMe` — **`$0.039 / hr`** (`$0.039178 / hr` exact, `$0.0000109 / sec`)
+  - `medium`: `2 vCPUs / 8 GiB RAM / 8 GiB encrypted NVMe` — **`$0.078 / hr`** (`$0.0000216 / sec`)
+  - `large`: `4 vCPUs / 16 GiB RAM / 8 GiB encrypted NVMe` — **`$0.155 / hr`** (`$0.0000429 / sec`)
   - ~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox (rather than shared-host containers or non-confidential microVMs). Optional 2-letter ISO 3166-1 `--region` (e.g. `DE`, `FR`); `--ttl` `60..86400s` (default `900s`, `<= 3600s` on promo trial).
 - **Free Starter Allowance, First-Run Protection, Promo-Credit Trial & Full GA Eligibility:**
   - Uncredited `$0` accounts return `403 active_account_required` with `how_to_activate` (`min_usd: 1`, `rails: ["x402", "gamma", "tao", "halpha", "card"]`, `docs`).
@@ -479,7 +479,7 @@ hAlpha to Alpha needs 1 signature. The minimum is 15 hAlpha. Multiply the rao am
 
 Compute is open to every account, in the console under Confidential Computing and from the terminal via `hippius compute` (`hippius compute vms`, `hippius compute app-engine`, `hippius compute databases`, `hippius compute kubernetes`, `hippius compute runners`) and `hippius sandbox`. Guide: https://docs.hippius.com/use/compute
 
-Billing: metered per second (one-minute minimum per VM and public IPv4), charged hourly on the Hippius chain from the balance. A VM is billed running or stopped until it is deleted. A launch needs a balance covering 24 hours of the account's compute plus the launch. Quotas apply: new accounts start on the Starter tier (3 VMs, 8 vCPU) and move up automatically with their charged usage.
+Billing: metered per second (one-minute minimum per VM and public IPv4), charged hourly on the Hippius chain from the balance. A VM is billed running or stopped until it is deleted. A launch needs a balance covering 24 hours of the account's compute plus the launch. Quotas apply: new accounts start on the Starter tier (6 VMs, 12 vCPU) and move up automatically with their charged usage.
 
 Prices per 730-hour month, on the default NVMe OS disk: vCPU $18, memory $2.50/GB, disk $0.10/GB. Small (1 vCPU, 4 GB, 40 GB) $32 ($0.0438/h), Medium $64, Large $128, X-Large $256, 2X-Large $512, 4X-Large $1024. OS disk tier chosen at launch, fixed: SSD (disk $0.06/GB; Small $27.60, Medium $55.20, Large $110.40, X-Large $220.80, 2X-Large $441.60, 4X-Large $883.20) or HDD, slow, for dev and test, up to Large (disk $0.03/GB; Small $17.16, Medium $34.32, Large $68.64). Managed databases, Kubernetes nodes, and Confidential Sandboxes run on NVMe. Dedicated disks: whole physical disks for one VM, up to 8, at least 1,000 GiB, exact tier, $2.50 HDD / $5 SSD / $8 NVMe per TiB-month, billed while stopped; the VM is pinned (no backups, migration or failover) and counts against a dedicated-disk quota (4 TiB Starter, 16 TiB Standard, 64 TiB Business): https://docs.hippius.com/use/compute/dedicated-disks. Public IPv4 $0.005/h (~$3.65/month). VM backups $6 per TB-month. Outbound bandwidth metered per region, not charged today; inbound free. Managed databases: their VMs plus 25%. Kubernetes: its VMs plus $15 per cluster per month. Database and Kubernetes backups go to the user's own Object Storage, at Object Storage prices. The live price list wins: https://console.hippius.com/dashboard/billing/compute#prices. Details: https://docs.hippius.com/use/compute/billing
 
@@ -516,7 +516,7 @@ Always use https://s3.hippius.com. Do not point clients at other hostnames.
 1. Install CLI or MCP: `pip install --upgrade hippius` (or `claude mcp add hippius -- uvx --from hippius hippius mcp`)
 2. Create an account from a local key: `hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes` (or Bittensor hotkey `btcli --json service key create --netuid 75 -H <hotkey>`)
 3. Pay `$1` programmatically (`hippius billing top-up --method x402 --amount 1` or `1.0` Gamma) — unlocks **`10 GiB` free private S3** every month (`$6/TiB-mo` past `10 GiB`)
-4. Mint S3 credentials & bucket: `hippius s3 tokens create --kind master --secret-file ~/.config/hippius/s3.secret --yes` and `hippius s3 buckets create my-first-bucket --yes`
+4. Mint S3 credentials & bucket: `mkdir -p -m 700 ~/.config/hippius`, `hippius s3 tokens create --kind master --secret-file ~/.config/hippius/s3.secret --yes` and `hippius s3 buckets create YOUR_UNIQUE_BUCKET --yes` (names are global)
 
 **Path B — Browser Console (OAuth or Access Key):**
 1. Sign in at https://console.hippius.com with Google, GitHub, or Apple to get **`2 GiB` free private S3** immediately at `$0` (`10 GiB` free private S3 after `$1+` top-up on crypto rails or `$5+` by card; `100 GiB` S3 on **Hippius Pro `$10/mo`**). https://docs.hippius.com/use/console/billing
@@ -531,9 +531,9 @@ IMPORTANT: ETH wallets, TAO wallets, and Polkadot browser extensions are NOT use
     from minio import Minio
     from io import BytesIO
     client = Minio("s3.hippius.com", access_key="hip_your_key", secret_key="your_secret", secure=True, region="decentralized")
-    client.make_bucket("my-first-bucket")
+    client.make_bucket("YOUR_UNIQUE_BUCKET")  # names are global
     content = b"Hello from Hippius!"
-    client.put_object("my-first-bucket", "hello.txt", BytesIO(content), len(content), content_type="text/plain")
+    client.put_object("YOUR_UNIQUE_BUCKET", "hello.txt", BytesIO(content), len(content), content_type="text/plain")
     print("Uploaded!")
 
 ### First upload (AWS CLI)
@@ -631,7 +631,7 @@ Grantees are id= (account) or uri= (group); accessKey= grants are refused (400 I
 
 Scoped credentials: per-bucket, read-only or read/write, optional expiry.
 Create in Console > Object Storage (https://docs.hippius.com/use/console/s3) or via Management API.
-Rotate issues a new Access Key ID and secret with the same permissions and revokes the old pair. Revoke is immediate.
+Rotate issues a new Access Key ID and secret with the same permissions and revokes the old pair. A revoked key can keep working for a few minutes.
 
     curl -X POST https://api.hippius.com/api/objectstore/sub-tokens/ \
       -H "Authorization: Token YOUR_BEARER_TOKEN" \
@@ -835,10 +835,10 @@ Supported operations:
 - ACL: PutBucketAcl, GetBucketAcl, PutObjectAcl, GetObjectAcl
 - Policy: PutBucketPolicy, GetBucketPolicy, DeleteBucketPolicy, GetBucketPolicyStatus. AWS policy language, up to 20 KB (larger is 400 EntityTooLarge); invalid is 400 MalformedPolicy. A public policy is 403 AccessDenied while BlockPublicPolicy is on, and is stored but ignored for anonymous reads while RestrictPublicBuckets is on
 - Public access and ownership: Put/Get/DeletePublicAccessBlock (all four flags on for new buckets), Put/Get/DeleteBucketOwnershipControls (new buckets are BucketOwnerEnforced, ACLs disabled)
-- Versioning: PutBucketVersioning (Enabled only; Suspended returns 501), GetBucketVersioning, ListObjectVersions
+- Versioning: PutBucketVersioning (Enabled and Suspended), GetBucketVersioning, ListObjectVersions
 - Object Lock: Put/Get ObjectLockConfiguration, Retention, LegalHold (GOVERNANCE and COMPLIANCE)
 - Presigned URLs GET/PUT/DELETE (max 7 days), range requests, video streaming
-- Lifecycle: configuration accepted but not applied; nothing expires
+- Lifecycle: expiration rules are applied by a background job
 
 Not supported: S3 Select, POST Object, virtual-hosted style, event notifications, S3 Batch Operations, cross-region replication (network replicates automatically)
 
