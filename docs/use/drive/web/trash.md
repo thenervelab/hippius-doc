@@ -6,6 +6,8 @@ slug: /use/drive/web/trash
 description: Get back a file or folder you deleted in Hippius Drive at drive.hippius.com. Restore from Trash within 30 days, delete forever, empty Trash, and how Trash works in shared drives.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 When you delete a file or folder in Hippius Drive, it goes to **Trash** first. It stays there for 30 days, and you can put it back where it was at any time until then. After 30 days it is deleted forever.
 
 Open Trash from **Trash** in the sidebar, under **Files**, or at [drive.hippius.com/trash](https://drive.hippius.com/trash).
@@ -27,7 +29,7 @@ A large folder can take a moment: the message counts the files as they go ("Movi
 
 The other columns are **Name**, **Location** (the drive and folder it came from) and **Size**. Search Trash with the **Search Files** box. The drive filter (it reads **All drives** until you change it) picks one drive. **All drives** means every drive you own; shared drives you can edit are listed with "(shared)" after the name. The filter only shows when you can reach more than one drive.
 
-{/* shot-todo: trash | drive-harness */}
+<Screenshot src="/img/drive-web/trash/trash.png" alt="The Trash page on drive.hippius.com: an Empty Trash button, filters, and deleted files and a folder with their location, size, when they were deleted, the days left in Deleted in, and Delete forever and Restore buttons on each row" dark raw />
 
 ## Restore an item {#restore-an-item}
 

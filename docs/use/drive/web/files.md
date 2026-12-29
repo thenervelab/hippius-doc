@@ -6,6 +6,8 @@ slug: /use/drive/web/files
 description: Make folders and drives, upload (up to 100 MB per file), download, preview, search, rename, move, star and delete files in Hippius Drive at drive.hippius.com.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 Everything you store in Hippius Drive in your browser lives under **My Drive** at [drive.hippius.com/drive](https://drive.hippius.com/drive). This page covers the everyday tasks: making folders, uploading, downloading, previewing, searching, moving, starring and deleting.
 
 ## Before you start
@@ -81,10 +83,13 @@ Names that differ only in capital letters count as the same name, so `Report.pdf
 | **You need a plan to store files** | Access-key accounts have no free storage. | Subscribe on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
 | "This drive's owner is out of storage. Ask them to free up space or move to a larger plan." | A shared drive uses its owner's storage, and it's full. | Ask the owner. Your own plan doesn't change this. |
 
-{/* shot-todo: my-drive | drive-harness */}
-{/* shot-todo: new-menu | drive-harness */}
-{/* shot-todo: upload-too-large | drive-harness */}
-{/* shot-todo: transfers-panel | drive-harness */}
+<Screenshot src="/img/drive-web/files/my-drive.png" alt="My Drive on drive.hippius.com: storage used with File types and Upload sources and an Upgrade button, Recent files, and an Overview list of three drives with their size and upload date, with + New at the top right" dark raw />
+
+<Screenshot src="/img/drive-web/files/new-menu.png" alt="The + New menu open inside the Personal drive, with New folder under Create, Upload files and Upload folder under Upload, and Record screen and Take screenshot under Capture" dark raw />
+
+<Screenshot src="/img/drive-web/files/upload-too-large.png" alt="The Upload to Personal dialog with three files listed, one marked as over the 100 MB limit with a remove button beside it, and the Upload files button turned off" dark raw />
+
+<Screenshot src="/img/drive-web/files/transfers-panel.png" alt="The transfers panel at the bottom right of a drive, titled Uploading 3 files, with one file at 46% and two Pending" dark raw />
 
 ## Download a file or a folder {#download}
 
@@ -122,7 +127,7 @@ Click a file's name, or double-click its row, to open it in the browser. A singl
 
 Videos in `mp4`, `m4v`, `mov`, `webm`, `ogg` and `ogv` play as they are. `mkv`, `m2ts`, `mts`, `3gp` and `3g2` are repackaged in the browser to play, and `wmv` and `asf` are converted first. `avi`, `flv`, `mpg`, `mpeg`, `vob`, `rm`, `rmvb` and `divx` can only be downloaded.
 
-{/* shot-todo: preview-pdf | drive-harness */}
+<Screenshot src="/img/drive-web/files/preview-pdf.png" alt="A PDF open in the preview: page thumbnails on the left, the first page in the middle with a page counter, Share, Download and Details buttons at the top, and the other files of the folder along the bottom" dark raw />
 
 ## Search and filter {#search}
 
@@ -166,8 +171,9 @@ If a name is already used in the destination, the **Name already used** dialog a
 | "Drives can't be moved" | A drive stays at the top of My Drive. Move the folders inside it instead. |
 | "Can't move a folder into itself" | Pick a folder outside the one you're moving. |
 
-{/* shot-todo: move-picker | drive-harness */}
-{/* shot-todo: name-already-used | drive-harness */}
+<Screenshot src="/img/drive-web/files/move-picker.png" alt="The Move dialog for Brand Guidelines 2027.pdf: a drive menu set to Personal, a Search folders field, the folders inside Projects, a New folder link, and Cancel and Move to Projects buttons" dark raw />
+
+<Screenshot src="/img/drive-web/files/name-already-used.png" alt="The Name already used dialog, which says Q4 Investor Update.pdf is already in Projects, with Skip, Replace and Keep both buttons" dark raw />
 
 ## Starred {#starred}
 
@@ -175,7 +181,7 @@ Press **Star** in a file's, folder's or drive's menu to keep it one click away, 
 
 You can star up to 1,000 items. Past that you see "You can star up to 1,000 items. Unstar some to add more."
 
-{/* shot-todo: starred | drive-harness */}
+<Screenshot src="/img/drive-web/files/starred.png" alt="The Starred page listing a drive, a folder and three files, each with its location, size and upload date" dark raw />
 
 ## Delete {#delete}
 
@@ -185,7 +191,7 @@ Press **Move to Trash** in a file's or folder's menu, or select items and press 
 - A whole drive never goes to Trash. **Delete drive** in a drive's menu asks **Delete drive?**: "A deleted drive does not go to Trash, so this can't be undone."
 - Deleting a file doesn't turn off its share links. "Share links made from it keep working. Turn them off on the Shared page, under Shared links." The exception is a screenshot or recording: its delete question offers **Also turn off its links**, ticked.
 
-{/* shot-todo: toast-moved-to-trash | drive-harness */}
+<Screenshot src="/img/drive-web/files/toast-moved-to-trash.png" alt="A drive after a delete, with the message Moved to Trash and an Undo button at the bottom of the page" dark raw />
 
 ## Where to next
 
