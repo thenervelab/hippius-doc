@@ -3,7 +3,7 @@ id: limits
 title: Limits and errors
 sidebar_label: Limits and errors
 slug: /use/drive/web/limits
-description: Every limit in Hippius Drive on the web (drive.hippius.com) in one place, with the exact message you see when you reach it and what to do next. Upload size, names and paths, previews, folder downloads, search, starred, moves, share links, comments, invites, rate limits and storage.
+description: Every limit in Hippius Drive on the web (drive.hippius.com) in one place, with the exact message you see when you reach it and what to do next. Upload size, names and paths, Trash, previews, folder downloads, search, starred, moves, share links, comments, invites, unlock password, sign-in, rate limits and storage.
 ---
 
 This page lists the limits in Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com), the message you see when you reach each one, and what to do. It's written so a person or an agent can look up a message and find the next step.
@@ -17,7 +17,8 @@ Messages are quoted exactly as the app shows them. Parts in braces, like `{name}
 | File size in the browser | 100 MB per file. Screen recordings made in the browser aren't limited. | "N files exceed the 100 MB limit" in the upload dialog, or "File too large: 100 MB max." | Upload large files with the desktop app. |
 | Files per upload | No limit. Files go up one at a time. | None | None |
 | Folder depth | 64 levels | An error that starts "Invalid filename:" and mentions the depth. | Move the files into a shallower folder, then upload. |
-| Name length | 255 characters per file or folder name | An error that starts "Invalid filename:". | Shorten the name. |
+| Name of an uploaded file or folder | 255 bytes per name (fewer characters for accented letters, emoji or non-Latin scripts) | An error that starts "Invalid filename:". | Shorten the name. |
+| Name of a folder you make with **New folder** | 100 characters, without `/ \ : * ? " < > \|` | "Folder name must be 100 characters or fewer", or `Names can't contain / \ : * ? " < > \|` | Shorten the name, or remove those characters. |
 | Path length | 4,096 characters for the whole path | An error that starts "Invalid filename:". | Use shorter folder names or fewer levels. |
 | A name that's already taken | One item per name in a folder | "\{name\}" already exists in this folder. Or "A file with this name already exists in this folder. Rename your file and try again." | Rename the file and upload again. Uploads never replace a file. |
 | Names that differ only in capitals | "a.txt" and "A.txt" can't sit in the same folder | "a.txt" and "A.txt" can't both be uploaded. Names can't differ only in capital letters. | Rename one of them. |
@@ -25,11 +26,14 @@ Messages are quoted exactly as the app shows them. Parts in braces, like `{name}
 | Signed out | Uploads need a live session | "Session expired. Sign in again." | Sign in again. |
 | Connection | | "Network error. Try again." | Check your connection and try again. |
 
+Uploading, naming and moving files are explained on Your files {/* link-todo: /use/drive/web/files */}.
+
 ## Storage and plans {#storage}
 
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
 | Your plan's storage | Free 10 GB, Starter 500 GB, Plus 2 TB, Max 10 TB, Scale 25 TB | "You're out of storage" with **View plans**, or "You're over your plan's storage" with "Uploads are paused, your files stay available." | Upgrade, or free up space. Items in Trash still count until you delete them forever. |
+| Uploads while you're over your storage | Uploads pause; your files stay available | In **+ New**, **Upload files** and **Upload folder** are greyed out. Dropping files opens "You're over your free storage" or "You're over your plan's storage" with **Upgrade**. | Press **Upgrade**, or free up space. |
 | No plan | No storage at all | "You don't have a subscription plan". Files already uploaded are permanently deleted after 30 days without a plan. | Choose a plan in Storage & Plan. |
 | Access key account | No free storage | "You need a plan to store files" | Choose a plan before your first upload. |
 | Over the Free plan | 10 GB | "You're over the 10 GB free tier" | Choose a plan, top up so the automatic move can be paid, or delete files. |
@@ -40,20 +44,32 @@ Messages are quoted exactly as the app shows them. Parts in braces, like `{name}
 
 Plans, payments and what happens without a plan are explained on [Storage & Plan](/use/drive/web/storage-and-plan).
 
+## Trash {#trash}
+
+| Limit | Value | What you see | What to do |
+|---|---|---|---|
+| How long Trash keeps items | 30 days, then they're deleted forever | "Files are permanently deleted after 30 days." at the top of Trash | Restore what you need before then. |
+| Storage | Items in Trash still count toward your plan | None | Delete forever or empty Trash to get the space back. |
+
+How Trash works is on Trash {/* link-todo: /use/drive/web/trash */}.
+
 ## Previews and downloads {#previews-and-downloads}
 
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
-| Images and videos that don't stream | 200 MB | "File is too large to preview, use download instead." | Download the file. |
+| Videos that stream in your browser | No size limit | None | None |
+| Images, and videos that can't stream (some private windows, after a hard reload) | 200 MB | "File is too large to preview, use download instead." | Download the file. |
 | SVG images | 5 MB | Same message | Download the file. |
 | PDF | 100 MB, first 1,000 pages shown | Same message | Download the file. |
-| PowerPoint (PPTX) | 40 MB | Same message | Download the file. |
+| PowerPoint (PPTX) | 40 MB, first 300 slides shown | Same message | Download the file. |
 | Word (DOCX) and HTML | 25 MB | Same message | Download the file. |
-| Excel (XLSX) and CSV | 20 MB, up to 50,000 rows shown | Same message | Download the file. |
+| Excel (XLSX) and CSV | 20 MB, up to 50,000 rows and 1,000 columns shown | Same message | Download the file. |
 | Plain text and JSON | 2 MB | Same message | Download the file. |
 | Markdown | 1 MB | Same message | Download the file. |
 | Folder download in a browser that can't save one large file | Split into 500 MB parts | "Downloaded \{folder\} in N parts, because this browser can't save one download that large. The desktop app saves it in one go." | Nothing: every part is there. Unzip them all. |
 | A download that drops | Can resume | "The connection dropped. Resume carries on from where it stopped." | Press **Resume** in the transfers panel. |
+
+Previews and downloads are explained on Your files {/* link-todo: /use/drive/web/files */}.
 
 ## Finding and organising files {#organising}
 
@@ -99,12 +115,12 @@ How shared drives work is on Shared drives {/* link-todo: /use/drive/web/shared-
 
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
+| Unlock password | At least 10 characters, and the meter must read **Strong** | The meter reads **Too short**, **Weak** or **Almost there**, and the button stays off. | Make it longer and add another unrelated word until the meter reads **Strong**. |
+| Unlocked tab | Locks again after 5 minutes in the background, on every reload, and in every new tab or window | "Your Drive is locked again after 5 minutes in the background. Enter your unlock password." | Press **Unlock** and enter your unlock password. |
+| Sign-in | Lasts 30 days | Drive asks you to sign in again, or an upload shows "Session expired. Sign in again." | Sign in again. |
+| Email codes when you add an email sign-in method | Expire after 15 minutes | "We sent a code to \{address\}. It expires in 15 minutes." | If it ran out, ask for a new code. |
 | Recovery with your recovery seed or access key | Rate limited | "You've hit the rate limit for recovery operations. Please wait a few minutes and try again." | Wait a few minutes. |
 | Changes to sign-in methods | Rate limited | "Too many attempts. Try again in an hour." | Try again in an hour. |
 | Codes to confirm deleting an account that signs in with email | Up to 3 an hour | "Too many codes requested. Try again in an hour." | Try again in an hour. |
 
 Your unlock password and recovery seed are explained on Unlock password {/* link-todo: /use/drive/web/unlock-password */}, and sign-in methods and account deletion on Settings {/* link-todo: /use/drive/web/settings */}.
-
-## Fair use {#fair-use}
-
-Downloads from your Drive and your links are subject to fair-use limits. If a download stops with a message about the connection while your connection is fine, wait a while and try again. If it keeps happening, open the **Help** menu at the top of Drive and choose **Support**.
