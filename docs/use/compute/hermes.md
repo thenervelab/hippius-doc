@@ -14,6 +14,14 @@ Hermes All-in-One runs a Hermes AI agent for you on its own confidential VM. The
 
 Open it from the sidebar: **Hermes**. Launching and deleting instances needs Admin access to VMs on a [shared account](/use/console/team).
 
+## Before you start
+
+<Unordered>
+  <li><a href="/cli/usage">Install <code>hippius</code></a>, if you use the command line, and sign in with <code>hippius auth login</code>.</li>
+  <li>Keep enough balance to run the VM. A launch without it is refused for payment (<code>402</code>): check <code>hippius billing balance</code> and see the <a href="/use/compute/billing#the-24-hour-balance-requirement">24-hour balance requirement</a>.</li>
+  <li>You don't need an S3 key or a model API key. If the account has no S3 master key yet, the launch creates one named <code>hermes-default</code> for the snapshots.</li>
+</Unordered>
+
 ## Launch an instance
 
 In the console, click <BgStyledText>Launch Hermes</BgStyledText>. From the command line, with [`hippius`](/cli) 0.32 or later:
@@ -21,7 +29,10 @@ In the console, click <BgStyledText>Launch Hermes</BgStyledText>. From the comma
 ```bash
 hippius hermes models                      # the models and their price per million tokens
 hippius hermes launch --name research-agent --secret-file hermes-pass.txt --yes
+hippius hermes list                        # your instances and their vm_id
 ```
+
+An instance takes about 3 minutes to boot. `VM_ID` in the commands below is the `vm_id` from `hippius hermes list`; `hippius hermes info VM_ID` shows its state.
 
 <Unordered>
   <li><strong>Size</strong>: <code>small</code>, <code>medium</code> (the default) or <code>large</code> (<code>--size</code>).</li>
@@ -59,6 +70,8 @@ Two caps stop a runaway agent loop. They apply across all your Hermes instances:
 | **Monthly** | $50, and at most $500 |
 | **Daily** (scheduled routines) | $15 |
 
+A reached cap, the daily one included, blocks chat too. The web chat currently reports it as `custom privacy settings exclude every endpoint`: open the error's details, which say a spend cap was reached, and check `hippius hermes usage`.
+
 Only the account owner can change them, on the Hermes page (**Edit Spend Caps**) or with `hippius hermes caps --monthly 100 --daily 25 --yes`. `hippius hermes caps` alone shows the current caps.
 
 You can also bring your own SayGM, Anthropic or OpenAI key from the instance's page. It is kept only in the instance's memory, and calls made with it carry no Hippius inference charge.
@@ -71,9 +84,22 @@ Snapshots of the agent's state (`/var/lib/hermes`) are encrypted and stored in H
   <li><strong>Take one now</strong>: <BgStyledText>Create Snapshot Now</BgStyledText>, or <code>hippius hermes backup create VM_ID --yes</code>.</li>
   <li><strong>List them</strong>: <code>hippius hermes backup list</code>, across live and deleted instances.</li>
   <li><strong>Restore in place</strong>: overwrites a running instance's state with a snapshot. <code>hippius hermes restore VM_ID SNAPSHOT_ID --yes</code>.</li>
-  <li><strong>Restore to a new instance</strong>: from the console, or <code>hippius hermes launch --restore-from SNAPSHOT_ID ...</code>.</li>
+  <li><strong>Restore to a new instance</strong>: doesn't work at the moment. A new instance from <code>hippius hermes launch --restore-from SNAPSHOT_ID</code> keeps answering <code>503</code>. Restore in place instead.</li>
 </Unordered>
 
 ## Stop and delete
 
 `hippius hermes stop VM_ID --yes` powers the instance off and ends its tunnel connections. A stopped instance stays billed for its reserved storage until you delete it. `hippius hermes start VM_ID` powers it back on, and `hippius hermes delete VM_ID --yes` deletes it and keeps its snapshots.
+
+## Clean up
+
+Delete the instance, then any snapshot you no longer need. `hippius` 0.33.0 has no command of its own to delete a snapshot, so call the API through it. This can't be undone:
+
+```bash
+hippius hermes delete VM_ID --yes
+hippius hermes backup list                                   # snapshot ids, deleted instances included
+hippius api DELETE /hermes/backups/SNAPSHOT_ID/ --yes
+rm hermes-pass.txt                                           # once the password is stored elsewhere
+```
+
+`hippius` warns that it doesn't know this route. The request is still sent.

@@ -27,7 +27,10 @@ Instead of re-implementing SEV-SNP attestation and RA-TLS SPKI pinning in Python
 <TabItem value="python" label="Python (hippius-sandbox, Python 3.10+)" default>
 
 ```bash
-# 1. Install Hippius CLI 0.29+ (PyPI native binary wheel, Homebrew, or signed installer)
+# 1. Use a virtualenv: system pip on Ubuntu, Debian and Homebrew Python refuses to install.
+#    (On Ubuntu/Debian `venv` needs the python3-venv package.)
+python3 -m venv .venv && . .venv/bin/activate
+# Install Hippius CLI 0.29+ (PyPI native binary wheel, Homebrew, or signed installer)
 pip install --upgrade hippius
 # (or via Homebrew or install.sh: https://docs.hippius.com/cli)
 
@@ -40,9 +43,9 @@ git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && pip instal
 <TabItem value="typescript" label="TypeScript (@hippius/sandbox, Node.js 22.6+)">
 
 ```bash
-# 1. Install Hippius CLI 0.29+ (from PyPI as `hippius`, via Homebrew, or via install.sh)
-pip install --upgrade hippius
-# (or via Homebrew or install.sh: https://docs.hippius.com/cli)
+# 1. Install Hippius CLI 0.29+
+curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
+# (or, if you have them: uv tool install hippius, or Homebrew: https://docs.hippius.com/cli)
 
 # 2. Clone and install the official TypeScript SDK from GitHub
 git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && npm install ./hippius-cli/sdk/typescript
@@ -71,6 +74,12 @@ While the platform promo-trial runtime switch is enabled, non-disputed accounts 
 ## Python SDK (`hippius-sandbox`)
 
 ### Quickstart with Context Manager
+
+The example uploads an `evaluate.py` that writes `metrics.json`. A minimal one:
+
+```bash
+printf 'import json\njson.dump({"ok": True}, open("/workspace/metrics.json", "w"))\nprint("done")\n' > evaluate.py
+```
 
 Using `Sandbox.create(...)` as a context manager ensures the sandbox VM is destroyed (`hippius sandbox delete --yes`) and its in-RAM LUKS2 disk key is crypto-erased automatically when the `with` block exits — even if your code raises an exception.
 
@@ -121,12 +130,14 @@ with Sandbox.create(template="python-3.12", flavor="medium", ttl=3600) as sbx:
     # Run a benchmark step and emit an offline-verifiable SEV-SNP execution receipt
     sbx.exec(
         ["python3", "-c", "print('verifiable output')"],
-        receipt_out="./exec-receipt.json",
+        receipt_out="./exec-receipt.json",  # must not exist yet
     )
+    owner_pk = sbx.data["owner_ed25519_pk"]
 
 # Verify the saved receipt completely offline (no API token or network needed)
-# expected_owner_pk is required: the owner's owner_ed25519_pk (hippius sandbox get), not taken from the receipt
-verdict = Sandbox.verify_receipt("./exec-receipt.json", expected_owner_pk="<OWNER_ED25519_PK>")
+# expected_owner_pk is required: the owner's owner_ed25519_pk (read from the sandbox above or
+# `hippius sandbox get`), not taken from the receipt
+verdict = Sandbox.verify_receipt("./exec-receipt.json", expected_owner_pk=owner_pk)
 assert verdict.verified is True
 print("verified measurement:", verdict.measurement, "stdout sha256:", verdict.stdout_sha256)
 ```
@@ -136,7 +147,9 @@ print("verified measurement:", verdict.measurement, "stdout sha256:", verdict.st
 For multi-turn AI coding agents that pause between user prompts, pass `persistent=True` (Full GA tier; omit the `with` context manager so exiting the turn does not call `.delete()`), call `sbx.stop()` to pause CPU billing while keeping `/workspace`, and call `sbx.start()` on the next turn:
 
 ```python
-from hippius_sandbox import Sandbox
+import time
+
+from hippius_sandbox import HippiusError, Sandbox
 
 # Turn 1: create a persistent sandbox, write state to /workspace, then pause CPU billing
 sbx = Sandbox.create(
@@ -146,12 +159,22 @@ sbx = Sandbox.create(
     persistent=True,
 )
 sandbox_id = sbx.sandbox_id
-sbx.exec(["python3", "-c", "open('/workspace/session.txt', 'w').write('turn-1-complete\n')"])
+sbx.exec(["python3", "-c", "open('/workspace/session.txt', 'w').write('turn-1-complete')"])
 sbx.stop()  # status -> "paused", CPU compute billing paused, encrypted disk retained
 
 # Turn 2 (minutes or hours later): re-attach, resume & re-attest SEV-SNP, and continue
 sbx = Sandbox.get(sandbox_id)
-sbx.start()  # boots VM, waits for "ready", refreshes expires_at
+try:
+    sbx.start()  # boots VM, waits for "ready", refreshes expires_at
+except HippiusError as err:
+    if err.code != "timeout":  # the resume can outlast the CLI's 30 s request timeout
+        raise
+    for _ in range(36):  # about 3 minutes
+        if sbx.refresh().status == "ready":
+            break
+        time.sleep(5)
+    else:
+        raise
 res = sbx.exec(["cat", "/workspace/session.txt"])
 print(res.stdout)
 
@@ -188,7 +211,7 @@ print("SSH command:", promoted["ssh_command"])  # hippius compute vms ssh <vm_id
 | `sbx.jobs()` / `sbx.get_job(job_id)` | Lists all detached background jobs (`list[DetachedJob]`) or inspects a single job's live status and `exit_code`. |
 | `sbx.job_logs(job_id, *, tail=None, stderr=False)` | Reads captured `stdout.log` (or `stderr.log` when `stderr=True`) and returns `JobLog` (`output`, `output_b64`, `stream`, `bytes`). |
 | `sbx.kill_job(job_id)` | Terminates a running detached background job (`SIGTERM` -> `SIGKILL`). |
-| `sbx.upload(local_path, remote_path, *, mode=None)` | Uploads a local regular file up to `512 MiB` (`12 MiB` chunks) and returns `TransferResult` (`bytes`, `chunks`). |
+| `sbx.upload(local_path, remote_path, *, mode=None)` | Uploads a local regular file up to `512 MiB` (`12 MiB` chunks) and returns `TransferResult` (`bytes`, `chunks`). Leave `mode` unset: with CLI 0.33.0 any mode is refused. |
 | `sbx.download(remote_path, local_path)` | Downloads a guest file up to `512 MiB` into a new mode-`0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`) and returns `TransferResult`. |
 | `sbx.list_files(path="/workspace")` / `sbx.remove_file(path)` | Lists directory entries (`list[DirectoryEntry]`) or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.stop()` / `sbx.start(*, wait=True, wait_timeout=None)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
@@ -200,6 +223,8 @@ print("SSH command:", promoted["ssh_command"])  # hippius compute vms ssh <vm_id
 ## TypeScript SDK (`@hippius/sandbox`)
 
 ### Async Quickstart
+
+Create the script it uploads (`echo 'console.log("worker ran")' > worker.mjs`), save the example as `quickstart.mjs` and run `node quickstart.mjs`.
 
 `@hippius/sandbox` provides strictly typed async methods (zero `any`, plus `[Symbol.asyncDispose]()` support for `await using`) for Node.js 22.6+ and TypeScript 5+ services and agent frameworks. Wire documents returned by `exec`, `execDetach`, `jobLogs`, and `verifyReceipt` preserve `hippius --output json` field names (`exit_code`, `job_id`, `output`, `stdout_sha256`):
 
@@ -214,8 +239,9 @@ const sbx = await Sandbox.create({
 });
 
 try {
-  // Upload local script or bundle (up to 512 MiB in 12 MiB chunks; optional 3rd arg octal mode)
-  await sbx.upload("./worker.mjs", "/workspace/worker.mjs", "0755");
+  // Upload local script or bundle (up to 512 MiB in 12 MiB chunks).
+  // Leave out the 3rd argument (octal mode): CLI 0.33.0 refuses it.
+  await sbx.upload("./worker.mjs", "/workspace/worker.mjs");
 
   // Foreground execution over end-to-end :8443 RA-TLS mTLS (with optional execution receipt)
   const res = await sbx.exec(["node", "/workspace/worker.mjs"], {
@@ -241,14 +267,15 @@ try {
 
 // Verify the saved receipt offline without an API token
 // expectedOwnerPk is required: the owner's owner_ed25519_pk (hippius sandbox get), not taken from the receipt
-const verdict = await Sandbox.verifyReceipt("./receipt.json", { expectedOwnerPk: "<OWNER_ED25519_PK>" });
+const ownerPk = String(sbx.data["owner_ed25519_pk"]);
+const verdict = await Sandbox.verifyReceipt("./receipt.json", { expectedOwnerPk: ownerPk });
 console.log(verdict.verified, verdict.measurement);
 ```
 
 ### Persistent Multi-Turn Sandboxes in TypeScript (`persistent: true`, `.stop()` & `.start()`)
 
 ```ts
-import { Sandbox } from "@hippius/sandbox";
+import { HippiusError, Sandbox } from "@hippius/sandbox";
 
 // Turn 1: launch a persistent sandbox, store workspace artifacts, then pause CPU billing
 const sbx = await Sandbox.create({
@@ -263,7 +290,16 @@ await sbx.stop(); // status -> "paused", CPU compute billing paused, encrypted d
 
 // Turn 2: re-attach, resume back to "ready", and inspect preserved /workspace
 const resumed = await Sandbox.get(sandboxId);
-await resumed.start();
+try {
+  await resumed.start();
+} catch (err) {
+  // the resume can outlast the CLI's 30 s request timeout
+  if (!(err instanceof HippiusError) || err.code !== "timeout") throw err;
+  for (let i = 0; (await resumed.refresh()).status !== "ready"; i++) {
+    if (i === 36) throw err; // about 3 minutes
+    await new Promise((r) => setTimeout(r, 5000));
+  }
+}
 const out = await resumed.exec(["cat", "/workspace/state.json"]);
 console.log(out.stdout);
 
@@ -300,7 +336,7 @@ console.log("SSH command:", promoted.ssh_command); // hippius compute vms ssh <v
 | `sbx.jobs()` / `sbx.getJob(jobId)` | Lists detached background jobs (`DetachedJob[]`) or fetches one job's live status. |
 | `sbx.jobLogs(jobId, options?)` | Reads `stdout.log` (or `stderr.log` with `{ stderr: true, tail }`) and returns `JobLog` (`output`, `output_b64`, `stream`, `bytes`). |
 | `sbx.killJob(jobId)` | Terminates a detached background job (`hippius sandbox jobs kill --yes`). |
-| `sbx.upload(localPath, remotePath, mode?)` | Uploads a local file up to `512 MiB` (`12 MiB` chunks, optional octal `mode`) over pinned RA-TLS mTLS. |
+| `sbx.upload(localPath, remotePath, mode?)` | Uploads a local file up to `512 MiB` (`12 MiB` chunks) over pinned RA-TLS mTLS. Leave `mode` unset: with CLI 0.33.0 any mode is refused. |
 | `sbx.download(remotePath, localPath)` | Downloads a guest file up to `512 MiB` to a new `0600` local file inside a private parent directory (`./...` or `$HOME/...`, not world-writable `/tmp`). |
 | `sbx.listFiles(path?)` / `sbx.removeFile(path)` | Lists directory entries or deletes a file under `/workspace`, `/home/sandbox`, or `/tmp`. |
 | `sbx.stop()` / `sbx.start(options?)` | Pauses a `ready` persistent sandbox (`status: "paused"`, CPU billing paused while encrypted disk is retained) or resumes a `paused` persistent sandbox back to `ready`. |
