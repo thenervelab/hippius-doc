@@ -14,8 +14,7 @@ Links open on drive.hippius.com. Every link you make is listed on the **Shared**
 
 Screenshots and recordings get a link of their own. See [Share links for captures](/use/captures/share-links).
 
-<Screenshot src="/img/desktop/shared-links-overview.png" alt="The Shared links tab in the desktop app" dark />
-{/* shot-todo: shared-links | harness */}
+<Screenshot src="/img/desktop/shared-links-overview.png" alt="The Shared links tab: a Your links table with each link's name, address, an Insights button, views, comments, when it was created and when it expires, and a History list below" dark raw />
 
 :::tip A link or a shared drive?
 A share link gives anyone who has it a view of one file or folder, no account needed. To work in the same files with other people, each signed in with a role (Viewer, Editor or Manager), share a drive instead. See [Shared drives](/use/desktop/shared-drives).
@@ -39,8 +38,7 @@ A share link gives anyone who has it a view of one file or folder, no account ne
 
 You're done when the dialog shows the link in a field with **Open in browser** and **Copy link**. The link is already copied to your clipboard, and it works straight away. Press **Done** to close the dialog.
 
-<Screenshot src="/img/desktop/captures/share-dialog.png" alt="The desktop Share link dialog after a link is made" dark raw />
-{/* shot-todo: dialog-share-link-made | harness */}
+<Screenshot src="/img/desktop/shared-links/share-link-made.png" alt="The Share link dialog after a link is made: the link in a field with open and copy buttons, Expires choices Never, 1 day, 7 days and 30 days, switches for Insights, Comments and Reactions, More settings, Revoke share and Done" dark raw />
 
 After the link is made, the same dialog also shows the expiry and switches, **More settings** (the link's rules, links per person and emails), and **Revoke share**.
 
@@ -140,8 +138,7 @@ A folder link whose folder is in Trash shows **Paused**: it's off while the fold
 
 **History** lists links that ended on this computer, marked **Expired**, **Revoked** or **Revoked elsewhere** (revoked from another device or the browser). To tidy it, choose **Remove from history** in a row's menu, or press **Clear all**, then **Clear history** in "Clear all share history?". This only removes the entries from this computer; the links have already ended.
 
-<Screenshot src="/img/desktop/shared-links-history.png" alt="Share history on the Shared links tab" dark />
-{/* shot-todo: shared-links-history | harness */}
+<Screenshot src="/img/desktop/shared-links-history.png" alt="The History list on the Shared links tab: ended links marked Expired, Revoked or Revoked elsewhere, with a Clear all button" dark raw />
 
 ## Turn off a link {#turn-off-a-link}
 

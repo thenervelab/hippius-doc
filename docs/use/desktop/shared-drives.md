@@ -57,18 +57,15 @@ When a drive is full, the Share dialog says "This drive is full" with the count,
 3. In the Share dialog, choose **By email** to invite someone by their address, or **By link** to create an invite link and send it yourself.
 4. Press **Done** when you're finished. Everything you did has already taken effect.
 
-<Screenshot src="/img/desktop/shared-drives/share-drive-menu.png" alt="A drive's menu in the desktop app, with Share drive" dark raw />
-{/* shot-todo: dialog-share-drive | harness */}
+<Screenshot src="/img/desktop/shared-drives/share-drive-menu.png" alt="My Drive in the desktop app with the menu of the Work drive open. The menu lists Open, Star, Pause syncing, Open in Finder, Share drive, Sync exclusions, Stop syncing on this device and Delete from Hippius" dark raw />
 
 You're done when the person shows under **People with access**, or their invite shows as **Invite sent**. Once people have joined, the drive's row shows **Shared with** and the number of people, with **Manage access** beside it.
 
 You can also start from the **Shared** page: open **Shared** in the sidebar, stay on the **Shared drives** tab, press **Share a drive**, pick one of your drives and press **Continue**. To share a new, empty drive, press **New drive** in the same picker, give it a name and press **Create drive**; the Share dialog opens straight away. A new drive lives on Hippius without a folder on your computer and shows as **Not synced here** until you choose **Sync to this computer** in its menu.
 
-<Screenshot src="/img/desktop/shared-drives/share-a-drive-picker.png" alt="The Share a drive picker, choosing which drive to share" dark raw />
-{/* shot-todo: share-a-drive-picker | harness */}
+<Screenshot src="/img/desktop/shared-drives/share-a-drive-picker.png" alt="The Share a drive dialog: a list of your drives to choose from, a New drive button, and Cancel and Continue buttons" dark raw />
 
-<Screenshot src="/img/desktop/shared-drives/share-dialog.png" alt="The Share dialog in the desktop app" dark raw />
-{/* shot-todo: dialog-share-drive | harness */}
+<Screenshot src="/img/desktop/shared-drives/share-dialog.png" alt="The Share dialog for the Work drive on the By email tab: a field to add people by email, and People with access listing your account address, marked (you), as Owner, then one Editor and one Viewer, with a Done button" dark raw />
 
 ### Invite people by email {#invite-by-email}
 
@@ -82,8 +79,7 @@ If the app is locked, it asks for your unlock password first, then sends the inv
 
 On **By link**, pick the role the link gives and how long it lasts, then press **Create link**. Press **Copy** and send the link yourself.
 
-<Screenshot src="/img/desktop/shared-drives/share-dialog-link.png" alt="An invite link created on the By link tab" dark raw />
-{/* shot-todo: dialog-share-drive-link | harness */}
+<Screenshot src="/img/desktop/shared-drives/share-dialog-link.png" alt="The Share dialog on the By link tab after a link is created: the invite link with a Copy button, a line saying Editor, Expires in 7 days, Up to 10 uses, and Create another link and Revoke" dark raw />
 
 | Link | Who it lets in | How long it lasts |
 |---|---|---|
@@ -116,8 +112,7 @@ You can share one folder inside a drive you own or manage, such as the files for
 2. Open the folder's menu and choose **Share**, then **Share folder**.
 3. On **By email**, type their address, pick **Viewer** or **Editor** and press **Send invite**. Or on **By link**, pick the role and how long the link lasts (**24 hours**, **7 days** or **30 days**), press **Create link**, and send the link to the one person it's for.
 
-<Screenshot src="/img/desktop/shared-drives/share-folder-dialog.png" alt="Sharing a single folder from the desktop app" dark raw />
-{/* shot-todo: dialog-share-folder | harness */}
+<Screenshot src="/img/desktop/shared-drives/share-folder-dialog.png" alt="The Share dialog for the Projects folder on the By email tab, with the people who have access and a note that people with access to the whole drive can open this folder too" dark raw />
 
 A Viewer can open and download what's in the folder. An Editor can also upload, rename and delete files inside it, but nothing outside it.
 
@@ -129,8 +124,7 @@ A Viewer can open and download what's in the folder. An Editor can also upload, 
 
 Press **Manage access** beside a shared drive or folder. A side panel lists **People**, **Pending invites** and **Links**. On a big drive, search with "Search people, invites and links", or filter by Viewer, Editor or Folder access, and Active or Ended links.
 
-<Screenshot src="/img/desktop/shared-drives/manage-access.png" alt="The Manage access panel in the desktop app" dark raw />
-{/* shot-todo: manage-access-panel | harness */}
+<Screenshot src="/img/desktop/shared-drives/manage-access.png" alt="The Manage access side panel for the Work drive, listing People with their roles and an Invite button, active Links with a Copy button each and a New link button, and a Share button at the bottom" dark raw />
 
 If you own the drive or are one of its Managers, you can:
 
@@ -161,8 +155,7 @@ You're done when the page says "You joined" with the drive's name. The drive the
 
 **Shared** in the sidebar, on the **Shared drives** tab, lists everything that's shared: your own drives you've shared, and the drives and folders other people invited you into. Use the filter menu ("Filter shared drives") to show **All**, **Shared with you** or **Shared by you**. **Total size** shows the size of what's listed.
 
-<Screenshot src="/img/desktop/shared-drives/shared-with-me.png" alt="The Shared page in the desktop app" dark raw />
-{/* shot-todo: shared-drives | harness */}
+<Screenshot src="/img/desktop/shared-drives/shared-with-me.png" alt="The Shared page on the Shared drives tab: a drive you own and share, drives and a folder other people shared with you with their role, Total size at the top, a filter menu and a Share a drive button" dark raw />
 
 Until anything is shared, the page says "A place for teamwork" and offers **Share a drive**. If the list can't load, it says so with **Try again** instead of claiming nothing is shared, and loads again by itself once you're back online.
 
@@ -195,8 +188,7 @@ On Free and Starter, the Share dialog still opens, but an upgrade prompt stands 
 
 If you cancel or move down to a plan without sharing, shared drives you own keep everyone in them, but you can't invite anyone new.
 
-<Screenshot src="/img/desktop/shared-drives/upgrade-card.png" alt="The sharing upgrade prompt in the desktop app" dark raw />
-{/* shot-todo: share-drive-upgrade-card | harness */}
+<Screenshot src="/img/desktop/shared-drives/upgrade-card.png" alt="The Share dialog on a plan without sharing: a card says Sharing is available on Plus, Max and Scale plans, with an Upgrade plan button, above the people who already have access" dark raw />
 
 ## If something goes wrong {#errors}
 
