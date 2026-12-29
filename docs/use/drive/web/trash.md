@@ -13,7 +13,7 @@ Open Trash from **Trash** in the sidebar, under **Files**, or at [drive.hippius.
 ## Before you start
 
 - You're signed in and the tab is unlocked{/* link-todo: /use/drive/web/unlock-password#when-it-asks-again */}.
-- Trash lists your own drives and the shared drives where you're an Editor, a Manager or the owner.
+- Trash shows your own drives. A shared drive's Trash is there too when you're its Editor or Manager: pick it in the drive filter, where it's listed as "name (shared)". Viewers don't see a shared drive's Trash.
 
 ## Move something to Trash, and undo it {#move-to-trash}
 
@@ -25,7 +25,7 @@ A large folder can take a moment: the message counts the files as they go ("Movi
 
 "Files are permanently deleted after 30 days." The **Deleted in** column shows how long each item has left ("12 days", "Today"), and **Deleted** shows when it went to Trash and, in a shared drive, who deleted it.
 
-The other columns are **Name**, **Location** (the drive and folder it came from) and **Size**. Search Trash with the search box, and pick one drive's Trash with the **All drives** filter when you have more than one drive.
+The other columns are **Name**, **Location** (the drive and folder it came from) and **Size**. Search Trash with the **Search Files** box. The drive filter (it reads **All drives** until you change it) picks one drive. **All drives** means every drive you own; shared drives you can edit are listed with "(shared)" after the name. The filter only shows when you can reach more than one drive.
 
 {/* shot-todo: trash | drive-harness */}
 
@@ -36,14 +36,16 @@ The other columns are **Name**, **Location** (the drive and folder it came from)
 
 You're done when the message "Restored to" and the folder's name appears. The item is back in the folder it came from.
 
-If something with the same name is already there, the **Name already used** dialog asks what to do: **Keep both** (the restored item gets a new name), **Replace** (files only) or **Skip**. Tick **Do this for all** to answer once for every clash. Anything you skip stays in Trash, and the message says so ("... stayed in Trash: the name is taken.").
+If something with the same name is already there, the **Name already used** dialog asks what to do: **Keep both** (the restored item gets a new name), **Replace** (files only: the file that's there now moves to Trash) or **Skip**. When there are several clashes, tick **Do this for all** to answer once. Anything you skip stays in Trash. If you skipped everything, the message says "Skipped" (one item) or "Nothing restored" (several).
+
+When you restore a folder and some files inside it now clash with files already in that folder, the rest of the folder comes back and those files stay in Trash: "Restored to Reports. 2 files stayed in Trash: the name is taken."
 
 ## Delete forever {#delete-forever}
 
 Deleting forever can't be undone. You can do it in three ways:
 
 - In **Trash**, press **Delete forever** on a row, or select items and press **Delete forever** in the selection bar.
-- In **My Drive**, select items and press Shift+Delete.
+- In **My Drive**, select items and press Shift+Delete (Shift+Fn+Delete on a Mac keyboard).
 - Turn on **Skip Trash when deleting** (see [Turn Trash off](#skip-trash)).
 
 Each one asks first: **Delete forever?** (or `Delete "name" forever?`), "This action cannot be undone. After you delete this file there is no way of recovering it." Press **Delete forever** to confirm. The message then says "Deleted forever".
@@ -54,7 +56,9 @@ Each one asks first: **Delete forever?** (or `Delete "name" forever?`), "This ac
 2. Press **Empty Trash** at the top.
 3. The dialog **Empty Trash?** says "N items will be deleted forever. This can't be undone." Press **Empty Trash**.
 
-You're done when the message "Trash emptied" appears. With one drive picked in the **All drives** filter, only that drive's Trash is emptied: "Everything in Trash from ... will be deleted forever."
+You're done when the message "Trash emptied" appears. With one drive picked in the drive filter, only that drive's Trash is emptied: "Everything in Trash from ... will be deleted forever."
+
+On **All drives**, Empty Trash empties the Trash of the drives you own. To empty a shared drive's Trash, pick it in the filter first (owner or Manager only).
 
 ## Trash in shared drives {#shared-drives}
 
@@ -70,16 +74,19 @@ If you try to delete forever without the right role, Hippius Drive says "Only th
 
 ## What Trash doesn't hold {#drives}
 
-A whole drive never goes to Trash. **Delete drive** in a drive's menu asks **Delete drive?** and warns: "A deleted drive does not go to Trash, so this can't be undone." Download anything you want to keep first.
+A whole drive never goes to Trash, so deleting one can't be undone. [Delete](/use/drive/web/files#delete) in the files guide has the details. Download anything you want to keep first.
 
 ## Share links and storage {#links-and-storage}
 
-- **Share links keep working.** Deleting a file, even forever, doesn't turn off its links, because each link is its own encrypted copy. As the delete dialog says: "Share links made from it keep working. Turn them off on the Shared page, under Shared links." See Turn off a link{/* link-todo: /use/drive/web/share-links#turn-off-a-link */}.
-- **Trash still uses storage.** Items in Trash count toward your plan until they are deleted forever. To free up space, delete what you don't need and empty Trash.
+Deleting a file, even forever, doesn't turn off its share links, because each link is its own encrypted copy. To stop a link working, turn it off{/* link-todo: /use/drive/web/share-links#turn-off-a-link */}. The one exception is a screenshot or recording: its delete question offers **Also turn off its links**, ticked.
+
+Items in Trash still count toward your plan until they are deleted forever. To free up space, delete what you don't need and empty Trash.
 
 ## Turn Trash off {#skip-trash}
 
-In **Settings**, **Account**{/* link-todo: /use/drive/web/settings#theme */}, turn on **Skip Trash when deleting**: "Delete removes files for good instead of moving them to Trash." Every delete then asks **Delete forever?** first. It applies to your own drives and to shared drives where you're the owner or a Manager; deletes in drives where you're an Editor still go to Trash.
+In **Settings**, **Account**{/* link-todo: /use/drive/web/settings#skip-trash */}, turn on **Skip Trash when deleting**: "Delete removes files for good instead of moving them to Trash." Every delete then asks **Delete forever?** first. It applies to your own drives and to shared drives where you're the owner or a Manager; deletes in drives where you're an Editor still go to Trash.
+
+The switch is saved in this browser only. Other browsers, and the desktop and mobile apps, keep using Trash.
 
 Turn the switch off again to go back to Trash.
 
@@ -88,7 +95,7 @@ Turn the switch off again to go back to Trash.
 | What you see | What it means | What to do |
 |---|---|---|
 | "Couldn't move ... to Trash", with a reason | The item couldn't be moved, often because of the connection or your role in a shared drive. | Try again. In a shared drive, check you're an Editor or Manager. |
-| "... stayed in Trash: the name is taken." | You skipped restoring an item whose name is taken. | Restore it again and choose **Keep both** or **Replace**, or rename the item in the folder first. |
+| "Restored to ... N files stayed in Trash: the name is taken." | You restored a folder, and some files in it have the same name as files already there. The rest of the folder is back. | Rename or move the files that are in the way, then restore the remaining files from Trash. |
 | "Only the drive's owner or a manager can delete forever" | You're an Editor in that shared drive. | Ask the owner or a Manager, or leave it to be deleted after 30 days. |
 | **Trash couldn't be loaded**, "Check your connection and try again." | Trash didn't load. | Press **Try again**. |
 | "Trash from one drive couldn't be loaded." | One drive's Trash didn't load; the others did. | Press **Try again**. |

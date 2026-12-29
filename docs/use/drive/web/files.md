@@ -34,7 +34,7 @@ Names can be up to 100 characters and can't contain `/ \ : * ? " < > |`. Two nam
 ## Upload files and folders {#upload}
 
 1. Open the drive or folder you want to upload into.
-2. Press **+ New**, then **Upload files** or **Upload folder**. You can also drag files or folders onto the page.
+2. Press **+ New**, then **Upload files** or **Upload folder**. You can also drag files or folders onto the page. If **Upload files** and **Upload folder** are greyed out, your storage is full or you have no plan (see [If an upload fails](#upload-errors)).
 3. The dialog shows where the files go, as "Upload to" and the folder's name. Check it, then press the upload button (**Upload file**, **Upload files**, **Upload folder** or **Upload selected items**, depending on what you picked).
 
 Progress shows in the transfers panel at the bottom right. Uploads run in this tab, so keep it open until they finish.
@@ -46,7 +46,7 @@ Limits in the browser:
 | Size of one file | 100 MB. Screen recordings made in Hippius Drive are not limited. |
 | Files per upload | No limit. Files go up one at a time. |
 | Folder depth | 64 levels |
-| Name of one file or folder | 255 characters |
+| Name of one file or folder | 255 bytes: 255 plain letters and digits, fewer with accents, non-Latin scripts or emoji |
 | Whole path | 4,096 characters |
 
 For files over 100 MB, use the [desktop app](/use/desktop/getting-started), which has no browser size limit.
@@ -75,8 +75,9 @@ Names that differ only in capital letters count as the same name, so `Report.pdf
 | "Session expired. Sign in again." | You were signed out. | Sign in, unlock and upload again. |
 | "Network error. Try again." or "Server error. Try again." | The connection or our server failed. | Try again in a moment. |
 | "Your plan couldn't be checked just now. Try again in a moment." | We couldn't read your plan. Nothing is wrong with the file. | Try again. |
+| **Upload files** and **Upload folder** are greyed out in **+ New**; dropping files opens **You're over your free storage** or **You're over your plan's storage**, "Uploads are paused, your files stay available.", with **Upgrade** | You use more than your plan holds. Your files stay available. | Free up space (empty Trash too), or press **Upgrade** and choose a bigger plan on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
 | **You're out of storage**, with **View plans** | Your plan is full. | Free up space (empty Trash too), or choose a bigger plan on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
-| **You don't have a subscription plan** | The account has no plan. Files already uploaded are permanently deleted after 30 days without a plan. | Subscribe on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
+| **You don't have a subscription plan**, with **Subscribe** | The account has no plan. Files already uploaded are permanently deleted after 30 days without a plan. | Press **Subscribe**, or subscribe on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
 | **You need a plan to store files** | Access-key accounts have no free storage. | Subscribe on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
 | "This drive's owner is out of storage. Ask them to free up space or move to a larger plan." | A shared drive uses its owner's storage, and it's full. | Ask the owner. Your own plan doesn't change this. |
 
@@ -105,7 +106,7 @@ Downloads show in the transfers panel, where you can cancel one or resume one th
 
 ## Preview files {#previews}
 
-Click a file to open it in the browser. Use the arrow keys, or **Previous file** and **Next file**, to move through the folder. Files over the preview size open with "File is too large to preview, use download instead."
+Click a file's name, or double-click its row, to open it in the browser. A single click elsewhere on the row selects it; to select several, tick their boxes, or Shift-click or Ctrl-click (Cmd-click on a Mac) the rows. Use the arrow keys, or **Previous file** and **Next file**, to move through the folder. Files over the preview size open with "File is too large to preview, use download instead."
 
 | Kind of file | Previews up to |
 |---|---|
@@ -149,13 +150,13 @@ Press **Rename** in the file's or folder's menu, type the new name and press **S
 
 Press **Move to…** in the menu (or select several items first), or drag items onto a folder.
 
-1. In the dialog (`Move "name"` or "Move N items"), pick the drive at the top: **Your drives** or **Shared with you**.
+1. In the dialog (`Move "name"` or "Move N items"), pick the drive in the **Drive** list at the top. Your own drives come first, under **Your drives**, then **Shared with you**.
 2. Open the folder you want. **Search folders** finds one, and **New folder** then **Create folder** makes one on the spot.
 3. Press **Move to** and the folder's name (**Move here** on a phone).
 
 A move inside one drive is quick. A move to another drive copies and re-encrypts each file in your browser, so it shows in the transfers panel; keep the tab open until it finishes. One move to another drive can carry up to 2,000 files and 100 folders, and no single file over 500 MB.
 
-If a name is already used in the destination, the **Name already used** dialog asks what to do with each one: **Keep both** (the moved item gets a new name), **Replace** (files only) or **Skip**. Tick **Do this for all** to answer once for every clash. Closing the dialog cancels the move.
+If a name is already used in the destination, the **Name already used** dialog asks what to do with each one: **Keep both** (the moved item gets a new name) or **Skip**. For a move inside the same drive it also offers **Replace** (files only). When there are several clashes, tick **Do this for all** to answer once. Closing the dialog cancels the move.
 
 | What you see | What to do |
 |---|---|
@@ -180,9 +181,9 @@ You can star up to 1,000 items. Past that you see "You can star up to 1,000 item
 
 Press **Move to Trash** in a file's or folder's menu, or select items and press the Delete key (Fn+Delete on a Mac keyboard). They go to Trash with no question, and the message "Moved to Trash" has **Undo**. You can restore them from **Trash** for 30 days. See [Trash](/use/drive/web/trash).
 
-- To delete for good instead, press Shift+Delete, or turn on **Skip Trash when deleting** in **Settings**, **Account**. Both ask **Delete forever?** first.
+- To delete for good instead, press Shift+Delete (Shift+Fn+Delete on a Mac keyboard), or turn on **Skip Trash when deleting** in **Settings**, **Account**. Both ask **Delete forever?** first. The switch is saved in this browser only. Other browsers, and the desktop and mobile apps, keep using Trash.
 - A whole drive never goes to Trash. **Delete drive** in a drive's menu asks **Delete drive?**: "A deleted drive does not go to Trash, so this can't be undone."
-- Deleting a file doesn't turn off its share links. "Share links made from it keep working. Turn them off on the Shared page, under Shared links."
+- Deleting a file doesn't turn off its share links. "Share links made from it keep working. Turn them off on the Shared page, under Shared links." The exception is a screenshot or recording: its delete question offers **Also turn off its links**, ticked.
 
 {/* shot-todo: toast-moved-to-trash | drive-harness */}
 
