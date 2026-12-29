@@ -98,6 +98,10 @@ Photos, videos, PDFs, Word, Excel and PowerPoint files, and text files all open 
 
 The person you send it to doesn't need a Hippius account. You can see and revoke your links later on the [Shared Links](/use/console/shared-links) page.
 
+:::tip Sending files that aren't in your Drive?
+[Transfer](/use/transfers) sends files and folders straight from your computer or phone with a link that expires, and can ask other people to send files to you.
+:::
+
 ## 7. Add your computer and phone
 
 Sign in to the apps with the **same** Google, GitHub or Apple account, or the same access key, enter your unlock password when asked, and your files are already there.

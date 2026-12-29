@@ -29,6 +29,7 @@ Hippius is a distributed cloud. It gives you **Drive**, encrypted file storage f
 | **Desktop app** | Drive on Mac, Windows and Linux: sync folders, share from Finder, notifications. | [Desktop guide](/use/desktop/getting-started) |
 | **Mobile app** | Drive on your phone: photo and video backup, browse, preview and share. On iPhone and Android. | [Mobile guide](/use/mobile/getting-started) |
 | **Browser extension** | Screenshots and screen recording from the toolbar of Chrome or Edge, saved encrypted to your Drive with a share link copied for you. | [Extension guide](/use/browser-extension) |
+| **Transfers** | Send large files with a link that expires, or ask other people for files. In Hippius Drive on the web. | [Transfers guide](/use/transfers) |
 | **Command line and code** | Any S3 client for Object Storage, the Hugging Face tools and docker for the Hub, the Management API for your account, the HCFS API for Drive. | [API reference](/use/api) |
 
 ## Signing in and paying

@@ -301,6 +301,21 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "category",
+          label: "Transfers",
+          collapsed: true,
+          items: [
+            "use/transfers/overview",
+            "use/transfers/send",
+            "use/transfers/manage",
+            "use/transfers/receive",
+            "use/transfers/request-files",
+            "use/transfers/privacy",
+            "use/transfers/plans",
+            "use/transfers/troubleshooting",
+          ],
+        },
+        {
+          type: "category",
           label: "WordPress Plugin",
           collapsed: true,
           items: [

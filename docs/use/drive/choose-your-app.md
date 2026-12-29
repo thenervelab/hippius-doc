@@ -52,6 +52,10 @@ Use the mobile app for your files on the go, and to back up your phone's photos 
   <li><a href="/use/mobile/troubleshooting">Troubleshooting</a>: when a backup stops or doesn't start.</li>
 </Unordered>
 
+## Transfers
+
+To hand files to someone once, or to collect files from other people, use Transfer in Hippius Drive on the web, at [drive.hippius.com](https://drive.hippius.com). You sign in with the same account and unlock password. See the [Transfers guide](/use/transfers).
+
 ## Scripts and AI Agents
 
 To use Drive from your own code, or to let an AI agent such as Claude Code, Cursor or Codex work with your files, use the Hippius command line with its Drive extension (`hippius drive install`, then `hippius drive files`), or the `hippius-drive` Python SDK it is built on. They encrypt files on the machine they run on, just like the apps. [AI Agents and Scripts](/use/drive/agents) covers installing them, signing in without pasting keys into a chat, and giving an agent access to one folder instead of your whole account.
