@@ -94,7 +94,7 @@ You can't subscribe in the app, on iPhone or Android, and the app doesn't point 
   <li>Go back to the Hippius app. It checks your plan again whenever it comes back to the screen, so the <strong>Storage</strong> card updates within a few seconds.</li>
 </Ordered>
 
-{/* shot-todo: Storage & Plan on drive.hippius.com with the plans (drive-web storage-and-plan) | drive-harness */}
+<Screenshot src="/img/drive-web/storage/storage-and-plan.png" alt="Storage & Plan on drive.hippius.com: a storage card showing 92.8 GB of 500 GB used with an Upgrade button, an Account Balance card with a Top up button, plan cards for Free, Starter (the current plan), Plus, Max and Scale with their prices, storage and a Choose button, and History, Invoices and Billing details tabs below" dark raw />
 
 You're done when the **Storage** card in the app shows your new total. Your files stay where they are, and nothing is uploaded again. The new plan only changes how much you can store.
 
