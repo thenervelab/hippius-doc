@@ -1,176 +1,170 @@
+---
+description: Bind your node to your account on the Hippius chain with the registration tool, verify it, fix common errors, and unregister it.
+---
+
 # Registering in the Hippius Blockchain
 
-After setting up your validator or storage miner node, you need to register it in the Hippius blockchain to start participating in the network and earning rewards. This guide walks you through the updated registration process using the Hippius registration tool (`hippius==0.2.77`), which is now the primary method for node registration. The old Polkadot.js Apps method is still available but has been deprecated in favor of this tool.
+Registration links your node's identity (its peer ID) to your coldkey account. The chain needs that link before a storage family can add miners. This guide registers the **main (coldkey) node** with the registration tool, `hippius` 0.2.77.
+
+Storage miners can also do this in the browser: see [Create your family](/operators/getting-started#create-your-family-arion-storage).
+
+:::warning Check these limits first
+As of December 2026:
+
+- **Validator registration is switched off** on chain. It fails with `NodeTypeDisabled`.
+- **All 600 storage family slots are taken.** You can register a coldkey node, but adding the first miner of a new family fails with `TooManyFamilies` until a slot frees up. Existing families are not affected.
+
+See [Check the current limits](#check-the-current-limits) for live values.
+:::
 
 ## Prerequisites
 
-Before registering, ensure you have:
+- A running [blockchain node](/earn/arion/running-blockchain-node) or [validator](/earn/installing-validator)
+- A coldkey account that is **registered on Bittensor subnet 75**, as a miner for a storage node or as a validator for a validator node. The chain copies the subnet every 80 blocks, so a new registration takes a few minutes to appear
+- A small hALPHA balance on that account for the transaction fee. Registration itself is free at the moment
+- Python 3.10 to 3.13
 
-- A running validator or storage miner node
-- Node keys properly configured (see [Installing Validator](installing-validator.md) or [Storage Miner](storage-miner.md) guides)
-- Python 3.7+ installed on your system
-- The Hippius registration tool: the legacy Python package `hippius` pinned to 0.2.77 (`pip install "hippius==0.2.77"`). Without the pin, `pip install hippius` installs the current [Hippius command line](/cli), a different program
-- Alpha tokens for registration fees and staking
-- Arion miner set up and configured (if applicable)
+One account can register one main node.
 
----
+## 1. Install the registration tool
 
-## Updated Registration Process Using the Registration Tool
-
-### 1: Create and Activate Python Virtual Environment
-
-Install the registration tool in its own Python environment. It and the current [Hippius command line](/cli) are both called `hippius`, so on one `PATH` one would hide the other.
+Run this on the machine that runs your node, so the node key never leaves it.
 
 ```bash
+sudo apt install -y python3-venv xxd
 python3 -m venv hippius-env
-source hippius-env/bin/activate # Linux/macOS
-```
-
-On Windows use:
-
-```bash
-hippius-env\Scripts\activate
-```
-
-### 2: Install and log in to the registration tool
-
-```bash
-# pin the chain registration tool to version 0.2.77
+source hippius-env/bin/activate
 pip install "hippius==0.2.77"
+```
 
-# Give your account a name, have your seed phrase handy, encrypt it and don't forget the password
-hippius account login
+:::note Keep the version pin
+Without `==0.2.77`, pip installs the current [Hippius command line](/cli), a different program with the same name. The virtual environment keeps the two apart.
+:::
 
-# You should now be able to see your newly added account by doing
+## 2. Add your coldkey
+
+```bash
+hippius account login-seed
 hippius account list
 ```
 
-### 3: Preparing Node Information
+`login-seed` asks for an account name, the 12 or 24 word seed phrase, and a password that encrypts it on disk. Plain `hippius account login` is for storage API keys and cannot sign chain transactions.
 
-**Choose based on your situation:**
+## 3. Read your node's identity
 
-#### If you already have a running node (most common):
+Set the path of your node key:
+
 ```bash
-# Use existing keys - get your current node ID
-/opt/hippius/bin/hippius key inspect-node-key --file /opt/hippius/data/chains/hippius_mainnet/network/secret_ed25519
+# Storage miner, following the blockchain node guide
+NODE_KEY=/var/lib/hippius/chain/chains/hippius-mainnet/network/secret_ed25519
+
+# Validator, installed with the Ansible playbook
+NODE_KEY=/opt/hippius/data/chains/hippius_mainnet/network/secret_ed25519
 ```
 
-#### If you're setting up fresh OR need to replace corrupted keys:
-```bash  
-# Generate new keys — this creates a NEW identity
-/opt/hippius/bin/hippius key generate-node-key --file /opt/hippius/data/chains/hippius_mainnet/network/secret_ed25519
+Load the private key as hex. The file holds either 32 raw bytes or 64 hex characters, and this handles both:
+
+```bash
+if [ "$(sudo stat -c %s "$NODE_KEY")" -eq 32 ]; then
+  NODE_PRIV=$(sudo xxd -p -c 64 "$NODE_KEY")
+else
+  NODE_PRIV=$(sudo cat "$NODE_KEY")
+fi
 ```
 
-:::danger
-Generating new keys on an existing validator will change your node identity and break your current registration. Only do this for a fresh setup.
+Then ask your node for its peer ID:
+
+```bash
+NODE_ID=$(curl -s -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"system_localPeerId","params":[]}' \
+  http://localhost:9944 | python3 -c 'import json,sys; print(json.load(sys.stdin)["result"])')
+echo "$NODE_ID"
+```
+
+It starts with `12D3KooW`.
+
+:::danger Do not generate a new key for a registered node
+`hippius key generate-node-key` creates a new identity. The registration of the old one no longer matches your node.
 :::
 
-The output will show your node's peer ID and private key in hex format. Save both values - you'll need them for registration.
+## 4. Register
 
-- If registering a StorageMiner, obtain your Arion miner node ID from the miner logs (see [Arion Miner Setup](/earn/arion/running-miner)).
-
----
-
-### 4: Register Coldkey Node
-
-Use the following command to register your coldkey node (coldkeys control staking and governance keys):
+Add `--dry-run` first to print the transaction without sending it:
 
 ```bash
 hippius miner register-coldkey \
---node-id <substrate-node-id> \
---node-priv-hex <substrate-node-private-hex> \
---node-type StorageMiner \
---block-width <u64>
+  --node-id "$NODE_ID" \
+  --node-priv-hex "$NODE_PRIV" \
+  --node-type StorageMiner \
+  --dry-run
 ```
 
-Replace the parameters accordingly:
+If it looks right, run it again without `--dry-run`. For a validator, use `--node-type Validator`.
 
-- `--node-id`: Your substrate node ID from step 3 (peer ID format, not hex)
-- `--node-priv-hex`: Your substrate private key in hex format from step 3
-- `--node-type`: One of `StorageMiner`, `Validator`, `ComputeMiner`
-- `--block-width`: Block width parameter (u64 integer)
+| Option | Meaning |
+|---|---|
+| `--node-type` | `StorageMiner`, `Validator`, `ComputeMiner`, `StorageS3` or `GpuMiner` |
+| `--expires-in` | Blocks the signed challenge stays valid. Default 10, about one minute |
+| `--block-width` | `u32` or `u64`. Leave the default, `u64` |
+| `--pay-in-credits` | Do not use. The chain rejects it with `PayInCreditsDisabled` |
 
----
-
-### 5: Register Hotkey Node
-
-The hotkey is used for operational actions like block signing. Register it with:
+Clear the key from your shell when you are done:
 
 ```bash
-hippius miner register-hotkey \
---node-id <substrate-node-id> \
---node-priv-hex <substrate-node-private-hex> \
---node-type <node-type> \
---block-width <u64> \
---coldkey <coldkey-address>
+unset NODE_PRIV
 ```
 
-- Include the `--coldkey` parameter with the coldkey address registered as Coldkey.
-
----
-
-### 6: Verify Registered Hotkey Node
-
-Verify your hotkey node registration by running:
+## 5. Verify
 
 ```bash
-hippius miner verify-node \
---node-id <node-id> \
---node-priv-hex <node-private-hex> \
---block-width <u64>
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"get_miner_info","params":["<your-coldkey-address>"]}'
 ```
 
----
+A registered storage node returns `["StorageMiner","Online"]`. `null` means the account has no registered node.
 
-### 7: Verify Registered Coldkey Node
+To see the full record, open [Polkadot.js Apps → Chain state](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate) and query `registration` → `coldkeyNodeRegistrationV2` with your peer ID.
 
-Similarly, verify the coldkey node registration:
+## 6. Register your miners
 
-```bash
-hippius miner verify-coldkey-node \
---node-id <node-id> \
---node-priv-hex <node-private-hex> \
---block-width <u64>
-```
+There is no separate hotkey registration in this pallet. The tool still lists `hippius miner register-hotkey`, but the chain no longer has the call behind it.
 
----
+Storage miners are added to the family as **child accounts** on the Arion pallet: continue with [Arion Miner Setup](/earn/arion/running-miner#5-register-the-miner). Validators continue with [Register a validator](/earn/register-validator-in-chain).
 
-## Optional: Previous Registration Method Using Polkadot.js Apps
+## Unregister a node
 
-The previous Polkadot.js Apps method is still available but deprecated. For reference:
+1. Open [Polkadot.js Apps → Extrinsics](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/extrinsics) and select your coldkey.
+2. Choose `registration` → `unregisterMainNode(nodeId)`.
+3. Enter your peer ID (`12D3KooW...`) as text and submit.
 
-1. Visit [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/extrinsics)
-2. Connect to `wss://rpc.hippius.network`
-3. Navigate to **Developer** → **Extrinsics**
-4. Select the extrinsic: `registration` → `registerNodeWithColdKey(nodeType, nodeId, payInCredits, ipfsNodeId)`
-5. Enter parameters accordingly (note: `ipfsNodeId` is a legacy parameter name — leave as None)
-6. Submit and sign the transaction
-7. Verify registration on chain explorer
+What happens depends on the node type:
 
----
+- **Validator and compute nodes** are removed. The same node can be registered again after 500 blocks, about 50 minutes.
+- **Storage miners are not removed.** The node's status changes to `Degraded`, and both the peer ID and the account stay registered. To use another account for the node, call `registration` → `swapNodeOwner(nodeId, newOwner)` instead.
 
-## Node Type Descriptions
+To take a storage family out of service, [deregister its miners](/earn/arion/running-miner#deregister-a-miner). That stops the work and releases their deposits.
 
-- **Validator**: For block production and validation
-- **StorageMiner**: For distributed Arion or S3 storage
-- **ComputeMiner**: For compute resource nodes (future functionality)
+## Check the current limits
 
----
+In [Chain state](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate):
 
-## Verifying Registration on Chain
+| Question | Query |
+|---|---|
+| Is a node type switched off? | `registration` → `disabledNodeTypes` |
+| Is there a registration fee? | `registration` → `feeChargingEnabled` |
+| How many storage families exist? | `arion` → `familyCount`. The limit is the constant `arion` → `maxFamilies` |
 
-After registration, confirm your node is recognized:
+## Errors
 
-1. In Polkadot.js Apps, go to **Developer** → **Chain state**
-2. Query the registration pallet for your node ID
-
----
-
-## Next Steps
-
-- Continuously monitor your node's health and status.
-- Set up monitoring tools for uptime and performance.
-- Optimize configuration to maximize rewards.
-- Stay updated with Hippius network upgrades and documentation.
-
-**Note:** Your node must remain online and in good standing to keep earning rewards and maintain registration status.
+| Error | Cause | What to do |
+|---|---|---|
+| `NodeNotInUids` | The coldkey is not on subnet 75, or the chain has not copied it yet | Register on the subnet, then wait a few minutes |
+| `NodeTypeMismatch` | Your subnet 75 role does not match `--node-type` | Use the type that matches your role |
+| `NodeTypeDisabled` | This node type is switched off | Wait until it is enabled. There is no workaround |
+| `OwnerAlreadyRegistered` | The account already has a main node | Use another account. A storage node [cannot be removed](#unregister-a-node) from the account, only moved to a new owner |
+| `NodeAlreadyRegistered` | The peer ID is already registered | Check that you copied the right node's key |
+| `ChallengeExpired` | The transaction landed too late | Run the command again, or raise `--expires-in` |
+| `NodeCooldownPeriodNotExpired` | The node was unregistered less than 500 blocks ago | Wait, then retry |
+| `NotNodeOwner` | The signer is not the account in the registration | Sign with the coldkey itself |
+| `No active account` (from the tool) | No seed phrase has been added | Run `hippius account login-seed` |

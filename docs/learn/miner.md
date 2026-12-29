@@ -2,11 +2,11 @@
 # Mining
 
 
-When you register a hotkey on Bittensor, this becomes your Hippius coldkey.  Register additional Hippius hotkeys for each node running infrastructure on the Hippius chain:
+When you register a hotkey on Bittensor subnet 75, it becomes your Hippius coldkey, also called the **family** account. For each miner you run, you register an additional Hippius hotkey, called a **child** account:
 
 ![miner diagram][def]
 
 [def]: /img/miner_diagram.png
 
 
-[Running a miner](https://github.com/thenervelab/hippius-storage-miner)
+To set one up, start with the [Storage Miner Overview](/earn/storage-miner).

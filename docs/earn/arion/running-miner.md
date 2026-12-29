@@ -20,128 +20,89 @@ You should have completed the [Running Blockchain Node](./running-blockchain-nod
 - Ubuntu 22.04+ (or similar Linux)
 - 8GB+ RAM, 2+ CPU cores
 - 2TB+ available storage
-- Rust toolchain (for building)
-- UDP ports open for Iroh P2P (see your deployment firewall rules; Ansible defaults to `11000:12000/udp`)
+- A public IPv4 address, with UDP port `11220` open to the internet
 
-## 1. Get the Miner Binary
+Run the miner directly on the host. Docker with bridge networking does not work, because the validator cannot reach the container's private address.
+
+## 1. Install the Miner
+
+The release binary runs on x86-64 Linux with glibc 2.39 or newer, such as Ubuntu 24.04. On Ubuntu 22.04, build from source.
+
+```bash
+sudo mkdir -p /var/lib/hippius/miner
+sudo chown -R $USER:$USER /var/lib/hippius/miner
+cd /var/lib/hippius/miner
+curl -fL -o miner https://github.com/thenervelab/arion/releases/latest/download/miner-linux-x86_64
+chmod +x miner
+./miner --version
+```
+
 
 ### Build from Source
 
-```bash
-# Clone repository
-git clone https://github.com/thenervelab/arion.git
-cd arion
-
-# Build release binary
-cargo build --release --bin miner
-
-# Copy binary to system location
-sudo mkdir -p /var/lib/hippius/miner
-sudo cp ~/arion/target/release/miner /var/lib/hippius/miner/
-
-# Binary is now available at: /var/lib/hippius/miner/miner
-```
-
-## 2. Get Node IDs
-
-The miner needs the validator's and warden's P2P node IDs, along with your family ID (coldkey address):
+You also need this for `miner-cli`, the command line for registering and deregistering miners. It is not part of the release.
 
 ```bash
-export VALIDATOR_NODE_ID="185651f2fb19c919d40c3c58660cf463ebe7ded1c1a326eef4dad28292171cdb"
-export WARDEN_NODE_ID="70d27c756b0f9a71fc89a6e571c9bdf9e63f8531e125714d0f164be0e11e6846"
-# Replace with your coldkey SS58 address to receive incentives
-export FAMILY_ID="<your-coldkey-ss58-address>"
+sudo apt update
+sudo apt install -y build-essential git perl pkg-config libssl-dev
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+source "$HOME/.cargo/env"
+
+git clone https://github.com/thenervelab/arion.git ~/arion
+cd ~/arion
+cargo build --release --bin miner --bin miner-cli
+cp target/release/miner target/release/miner-cli /var/lib/hippius/miner/
 ```
 
-**Important:** Without `WARDEN_NODE_ID`, the miner cannot authorize proof-of-storage challenges from the warden, resulting in failed audits and reputation penalties.
+## 2. Configure the Miner
 
-## 3. Configure the Miner
+Create `miner.toml` in the miner's working directory:
 
-:::note
-The miner communicates with the validator via P2P. The `VALIDATOR_NODE_ID` is the only required connection parameter. `VALIDATOR_URL` is legacy and not actively used.
+```toml title="/var/lib/hippius/miner/miner.toml"
+[network]
+hostname = "<your-public-ipv4>"
+p2p_port = 11220
+family_id = "<your-coldkey-ss58-address>"
+
+[storage]
+path = "/var/lib/hippius/miner/data/blobs"
+max_storage_gb = 2000   # 0 means no limit
+
+[validator]
+node_id = "185651f2fb19c919d40c3c58660cf463ebe7ded1c1a326eef4dad28292171cdb"
+```
+
+If Docker is installed on the same host, also set `bind_ipv4 = "<your-public-ipv4>"` under `[network]`. Otherwise the miner can advertise the Docker address.
+
+:::warning Remove an old warden ID
+Earlier versions of this guide set `WARDEN_NODE_ID`. Remove it from your environment and service file. The miner ships with the current warden and receives updates from the validator.
 :::
 
-### Option A: Environment Variables
+## 3. Open the P2P Port
 
 ```bash
-# Required for P2P communication
-export VALIDATOR_NODE_ID="185651f2fb19c919d40c3c58660cf463ebe7ded1c1a326eef4dad28292171cdb"
-export WARDEN_NODE_ID="70d27c756b0f9a71fc89a6e571c9bdf9e63f8531e125714d0f164be0e11e6846" # Required for PoS audits
-
-# Miner configuration
-export PORT=3001
-export HOSTNAME=$(hostname -I | awk '{print $1}')
-export STORAGE_PATH="/var/lib/hippius/miner/data"
-export MAX_STORAGE=2000000000000  # 2TB in bytes
+sudo ufw allow 11220/udp
 ```
 
-### Option B: Config File (`miner.toml`)
+If your provider has its own firewall, open the port there too.
 
-```toml
-# /var/lib/hippius/miner/miner.toml
-port = 3001
-hostname = "your.public.ip"
-storage_path = "data"
-max_storage = <Max_storage_Miners_Provide>
-```
+## 4. Run the Miner
 
-## 4. Create Data Directory
+Create the service. Change `User` if you do not run as `ubuntu`:
 
-```bash
-sudo mkdir -p /var/lib/hippius/miner/data
-sudo chown -R $USER:$USER /var/lib/hippius/miner
-```
-
-## 5. Run the Miner
-
-### Direct Run
-
-```bash
-cd /var/lib/hippius/miner
-export VALIDATOR_NODE_ID="185651f2fb19c919d40c3c58660cf463ebe7ded1c1a326eef4dad28292171cdb"
-export WARDEN_NODE_ID="70d27c756b0f9a71fc89a6e571c9bdf9e63f8531e125714d0f164be0e11e6846"
-export FAMILY_ID="<coldkey-SS58>"
-export PORT=3001
-export HOSTNAME="$(hostname -I | awk '{print $1}')"
-export STORAGE_PATH="data"
-export MAX_STORAGE=<Max_storage_Miners_Provide> 
-./miner
-```
-
-### As Systemd Service (Recommended)
-
-Create `/etc/systemd/system/hippius-miner.service` with the following content. Make sure to replace the placeholder values with your actual configuration:
-
-```ini
+```ini title="/etc/systemd/system/hippius-miner.service"
 [Unit]
 Description=Hippius Miner
-After=network.target
-Wants=network.target
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
 User=ubuntu
 WorkingDirectory=/var/lib/hippius/miner
 Environment="RUST_LOG=info"
-
-# Iroh networking (hippius relay)
-Environment="IROH_RELAY_URL=https://relay.hippius.com"
-
-# API Key (matches validator)
-Environment="ARION_API_KEY=Arion"
-
-# Storage capacity (in GB)
-Environment="STORAGE_CAPACITY_GB=100"
-
-# All node-specific configurations are passed as command-line arguments
-# to avoid duplication and ensure consistency
-ExecStart=/usr/local/bin/hippius/miner \
-    --validator-node-id 185651f2fb19c919d40c3c58660cf463ebe7ded1c1a326eef4dad28292171cdb \
-    --warden-node-id 70d27c756b0f9a71fc89a6e571c9bdf9e63f8531e125714d0f164be0e11e6846 \
-    --family-id <coldkey-SS58> \
-    --storage-path /var/lib/hippius/miner/storage \
-    --port 3001
-
+Environment="AUTO_UPDATE_DISABLED=true"
+ExecStart=/var/lib/hippius/miner/miner
 Restart=always
 RestartSec=10
 
@@ -149,173 +110,155 @@ RestartSec=10
 WantedBy=multi-user.target
 ```
 
-:::tip Note on Node IDs
-The validator and warden node IDs provided in this documentation are the current production values. If these values change, the documentation will be automatically updated. Always use the values provided in the latest version of this documentation.
-:::
-
-
-Enable and start:
-
 ```bash
-sudo cp miner /usr/local/bin/hippius/
 sudo systemctl daemon-reload
-sudo systemctl enable hippius-miner
-sudo systemctl start hippius-miner
-```
-
-:::note
-When the miner starts, it will generate a keypair and print the **miner node ID** to the logs. You will need this node ID for on-chain registration in the next step.
-
-Check the logs to find your miner node ID:
-
-```bash
-journalctl -u hippius-miner -f | grep "node_id"
-```
-:::
-
-## 6. Register Miner in Arion Pallet
-
-The miner **must be registered in the Arion pallet** before it can join the network and start mining. Without registration, you will see:
-
-- `FAMILY_REJECTED:node_id not registered on-chain (...)`
-
-:::info Coldkey Registration
-Before registering your miner in the Arion pallet, you need to have a registered coldkey. Please follow the coldkey registration steps in the blockchain node guide:
-
-📖 **[Follow the Coldkey Registration Guide](./running-blockchain-node#4-register-your-node-on-chain)**
-
-This includes:
-- Registering your coldkey (main account)
-- Optionally setting up a child account with proxy if needed
-
-Complete the coldkey registration first, then return here to register your **miner** in the Arion pallet.
-:::
-
-### Miner Registration in Arion
-
-After completing the blockchain node registration (coldkey or hotkey), proceed with registering your miner:
-
-#### Step 1: Get the Miner Node ID
-
-Get the **miner node ID** from the logs (printed when miner started):
-
-```bash
-journalctl -u hippius-miner -f | grep "node_id"
-# Copy the node_id value from the output
-```
-
-#### Step 2: Generate Miner Registration Signature
-
-To register your miner in the Arion pallet, you need to generate a cryptographic signature using the miner's keypair.
-
-**First, build the registration tool (if not already done):**
-
-```bash
-# Navigate to the rion repository root
-cd /path/to/arion
-
-# Build the tools package with the registration data generator
-cargo build --release -p tools --bin generate_registration_data
-
-# Binary will be at: target/release/generate_registration_data
-```
-
-**Ensure your miner keypair has secure permissions:**
-
-```bash
-# Check current permissions
-ls -la /var/lib/hippius/miner/data/keypair.bin
-
-# Set secure permissions (owner read/write only)
-chmod 600 /var/lib/hippius/miner/data/keypair.bin
-```
-
-**Generate the registration data:**
-
-```bash
-# Generate registration data for your miner
-./target/release/generate_registration_data \
-  --family <YOUR_FAMILY_ACCOUNT> \
-  --child <YOUR_CHILD_ACCOUNT> \
-  --miner-id 1 \
-  --keypair /var/lib/hippius/miner/data/keypair.bin
-
-# Example output:
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# MINER-1
-# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-# family:    5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY
-# child:     5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty
-#
-# node_id:   0x70d27c756b0f9a71fc89a6e571c9bdf9e63f8531e125714d0f164be0e11e6846
-# node_sig:  0x123abc...def (64 bytes)
-#
-# WARNING: These values are for one-time registration. Do not share publicly.
-```
-
-#### Step 3: Register Miner in Arion Pallet
-
-Now register your miner in the Arion pallet using the signature generated in Step 2.
-
-:::tip
-You can do this step from the [provider dashboard](/operators/getting-started#adding-a-node) instead: link your family account, open **Add a node → Storage node**, run the `generate_registration_data … --output-json` command it shows (with the chain's nonce), paste the JSON and sign with the family in your wallet extension.
-:::
-
-1. Navigate to [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/extrinsics)
-2. Go to **Developer → Extrinsics**
-3. Select your **coldkey account** (family/main account)
-4. Choose pallet: **arion**
-5. Choose extrinsic: **registerChild**
-6. Fill in the parameters (copy from Step 2 tool output):
-   - `family`: Your coldkey account address (AccountId32) - this is your main account for staking and governance
-   - `child`: Your hotkey account address (AccountId32) - this is the child account that will be used for mining operations
-   - `nodeId`: The `node_id` from tool output (paste the full `0x...` hex string as [u8;32])
-   - `nodeSig`: The `node_sig` from tool output (paste the full `0x...` hex string as [u8;64])
-7. Sign and submit the transaction
-
-![Register Child in Arion](/img/arion/register-child-arion.png)
-
-:::tip
-Make sure to copy the exact `node_id` and `node_sig` values from the `generate_registration_data` tool output. These are cryptographically linked and must match exactly.
-:::
-
-#### Step 4: Wait for Chain Registry Update
-
-Wait for the validator's `chain-registry-cache` to refresh (default poll is every 30s) and re-check miner logs.
-
-## 7. Verify Registration
-
-Check miner logs:
-
-```bash
+sudo systemctl enable --now hippius-miner
 journalctl -u hippius-miner -f
 ```
 
-Look for:
+:::note Automatic updates
+The miner can install new releases itself, but it then restarts its service with `systemctl`, which needs root. The service above runs as a normal user, so automatic updates are off: [update it yourself](#8-update-the-miner). To use automatic updates, run the service as root, remove the `AUTO_UPDATE_DISABLED` line and add `Environment="MINER_SERVICE_NAME=hippius-miner"`.
+:::
 
-```
-✅ Registered with validator via P2P
-```
+On the first start the miner creates its identity in `/var/lib/hippius/miner/data/miner/keypair.bin`. [Back it up](#backup--recovery) now.
 
-## 8. Monitor Health
+Until you complete the next step, the log shows `FAMILY_REJECTED`: the validator only accepts miners that are registered on chain.
+
+## 5. Register the Miner
+
+Your family (coldkey) adds the miner to the chain as a **child account**. The family account signs, and must already have a registered main node: see [Registering in the Hippius Blockchain](/earn/register-in-blockchain).
+
+:::warning New families cannot join at the moment
+As of December 2026 all 600 family slots are taken. The first miner of a new family fails with `TooManyFamilies` until a slot frees up. Check `arion` → `familyCount` in [Chain state](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate).
+:::
+
+### Deposit
+
+The first miner of a family is free, once. Every further miner reserves a deposit from the family account, currently **50,000 hALPHA**. The price is shared by the whole network: it doubles after each paid registration and halves every 24 hours, down to a floor of 50,000 hALPHA. You get the deposit back after you [deregister the miner](#deregister-a-miner).
+
+A family can run up to 35 miners.
+
+### Option A: Provider Dashboard
+
+The [provider dashboard](/operators/getting-started#adding-a-node) checks the limits for you, and you sign in your wallet extension.
+
+### Option B: Command Line
+
+You need `miner-cli` ([build from source](#build-from-source)) and a child account address that has never been registered. Put the family's seed phrase in a file only you can read, so it stays out of your shell history:
 
 ```bash
-# Check service status
-sudo systemctl status hippius-miner
+cd /var/lib/hippius/miner
+(umask 077; read -rs -p "Family seed phrase: " M; echo; printf '%s' "$M" > family.txt)
 
-# View recent logs
-journalctl -u hippius-miner --since "5 minutes ago"
+./miner-cli \
+  --chain-ws-url wss://rpc.hippius.network \
+  --family-mnemonic-file family.txt \
+  register-child --child-ss58 <your-child-ss58-address>
 
-# Check blob storage
-ls -la /var/lib/hippius/miner/data/blobs/
+shred -u family.txt
 ```
 
-## 9. Deregistering a Miner
+It reads the miner's key from `data/miner`, checks cooldowns, submits the transaction and prints `SUCCESS: Miner registered on-chain`.
 
-If you need to deregister your miner from the network, you can do so through the Arion pallet. The deregistration process involves two steps:
+### Option C: Polkadot.js Apps
+
+Use this if you prefer to sign in a browser wallet. You first create a signature with the miner's key, using a tool in the Arion repository. The tool is not part of the default build, so add it to the workspace once:
+
+```bash
+cd ~/arion
+sed -i 's/^    "miner-cli",$/    "miner-cli",\n    "tools",/' Cargo.toml
+cargo build --release -p tools --bin generate_registration_data
+
+./target/release/generate_registration_data \
+  --family <your-coldkey-ss58-address> \
+  --child <your-child-ss58-address> \
+  --miner-id 1 \
+  --keypair /var/lib/hippius/miner/data/miner/keypair.bin
+```
+
+`--miner-id` is only a label. If this miner was registered before, add `--nonce` with the value of `arion` → `nodeIdNonce` for its node ID.
+
+1. Open [Polkadot.js Apps → Extrinsics](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/extrinsics) and select your **family (coldkey) account**.
+2. Choose `arion` → `registerChild`.
+3. Fill in `family`, `child`, `nodeId` and `nodeSig` from the tool's output.
+4. Sign and submit.
+
+![Register Child in Arion](/img/arion/register-child-arion.png)
+
+### Registration Errors
+
+| Error | Cause | What to do |
+|---|---|---|
+| `FamilyNotRegistered` | The family has no registered main node | [Register it](/earn/register-in-blockchain) |
+| `TooManyFamilies` | All family slots are taken | Wait for a free slot |
+| `TooManyChildrenTotal`, `TooManyChildrenInFamily` | The network or your family is at its miner limit | Wait, or deregister a miner |
+| `InsufficientDeposit` | The family's free balance is below the deposit | Add hALPHA to the family account |
+| `ChildAlreadyRegistered`, `NodeIdAlreadyRegistered` | The account or the miner key is in use | Use a new child account, or deregister the old miner |
+| `ChildInCooldown`, `NodeIdInCooldown` | Deregistered less than 12 hours ago | Wait, then retry |
+| `InvalidNodeSignature` | Wrong key, family, child or nonce in the signature | Generate the signature again |
+| `BadOrigin` | Signed by another account | Sign with the family account |
+
+## 6. Verify
+
+Watch the log. The validator refreshes its copy of the chain about every 30 seconds:
+
+```bash
+journalctl -u hippius-miner -f | grep -i "registered with validator"
+```
+
+`Registered with validator via P2P` means the miner has joined the network. You can also look it up on [Hipstats](https://hipstats.com/nodes).
+
+## 7. Monitor Health
+
+```bash
+# Service status and recent logs
+sudo systemctl status hippius-miner
+journalctl -u hippius-miner --since "5 minutes ago"
+
+# Space used by stored shards
+du -sh /var/lib/hippius/miner/data/blobs
+```
+
+## 8. Update the Miner
+
+New versions are on the [releases page](https://github.com/thenervelab/arion/releases). Download next to the running binary, then swap it:
+
+```bash
+cd /var/lib/hippius/miner
+curl -fL -o miner.new https://github.com/thenervelab/arion/releases/latest/download/miner-linux-x86_64
+chmod +x miner.new
+./miner.new --version
+mv miner.new miner
+sudo systemctl restart hippius-miner
+```
+
+## Deregister a Miner
+
+Deregistering takes two steps, both signed by the family account:
 
 1. **Deregister** - Unregister the miner and enter unbonding period
 2. **Claim Unbonded** - Claim your deposit after the unbonding period ends
+
+From the command line, put the seed phrase in a private file as in [step 5](#option-b-command-line), and delete the file after each step:
+
+```bash
+cd /var/lib/hippius/miner
+
+# Step 1
+./miner-cli --chain-ws-url wss://rpc.hippius.network \
+  --family-mnemonic-file family.txt \
+  deregister-child --child-ss58 <your-child-ss58-address>
+shred -u family.txt
+
+# Step 2, after 7 days if you paid a deposit
+./miner-cli --chain-ws-url wss://rpc.hippius.network \
+  --family-mnemonic-file family.txt \
+  claim-unbonded --child-ss58 <your-child-ss58-address>
+
+shred -u family.txt
+```
+
+Or use Polkadot.js Apps as described below.
 
 ### Step 1: Deregister Child (Miner)
 
@@ -336,8 +279,9 @@ This will unregister your miner from the network and start the unbonding period 
 Once you deregister your miner:
 - The miner will be **immediately unregistered** from the network
 - Your miner will **stop receiving** storage assignments
-- Your deposit will enter an **unbonding period** (configured by the chain)
-- You **cannot re-register** the same child account until the cooldown period expires
+- Its **unpaid rewards are forfeited**
+- Your deposit enters a **7-day unbonding period**. A free miner has no deposit and can be claimed at once
+- You **cannot re-register** the same child account or miner key for **12 hours**
 :::
 
 ### Step 2: Claim Unbonded Deposit
@@ -356,10 +300,7 @@ After the unbonding period has ended, you can claim your deposit back.
 ![Claim Unbonded in Arion](/img/arion/claim-unbonded-arion.png)
 
 :::info Unbonding Period
-The unbonding period is set by the chain configuration and may vary. During this period:
-- Your deposit remains **locked** and cannot be claimed
-- The child account remains in **cooldown** and cannot be re-registered
-- After the period ends, you can call `claimUnbonded` to release your deposit
+The unbonding period is 100,800 blocks, about 7 days. Until it ends, `claimUnbonded` fails with `UnbondingNotReady`.
 
 To check if your unbonding period has ended, you can query the chain state in Polkadot.js Apps:
 - Go to **Developer → Chain State**
@@ -368,25 +309,52 @@ To check if your unbonding period has ended, you can query the chain state in Po
 - Enter your child account address to check the `unbonding_end` block number
 :::
 
+When the miner is deregistered, stop it and remove its data. Keep the keypair backup if you may register it again:
+
+```bash
+sudo systemctl disable --now hippius-miner
+sudo rm /etc/systemd/system/hippius-miner.service
+sudo systemctl daemon-reload
+rm -rf /var/lib/hippius/miner
+```
+
 ## Configuration Options
 
-| Option | Env Var | Description | Default |
-|--------|---------|-------------|---------|
-| `--validator-node-id` | `VALIDATOR_NODE_ID` | Validator P2P node ID | Required |
-| - | `WARDEN_NODE_ID` | Warden P2P node ID (for PoS audits) | Required |
-| `--port` | `PORT` | HTTP listen port | 3001 |
-| `--hostname` | `HOSTNAME` | Public IP/hostname | Required |
-| `--storage-path` | `STORAGE_PATH` | Data directory | `data` |
-| `--max-storage` | `MAX_STORAGE` | Max storage bytes | Required |
-| `--family-id` | `FAMILY_ID` | Miner family group | `default` |
-| `--relay-url` | `RELAY_URL` | Custom relay (optional) | Iroh public |
+Settings come from the command line first, then the environment, then `miner.toml`.
+
+| `miner.toml` | Env var | Flag | Description | Default |
+|---|---|---|---|---|
+| `network.hostname` | `HOSTNAME` | `--hostname` | Public IP or DNS name | Detected with STUN |
+| `network.p2p_port` | `P2P_PORT` | - | UDP port | `11220` |
+| `network.bind_ipv4` | `P2P_BIND_IPV4` | - | Address to bind and advertise | Default route |
+| `network.family_id` | `FAMILY_ID` | `--family-id` | Coldkey address of the family | `default` |
+| `network.relay_url` | `IROH_RELAY_URL` | - | Custom relay | Hippius relays |
+| `storage.path` | `STORAGE_PATH` | `--storage-path` | Directory for shards | `data/miner/blobs` |
+| `storage.paths` | `STORAGE_PATHS` | - | Several directories, one per disk | - |
+| `storage.data_dir` | - | - | Directory for the keypair and state | `data/miner` |
+| `storage.max_storage_gb` | `MAX_STORAGE_GB` | - | Storage limit in GB, `0` for none | `0` |
+| `validator.node_id` | `VALIDATOR_NODE_ID` | `--validator-node-id` | Validator node ID | Required |
+
+Relative paths start at the directory the miner runs in. The full list is in [`miner.example.toml`](https://github.com/thenervelab/arion/blob/main/miner/miner.example.toml).
+
+:::note `HOSTNAME` in a shell
+Bash sets `HOSTNAME` to the machine's name. If it is exported, it overrides `miner.toml`. The systemd service above is not affected.
+:::
 
 ## Troubleshooting
 
-### "Connection refused" to Validator
+### `unexpected argument '--port' found`
 
-- Check firewall: validator P2P UDP port must be open (validator is typically reachable via relay too)
-- Verify validator is running: `curl http://<validator>:3002/map`
+The miner has no `--port`, `--max-storage` or `--relay-url` flag. Use the settings in [Configuration Options](#configuration-options).
+
+### `FAMILY_REJECTED`
+
+The miner is not registered on chain, or `family_id` is not the family that registered it. Check [step 5](#5-register-the-miner).
+
+### Miner cannot reach the validator
+
+- Check that outgoing UDP is allowed and that UDP `11220` is open for incoming traffic
+- Check that `hostname` is your public IP, not a private address
 
 ### "Rate limited" on registration
 
@@ -394,22 +362,25 @@ To check if your unbonding period has ended, you can query the chain state in Po
 
 ### Miner not receiving shards
 
-- Verify P2P port 4433 is open and accessible
-- Check that hostname resolves to correct public IP
+- Verify that UDP port `11220` is open from outside your network
+- If Docker runs on the host, set `bind_ipv4` to your public IP
 
 ## Backup & Recovery
 
 ```bash
-# Backup keypair (important!)
-cp /var/lib/hippius/miner/data/keypair.bin ~/miner-keypair-backup.bin
+# Back up the miner's identity
+cp /var/lib/hippius/miner/data/miner/keypair.bin ~/miner-keypair-backup.bin
+chmod 600 ~/miner-keypair-backup.bin
 
-# Restore on new machine
-cp ~/miner-keypair-backup.bin /var/lib/hippius/miner/data/keypair.bin
+# Restore on a new machine, before the first start
+mkdir -p /var/lib/hippius/miner/data/miner
+cp ~/miner-keypair-backup.bin /var/lib/hippius/miner/data/miner/keypair.bin
+chmod 600 /var/lib/hippius/miner/data/miner/keypair.bin
 ```
 
 The keypair determines your miner's node ID - losing it means re-registering as a new miner.
 
 :::info How rewards are calculated
-Once your miner is registered and running, your rewards depend on bandwidth served, storage held, and uptime. The system recalculates weights every 6 hours and distributes rewards automatically. See [How Weights & Rewards Work](/learn/weights) for the full details.
+Once your miner is registered and running, your rewards depend on bandwidth served, storage held, and uptime. Rewards are paid automatically to the family account. See [How Weights & Rewards Work](/learn/weights) for the full details.
 :::
 
