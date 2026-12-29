@@ -85,7 +85,15 @@ A published container port is not open to the internet on its own. Inbound traff
 
 Both are explained in [Public IPv4 and firewall](/use/compute/networking).
 
+The example above publishes port 8080 on `127.0.0.1` only, so it is not reachable from outside either way. Publish it as `"8080:80"` first. Anyone with the URL can reach the app, so put your own sign-in in front of anything private. Then, from your own machine, this publishes it on an HTTPS address and prints the `url`:
+
+```bash
+hippius compute exposures create VM_ID --port 8080 --yes
+hippius compute exposures list VM_ID
+hippius compute exposures delete VM_ID EXPOSURE_ID --yes   # take it down
+```
+
 ## Good to know
 
-- Images and volumes use the VM's disk. Pick a size with room for them, or [resize the VM](/use/compute/resize) later.
+- Images and volumes use the VM's disk. Pick a size with room for them: the disk can't grow later, and [a resize](/use/compute/resize) changes only vCPUs and memory.
 - [VM backups](/use/compute/vm-backups) copy the whole encrypted disk, Docker data included.

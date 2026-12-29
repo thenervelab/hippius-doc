@@ -76,9 +76,17 @@ A VM can't be deleted during a resize. Wait for the resize to end, then delete i
 
 New resources can't be created while your account deletion is pending. Cancel the deletion first if you want to keep using Compute.
 
+## `hippius compute vms ssh` says "Permission denied (publickey)"
+
+`hippius` runs your system's `ssh`. Pass the VM's private key with `--identity-file`, and check the username with `--user`. See [SSH troubleshooting](/use/virtual-machines#ssh-troubleshooting).
+
+## A sealed VM does not come back after a reboot or resize
+
+It is waiting for your key, even if the API says `running`. Run `hippius compute vms unlock <vm_id>`. See [Sealed VMs](/use/compute/sealed-customer-keys#step-3-unlock-after-start-reboot-or-host-maintenance).
+
 ## Error codes in API responses
 
-If you call the API directly, refusals come with an HTTP status and, for most of them, a machine-readable code. It is in `code`, or in `error` with a sentence in `detail` for the public IPv4, firewall, resize and backup endpoints. The most common:
+If you call the API directly, refusals come with an HTTP status and, for most of them, a machine-readable code. It is in `code`, or in `error` with a sentence in `detail` for the public IPv4, firewall, resize and backup endpoints. `hippius` prints the same code under `error.details`. The most common:
 
 | Code | HTTP status | Meaning |
 |---|---|---|
@@ -95,6 +103,7 @@ If you call the API directly, refusals come with an HTTP status and, for most of
 | `resize-in-flight` | 409 | The VM is being resized. |
 | `resize-cooldown` | 429 | The VM was resized a moment ago. `retry_after_s` says when to retry. |
 | `job-in-flight` | 409 | Another operation is running on the VM. |
+| `no-miner-at-tier` | 409 | No server in that region has the OS disk tier right now. Pick another tier or region. |
 | `disk-tier-not-offered` | 409 | That OS disk tier isn't sold, or not for this size (HDD goes up to Large). Pick another tier. |
 | `dedicated-pinned` | 409 | Dedicated disks were asked for with backups or failover. A VM with dedicated disks can't have them. |
 | `dedicated-not-with-app` | 409 | Dedicated disks are offered on plain VMs only, not with an application. |

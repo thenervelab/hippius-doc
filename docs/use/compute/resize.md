@@ -38,6 +38,20 @@ A progress view follows the resize step by step. It carries on if you close the 
 
 A size can be greyed out with the reason next to it, for example when no server can take it right now. A card that says **Moves to another server first** means the VM has to move before it can grow, which takes longer.
 
+## Resize from the command line
+
+See [From the command line](/use/virtual-machines#from-the-command-line) to install and sign in to `hippius`.
+
+```bash
+hippius compute vms resize-options VM_ID          # sizes, hourly prices, and whether a resize can start now
+hippius compute vms resize VM_ID --flavor medium --yes
+hippius compute vms resize-status VM_ID RESIZE_ID # until status is done or failed
+```
+
+`vms resize` returns as soon as the resize has started. `RESIZE_ID` is `resize.id` in its answer. Add `--dry-run` in place of `--yes` to print the request without sending it. `resize-options` gives prices in base units (10^18 = $1) per hour.
+
+On a [Sealed VM](/use/compute/sealed-customer-keys), the resized VM waits for your key. Run `hippius compute vms unlock VM_ID` while the resize shows `relaunching`. Unlock it so the resize can finish.
+
 ## Downtime
 
 <Unordered>
@@ -67,7 +81,7 @@ If it says **The resize did not complete**, [contact support](/use/console/suppo
 | Only a running VM can be resized. | Wait until the VM has finished provisioning. A stopped VM can be resized. |
 | This VM is starting or stopping. | Try again in a minute. |
 | Another operation is running on this VM. | Wait for it (for example a restore) to finish. |
-| This VM was resized a moment ago. | You can resize again 10 minutes after the last resize. The dialog shows when. |
+| This VM was resized a moment ago. | You can resize again 10 minutes after the last resize. The dialog shows when. In `hippius` this is `resize-cooldown`, with `retry_after_s` seconds to wait. |
 | This VM was already resized while stopped. | Start it once, then resize again. |
 | A stopped VM can only get more (or less) of both vCPU and memory. | To trade one for the other, for example more vCPUs and less memory, start the VM first. |
 | No server can take this size right now. | Try again later, or pick another size. |

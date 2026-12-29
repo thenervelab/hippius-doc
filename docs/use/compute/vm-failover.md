@@ -46,13 +46,14 @@ There are two modes:
 
 ### Where automatic failover is offered
 
-Automatic failover needs a pair of compatible servers in the region, so that one can restart the VMs of the other, and backups stored in that region. Today, it is offered in France (FR) only:
+Automatic failover needs a pair of compatible servers in the region, so that one can restart the VMs of the other, and backups stored in that region. Today, it is offered in France (FR) and the Netherlands (NL). `hippius compute backups options` lists the regions in `failover_auto_regions`:
 
 | Region | Automatic failover |
 |---|---|
 | France (FR) | Offered. |
-| Netherlands (NL) | Not offered yet: the region has no second compatible server to restart a VM on. |
-| Australia (AU) | Not offered yet: backups of Australian VMs are kept outside the region, and the region has a single server. |
+| Netherlands (NL) | Offered. |
+| Australia (AU) | Not offered yet: backups of Australian VMs are kept outside the region. |
+| United States (US) | Not offered yet: backups of US VMs are kept outside the region. |
 
 In a region where it isn't offered, the console explains why next to the switch. Support can still fail a VM over manually if it has backups. More regions will offer automatic failover as servers are added to them.
 
@@ -69,7 +70,7 @@ To survive the loss of a whole region, run your own redundancy across regions. S
 
 ### Turn on automatic failover at creation
 
-When you [create a VM](/use/virtual-machines#6-add-ons), turn on **Automatic backups**, then the **Automatic failover** switch under them. The switch is shown only once you pick a region where automatic failover is offered. In another region, the form says why instead, for example **Automatic failover isn't offered in Netherlands yet: no pair of servers in this region can fail over yet.** If you leave the region on automatic placement, it asks you to pick a region where it is offered.
+When you [create a VM](/use/virtual-machines#6-add-ons), turn on **Automatic backups**, then the **Automatic failover** switch under them. The switch is shown only once you pick a region where automatic failover is offered. In another region, the form says why instead. If you leave the region on automatic placement, it asks you to pick a region where it is offered.
 
 The summary then lists **Automatic failover: On**. A VM launched with automatic failover is placed on a server that has a failover partner. Until the VM is running, the **Failover** section of its **Backups** panel says **Automatic failover was asked for at launch: it is turned on with the backups once the VM is running.** If it can't be turned on then, the section says why, for example **Automatic failover could not be enabled: …** followed by **Backups are on; failover stays manual.**
 
@@ -85,14 +86,26 @@ Automatic failover needs at least one complete backup, a region where it is offe
 |---|---|---|
 | Turn on backups to use automatic failover. | Backups are off, and a failover restores the VM from its latest backup. [Turn on scheduled backups](/use/compute/vm-backups#turn-on-backups). | `backups-off` |
 | Available once the first backup is complete. | There is no backup to restart from yet. Wait for the first full backup to finish. | `no-point` |
-| Not offered in this VM's region yet. | The region's backups aren't stored in the region, as in Australia. Support can still fail the VM over manually. | `region-backups-not-local` |
-| No pair of servers in this region can fail over yet. | The region has no two compatible servers that can restart each other's VMs, as in the Netherlands. Support can still fail the VM over manually. | `no-failover-capable-host` |
+| Not offered in this VM's region yet. | The region's backups aren't stored in the region, as in Australia and the United States. Support can still fail the VM over manually. | `region-backups-not-local` |
+| No pair of servers in this region can fail over yet. | The region has no two compatible servers that can restart each other's VMs. Support can still fail the VM over manually. | `no-failover-capable-host` |
 | Not available on this VM's server: no compatible server in its region to restart it on. | The region can fail over, but the VM's own server has no failover partner. Support can still fail the VM over manually. To get automatic failover, launch a new VM with it turned on: it is placed on a server that has a partner. | `no-failover-peer` |
 | Not available yet. | Automatic failover is turned off on the platform for now. | `disabled` |
 
 Automatic failover is active only after the first full backup. Until then, and whenever one of these becomes true later, for example after a reboot, the toggle stays on but shows a warning such as **On, but not effective until the next backup completes.** The VM can't be failed over automatically until the cause is gone.
 
 Turning off backups also turns off automatic failover. Turning backups back on doesn't turn it back on.
+
+### From the command line
+
+```bash
+hippius compute vms create --flavor small --name web-1 --image ubuntu --region FR \
+  --ssh-public-key-file ~/.ssh/id_ed25519.pub --backup-interval 900 --failover auto --yes
+hippius compute backups policy update VM_ID --interval 900 --failover auto --yes   # existing VM
+hippius compute backups policy get VM_ID      # failover_mode, failover_auto_eligible, failover_auto_blocker
+hippius compute vms failovers VM_ID           # the VM's last 10 failovers
+```
+
+`--failover manual` turns automatic failover off. See [From the command line](/use/virtual-machines#from-the-command-line) to install and sign in.
 
 ### During and after a failover
 
@@ -125,7 +138,7 @@ Failover never crosses regions (see [No cross-region failover](#no-cross-region-
 A placement group keeps your VMs on different servers. Two VMs of the same account in the same placement group are never placed on the same server.
 
 <Unordered>
-  <li>Set it when you create a VM: in the <strong>Finalize details</strong> step, open <strong>Advanced options</strong> and fill in <strong>Placement group (optional)</strong>. Through the API, it is the optional <code>placement_group</code> field. A name is 1 to 64 lowercase letters, digits and hyphens, for example <code>web-tier</code>. Any other name is refused.</li>
+  <li>Set it when you create a VM: in the <strong>Finalize details</strong> step, open <strong>Advanced options</strong> and fill in <strong>Placement group (optional)</strong>. From the command line, pass <code>--placement-group web-tier</code> to <code>hippius compute vms create</code>, and list your groups with <code>hippius compute placement-groups</code>. Through the API, it is the optional <code>placement_group</code> field. A name is 1 to 64 lowercase letters, digits and hyphens, for example <code>web-tier</code>. Any other name is refused.</li>
   <li>It is fixed at creation. You can't add a VM to a group, or move it to another, later.</li>
   <li>The form suggests the groups you already use, with how many VMs each has. When placement groups aren't available, the form has no <strong>Advanced options</strong>, and a launch that sets one is refused with <strong>Placement groups can't be used right now</strong>: launch without a placement group, or try again later.</li>
   <li>If no server can take the VM apart from the other VMs of its group, the launch fails with <code>placement-anti-affinity-unsatisfiable</code>. Launch it in another group, or without one.</li>
