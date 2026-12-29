@@ -15,8 +15,7 @@ Open it from **Storage & Plan** in the sidebar, under **ACCOUNT**. Two other pla
 - The plan name in the top bar, which reads "No plan" when you have none (shown in capitals, "NO PLAN"). When you need more space, an **Upgrade** button appears beside it. When your account balance won't cover the next renewal, a **Top up** button appears instead.
 - The storage card at the bottom of the sidebar, with **Upgrade plan**, **Top up** or **Manage plan**. If it says "Couldn't load storage", the app could not reach our servers; check your connection and try again.
 
-<Screenshot src="/img/desktop/billing-settings.png" alt="The Storage & Plan page in the desktop app" dark />
-{/* shot-todo: storage-plan | harness */}
+<Screenshot src="/img/desktop/billing-settings.png" alt="The Storage & Plan page in the desktop app: a storage card showing 212 GB of 2 TB used with an Upgrade button, an Account Balance card with $12.48 and a Top up button, and plan cards for Free, Starter, Plus (marked Current plan), Max and Scale, each with its price, storage and a Choose button" dark raw />
 
 Your plan gives you storage. Your account balance is money you can pay with. Topping up adds money, not space: to get more space, choose a bigger plan.
 
@@ -64,8 +63,7 @@ The card of the paid plan you're on also has a menu (the ⋮ button beside its n
    - **Account Balance**: the plan is paid from your account balance, and so is each renewal. If your balance is too low, the dialog says "Not enough in your account balance for this plan. Top up, or pay by card." and offers **Top up**, which opens the top up on drive.hippius.com in your browser. To top up by card inside the app, close the dialog and use **Top up** on the **Account Balance** card.
 3. Press **Pay** (new plan) or **Confirm** (moving up or down from a paid plan).
 
-<Screenshot src="/img/desktop/billing-subscribe.png" alt="Choosing how to pay for a plan" dark />
-{/* shot-todo: storage-plan-change-dialog | harness */}
+<Screenshot src="/img/desktop/billing-subscribe.png" alt="The dialog for subscribing to Starter Plan at $4 a month, with two Pay with choices, Card and Account Balance ($12.48 available), a note that checkout opens on Stripe, and Cancel and Pay buttons" dark raw />
 
 What happens next:
 
@@ -74,8 +72,7 @@ What happens next:
 
 You're done when the app says "You're subscribed to" with your plan name, and **Current plan** shows on that plan's card. Press **Continue** to go back to the page.
 
-<Screenshot src="/img/desktop/billing-subscribed.png" alt="Plan subscribed confirmation" dark />
-{/* shot-todo: storage-plan | harness */}
+<Screenshot src="/img/desktop/billing-subscribed.png" alt="The confirmation that says You're subscribed to Starter Plan, with a Continue button" dark raw />
 
 Moving to a bigger plan takes effect once it's paid. When a move to a smaller plan is booked for the end of your paid period, the app says "Your plan changes to &lt;plan&gt; on &lt;date&gt;", and the smaller plan's card shows **Scheduled** until then. To stay on your current plan, press **Choose** on it again. A downgrade is refused if you are already storing more than the smaller plan holds: delete files and empty Trash first.
 
@@ -92,7 +89,7 @@ For **BTC**, **USDC**, **TAO** and **hAlpha**, your wallet has to connect in a b
 
 You're done when the new amount shows on the **Account Balance** card. The app reads your balance again each time you come back to its window.
 
-{/* shot-todo: top-up-dialog | harness */}
+<Screenshot src="/img/desktop/billing/top-up.png" alt="The Top up dialog with Card chosen as the method, One time as the frequency and $25 as the amount, a Balance after line of $37.48, and a Pay $25.00 button" dark raw />
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
@@ -137,8 +134,7 @@ You're done when the banner says "You now pay by card" or "You now pay from Acco
 2. Read the dialog "Cancel &lt;plan&gt;?". It says when the plan ends and what you're on afterwards.
 3. Press **Cancel plan** to go ahead, or **Keep &lt;plan&gt;** to back out.
 
-<Screenshot src="/img/desktop/billing-cancel.png" alt="The cancel plan dialog" dark />
-{/* shot-todo: storage-plan-cancel-dialog | harness */}
+<Screenshot src="/img/desktop/billing-cancel.png" alt="The Cancel Plus dialog: it shows the date the plan ends and the Free plan you move to, warns what happens if you store more than Free holds, and has Keep Plus and Cancel plan buttons" dark raw />
 
 Depending on how your plan is billed, it either stays active until the end of the period you paid for ("&lt;plan&gt; stays active until &lt;date&gt; and is not renewed.") or ends as soon as you confirm. The dialog tells you which. While a cancelled plan is still active, you can press **Resume &lt;plan&gt;** on its card to keep it, and nothing changes.
 
@@ -172,8 +168,7 @@ The app tells you in a banner on Overview and My Drive, and in a dialog when an 
 | A plan button is greyed out with "Managed in your Stripe billing portal" (or Hippius Console, the App Store, Google Play or another store) | Your plan was bought somewhere else, so the desktop app can't change it. | Change or cancel the plan where you bought it. The app picks up the change. |
 | A plan button is greyed out with "A plan payment is still being charged" | A payment for your plan is still going through. | Wait a few minutes and open the page again. |
 
-<Screenshot src="/img/desktop/billing-no-plan-banner.png" alt="The banner shown when an account has no storage plan" dark />
-{/* shot-todo: storage-plan-free | harness */}
+<Screenshot src="/img/desktop/billing-no-plan-banner.png" alt="The Overview page of an account with no plan: a red banner says You don't have a subscription plan, that files are deleted after 30 days without a plan and nothing new can be uploaded, with a See storage plans button" dark raw />
 
 ## Payments, invoices and billing details {#invoices}
 
