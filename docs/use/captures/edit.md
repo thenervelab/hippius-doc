@@ -3,7 +3,7 @@ id: edit
 title: Edit a Screenshot
 sidebar_label: Edit a Screenshot
 slug: /use/captures/edit
-description: Mark up a screenshot or any picture in your Hippius Drive with arrows, shapes, text, highlights, numbered steps, blur and pixelate, crop it, then save a copy or replace the original.
+description: Mark up a screenshot or any picture in your Hippius Drive with arrows, shapes, text, highlights, numbered steps, blur and pixelate, crop it, copy it, then save a copy or replace the original, in the desktop app or in Hippius Drive on the web (drive.hippius.com).
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -13,16 +13,16 @@ import Screenshot from '@site/src/components/Screenshot';
 
 A screenshot often needs a little help: an arrow to the button that matters, a box around the error, or a blur over a name you shouldn't be sending. The Hippius editor does that without leaving Hippius, and the edited picture stays encrypted like everything else.
 
-You can edit any PNG or JPEG in your drives, not just screenshots. The console opens WebP pictures too.
+You can edit any PNG or JPEG in your drives, not just screenshots. Hippius Drive on the web opens WebP pictures too.
 
 ## Open the editor
 
 <Unordered>
-  <li><strong>In the console</strong>: open the row menu of a picture in Captures or any drive and choose <BgStyledText>Edit</BgStyledText>. You may be asked for your unlock password first, because the picture is decrypted on your computer to be drawn on.</li>
-  <li><strong>In the desktop app</strong>: choose <BgStyledText>Edit image</BgStyledText> from a picture's menu in Drive or Captures, press <BgStyledText>Edit</BgStyledText> in the viewer, click the picture on the card right after a screenshot, or click the arrow on the Screenshot tile in your menu bar (the system tray on Windows and Linux) and choose <strong>Annotate an image</strong> to open any picture on your computer.</li>
+  <li><strong>In the desktop app</strong>: choose <BgStyledText>Edit image</BgStyledText> from a picture's menu in My Drive or Captures, or from the viewer's menu. Right after a screenshot, click the picture on its card, or choose <strong>Edit screenshot</strong> in the card's More menu. To open any picture on your computer, click the arrow on the <strong>Screenshot</strong> tile in your menu bar (the system tray on Windows and Linux) and choose <strong>Annotate an image…</strong>.</li>
+  <li><strong>On drive.hippius.com</strong>: open the menu of a picture in Captures or any drive and choose <BgStyledText>Edit</BgStyledText>. If your Drive is locked, you're asked for your unlock password first, because the picture is decrypted on your computer to be drawn on.</li>
 </Unordered>
 
-In the desktop app you can edit pictures in your own drives. In the console you can also edit pictures in a drive shared with you, as long as you're an Editor or a Manager there; Viewers aren't offered Edit.
+In the desktop app you can edit pictures in your own drives. On drive.hippius.com you can also edit pictures in a drive shared with you, as long as you're an Editor or a Manager there; Viewers aren't offered Edit.
 
 ## The tools
 
@@ -34,14 +34,16 @@ In the desktop app you can edit pictures in your own drives. In the console you 
 | **Line** | L | Underlining or connecting |
 | **Rectangle** and **Ellipse** | R, E | Drawing a box or a circle around something |
 | **Text** | T | Adding a note |
-| **Pen** | D | Drawing freehand (in the console) |
+| **Pen** | D | Drawing freehand (on drive.hippius.com only) |
 | **Highlighter** | M | Marking text the way a highlighter pen would |
 | **Numbered step** | C | Numbered dots for step-by-step instructions |
 | **Blur** and **Pixelate** | B, P | Hiding names, email addresses, passwords or anything private |
 
-<Screenshot src="/img/console/captures/editor.png" alt="The screenshot editor with a rectangle and an arrow drawn on a screenshot" dark raw />
+{/* shot-todo: the screenshot editor with a rectangle and an arrow drawn on a screenshot (desktop and drive.hippius.com) | harness, drive-harness */}
 
-Each tool can take a colour and a thickness (thin, medium or thick). Undo and redo work as you'd expect.
+Each tool can take a colour and a thickness (thin, medium or thick). Undo and redo work as you'd expect, and the zoom controls fit the picture to the window (<BgStyledText>Command 0</BgStyledText> or <BgStyledText>Ctrl 0</BgStyledText>).
+
+To paste the edited picture straight into a chat or a document without saving it, press **Copy image** at the top of the editor (<BgStyledText>Command C</BgStyledText> or <BgStyledText>Ctrl C</BgStyledText>).
 
 :::tip Hide private things properly
 Use **Blur** or **Pixelate** rather than drawing a box over something. They change the picture's pixels, so what's underneath is gone from the saved file, not just covered.
@@ -49,7 +51,7 @@ Use **Blur** or **Pixelate** rather than drawing a box over something. They chan
 
 ## Save your edits
 
-When you save, Hippius asks how:
+When you save a picture that's in your drive (the save button, or <BgStyledText>Command S</BgStyledText> / <BgStyledText>Ctrl S</BgStyledText>), Hippius asks how, in a dialog titled *Save your edits*:
 
 <Unordered>
   <li><strong>Save as a copy</strong> (the default) adds a new picture next to the original, with <code>(edited)</code> in its name, for example <code>Screenshot 2026-10-12 at 14.03.11 (edited).png</code>. The original, and any link to it, stay as they were.</li>
@@ -64,9 +66,9 @@ There's one exception. In the desktop app, when you open the editor from the car
 
 That's why **Save as a copy** is the default: the copy gets its own link when you share it, and nothing you've already sent changes under anyone's feet.
 
-In the desktop app you can skip the question. In [Settings, Screenshots &amp; Recording](/use/desktop/settings#screenshots--recording), **When saving an edited image** can be set to **Ask**, **Save a copy** or **Replace the original**. Picking **Remember my choice** in the save dialog sets the same thing.
+In the desktop app you can skip the question. In [Settings, Screenshots &amp; Recording](/use/desktop/settings#screenshots--recording), **When saving an edited image** can be set to **Ask**, **Save a copy** or **Replace**. Ticking **Remember my choice** in the save dialog sets the same thing.
 
-A picture you open with **Annotate an image** from outside your drives is saved as a new screenshot with its own link, and the file on your computer is left as it was.
+A picture you open with **Annotate an image…** from outside your drives is saved with **Save to Captures**, as a new screenshot with its own link, and the file on your computer is left as it was.
 
 ## Where to go next
 
