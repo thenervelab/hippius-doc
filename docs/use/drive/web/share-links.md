@@ -92,7 +92,7 @@ Turn on **Ask for email** and viewers confirm their email with a code before the
 
 Under **Allow list** you can go further: type emails or whole domains under **Only allow** to let only those people in, or under **Block** to keep them out. Each list takes up to 500 entries. The block list wins over the allow list.
 
-When the allow list turns someone away, you can get a "Refused viewers" email with a button that asks "Let {email} open your file?". Press **Allow** to add them to the list. Anyone holding the link can type any address, so the email tells you what was typed, not who tried.
+When the allow list turns someone away, you can get a "Refused viewers" email with a button that asks "Let \{email\} open your file?". Press **Allow** to add them to the list. Anyone holding the link can type any address, so the email tells you what was typed, not who tried.
 
 ### Ask people to accept an NDA {#ask-people-to-accept-an-nda}
 
@@ -102,7 +102,7 @@ With an NDA on the link, anyone who opens it reads your terms first, and the fil
 2. To start from something ready made, open **Choose an NDA** and pick one of your saved NDAs or a template: **Mutual NDA**, **One-way NDA** or **Confidentiality notice**. Or type or paste your own text.
 3. Press **Save**.
 
-Your text can include `{date}` (the day they open it), `{file_name}` and `{viewer_email}` (the email they confirmed, on a link that uses **Ask for email**). A line like "Recipient: {viewer_email}" is left out when the email isn't known.
+Your text can include `{date}` (the day they open it), `{file_name}` and `{viewer_email}` (the email they confirmed, on a link that uses **Ask for email**). A line like "Recipient: \{viewer_email\}" is left out when the email isn't known.
 
 Press **Save to my NDAs** to keep a text for next time. You can keep up to 50 saved NDAs. They are end-to-end encrypted with your account's key, so your Drive must be unlocked to see them. Each link keeps its own copy of the text, so changing a saved NDA later doesn't change links that already use it. The text on one link can be up to 64 KB.
 

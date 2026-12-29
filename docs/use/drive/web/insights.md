@@ -11,7 +11,7 @@ You sent a proposal. Did they open it, did they read past page two, did they com
 ## Before you start {#before-you-start}
 
 - You're signed in at [drive.hippius.com](https://drive.hippius.com). Names, emails and comments are end-to-end encrypted with the link's key, so unlock your Drive with your unlock password {/* link-todo: /use/drive/web/unlock-password */} to read them.
-- Insights need a paid Drive plan (Starter or higher). On the Free plan the page shows a blurred sample of what a paid plan adds.
+- Insights need a paid Drive plan (Starter or higher) to count views and show who viewed. On the Free plan the page shows a link's totals and a blurred sample of the rest.
 - The link counts views only while its **Insights** switch is on. On a paid plan it starts on for PDF, Word and PowerPoint files, screenshots, recordings and folder links. See [Count views, comments and reactions](/use/drive/web/share-links#views-comments-and-reactions).
 
 ## Open a link's insights {#open-insights}

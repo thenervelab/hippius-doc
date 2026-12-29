@@ -93,7 +93,7 @@ When someone invites you, you get an email or a link that opens on drive.hippius
 2. If you're signed out, press **Sign in to join** and sign in with the account the invite was sent to. If asked, unlock with your unlock password, or press **Set unlock password** if you don't have one yet.
 3. Press **Join drive** (or **Join folder**).
 
-You're done when you see "You joined {name}" and the drive opens. It's in **Shared**, tab **Shared drives**.
+You're done when you see "You joined \{name\}" and the drive opens. It's in **Shared**, tab **Shared drives**.
 
 If you see "Waiting to join", the owner's browser needs to hand over the drive's key: you'll join as soon as they approve, so keep the page open or come back to the link later. The page shows your invite key fingerprint. If the owner asks before approving, read it out: they should see the same account and fingerprint. You can find it any time in Settings, Security, **Invite key** {/* link-todo: /use/drive/web/settings */}.
 
@@ -104,7 +104,7 @@ If you see "Waiting to join", the owner's browser needs to hand over the drive's
 Open the drive and choose the **Members** tab, or choose **Manage access** from the drive's menu. Owners and Managers can change things here; everyone else sees who has access.
 
 - **People with access.** Change someone's role, approve someone who is waiting, or remove them ("Remove this member", **Remove**). Someone you remove loses access straight away.
-- **Pending invites.** Email invites nobody has used yet. Cancel one with "Cancel the invite to {address}?" and **Cancel invite**.
+- **Pending invites.** Email invites nobody has used yet. Cancel one with "Cancel the invite to \{address\}?" and **Cancel invite**.
 - **Invite links.** Each link's role, expiry and uses left. **Revoke** ends a link. **Replace link** swaps an old link that carries the drive's key for one that doesn't.
 
 Search with "Search people, invites and links".
@@ -114,7 +114,7 @@ Search with "Search people, invites and links".
 ## Leave a shared drive {#leave}
 
 1. In **Shared**, tab **Shared drives**, open the menu on the drive and choose **Leave drive** (or **Leave folder** for a folder shared with you).
-2. In "You're about to leave {name}", press **Leave drive**.
+2. In "You're about to leave \{name\}", press **Leave drive**.
 
 You lose access to the drive and anything added to it later. Files you already downloaded stay on your device. To come back, ask for a new invite.
 
@@ -130,7 +130,7 @@ The owner doesn't leave their own drive: they delete it, which can't be undone b
 | "This invitation was sent to a different email address." | You're signed in with another account. | Sign out and sign in with the invited address. |
 | "This invite has expired" | It ran out, was used up or was cancelled. | Ask whoever sent it for a new one. |
 | "This invite link is not valid" | The link was copied incompletely. | Copy the whole link again, or ask for a new one. |
-| "This address was invited to this drive a few minutes ago. Try again in {wait}." | You just invited this address. | Wait, or send an invite link. |
+| "This address was invited to this drive a few minutes ago. Try again in \{wait\}." | You just invited this address. | Wait, or send an invite link. |
 | "You've sent too many invites to this address today.", "You've sent too many invites in the last hour.", "You've sent too many invites today." or "This drive has sent too many invites today." | Email invites are rate limited. | Wait the time shown, or press **Create invite link** and send it yourself. |
 | "Your Drive is locked. Unlock it to invite people." | Inviting needs your unlock password. | Unlock your Drive. |
 
