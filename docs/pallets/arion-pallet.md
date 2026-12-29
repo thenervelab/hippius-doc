@@ -31,8 +31,6 @@ Read from the live chain in December 2026:
 
 | Setting | Value | Where to check |
 |---|---|---|
-| Families | 600 of 600 in use | `FamilyCount`, constant `MaxFamilies` |
-| Active children | 680 of 1,000 in use | `TotalActiveChildren`, constant `MaxChildrenTotal` |
 | Children per family | 35 | constant `MaxChildrenPerFamily` |
 | Children without a deposit | 1 per family, once | `FreeChildSlotsPerFamily` |
 | Base deposit | 50,000 hALPHA | `BaseChildDepositValue` |
