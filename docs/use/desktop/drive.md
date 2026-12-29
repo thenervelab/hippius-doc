@@ -1,515 +1,325 @@
 ---
 id: drive
-title: Drive
-sidebar_label: Drive
+title: Your files and sync
+sidebar_label: My Drive
 slug: /use/desktop/drive
-description: Manage your Drive in Hippius Desktop — sync folders across your devices, upload and browse files, star what you use most, search your whole account, and keep everything end-to-end encrypted.
+description: Work with your files in the Hippius Drive desktop app. Open, preview, rename, move, star and delete files, choose what syncs to this computer, solve sync conflicts, pause a folder, and stop syncing or delete a drive.
 ---
 
-import Ordered from '@site/src/components/Ordered';
-import Unordered from '@site/src/components/Unordered';
-import BgStyledText from '@site/src/components/BgStyledText';
-import BgStyledIconWithText from '@site/src/components/BgStyledIconWithText';
-import Icon from '@site/src/components/Icon';
 import Screenshot from '@site/src/components/Screenshot';
 
-## Introduction
+**My Drive** is where your files live in the desktop app. Everything you sync from this computer, and every drive you sync on your other computers, is listed there. This page covers what you can do with those files once they are in Hippius Drive: open and preview them, keep them tidy, decide what syncs to this computer, and clean up when you no longer need something.
 
-Your **Drive** is where your files live in Hippius Desktop. It is powered by the Hippius File System, a distributed approach to storage built with a strong focus on security and privacy. All files are encrypted on your device before syncing to the Hippius network, so only you can read them.
-
-The desktop app supports **multi-folder sync**, allowing you to sync multiple folders from your device simultaneously. Each folder syncs independently and can be managed, paused, or removed individually.
-
-## Encryption {#encryption}
-
-Hippius uses end-to-end encryption to protect your files. Every file is encrypted on your device before it leaves your machine, so the Hippius network only ever stores ciphertext that no one else can read.
-
-### How It Works
-
-When you sign in for the first time, the app prompts you to set an **unlock password**. This password is used to derive a cryptographic key from your mnemonic seed. That key encrypts and decrypts every file in your sync folders.
-
-<Ordered>
-  <li>Files are encrypted <strong>locally</strong> on your device before upload.</li>
-  <li>Files are decrypted <strong>locally</strong> on your device after download.</li>
-  <li>The Hippius network and servers never see your plaintext data.</li>
-</Ordered>
-
-You do not need to set a separate encryption password. Your unlock password handles both file encryption and account recovery automatically.
-
-:::danger Important
-Your unlock password cannot be recovered. If you forget it, you will need your mnemonic seed to restore access to your files. Store both your password and mnemonic seed safely.
+:::info Before you start
+- The Hippius Drive desktop app is installed and you are signed in. See [Install the desktop app](/use/desktop/getting-started) and [Sign in and find your way around](/use/desktop/using-the-app).
+- You have set an unlock password (the app asks for it after your first sign-in).
+- To add files, see [Sync your first folder](/use/desktop/using-the-app#set-up-your-first-sync-folder) and the upload steps on the same page{/* link-todo: /use/desktop/using-the-app#upload */}.
 :::
 
-### What the Unlock Password Does
+## Your files are encrypted on this computer {#encryption}
 
-Your unlock password serves multiple purposes:
+Every file is encrypted on your computer before it uploads, so Hippius only ever stores a copy nobody else can read. Files are decrypted on your device when you open or download them.
 
-| Purpose                 | Description                                                                           |
-| ----------------------- | ------------------------------------------------------------------------------------- |
-| **File encryption**     | Encrypts and decrypts files on your device during sync                                |
-| **Multi-device access** | Lets you access your files when you log in on a new device                            |
-| **Console access**      | Lets you preview and download files on [Hippius Console](https://console.hippius.com) |
+The same files open on your other computers, in the mobile app, and on the web at [drive.hippius.com](https://drive.hippius.com). Each new place asks for your unlock password, so it can unlock your files there.
 
-The app sets up encryption automatically using your unlock password, so you only need to remember one password for everything.
+## Your unlock password {#unlock-password}
 
-:::info When is the unlock password required?
+Your unlock password is the one password that opens your files on a new computer, on your phone and on the web. When you set it, the app also keeps an encrypted backup of your account key on Hippius, sealed with this password, so a new device can unlock your files without your recovery seed.
 
-<Unordered>
-  <li><strong>First login</strong>: The app prompts you to set your unlock password right after signing in for the first time.</li>
-  <li><strong>New device</strong>: The app asks for your unlock password to decrypt your files on the new device.</li>
-  <li><strong>Hippius Console</strong>: Enter your unlock password to preview or download files from the web.</li>
-</Unordered>
-:::
+We never see your unlock password, so we can't reset it. If you forget it, your **recovery seed** (the 12 words that belong to your account) is how you set a new one. Keep both somewhere safe.
 
-## Unlock Password {#unlock-password}
+### Set your unlock password
 
-The unlock password is the single password that protects your encrypted files, both on your device and across all other devices and [Hippius Console](https://console.hippius.com).
+The app asks for it right after your first sign-in, in a dialog called **Protect your account**.
 
-### How It Works
+1. In **Create unlock password**, type a password of at least 10 characters. The strength meter under it must read **Strong** before you can go on.
+2. Type it again to confirm it.
+3. Press **Save password**.
 
-When you set your unlock password, the app uses it to encrypt your files locally and also creates an encrypted backup of your account key on the server. This backup can only be decrypted with your unlock password, so no one else can access it.
+<Screenshot src="/img/desktop/settings/set-unlock-password-dialog.png" alt="The Protect your account dialog, where you create an unlock password" dark />
+{/* shot-todo: passcode-first-password | harness */}
 
-When you log in on a new device, the app asks for your unlock password to decrypt this backup and set up your files. On Hippius Console, the same password lets you preview and download your files directly from the web. Without the password, the encrypted backup remains locked and your files stay inaccessible.
+If you skipped it, set it later from **Settings**, **Security**, **Encryption**: the **Unlock password** row shows **Set**. Until it is set, the row says "Not set yet. Without it you can't open your files on the web."
 
-### Setting Your Unlock Password
+### Change your unlock password
 
-The app prompts you to set your unlock password on your first sign-in. This is required before you can use the app.
+1. Open **Settings**, then **Security**.
+2. Under **Encryption**, find **Unlock password** and press **Change**.
+3. In the **Change unlock password** dialog, enter your **Current password**, then a **New password** and **Confirm new password**. The new password must be different from the current one.
+4. Press **Change password**.
 
-<Screenshot src="/img/desktop/settings/set-unlock-password-dialog.png" alt="Set unlock password dialog" dark />
+<Screenshot src="/img/desktop/change-unlock-password-dialog.png" alt="The Change unlock password dialog" dark />
+{/* shot-todo: settings-change-password | harness */}
 
-<Ordered>
-  <li>Enter a strong password: at least 10 characters, and the strength meter must read <strong>Strong</strong>.</li>
-  <li>Confirm the password.</li>
-  <li>Click <BgStyledText>Save Password</BgStyledText>.</li>
-</Ordered>
+You're done when you see "Password updated." Sometimes the message reads "Password updated. It finishes applying to your synced folders the next time you open the app." That is normal: quit and open the app again when it suits you. Your files are not re-encrypted and stay as they are. Use the new password the next time you unlock on another computer or on the web.
 
-Once set, file encryption is configured automatically. You can start adding sync folders right away without any additional setup.
+Forgot the current one? This computer is already unlocked, so press **Forgot current password?** in the same dialog and choose a new password without it.
 
-### Changing Your Unlock Password
+### Find your recovery seed
 
-You can change your unlock password at any time from Settings.
+Open **Settings**, **Security**, and under **Encryption** press **Back up** on the **Recovery seed** row{/* link-todo: /use/desktop/settings#security */}. The app shows the 12 words after a warning, and lets you copy them or save them as a password-protected file. If you lose the recovery seed and forget your unlock password, nobody can recover your files, not even us.
 
-<Screenshot src="/img/desktop/change-unlock-password-dialog.png" alt="Change unlock password dialog" dark />
+## Browse your files {#browse}
 
-<Ordered>
-  <li>Go to <BgStyledIconWithText text="Settings" icon="Settings" /> → <BgStyledIconWithText text="Security" icon="SecuritySafe" />.</li>
-  <li>Click <BgStyledText>Change Unlock Password</BgStyledText>.</li>
-  <li>Enter your current password.</li>
-  <li>Choose a new password and confirm it.</li>
-  <li>Click <BgStyledText>Change password</BgStyledText>.</li>
-</Ordered>
+Open **My Drive** in the sidebar. The list shows every drive on your account, and the line under each name says where it lives:
 
-Changing the password re-encrypts the sealed backup on the server. Your mnemonic seed and encrypted files are not affected. Your desktop app access continues to work normally regardless of this change.
+- **On this computer**: the drive is synced here, in the folder you chose.
+- **On** followed by a computer's name: another of your computers syncs it.
+- **Not synced here**: it is online only.
 
-## Uploading Files
+Open a drive to see its files. You can open a drive that lives on another computer too: it reads from Hippius, so nothing downloads to this computer until you download a file or sync the drive here.
 
-Files uploaded to Hippius are automatically added to your sync folder and encrypted for security. This ensures your data remains private and protected.
+<Screenshot src="/img/desktop/drive/sync-from-other-devices.png" alt="A drive from another computer, opened on the My Drive page" dark />
+{/* shot-todo: mydrive-your-folders | harness */}
 
-<Ordered>
-  <li>Click on <BgStyledIconWithText text="Drive" icon="Category" /> in the sidebar.</li>
-  <li>Click the <BgStyledText>+ New File</BgStyledText> button.</li>
-  <li>If you have multiple sync folders, select the destination folder from the <strong>Upload to folder</strong> dropdown.</li>
-  <li>Drag and drop or click to select one or more files to upload.</li>
-  <li>Click the <BgStyledText>Upload File</BgStyledText> button in the modal to start the upload process.</li>
-</Ordered>
+Inside a drive:
 
-<Screenshot src="/img/desktop/upload-file-with-folder-select.png" alt="Upload file modal" dark />
+- Switch between **List View** and **Card View** with the buttons at the top right of the file list.
+- Sort from the menu on the drive or folder name, under **Sort by**: **Name**, **Size**, **Date Added** or **File Type**.
+- Narrow the list with the **File Type**, **Size** and **Date Range** filters. Shared drives add **Added by**.
+- Search the drive you are in with the search button next to **Files**, or search every drive at once with **Search Files** in the top bar (Cmd+F on macOS, Ctrl+F on Windows and Linux). Search finds files on your other computers too{/* link-todo: /use/desktop/using-the-app#search */}.
 
-:::info Private & Encrypted
-All files uploaded are stored privately and encrypted. Files are added to your sync folder and secured automatically.
-:::
+<Screenshot src="/img/desktop/file-view-modes.png" alt="A drive's files in Card View" dark />
+{/* shot-todo: folder-grid | harness */}
 
-:::warning Sync Must Be Active
-If syncing is stopped for a folder, you will be prompted to resume syncing from **Settings → Sync & Storage** before you can upload files. An alert will appear if you try to add files to a stopped folder.
-:::
+<Screenshot src="/img/desktop/drive-search-folder.png" alt="Searching inside one drive" dark />
+{/* shot-todo: folder-search | harness */}
 
-## Uploading Folders
+<Screenshot src="/img/desktop/drive-search-global.png" alt="The Search Files palette, which searches every drive" dark />
+{/* shot-todo: search-palette | harness */}
 
-You can upload entire folders to Hippius. Like individual files, folders are encrypted and synced securely.
+## What you can do with a file {#file-menu}
 
-<Ordered>
-  <li>Click on <BgStyledIconWithText text="Drive" icon="Category" /> in the sidebar.</li>
-  <li>Click the <BgStyledText>+ New Folder</BgStyledText> button.</li>
-  <li>If you have multiple sync folders, select the destination folder from the dropdown.</li>
-  <li>Click <BgStyledText>Select Folder</BgStyledText> and choose the folder you want to upload from your device.</li>
-  <li>Click <BgStyledText>Upload Folder</BgStyledText> in the modal to start the upload process.</li>
-</Ordered>
+Right click a file or folder, or press its **⋯** button, to open its menu. The app only shows the items that apply, so a folder, a file that failed to sync or a file in someone else's drive each show fewer.
 
-A toast notification will confirm: **"Folder added. Your sync will start soon."**
+| Item | What it does |
+| --- | --- |
+| **View** | Opens a file in the built-in viewer. See [Preview files](#previews). |
+| **Open**, **Open folder**, **Expand folder** | Opens a folder, or shows its contents in place. |
+| **Edit image** | Opens a PNG or JPEG in the image editor (your own drives). |
+| **Share** | A submenu: **Copy link**, **Share via link**, **View insights**, **Share folder** and **Manage access**, as they apply. See [Share with other people](#sharing). |
+| **Rename** | Renames the item. See [Rename and make folders](#rename). |
+| **Star** or **Unstar** | Adds the item to [Starred](#starred), or takes it off. |
+| **Move to…** | Moves the item to another folder or drive. See [Move files and folders](#moving-files-and-folders). |
+| **Save** | A submenu: **Download**, **Save to Desktop** (captures) and **Reveal in Finder** (**Show in Explorer** on Windows, **Show in folder** on Linux). |
+| **Retry sync** | Tries a file that failed to sync again. |
+| **File details** or **Folder details** | Shows the item's details. See [File details](#file-details). |
+| **Move to Trash** | Moves the item to Trash, with **Undo**. See [Delete files](#delete). |
 
-## Browsing Files
+When a submenu would hold only one item, that item shows on its own instead, so you may see **Download** or **Share via link** directly in the menu.
 
-The Drive page shows the files and folders in your active sync folder. You can navigate through your folder structure by clicking on folders, and the breadcrumb at the top of the page tracks your location.
+<Screenshot src="/img/desktop/file-context-menu.png" alt="A file's menu with the Share and Save submenus" dark />
+{/* shot-todo: item-menu | harness */}
 
-### Switching Between Sync Folders
+### File details {#file-details}
 
-Hippius Desktop shows one sync folder at a time. The folder you are currently viewing appears in the breadcrumb (for example, **Drive › my-folder**), and your selection is remembered the next time you open the app.
+**File details** shows the name, type, size, when it was added, which drive it is in, and its Arion Hash. **View on File Tracker** opens that hash on Hipstats, so you can see where the encrypted copy is stored. Where the app that uploaded the file recorded them, it also shows:
 
-Every folder on your account is in one list, **Your Folders**. To switch to another one:
-
-<Ordered>
-  <li>Click <BgStyledText>Drive</BgStyledText> at the start of the breadcrumb to go back to the list.</li>
-  <li>Click the folder you want to view.</li>
-  <li>The Drive page opens that folder, and the breadcrumb updates to show your location.</li>
-</Ordered>
-
-The line under each folder's name tells you where it lives: its path on this computer, the name of another computer that syncs it, or **Not synced here**. A cloud next to the name means the folder isn't on this computer.
-
-<Screenshot src="/img/desktop/switching-between-sync-folders.png" alt="The Your Folders list on the Drive page, used to switch between folders" dark />
-
-### Folders From Your Other Devices
-
-Folders you sync on another computer are in the same list, with a cloud next to the name and the computer that syncs them underneath (for example, **On work-laptop**).
-
-Click one to open it like any other folder. You can:
-
-<Unordered>
-  <li>Navigate through its subfolders, with the breadcrumb tracking where you are.</li>
-  <li>See real file sizes.</li>
-  <li>Preview and download individual files.</li>
-  <li>Share a file or the folder itself via link.</li>
-</Unordered>
-
-All of this reads straight from the server, so **nothing is downloaded to this computer** just because you opened the folder. Only the files you explicitly download land on disk. That is the point: you can get at a file from your work laptop without syncing the whole folder onto your personal one.
-
-Contents load a page at a time as you scroll, so a folder holding a large camera roll opens immediately rather than waiting for the whole listing. The app also reopens wherever you left off.
-
-To keep a copy on this computer as well, open the folder's menu and choose <BgStyledText>Sync to this computer</BgStyledText>.
-
-<Screenshot src="/img/desktop/drive/sync-from-other-devices.png" alt="A folder from another computer, opened on the Drive page" dark />
-
-### File Actions (Context Menu)
-
-Right click any file or folder (or click the <BgStyledIconWithText icon="More" paddingClassName="px-1 py-1" /> menu) to access the full set of actions:
-
-| Action                            | Applies To        | Description                                                            |
-| --------------------------------- | ----------------- | ---------------------------------------------------------------------- |
-| **Open**                          | Folders           | Navigate into the folder                                               |
-| **Download**                      | Files & Folders   | Download the item to your local device                                 |
-| **Star / Unstar**                 | Files, Folders & Drives | Add the item to [Starred](#starred), or take it off               |
-| **View**                          | Previewable files | Open in the built-in viewer, see [Previewing Files](#previewing-files) |
-| **Retry sync**                    | Failed files      | Re-attempt syncing a file that failed to sync                          |
-| **Reveal in Finder**              | Files & Folders   | Show the item in your operating system's file manager                  |
-| **File Details / Folder Details** | Files & Folders   | View detailed metadata, see [File Details](#file-details)              |
-| **View on Explorer**              | Uploaded files    | Open the file's Arion Hash tracker on hipstats.com                     |
-| **Share via link**                | Synced files      | Create a shareable link to the file                                    |
-| **Rename**                        | Files & Folders   | Rename the item on this device; the change syncs to the network        |
-| **Move to…**                      | Files & Folders   | Move the item to another folder or drive, see [Moving Files and Folders](#moving-files-and-folders) |
-| **Delete**                        | Files & Folders   | Remove the item (disabled while syncing)                               |
-
-<Screenshot src="/img/desktop/file-context-menu.png" alt="File context menu" dark />
-
-### File Details {#file-details}
-
-<BgStyledText>File Details</BgStyledText> opens a panel with the file's name, type, size, dates, sync status and Arion hash. Where the app that uploaded the file recorded them, it also shows:
-
-<Unordered>
-  <li><strong>Date Taken</strong>: when a photo or video was taken.</li>
-  <li><strong>Date Modified</strong>: when the original was last changed, before it was uploaded.</li>
-  <li><strong>Camera</strong>: the camera or phone that took a photo.</li>
-  <li><strong>Uploaded from</strong>: the phone or computer it was uploaded from, by the name it has under <a href="/use/desktop/settings#devices">Settings → Devices</a>. It is shown only for files you uploaded yourself.</li>
-</Unordered>
+- **Date taken**: when a photo or video was taken.
+- **Date modified**: when the original was last changed, before it was uploaded.
+- **Camera**: the camera or phone that took a photo.
+- **Uploaded from**: the phone or computer it came from, by the name it has under [Settings, Devices](/use/desktop/settings#devices). Shown only for files you uploaded yourself.
+- **Added by**: who added it, in a shared drive.
 
 A row with nothing to show is left out.
 
-### Previewing Files
+## Preview files {#previews}
 
-Choose <BgStyledText>View</BgStyledText> from the context menu to open a file in the built-in viewer without leaving the app. Cloud-only files that aren't synced to this device are fetched and decrypted first.
+Choose **View** to open a file in the built-in viewer without leaving the app. A file that is not on this computer is fetched and decrypted first.
 
-| Type               | Formats                                             |
-| ------------------ | --------------------------------------------------- |
-| **Images**         | JPG, PNG, GIF, WebP, AVIF, BMP, ICO, HEIC/HEIF, SVG |
-| **Videos**         | MP4, WebM, MOV                                      |
-| **PDFs**           | PDF                                                 |
-| **Word documents** | DOCX                                                |
-| **Spreadsheets**   | XLSX, CSV                                           |
-| **Presentations**  | PPTX                                                |
-| **Markdown**       | MD, MDX                                             |
-| **HTML**           | HTML, HTM                                           |
-| **Plain text**     | TXT, LOG                                            |
-| **JSON**           | JSON                                                |
+| Type | Formats |
+| --- | --- |
+| Images | JPG, PNG, GIF, WebP, AVIF, BMP, ICO, HEIC/HEIF, SVG |
+| Videos | MP4, WebM, MOV |
+| PDFs | PDF |
+| Word documents | DOCX (the first 500 pages) |
+| Spreadsheets | XLSX, CSV |
+| Presentations | PPTX (the first 300 slides) |
+| Markdown | MD, MDX |
+| HTML | HTML, HTM |
+| Plain text | TXT, LOG |
+| JSON | JSON |
 
-Very large files can't be previewed. Download them instead. Older Office formats (DOC, XLS, PPT) and OpenDocument files don't preview either. Save them as DOCX, XLSX, or PPTX to make them previewable.
+Very large files can't be previewed: download them instead. Older Office formats (DOC, XLS, PPT) and OpenDocument files don't preview either. Save them as DOCX, XLSX or PPTX to preview them.
 
-Other file types have no <BgStyledText>View</BgStyledText> action. Download them, or use <BgStyledText>Reveal in Finder</BgStyledText> and open them from your file manager.
+If the viewer can't play or show a file, for example an MKV or HEVC video, or a PDF on Linux, it offers **Open with system viewer** for a file on this computer, or a download.
 
-:::note
-The built-in viewer relies on the media support of your system's web view. If a video's format or codec can't be played there, such as MKV or HEVC video, the viewer offers <BgStyledText>Open with System Player</BgStyledText> for files on this device, along with <BgStyledText>Download File</BgStyledText>. On Linux, the web view has no PDF viewer, so PDFs offer <BgStyledText>Open with System Viewer</BgStyledText> instead.
-:::
+## Rename and make folders {#rename}
 
-### Renaming Files and Folders
+To rename a file or folder, select it and press F2, or choose **Rename** in its menu. Edit the name and press **Save**. For a file, only the part before the extension is selected, so typing replaces just the name. If you change the extension, the dialog warns that the file may open in a different app.
 
-You can rename any file or folder that is fully synced on this device. Renaming happens on disk and the change is propagated to the Hippius network as a true rename on the next sync cycle, so the item keeps its place across all your devices.
+<Screenshot src="/img/desktop/rename-file-dialog.png" alt="The Rename dialog" dark />
+{/* shot-todo: dialog-rename | harness */}
 
-<Ordered>
-  <li>Right click the file or folder (or open the <BgStyledIconWithText icon="More" paddingClassName="px-1 py-1" /> menu) and select <BgStyledText>Rename</BgStyledText>.</li>
-  <li>In the <strong>Rename File</strong> (or <strong>Rename Folder</strong>) dialog, edit the name. The field is prefilled with the current name, and for files the extension is left out of the selection so typing replaces only the name part.</li>
-  <li>Click <BgStyledText>Rename</BgStyledText> to confirm.</li>
-</Ordered>
+A name can't be empty, contain `/`, `\` or `:`, end with `.`, use a name the operating system reserves, or be longer than 255 bytes. **Rename** is greyed out while an item is still uploading or downloading, or failed to sync, with the hint "This item is still syncing. Try again when sync finishes." Wait for sync to finish and try again.
 
-<Screenshot src="/img/desktop/rename-file-dialog.png" alt="Rename file dialog" dark />
+To make a folder, press **New** at the top of the sidebar, or right click an empty part of the file list, and choose **New folder**. Pick the drive, type a name (it starts as "Untitled folder") and press **Create**. You'll see `Created "<name>"`. If you have no drive yet, the dialog says "You have no drive to put a folder in yet. Sync a folder first."{/* link-todo: /use/desktop/using-the-app#new-folder */}
 
-The name is validated as you type. A name cannot be empty, contain `/`, `\`, or `:`, end with a `.`, use an operating-system reserved name, or exceed 255 bytes. If you change a file's extension, the dialog warns that the file may open in a different app.
+## Move files and folders {#moving-files-and-folders}
 
-:::info When can I rename an item?
-The <strong>Rename</strong> action is only available for items that are synced and present on this device. It is disabled while a file is uploading, downloading, or failed, and for cloud-only items that exist on another device but are not synced here. Wait for sync to finish and try again.
-:::
+You can move files and folders to another folder in the same drive, or to a different drive, for example to hand finished work to your team's shared drive.
 
-### Moving Files and Folders {#moving-files-and-folders}
+1. Choose **Move to…** in the item's menu. To move several, select them and press **Move to…** in the selection bar.
+2. The picker opens at the folder the items are in. Open folders to find the destination, or use the path at the top to go back up. **New folder** makes one right there.
+3. To move to another drive, pick it from the drive list at the top of the picker. It lists your own drives and the shared drives where you are an Editor or a Manager.
+4. Press **Move to** followed by the folder's name.
 
-Tidying up a project, or handing finished work over to your team's shared drive? You can move files and folders to another folder in the same drive, or to a different drive.
+Inside a drive you can also drag items onto a folder. The folder you would drop into lights up, and holding over a closed folder for a moment opens it. With the keyboard, press M to pick an item up, the arrow keys to move it onto a folder, Enter to drop it, or Escape to cancel.
 
-<Ordered>
-  <li>Right click a file or folder (or open its <BgStyledIconWithText icon="More" paddingClassName="px-1 py-1" /> menu) and choose <BgStyledText>Move to…</BgStyledText>. To move several items, select them and click <BgStyledText>Move</BgStyledText> in the selection bar.</li>
-  <li>The picker opens at the folder the items are in. Click into folders to find the destination, or use the breadcrumb to go back up. <BgStyledText>New folder</BgStyledText> makes one right there if you need it.</li>
-  <li>To move to another drive, pick it from the drive list at the top of the picker. It lists your own drives and the shared drives where you're an Editor or a Manager.</li>
-  <li>Click <BgStyledText>Move to</BgStyledText> followed by the folder's name.</li>
-</Ordered>
+A move inside a drive is quick, and the message afterwards has an **Undo** button. **Move to…** is greyed out for the same items as **Rename**.
 
-Within a drive you can also drag items onto a folder, the way Finder works. The folder you'd drop into lights up, and holding over a closed folder for a moment opens it. A move within a drive is quick, and the message afterwards has an <BgStyledText>Undo</BgStyledText> button. Move is available for the same items as Rename, so if it's greyed out, wait for the item to finish syncing.
+### When a name is already used
 
-#### Moving to another drive
+If the destination already has an item with the same name, the **Name already used** dialog asks what to do with each one:
 
-Every drive has its own encryption key, so moving to another drive isn't just a rename. Hippius Drive reads each file (straight from this computer when the drive is synced here), encrypts it again for the new drive and uploads it. Only when every file has arrived are they all switched over in one step, and folders synced on this computer are updated to match.
+- **Keep both** keeps both items. The one you move gets a new name.
+- **Replace** replaces the item that is there. It is offered only for a file over a file, and only inside the same drive.
+- **Skip** leaves that item where it is.
 
-<Unordered>
-  <li><strong>It takes as long as an upload.</strong> A message shows what is moving and where, and you can keep working while it runs. One move between drives runs at a time.</li>
-  <li><strong>It's all or nothing.</strong> Click <BgStyledText>Cancel</BgStyledText> on the message at any point, and both drives stay as they were. The same is true if anything fails, or if the app closes before the move finishes.</li>
-  <li><strong>A move holds room in the destination</strong> while it runs, so the files are sure to fit. If the app closed partway, it lets go of that room the next time it starts. A move running in the console or on your phone is never touched.</li>
-  <li><strong>There's no Undo.</strong> To put things back, move them again.</li>
-  <li><strong>Storage moves with the files.</strong> A file you move into someone else's drive counts toward the owner's storage, not yours.</li>
-  <li><strong>Name clashes</strong> offer Keep both or Skip. Replace isn't offered between drives, so nothing is deleted before the move is safely done.</li>
-</Unordered>
+With more than one clash, tick **Do this for all** to answer the rest the same way. Closing the dialog skips the rest.
 
-#### What happens to links and access
+### Moving to another drive
 
-File links keep working wherever the file goes, because each one is its own encrypted copy. Within one drive, a folder keeps its folder links and the people it's shared with. A folder moved to another drive can't take its sharing along, because its links and invites belong to the old drive. Before you move a shared folder, the app asks <strong>Move a shared folder?</strong> and says what will be turned off, for example *Moving it to another drive turns off its share link, removes access for 2 people and cancels its open invite.* Invites that nobody has accepted yet are cancelled too. The count takes in every live link on the folder, including links other people made, so nothing stops working without warning. Only the drive's owner or a Manager can move a folder other people can open.
+Every drive has its own encryption key, so the app reads each file, encrypts it again for the new drive and uploads it. Only when every file has arrived are they all switched over in one step.
 
-#### If a move fails
+- **It takes as long as an upload.** A message shows what is moving and where, and you can keep working. One move between drives runs at a time.
+- **It's all or nothing.** Press **Cancel** on the message at any point and both drives stay as they were. The same happens if anything fails, or if the app closes before the move finishes.
+- **There's no Undo.** To put things back, move them again.
+- **Storage moves with the files.** A file you move into someone else's drive counts toward the owner's storage, not yours.
+- **Limits:** up to 2,000 files and 100 folders in one move between drives. Move fewer at a time if you hit either.
 
-Nothing is lost: both drives stay as they were, and the message says what stopped it. If a file can't be read, Hippius names it, so you can move that file out of the way and try again. Other common reasons are a name that's already taken in the destination, files that are still uploading, or a destination drive without enough storage left.
+A folder moved to another drive can't take its sharing with it, because its links and invites belong to the old drive. Before you move a shared folder, the app asks **Move a shared folder?** and says what will be turned off, for example its share link and the people who have access. Only the drive's owner or a Manager can move a folder other people can open. File links keep working wherever the file goes.
 
-| Limit | Value |
-|---|---|
-| Files in one move between drives | 2,000 |
-| Folders in one move between drives | 100 |
-| Empty folders | Move like any other folder, even a folder that holds only empty folders. |
+If a move fails, nothing is lost: both drives stay as they were, and the message says why.
 
-### View Modes
+| What you see | What to do |
+| --- | --- |
+| "That's more than 2,000 files. Move fewer at a time." | Move part of the selection, then the rest. |
+| "Up to 100 folders can move to another drive at once. Move fewer at a time." | Move fewer folders at once. |
+| "There isn't enough storage left in the destination drive." | Free up space in that drive, or ask its owner to. |
+| "Files in this folder are still uploading. Try again when they finish." | Wait for the uploads, then move again. |
+| "An item with this name is already in that folder." | Rename one of them, or pick another folder. |
+| "This folder is shared with other people, so only the drive's owner or a manager can move it to another drive." | Ask the owner or a Manager to move it. |
+| "Another move to a drive is still running" | Wait for it to finish, or cancel it. |
 
-The Drive page supports two display layouts:
+## Star the files you use most {#starred}
 
-<Unordered>
-  <li><strong>List View</strong>: A traditional table format showing file name, size, modified date, and sync status in columns.</li>
-  <li><strong>Card View</strong>: A grid layout with file thumbnails for quick visual browsing.</li>
-</Unordered>
+Star files, folders and drives you come back to, and find them all in one place.
 
-Toggle between views using the view mode buttons at the top of the Drive page. Your selection is remembered across sessions.
+- Choose **Star** in an item's menu, press the star in the viewer, or select several items and choose **Star** in the selection bar.
+- Choose **Unstar** to take a star off.
 
-<Screenshot src="/img/desktop/file-view-modes.png" alt="File view modes" dark />
-
-### Creating Folders
-
-To add a folder to a sync folder, you can:
-
-<Unordered>
-  <li>Upload an existing folder with <BgStyledText>+ New Folder</BgStyledText> (see <a href="#uploading-folders">Uploading Folders</a> above).</li>
-  <li>Create the folder inside your synced folder using your operating system's file manager, then add files to it. They sync to the Hippius network automatically on the next sync cycle.</li>
-</Unordered>
-
-## Starred {#starred}
-
-Star the files, folders and drives you come back to, and find them all in one place.
-
-<Unordered>
-  <li>To star something, right click it (or open the <BgStyledIconWithText icon="More" paddingClassName="px-1 py-1" /> menu) and choose <BgStyledText>Star</BgStyledText>. This works for a file, a folder, and a whole drive in your folder list.</li>
-  <li>In the viewer, click the <strong>star</strong> button.</li>
-  <li>To star several at once, select them and choose <BgStyledText>Star</BgStyledText> in the selection bar.</li>
-</Unordered>
-
-A starred item shows a small star beside its name. Choose <BgStyledText>Unstar</BgStyledText> to take it off again. Your stars belong to your account, so they are the same in the desktop app, the [mobile app](/use/mobile/drive#starred) and the [Hippius Console](/use/console/drive#starred). In a drive someone shared with you, your stars are your own: the other members don't see them.
-
-Click <BgStyledText>Starred</BgStyledText> in the sidebar, under Drive, to see everything you starred, from your own drives and the drives shared with you. The star in the sidebar fills in while you are on the page.
-
-<Unordered>
-  <li>Starred looks and works like your Drive, in <strong>List View</strong> or <strong>Card View</strong>. Each item says where it is, such as <strong>Documents / Work</strong>.</li>
-  <li>Click the arrow beside a starred folder or drive to expand it in place, or open it to browse it right on the Starred page. The path at the top starts at <strong>Starred</strong>, so you can always step back to the list.</li>
-  <li>Files preview in the built-in viewer, and every item has the same actions as in your Drive. A starred drive offers only <BgStyledText>Open</BgStyledText> and <BgStyledText>Unstar</BgStyledText>, since its other actions would act on the whole drive folder.</li>
-  <li>The search box finds items by name, and the column headers sort the list.</li>
-</Unordered>
+Open **Starred** in the sidebar, under **FILES**, to see everything you starred, from your own drives and the drives shared with you. Each item says where it is, and **Search Starred** finds items by name. A starred drive offers only **Open** and **Unstar**, since its other actions would act on the whole drive.
 
 <Screenshot src="/img/desktop/drive/starred.png" alt="The Starred page with starred drives, folders and files" dark raw />
+{/* shot-todo: starred | harness */}
 
-You can star up to 1,000 items. Deleting a starred item takes it off the list.
+Your stars belong to your account, so they are the same in the desktop app, the [mobile app](/use/mobile/drive#starred) and on the web. In a drive someone shared with you, your stars are your own. You can star up to 1,000 items. Past that, the app says "You can star up to 1,000 items. Unstar some to add more."
 
-## Sharing With Other People
+## Delete files {#delete}
 
-There are two ways to give someone your files, and they suit different jobs:
+Deleting a file or folder moves it to Trash, where it waits for 30 days before it is deleted forever. Nothing asks you first: choose **Move to Trash** in the item's menu, or select items and press Delete (⌘⌫ on macOS). The message `Moved “<name>” to Trash` has an **Undo** button for a few seconds.
 
-<Unordered>
-  <li><strong>A share link</strong> hands one file or folder to anyone, with no Hippius account needed. It is read only. See <a href="/use/desktop/shared-links">Shared Links</a>.</li>
-  <li><strong>A Hippius shared drive</strong> invites people into one of your drives with their own Hippius account and a role, so they can keep working in it with you. Choose <BgStyledText>Share drive…</BgStyledText> in a drive's menu, or <BgStyledText>Share folder</BgStyledText> on a folder inside it to share just that folder. See <a href="/use/desktop/shared-drives">Shared Drives</a>.</li>
-</Unordered>
+A file you delete from a synced folder in Finder, Explorer or your file manager also goes to Trash on Hippius, unless **Skip Trash when deleting** is on.
 
-Drives and folders other people have shared with you are on the <strong>Shared Drives</strong> page in the sidebar, next to the drives you've shared yourself. You can open them from there, and sync a whole drive to this computer. See <a href="/use/desktop/shared-drives#drives-shared-with-you">The Shared Drives page</a>.
+To delete forever instead, which always asks first and can't be undone:
 
-## Searching Your Files
+- hold Option (Alt on Windows and Linux) while the menu is open, and **Move to Trash** turns into **Delete forever**, or
+- press Shift+Delete (⌘⌥⌫ on macOS), or
+- turn on **Skip Trash when deleting** in Settings, under **General**, **Files and links**{/* link-todo: /use/desktop/settings#files-and-links */}. It applies to your own drives.
 
-Hippius Desktop offers two ways to find files, depending on whether you want to search the folder you're in or your entire account.
+In a drive shared with you, deletes always go to that drive's Trash, and only the owner or a Manager can delete forever. A whole drive never goes to Trash: see [Stop syncing or delete a drive](#stop-syncing-or-delete).
 
-### Search within a folder
+Share links made from a file keep working while it is in Trash, and after you delete it. Turn them off on the **Shared** page, under **Shared links**. See [Share links](/use/desktop/shared-links).
 
-The **Search file** box at the top of the Drive page searches the sync folder you are currently viewing, including all of its nested subfolders — not just the rows currently on screen.
+To get something back, empty Trash or change how long items stay, see [Trash](/use/desktop/trash).
 
-<Ordered>
-  <li>Open the sync folder you want to search.</li>
-  <li>Type in the <BgStyledText>Search file</BgStyledText> box at the top-right of the file list.</li>
-  <li>Results update as you type. Combine it with the <strong>File Type</strong>, <strong>Size</strong>, and <strong>Date Range</strong> filters to narrow down further.</li>
-</Ordered>
+## Share with other people {#sharing}
 
-<Screenshot src="/img/desktop/drive-search-folder.png" alt="In-folder search on the Drive page" dark />
+There are two ways to share, and they suit different jobs:
 
-### Search across everything
+- **A share link** gives one file or folder to anyone, with no Hippius account needed. It is read only. Choose **Share**, then **Share via link**. See [Share links](/use/desktop/shared-links).
+- **A shared drive** invites people into one of your drives with their own Hippius account and a role, so they can work in it with you. Choose **Share drive** in a drive's menu, or **Share folder** on a folder inside it. See [Shared drives](/use/desktop/shared-drives).
 
-The **Search Files** box at the top of the sidebar opens a global search palette that queries the Hippius server directly. It searches your **entire account** — every sync folder and files uploaded from any device — so it can find files even when they aren't synced to this computer.
+Drives shared with you, the drives you shared, and your links are all on the **Shared** page in the sidebar.
 
-<Ordered>
-  <li>Click <BgStyledText>Search Files</BgStyledText> in the sidebar, or press <strong>Ctrl + F</strong> (<strong>⌘ + F</strong> on macOS) from anywhere in the app.</li>
-  <li>With the box empty, the palette shows your <strong>Last uploads</strong> for quick access.</li>
-  <li>Start typing to search your whole account. Use <strong>↑</strong> / <strong>↓</strong> to move between results and <strong>Enter</strong> to open the highlighted file; press <strong>Esc</strong> to close.</li>
-</Ordered>
+## Stop syncing or delete a drive {#stop-syncing-or-delete}
 
-<Screenshot src="/img/desktop/drive-search-global.png" alt="Global search palette opened from the sidebar" dark />
+Each drive's menu in **My Drive**, and in **Settings**, **Synced folders**, has a way to stop syncing it on this computer. Only My Drive offers deleting it from Hippius. They do very different things:
 
-:::tip
-Use the in-folder **Search file** box when you know which folder a file lives in, and the global **Search Files** palette (Ctrl / ⌘ + F) to find a file anywhere in your account — including files uploaded from your other devices.
-:::
+| You want to | Choose | What happens |
+| --- | --- | --- |
+| Stop keeping a drive on this computer | **Stop syncing on this device** | The dialog asks `Stop syncing <name>?`. Press **Stop syncing**. The files stay online and on this computer, but the copy here is no longer kept up to date. You can sync it again later. |
+| Delete a drive and everything in it | **Delete from Hippius** | The dialog **Delete drive forever?** says every file in it is deleted for good and that drives don't go to Trash. Type the drive's name, then press **Delete forever**. It is gone from every device and from the web. |
 
-## Sync Progress
+Share links to files in a deleted drive keep working. The dialog says so and offers **Open Shared Links**, where you can turn them off.
 
-Whenever files are syncing, the **Sync Queue** widget appears in the **sidebar footer**, at the bottom-left of the app. It provides real-time feedback on sync operations.
+For a drive someone shared with you, the menu shows **Leave shared drive** instead. The dialog `Leave <name>?` says you lose access and it stops syncing. Files already on this computer stay. Press **Leave drive**.
 
-The widget header always shows the **overall progress** — a percentage and progress bar with a live status, such as the current transfer speed while syncing or **Complete** when finished. By default the widget is collapsed, showing only this header. Hover the progress bar for more detail, including the estimated time remaining and a count of files synced.
+## Sync a drive from another computer {#sync-to-this-computer}
 
-### Expanded View
+A drive that lives on another computer, or online only, can be synced here as well.
 
-Click the **Sync Queue** header (or the chevron) to reveal the file list. Each row shows:
+1. In **My Drive**, open the drive's menu and choose **Sync to this computer**.
+2. In the `Sync “<name>” to this computer` dialog, press **Choose folder** and pick where to keep it.
+3. Press **Start syncing**.
 
-<Unordered>
-  <li><strong>File name and icon</strong></li>
-  <li><strong>Size or transfer progress</strong> — for example, <code>1.2 MB / 4.5 MB</code> while a file is transferring</li>
-  <li><strong>Status badge</strong> — <strong>Pending</strong>, <strong>Encrypting</strong>, a live percentage, <strong>Synced</strong>, <strong>Downloaded</strong>, <strong>Deleted</strong>, or <strong>Error</strong></li>
-</Unordered>
+From then on, changes on either side stay in sync.
 
-<Screenshot src="/img/desktop/syncing-progress-widget.png" alt="Sync Queue widget expanded" dark />
+To sync only part of it, choose **Choose what syncs** instead. Tick the files and folders you want (the dialog counts them as "N of M files selected"), then press **Continue** and choose a folder. What you leave out stays online.
 
-### Minified View
+## Leave files out of sync {#sync-exclusions}
 
-Click the **✕** to shrink the widget into a compact circular progress ring that keeps tracking progress:
+Keep files such as build folders or temporary files out of Hippius with exclusion rules. Rules are for your own drives; a shared drive you are a member of has none.
 
-<Unordered>
-  <li><strong>Percentage arc</strong>: Files are actively syncing</li>
-  <li><strong>Checkmark</strong>: Sync completed successfully</li>
-  <li><strong>Red ring</strong>: Some files failed to sync</li>
-</Unordered>
+1. Open the drive's menu in **My Drive**, or in **Settings**, **Synced folders**, and choose **Sync exclusions**.
+2. In the **Excluded from sync** dialog, type a pattern, for example `node_modules/` or `*.tmp`, and press **Add**.
 
-Click the ring to restore the full widget. The ring also appears whenever the sidebar is collapsed.
+Files and folders that match a rule are never uploaded. A rule that ends with `/` leaves out a folder and everything inside it, and a rule that starts with `/` matches only at the top of the drive. Remove a rule with the **×** next to it. With no rules, the dialog says "Nothing is excluded. Every file in this folder syncs."
 
-<Screenshot src="/img/desktop/sync-progress-minified.png" alt="Sync Queue minified progress ring" dark />
+When you add a rule, files it newly matches stop syncing. Nothing is deleted, on this computer or online. Left-out files show an **Excluded** mark in the file list, and an **Excluded** filter appears so you can find them.
 
-:::tip
-Dismissing the widget with **✕** does not stop syncing — it only minimizes the widget to the progress ring. The full card reopens automatically when a new sync starts.
-:::
+## Solve sync conflicts {#conflicts}
 
-## Conflict Resolution
+A conflict happens when the same file changed in two places before they could sync, for example on this computer and on another one. Syncing waits for your answer, and a banner says "N file conflicts found".
 
-When the same file has been modified on multiple devices or both locally and remotely, **sync conflicts** may arise. Hippius detects these automatically and gives you full control over how to resolve them.
+1. Press **Review** on the banner. The **Review changes** dialog lists what the next sync does: **Upload**, **Download**, **Delete from this computer**, **Delete online**, and the conflicts.
+2. For each conflict, choose which version to keep, or answer them all at once with the bar above the list:
+   - **Keep local** keeps the version on this computer.
+   - **Keep online** keeps the version on Hippius and replaces the one here.
+   - **Keep both** keeps your version as a copy with `.conflict` in its name and downloads the online version.
+   - **Skip for now** leaves it. It comes back on the next sync.
+3. Press **Sync now**. It is available once every conflict has an answer.
 
-### Conflict Detection
+Each conflict says what happened: "Changed here and online", "Changed here, deleted online", "Deleted here, changed online" or "Added here and online".
 
-When conflicts are detected during a sync cycle, a **conflict banner** appears at the top of the Drive page:
+To go on syncing without deciding, close the banner ("Dismiss and go on syncing").
 
-> **"X file conflict(s) detected during sync."**
+| What you see | What to do |
+| --- | --- |
+| "This drive is already syncing" | Your choices are kept. Open **Review** again in a moment and press **Sync now**. |
+| "Couldn't apply your choices" | Nothing changed. The conflict comes back on the next sync: review it again then. |
 
-Click <BgStyledText>Review & Resolve</BgStyledText> to open the Staged Changes dialog, or click the dismiss icon to skip the review and let sync continue with default behavior.
+## If many files go missing at once {#large-deletes}
 
-### Reviewing Staged Changes
+If a lot of files disappear from a synced drive at once, for example because an external disk was unplugged or a folder was moved, the app stops before it deletes anything on the other side and shows a banner. It reads like "1,500 of 2,000 files in “Photos” are missing from this Mac" (files gone from this computer) or "12 files in “Photos” are missing from Hippius" (files gone online), and says nothing has been deleted yet.
 
-The **Staged Changes** dialog organizes pending sync operations into clear sections:
+- **Restore files** puts the missing files back. Choose it if you didn't mean to delete them. If a disk was unplugged, reconnect it first.
+- **Remove from Hippius** (or **Remove from this computer**) deletes them on the other side too, after one more question. Files removed from Hippius this way go to Trash (unless **Skip Trash when deleting** is on), so you can still restore them there.
+- **Decide later** hides the banner for now. Nothing is deleted.
 
-<Ordered>
-  <li><strong>Upload</strong> — Files that will be uploaded to the server</li>
-  <li><strong>Download</strong> — Files that will be downloaded from the server</li>
-  <li><strong>Delete Locally</strong> — Files that will be removed from your device</li>
-  <li><strong>Delete from Server</strong> — Files that will be removed remotely</li>
-  <li><strong>Conflicts</strong> — Files with conflicting changes that require your decision</li>
-</Ordered>
+## Pause and resume syncing {#pause-and-resume}
 
-### Resolving Conflicts
+Pause a drive when you don't want it to upload or download for a while, for example on a slow connection.
 
-For each conflicting file, choose a resolution from the dropdown:
+1. Open the drive's menu in **My Drive**, or in **Settings**, **Synced folders**, and choose **Pause syncing**.
+2. The dialog `Pause syncing “<name>”?` says nothing is uploaded or downloaded until you resume. Press **Pause syncing**.
 
-| Resolution        | What It Does                                                                                       |
-| ----------------- | -------------------------------------------------------------------------------------------------- |
-| **Keep Local**    | Use your local version of the file                                                                 |
-| **Accept Remote** | Replace your local file with the remote version                                                    |
-| **Keep Both**     | Create a renamed copy of your local file (e.g., `file_conflict_...`) and accept the remote version |
-| **Skip**          | Do nothing, leave the file unresolved for now                                                      |
+You'll see `Sync paused for "<name>"`, and the drive shows **Paused**. Your files on this computer are not touched. To start again, choose **Resume syncing** in the same menu. You'll see `Sync resumed for "<name>"`.
 
-You can use the <BgStyledText>Apply to all</BgStyledText> buttons to apply the same resolution to all conflicts at once. The <BgStyledText>Sync Now</BgStyledText> button remains disabled until every conflict has a resolution selected.
+<Screenshot src="/img/desktop/pause-sync-dialog.png" alt="The Pause syncing dialog" dark />
+{/* shot-todo: dialog-pause-sync | harness */}
 
-### Conflict Types
+## When you're offline {#offline}
 
-Hippius identifies the following conflict scenarios:
-
-| Conflict Type                          | Description                                                 |
-| -------------------------------------- | ----------------------------------------------------------- |
-| **Both modified**                      | The file was changed on both your device and another device |
-| **Modified locally, deleted remotely** | You edited the file, but it was deleted on another device   |
-| **Deleted locally, modified remotely** | You deleted the file, but it was changed on another device  |
-| **Both created**                       | The same file was created independently on multiple devices |
-
-## Pause and Resume Syncing
-
-You can pause syncing for individual folders at any time. When a folder's sync is paused:
-
-<Unordered>
-  <li>Files in the folder are <strong>not</strong> uploaded or downloaded.</li>
-  <li>Your local files remain on your device untouched.</li>
-  <li>The folder shows a <strong>Paused</strong> status on its card.</li>
-  <li>You can resume syncing at any time.</li>
-</Unordered>
-
-You can manage this from either the **Drive** page's **Local** view or **Settings → Sync & Storage** — both surfaces list your sync folders and share the same actions.
-
-### Pausing Sync
-
-<Ordered>
-  <li>Open the <strong>Local</strong> view (click <BgStyledText>Local</BgStyledText> in the breadcrumb on the Drive page) or go to <BgStyledIconWithText text="Settings" icon="Settings" /> → <strong>Sync & Storage</strong>.</li>
-  <li>Find the folder you want to pause under <strong>Local Sync Folders</strong>.</li>
-  <li>Select <BgStyledText>Pause Sync</BgStyledText> from the folder's menu.</li>
-  <li>Confirm in the <strong>Pause Sync</strong> dialog that appears.</li>
-</Ordered>
-
-<Screenshot src="/img/desktop/pause-sync-dialog.png" alt="Pause sync dialog" dark />
-
-### Resuming Sync
-
-<Ordered>
-  <li>Open the <strong>Local</strong> view or go to <BgStyledIconWithText text="Settings" icon="Settings" /> → <strong>Sync & Storage</strong>.</li>
-  <li>Find the paused folder and select <BgStyledText>Resume Sync</BgStyledText>.</li>
-  <li>Syncing resumes and your files are synchronized again.</li>
-</Ordered>
-
-:::tip
-The **Pause Sync** and **Resume Sync** actions are available on both the **Drive** page's **Local** view and the **Settings → Sync & Storage** page, so you can manage syncing wherever is convenient.
-:::
-
-## Connectivity Status
-
-The app monitors your connection to the Hippius sync network and displays alerts when connectivity changes:
-
-<Unordered>
-  <li><strong>Connected</strong>: Sync is operating normally.</li>
-  <li><strong>Reconnecting</strong>: Temporarily lost connection, attempting to reconnect.</li>
-  <li><strong>Disconnected</strong>: Unable to reach the sync network. Files will sync when connection is restored.</li>
-</Unordered>
+If this computer loses its connection, a banner says "You're offline" and "Changes sync when the connection is back." You can keep working with the files on this computer. The app refreshes on its own when the connection returns, or press **Reconnect** to try now.
