@@ -25,8 +25,7 @@ For an access key, choose **Continue with access key**. The form is called **Sig
 
 You're signed in when **Overview** opens.
 
-<Screenshot src="/img/desktop/login-screen.png" alt="The desktop app's sign-in screen" dark />
-{/* shot-todo: login-welcome | harness */}
+<Screenshot src="/img/desktop/login-screen.png" alt="The desktop app's Sign in to Hippius Drive screen, with Continue with Apple, Continue with Google, Continue with GitHub and Continue with access key, and a Recover an account with your recovery seed link" dark raw />
 
 | What you see | What to do |
 | --- | --- |
@@ -56,10 +55,9 @@ This copies files to a folder. It doesn't sign you in or set up sync.
 
 ## The first-run tour {#first-run-tour}
 
-After your first sign-in, the app shows up to five short screens about what it does: **Get started**, **Sync**, **Capture**, **Sharing** and **Security**. **Capture** is left out on a computer that can't take screenshots or recordings. Press **Next** to go on, **Back** to go back, or **Skip** at the top right to leave the tour. The last screen's button is **Start using Hippius**. If you signed in with an access key, the tour reminds you that those 12 words are also your recovery seed, so keep a copy somewhere safe and offline.
+After your first sign-in, the app shows up to five short screens about what it does: **Get started**, **Sync**, **Capture**, **Sharing** and **Security**. **Capture** is left out on a computer that can't take screenshots or recordings. Press **Get started** on the first screen and **Next** on the others to go on, **Back** to go back, or **Skip** at the top right to leave the tour. The last screen's button is **Start using Hippius**. If you signed in with an access key, the tour reminds you that those 12 words are also your recovery seed, so keep a copy somewhere safe and offline.
 
-<Screenshot src="/img/desktop/onboarding-welcome.png" alt="The first screen of the first-run tour" dark />
-{/* shot-todo: onboarding-1 | harness */}
+<Screenshot src="/img/desktop/onboarding-welcome.png" alt="The first screen of the first-run tour, Step 1 of 5, titled A drive that can't read your files, with a Skip link at the top right and a Get started button" dark raw />
 
 ## Protect your account with an unlock password {#protect-your-account}
 
@@ -71,7 +69,7 @@ On a computer where you've already set one, the app asks for it instead, in **Un
 
 **Overview** is the first page you see after you sign in. It shows how much storage you use, split into Images, Videos, Docs and Others, with **Upgrade** or **Manage** to change your plan. **Upload sources** shows how much came from each place you upload from: Desktop, Web, Mobile and Other. **Recent files** lists what you uploaded last, from all your devices. If your account has no plan or is over its storage, a banner here says so and links to **Storage & Plan**.
 
-{/* shot-todo: overview | harness */}
+<Screenshot src="/img/desktop/overview.png" alt="The Overview page: a storage card showing 212 GB of 2 TB used split into images, videos, docs and others with a Manage button, a card with the number of files uploaded from desktop, web, mobile and other, and a list of recent files" dark raw />
 
 ## My Drive and the sidebar {#my-drive}
 
@@ -85,19 +83,17 @@ The sidebar on the left has three groups:
 
 **New** sits at the top of the sidebar, and your account menu (your name) at the bottom.
 
-**My Drive** lists your folders. Each synced folder is a drive, and the line under its name says where it lives:
+**My Drive** lists your folders. Each synced folder is a drive, and its row tells you where it lives:
 
-- **On this computer**: synced with a folder on this computer.
-- **On** followed by a device name: synced from another of your computers.
+- A drive synced with a folder on this computer shows its sync state, such as **Syncing**, and the folder's path under its name, for example `/Users/alex/Work`.
+- **On** followed by a device name, for example **On STUDIO-PC**: synced from another of your computers.
 - **Not synced here**: in your Hippius Drive, but not on this computer.
 
-<Screenshot src="/img/desktop/switching-between-sync-folders.png" alt="My Drive with the list of your folders" dark />
-{/* shot-todo: mydrive-your-folders | harness */}
+<Screenshot src="/img/desktop/switching-between-sync-folders.png" alt="My Drive listing four drives: three synced on this computer, marked Syncing with their folder paths, and Studio Projects marked On STUDIO-PC. The top has + Add and Sync a folder buttons" dark raw />
 
 Open a folder to see its files.
 
-<Screenshot src="/img/desktop/folder-contents.png" alt="A synced folder open in My Drive" dark />
-{/* shot-todo: folder | harness */}
+<Screenshot src="/img/desktop/folder-contents.png" alt="The Projects folder open in My Drive, with the path My Drive, Hippius, Projects at the top, the File Type, Size and Date Range filters, and its folders and files with their size and date added" dark raw />
 
 ## Sync your first folder {#set-up-your-first-sync-folder}
 
@@ -109,13 +105,11 @@ Syncing a folder keeps it the same on this computer and in your Hippius Drive. I
 
 If this computer has no password for sync yet, the app first shows a separate dialog, **Set up sync**: type a password of at least 8 characters in **Password** and again in **Confirm password**, then press **Set up sync**. This password protects the files you sync. See [Encryption](/use/desktop/drive#encryption).
 
-You're done when the app says the folder was added to sync (for example "Photos added to sync"), and **My Drive** shows it with **On this computer** under its name. The sync panel at the bottom right shows the upload.
+You're done when the app says the folder was added to sync (for example "Photos added to sync"), and **My Drive** shows it marked **Syncing**, with its path under its name. The sync panel at the bottom right shows the upload.
 
-<Screenshot src="/img/desktop/set-up-your-first-sync-folder.png" alt="My Drive before any folder is synced" dark />
-{/* shot-todo: mydrive-empty-no-folders | harness */}
+<Screenshot src="/img/desktop/set-up-your-first-sync-folder.png" alt="My Drive before any folder is synced: No folders yet with a Sync a folder button, and the storage plans below it on the Free plan" dark raw />
 
-<Screenshot src="/img/desktop/add-local-folder.png" alt="The Sync a folder dialog" dark />
-{/* shot-todo: dialog-sync-folder | harness */}
+<Screenshot src="/img/desktop/add-local-folder.png" alt="The Sync a folder dialog, with a Choose a folder, or drop one here area, and Cancel and Sync a folder buttons" dark raw />
 
 To sync more folders, do the same again. Each folder syncs on its own. On a Mac, folders inside iCloud Drive, Google Drive or Dropbox, and the Desktop, Documents and Downloads folders, may not get Finder badges: see "Finder badges or Share with Hippius missing" in the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#finder-problems */}.
 
@@ -131,9 +125,9 @@ You can also drop files onto an open drive. Files are encrypted on your computer
 
 If a file with the same name is already in that folder, the upload fails. Rename the file and upload it again.
 
-<Screenshot src="/img/desktop/upload-file-with-folder-select.png" alt="The Upload files dialog" dark />
-{/* shot-todo: new-menu | harness */}
-{/* shot-todo: dialog-upload-files | harness */}
+<Screenshot src="/img/desktop/new-menu.png" alt="The New menu open at the top of the sidebar, with New folder and Sync a folder under Create, Upload files and Upload folder under Upload, and Record screen and Take screenshot under Capture" dark raw />
+
+<Screenshot src="/img/desktop/upload-file-with-folder-select.png" alt="The Upload files dialog, with a Choose files, or drop them here area, an Upload to menu set to the Hippius drive, and Cancel and Upload buttons" dark raw />
 
 ## Make a folder {#new-folder}
 
@@ -145,8 +139,7 @@ While files sync, a sync panel shows at the bottom right of the window. Its titl
 
 If files fail, see "Sync problems" in the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#sync-problems */}.
 
-<Screenshot src="/img/desktop/syncing-progress-widget.png" alt="The sync panel with its list of files" dark />
-{/* shot-todo: upload-queue-open | harness */}
+<Screenshot src="/img/desktop/syncing-progress-widget.png" alt="The sync panel at the bottom right of My Drive, titled Uploading 3 files, listing a file at 21%, one Pending and one Synced" dark raw />
 
 ## Find files {#search}
 
@@ -162,6 +155,7 @@ On macOS (menu bar) and Windows (system tray), the app keeps a small window you 
 
 - **Record**, **Screenshot** and **Upload** tiles (only **Upload** on a computer that can't capture).
 - A **Search your files** field, which opens search in the main window.
+- **Link activity**, when there is any: the latest views and comments on your links. Click one to open its Insights, or press **See all** to open your shared links.
 - Your recent uploads, under **Captures** and **All files** tabs (or **Your uploads** where captures are off). Point at a row and press **Copy link** to copy a link to it.
 - A **More** menu with your balance, your plan, **Open Hippius Drive**, **Open captures folder**, **Settings**, **Help & Support** and **Quit Hippius Drive**.
 - Your account at the bottom, with an **Open Hippius Drive** button that brings the main window to the front.
@@ -170,8 +164,7 @@ Links made with **Copy link** expire after 30 days unless you change it in Setti
 
 Right-click the Hippius icon for a short menu with **Open Drive** and **Quit Hippius Drive**. On Linux there is no small window: clicking the icon opens this menu, which starts with **Open Hippius Drive**.
 
-<Screenshot src="/img/desktop/menu-bar-window.png" alt="The menu bar window" dark />
-{/* shot-todo: tray-panel | harness */}
+<Screenshot src="/img/desktop/menu-bar-window.png" alt="The menu bar window: your balance, the notifications bell and the More menu at the top, Record, Screenshot and Upload tiles, a Search your files field, Link activity, recent uploads under the Captures and All files tabs, and your account with an Open Hippius Drive button at the bottom" dark raw />
 {/* shot-todo: menu-bar | user */}
 
 ## Keyboard shortcuts {#keyboard-shortcuts}
