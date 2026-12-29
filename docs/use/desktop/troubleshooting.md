@@ -31,7 +31,7 @@ On a new computer, or after you sign in again, the app asks for your unlock pass
 | What you see | What it means | What to do |
 | --- | --- | --- |
 | "Wrong password. Try again." | The unlock password doesn't match the one you set. | Type it again. It is the unlock password you set in the app or on the web, not your Apple, Google or GitHub password. |
-| You've forgotten the unlock password | We never see your unlock password, so we can't reset it. | Press **Forgot your password?**, then **Use your recovery seed**, enter your recovery seed and choose a new unlock password. If you sign in with an access key, choose **Set a new password**, or **Sign in with your access key** instead. |
+| You've forgotten the unlock password | We never see your unlock password, so we can't reset it. | Press **Forgot your password?**, then **Use your recovery seed**. In **Restore access**, enter your recovery seed and a new unlock password, then press **Restore and set password**. If you sign in with an access key, choose **Set a new password**, or **Sign in with your access key** instead. |
 | "Check your connection" | The app couldn't reach the recovery service. | Make sure you're online, then press **Try again**. |
 
 On a computer that is still signed in, your recovery seed is in **Settings**, **Security**, **Recovery seed**, **Back up**{/* link-todo: /use/desktop/settings#security */}. If you sign in with an access key, your access key is your recovery seed. If you have neither the unlock password nor the recovery seed, nobody can open your encrypted files, including us. For how the unlock password works, see [Unlock password](/use/desktop/drive#unlock-password).
@@ -55,9 +55,9 @@ The sync panel at the bottom right of the window shows what is syncing. Press **
 | What you see | What it means | What to do |
 | --- | --- | --- |
 | "You don't have a subscription plan" | Your account has no storage plan, so nothing new can be uploaded. Files you have already uploaded are permanently deleted after 30 days without a plan. | Press **Subscribe**, or open **Storage & Plan**. Accounts that sign in with an access key always need a plan. |
-| "You're over your free storage" | You've used more than the Free plan's 10 GB. Uploads are paused, your files stay available. | Press **Upgrade**, or free up space. |
+| "You're over your free storage" | You've used more than the Free plan's 10 GB. Uploads are paused, your files stay available. | Press **Upgrade**, or free up space. See what happens over your storage{/* link-todo: /use/desktop/billing#without-a-plan */}. |
 | "You're over your plan's storage" | You've used all of your plan's storage. Uploads are paused, your files stay available. | Press **Upgrade** for a larger plan, or free up space. |
-| "Not enough storage" | The upload doesn't fit in the space you have left. | Press **Upgrade** or **Top up**, or free up space. |
+| "Not enough storage" | You've used the storage you have. Uploads are paused, your files stay available. | Press **Upgrade**, or press **Not now** and free up space. |
 | An upload fails and a file with the same name is already in that folder | The app can't upload a file under a name that is already taken in that folder. | Rename the file on your computer, then upload it again. |
 
 Files in Trash still use storage until they are deleted forever. To free up space, delete files you no longer need and empty Trash{/* link-todo: /use/desktop/trash#empty-trash */}.
@@ -68,7 +68,7 @@ Files in Trash still use storage until they are deleted forever. To free up spac
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| "Turn on the Hippius Finder extension" | macOS leaves the Finder extension switched off, so **Share with Hippius** is missing when you right-click a file. | Choose **Enable**. If that doesn't work, open System Settings, then General, then Login Items & Extensions, then File Providers, and turn on Hippius. If Hippius isn't listed, restart your Mac. |
+| "Turn on the Hippius Finder extension" | macOS leaves the Finder extension switched off, so **Share with Hippius** is missing when you right-click a file. | Choose **Enable**. If that doesn't work, on recent macOS open System Settings, then General, then Login Items & Extensions, then File Providers, and turn on Hippius. If Hippius isn't listed, restart your Mac. |
 | "Another copy of Hippius has the Finder extension" | macOS gives the extension to only one copy of the app. | Quit Hippius, move the other copy to the Trash, then open this one and turn the extension on again. |
 | "This folder is inside iCloud Drive. Finder badges and "Share with Hippius" are unavailable here, and syncing waits for iCloud Drive to download each file first." (or Google Drive, Dropbox, OneDrive, Box) | The folder belongs to another cloud storage app. macOS doesn't show other apps' Finder badges or menus there, and every sync scan makes that app download the files first. | Sync a folder outside that cloud storage app, such as a new folder in your home folder. |
 | A note that Finder may not show badges or "Share with Hippius" on Desktop, Documents, Downloads or Applications | macOS treats those folders as special and may skip them. If iCloud's Desktop & Documents Folders option is on, the app names them as iCloud Drive. | Badges may be missing, but sync still works. For badges and the menu, sync a folder of your own instead. |

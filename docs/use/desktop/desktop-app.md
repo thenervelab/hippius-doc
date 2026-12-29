@@ -30,7 +30,7 @@ There is no build for other Linux distributions, and no AppImage or .rpm. Screen
 
 ## Install the app {#installing-the-desktop-app}
 
-Download the file for your computer from the [latest release](https://github.com/thenervelab/hippius-desktop/releases/latest) or with the buttons below. They open the same release.
+Download the file for your computer from the [latest release](https://github.com/thenervelab/hippius-desktop/releases/latest) or with the buttons below, which download the right file from the same release.
 
 <DownloadLinks/>
 
@@ -55,10 +55,18 @@ Windows shows that warning because our Windows installer isn't code signed yet, 
 {/* shot-todo: smartscreen | user */}
 
 :::note Check the download (optional)
-Each release lists a SHA256 checksum for every file in `SHA256SUMS`. In PowerShell, compare it with:
+Each release lists a SHA256 checksum for every file in `SHA256SUMS`. Compare it with the checksum of the file you downloaded:
 
 ```powershell
+# Windows (PowerShell)
 Get-FileHash .\Hippius_<version>_x64-setup.exe
+```
+
+```bash
+# macOS
+shasum -a 256 Hippius_universal.dmg
+# Linux
+sha256sum Hippius_<version>_amd64.deb
 ```
 :::
 
@@ -102,7 +110,7 @@ The app doesn't start by itself when you turn on your computer. After a restart,
 
 ## Update the app {#update-the-app}
 
-On macOS and Windows the app checks for updates when it opens and tells you when one is ready. To check yourself, open **Settings**, then **Updates**, and press **Check for updates**. Press **Update**, then restart the app when it asks.
+On macOS and Windows the app checks for updates when it opens, and every hour while it runs, and tells you when one is ready. To check yourself, open **Settings**, then **Updates**, and press **Check for updates**. Press **Update**, then restart the app when it asks.
 
 On Linux the app can't install updates itself. **Check for updates** shows the new version with a **Download** button that opens the release page. Download the new `.deb` and install it with the same command you used the first time:
 
@@ -133,7 +141,7 @@ Uninstalling doesn't delete your synced folders on this computer or anything in 
 
 ### Remove what the app kept on this computer {#local-data}
 
-The app keeps its own data in a `.hippius` folder in your home folder: the app's database, logs, preview and thumbnail caches, and the sync state of each drive. Delete it after you uninstall to leave nothing behind.
+The app keeps its own data in a `.hippius` folder in your home folder: the app's database, logs, preview and thumbnail caches, and the sync state of each drive. Delete it after you uninstall to remove the app's data from this computer. Your captures folder (`hippius-captures` unless you chose another) is a normal folder: delete it yourself if you don't want the copies.
 
 :::note Where the folder is
 - macOS and Linux: `~/.hippius`
