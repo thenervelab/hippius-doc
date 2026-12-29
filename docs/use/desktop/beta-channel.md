@@ -36,13 +36,11 @@ On macOS and Windows, the app downloads the beta build ("Downloading… N%"), sh
 
 You're done when **Settings**, **Updates** shows **Beta** selected and a version that ends in `-beta`.
 
-<Screenshot src="/img/desktop/beta-channel/join-beta-dialog.png" alt="The Explore the beta channel dialog" dark />
-{/* shot-todo: settings-updates-join-dialog | harness */}
+<Screenshot src="/img/desktop/beta-channel/join-beta-dialog.png" alt="The Explore the beta channel dialog, which says you get the newest features first, you can go back to the stable version in Settings, and the app will download the beta and restart, with Cancel and Switch to Beta buttons" dark raw />
 
 The account menu at the bottom of the sidebar has a shortcut to the same dialog, **Explore beta**. It may move in a later version, so Settings is the place to look.
 
-<Screenshot src="/img/desktop/beta-channel/explore-beta-menu.png" alt="Explore beta in the account menu" dark />
-{/* shot-todo: account-menu | harness */}
+<Screenshot src="/img/desktop/beta-channel/explore-beta-menu.png" alt="The account menu open at the bottom of the sidebar, listing Theme, Settings, Open Drive on the web, Check for updates, Explore beta and Log Out" dark raw />
 
 ## Go back to Stable {#leave}
 
@@ -52,8 +50,7 @@ The account menu at the bottom of the sidebar has a shortcut to the same dialog,
 
 The app downloads the stable build and restarts, the same way joining did.
 
-<Screenshot src="/img/desktop/beta-channel/leave-beta.png" alt="Leaving the beta channel from Settings" dark />
-{/* shot-todo: settings-updates-leave-dialog | harness */}
+<Screenshot src="/img/desktop/beta-channel/leave-beta.png" alt="The Leave the beta channel dialog, which says you move back to the stable version and the app will download it and restart, with Cancel and Leave beta buttons" dark raw />
 
 ## On Linux {#on-linux}
 

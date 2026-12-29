@@ -24,7 +24,7 @@ Your plan, payments and invoices are not in Settings: they are on **Storage & Pl
 
 The everyday choices: how the app looks, what Delete does, how long quick links last, and this computer's name.
 
-{/* shot-todo: settings-general | harness */}
+<Screenshot src="/img/desktop/settings/general.png" alt="Settings, General: Theme with Light, Dark and System; under Files and links, the Skip Trash when deleting switch and Links expire after with 1 day, 7 days, 30 days and Never; under This computer, the Show Share with Hippius in Finder switch and the Device name with an Edit button" dark raw />
 
 ### Appearance {#appearance}
 
@@ -55,8 +55,7 @@ Choose what the app tells you about, in the app and by email. Every switch saves
 
 Only the kinds you turn on show in the bell and on the Notifications page. See [Notifications](/use/desktop/notifications).
 
-<Screenshot src="/img/desktop/settings/settings-notifications.png" alt="The In the app notification switches" dark />
-{/* shot-todo: settings-notifications | harness */}
+<Screenshot src="/img/desktop/settings/settings-notifications.png" alt="Settings, Notifications: In the app switches for Account balance, Drive, Chat and Link activity, then the Email section and the start of Emails about your links" dark raw />
 
 ### Email {#email}
 
@@ -64,8 +63,7 @@ Only the kinds you turn on show in the bell and on the Notifications page. See [
 
 Emails go to the address of your Apple, Google or GitHub sign-in. If you signed in with an access key, there is no address to write to, and the section says "Sign in with Apple, Google or GitHub to manage email notifications."
 
-<Screenshot src="/img/desktop/settings/email-preference.png" alt="The Email notification switches" dark />
-{/* shot-todo: settings-notifications | harness */}
+<Screenshot src="/img/desktop/settings/email-preference.png" alt="Settings, Notifications scrolled down: the Email notifications switch with Low account balance alerts, Zero balance alerts and Marketing emails and newsletter below it, followed by Emails about your links" dark raw />
 
 ### Emails about your links {#emails-about-your-links}
 
@@ -80,15 +78,13 @@ Hippius can email you about your share links and their [insights](/use/captures/
 
 These switches cover your whole account and are the same on the web. The share dialog's "Email me when any of my links is first opened" is the same switch as **First views**. Link emails need an account with an email address, so an access-key account gets none. More in [Get emails about your links](/use/desktop/shared-links#link-emails).
 
-<Screenshot src="/img/desktop/captures/settings-link-emails.png" alt="Emails about your links with First views, New comments and a weekly Summary" dark raw />
-{/* shot-todo: settings-link-emails | harness */}
+<Screenshot src="/img/desktop/captures/settings-link-emails.png" alt="Emails about your links in Settings, Notifications: switches for First views, Return visits, New comments, NDA accepted and Refused viewers, and Summary set to Weekly, with Daily and Off" dark raw />
 
 ## Synced folders {#synced-folders}
 
 The folders this computer syncs, under **On this computer**. To add one, press **Sync a folder**, then choose a folder or drop one on the dialog. Its files are encrypted on this computer, then kept in sync with your other devices. You'll see "Folder added. Your sync will start soon." With nothing added yet, the list says "No synced folders yet".
 
-<Screenshot src="/img/desktop/settings/sync-and-storage-settings.png" alt="Synced folders in Settings" dark />
-{/* shot-todo: settings-synced-folders | harness */}
+<Screenshot src="/img/desktop/settings/sync-and-storage-settings.png" alt="Settings, Synced folders: under On this computer, three folders marked Syncing, each with its size, file count, last change and folder path, and a Sync a folder button" dark raw />
 
 Each folder's menu offers:
 
@@ -99,23 +95,19 @@ Each folder's menu offers:
 - **Stop syncing on this device**: the dialog asks `Stop syncing <name>?` and says its files stay on this computer but are no longer kept up to date. Press **Stop syncing**. Nothing is deleted, online or here.
 - **Leave shared drive**, instead of the item above, for a drive someone shared with you. The dialog `Leave <name>?` says you lose access and it stops syncing. Files already on this computer stay. Press **Leave drive**.
 
-<Screenshot src="/img/desktop/settings/settings-folder-menu.png" alt="A synced folder's menu" dark />
-{/* shot-todo: settings-folder-menu | harness */}
+<Screenshot src="/img/desktop/settings/settings-folder-menu.png" alt="The menu of the Work folder in Settings, Synced folders, listing Open, Pause syncing, Open in Finder, Sync exclusions and Stop syncing on this device" dark raw />
 
 To delete a drive and everything in it, or to sync a drive from another computer, use the drive's menu in **My Drive**. See Stop syncing or delete a drive{/* link-todo: /use/desktop/drive#stop-syncing-or-delete */} and Sync a drive from another computer{/* link-todo: /use/desktop/drive#sync-to-this-computer */}.
 
-<Screenshot src="/img/desktop/settings/settings-delete-server-dialog.png" alt="The Delete drive forever confirmation" dark />
-{/* shot-todo: settings-delete-server-dialog | harness */}
+<Screenshot src="/img/desktop/settings/settings-delete-server-dialog.png" alt="The Delete drive forever dialog for Work: every file in it is deleted for good and drives don't go to Trash, share links to its files keep working with an Open Shared Links link, a field to type the name to confirm, and Cancel and Delete forever buttons" dark raw />
 
-<Screenshot src="/img/desktop/settings/settings-sync-destination-dialog.png" alt="Choosing where to sync a drive from another computer" dark />
-{/* shot-todo: settings-sync-destination-dialog | harness */}
+<Screenshot src="/img/desktop/settings/settings-sync-destination-dialog.png" alt="The Sync Studio Projects to this computer dialog, with No folder chosen and a Choose folder button, a line saying the drive comes from STUDIO-PC with its file count and size, and Cancel and Start syncing buttons" dark raw />
 
 ## Screenshots & Recording {#screenshots--recording}
 
 Your capture shortcuts, where captures are saved, and what happens after each one. This section shows only on a computer where Hippius can take [screenshots and recordings](/use/captures). If this computer can take screenshots but not recordings, a **Screen recording** row says why.
 
-<Screenshot src="/img/desktop/captures/settings-captures.png" alt="The Screenshots and Recording settings" dark raw />
-{/* shot-todo: settings-capture | harness */}
+<Screenshot src="/img/desktop/captures/settings-captures.png" alt="Settings, Screenshots and Recording: the Recording shortcut and Screenshot shortcut with Change buttons, the Capture folder in Documents, hippius-captures, the Also save a copy to the Desktop switch, When saving an edited image, and Copy a share link after capture" dark raw />
 
 ### Shortcuts
 
@@ -153,8 +145,7 @@ These start on, except where your plan doesn't include them. Most are also in th
 
 Your account address, your recovery seed and your unlock password.
 
-<Screenshot src="/img/desktop/settings/security-settings-tab.png" alt="The Security section" dark />
-{/* shot-todo: settings-security | harness */}
+<Screenshot src="/img/desktop/settings/security-settings-tab.png" alt="Settings, Security: the Account address with Copy and View on Hipstats, Recovery seed with a Back up button, and Unlock password, set, with a Change button" dark raw />
 
 ### Account {#account}
 
@@ -179,8 +170,7 @@ Anyone with your recovery seed can open your files. Never type it into a website
 
 The row says whether your unlock password is set, and opens your files on the web and on other computers. Press **Set** to create one, or **Change** to change it. The steps, rules and messages are in [Your unlock password](/use/desktop/drive#unlock-password).
 
-<Screenshot src="/img/desktop/change-unlock-password-dialog.png" alt="The Change unlock password dialog" dark />
-{/* shot-todo: settings-change-password | harness */}
+<Screenshot src="/img/desktop/change-unlock-password-dialog.png" alt="The Change unlock password dialog with fields for Current password, New password and Confirm new password, a Forgot current password link, and Cancel and Change password buttons" dark raw />
 
 ## Devices {#devices}
 
@@ -188,8 +178,7 @@ The phones and computers linked to your account. Every phone with the [mobile ap
 
 This computer comes first, marked **This device**. It is added the first time you sign in. It has no **Unlink** here, and signing out doesn't remove it: it stays in the list, and signing in again is the same computer. To remove it, unlink it from **Devices** on your phone, another computer or [drive.hippius.com](https://drive.hippius.com).
 
-<Screenshot src="/img/desktop/settings/devices.png" alt="The Devices section with this computer and a phone" dark raw />
-{/* shot-todo: settings-devices | harness */}
+<Screenshot src="/img/desktop/settings/devices.png" alt="Settings, Devices: this computer first, marked This device, then a phone and another computer, each with its system, when it was last active and an Unlink button" dark raw />
 
 ### Unlink a device {#unlink-a-device}
 
@@ -213,8 +202,7 @@ Which version you run, and which builds this computer gets.
 
 On macOS and Windows, the app downloads the update and restarts. On Linux it can't install a new version by itself: download the new `.deb` from the [releases page](https://github.com/thenervelab/hippius-desktop/releases) and install it the same way you installed the app.
 
-<Screenshot src="/img/desktop/beta-channel/leave-beta.png" alt="The Updates section with the release channel" dark />
-{/* shot-todo: settings-updates | harness */}
+<Screenshot src="/img/desktop/settings/updates.png" alt="Settings, Updates: the installed version with a Check for updates button, and Release channel with Stable selected and Beta" dark raw />
 
 ## Network {#network}
 
@@ -234,5 +222,4 @@ To go back, enter `wss://rpc.hippius.network` again the same way.
 | "Connection timed out. The server might be too slow to respond or unreachable." | Try again, or use another endpoint. |
 | "SSL/TLS certificate error. The connection is not secure or the certificate is invalid." | The node's certificate is not valid. Use a provider you trust. |
 
-<Screenshot src="/img/desktop/settings/settings-rpc.png" alt="The RPC endpoint setting" dark />
-{/* shot-todo: settings-network | harness */}
+<Screenshot src="/img/desktop/settings/settings-rpc.png" alt="Settings, Network: the RPC endpoint, wss://rpc.hippius.network, with an Edit button" dark raw />

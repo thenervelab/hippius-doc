@@ -34,8 +34,7 @@ Press the bell. A number on it shows how many you haven't read.
 - **Clear all** deletes them all, after you confirm.
 - Click a notification to open it on the Notifications page, or press **View more** at the bottom to open the page.
 
-<Screenshot src="/img/desktop/notifications/notifications-dropdown.png" alt="The notifications panel under the bell" dark />
-{/* shot-todo: notifications-bell | harness */}
+<Screenshot src="/img/desktop/notifications/notifications-dropdown.png" alt="The notifications panel open under the bell, with Mark all as read, Clear all and a filter at the top, recent notifications with unread dots, and View more at the bottom" dark raw />
 
 ## Use the Notifications page {#notifications-page}
 
@@ -46,8 +45,7 @@ The page lists your notifications on the left and the one you select on the righ
 - **Mark all as read** marks everything as read.
 - **Clear all** asks "Delete all notifications?" and says this can't be undone. Press **Delete all** to confirm. You'll see "All notifications deleted".
 
-<Screenshot src="/img/desktop/notifications/notifications-hub.png" alt="The Notifications page" dark />
-{/* shot-todo: notifications-page | harness */}
+<Screenshot src="/img/desktop/notifications/notifications-hub.png" alt="The Notifications page: tabs for All, Drive, Account balance, Chat, Link activity and Hippius, All and Unread, Mark all as read and Clear all buttons, the list of notifications, and an empty panel saying Select a notification to view details" dark raw />
 
 ## Open a notification {#details}
 
@@ -56,8 +54,7 @@ Select a notification to read it in full on the right. A **Drive** notification 
 - **Mark as read** or **Mark as unread** changes its state.
 - The **⋯** menu at the top right of the panel has the same choices and **Delete this notification**.
 
-<Screenshot src="/img/desktop/notifications/notification-details.png" alt="A notification opened on the Notifications page" dark />
-{/* shot-todo: notifications-page | harness */}
+<Screenshot src="/img/desktop/notifications/notification-details.png" alt="A New views notification opened on the Notifications page: the panel on the right shows the message with Mark as read and View insights buttons" dark raw />
 
 ## Choose what you get {#notification-settings}
 
