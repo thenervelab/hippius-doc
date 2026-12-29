@@ -1,86 +1,86 @@
 ---
 id: beta-channel
-title: Beta Channel
+title: Beta channel
 sidebar_label: Beta Channel
 slug: /use/desktop/beta-channel
-description: Opt into the Hippius Desktop beta channel to get new features before they are fully stabilized, and switch back to stable whenever you want.
+description: Join the Hippius Drive desktop beta to get new features before they are fully stabilized, and go back to the stable version whenever you want, from Settings, Updates, Release channel.
 ---
 
-import Ordered from '@site/src/components/Ordered';
-import Unordered from '@site/src/components/Unordered';
-import BgStyledText from '@site/src/components/BgStyledText';
 import Screenshot from '@site/src/components/Screenshot';
 
-## Introduction
+The desktop app comes on two release channels: **Stable**, which everyone gets by default, and **Beta**, which gets new features first, before they are fully stabilized. You can move between them whenever you like. Your account, files and synced folders stay as they are.
 
-Hippius Desktop ships on two channels you can choose between: **Stable** and **Beta**.
+:::info Before you start
+- You are signed in to the desktop app.
+- On Linux, have a terminal ready: the app can't install a new version by itself there (see [On Linux](#on-linux)).
+:::
 
-Stable is what you get by default. Beta follows the development work, so you see new features first, before they are fully stabilized. You can move between the two whenever you like, and nothing about your account, files or sync folders changes when you do.
-
-## Which channel should I use?
+## Which channel should I use? {#which-channel}
 
 | | Stable | Beta |
 |---|---|---|
-| **Who it's for** | Everyone, by default | People who want new features early and don't mind rough edges |
-| **How often it updates** | Less often | More often |
-| **How tested it is** | More thoroughly | Less; features are still settling |
-| **Version looks like** | `0.6.0` | `0.6.0-beta.3` |
+| Who it's for | Everyone, by default | People who want new features early and don't mind rough edges |
+| How often it updates | Less often | More often |
+| How tested it is | More thoroughly | Less: features are still settling |
+| Version looks like | A plain number | A number ending in `-beta`, such as `0.7.1-beta.2` |
 
-If you rely on Hippius for work you cannot afford to interrupt, stay on Stable.
+If you rely on Hippius for work you can't afford to interrupt, stay on Stable. You don't need the beta for anything already released: [screenshots and screen recording](/use/captures), for example, are part of the stable app.
 
-You do not need the beta for anything that has already been released. [Screenshots and screen recording](/use/captures), for example, are part of the stable app. The beta gets the next improvements to them first, along with everything else.
+## Join the beta {#join}
 
-## Joining the beta
+1. Open **Settings**, then **Updates**.
+2. Under **Release channel**, choose **Beta**.
+3. The dialog **Explore the beta channel** says: "You get the newest features first. They are not fully stabilized, so expect rough edges. You can go back to the stable version at any time in Settings." Press **Switch to Beta**.
 
-<Ordered>
-  <li>Click your account address at the top of the app to open the address menu.</li>
-  <li>Choose <BgStyledText>Explore Beta</BgStyledText>.</li>
-  <li>Read what the dialog tells you, then confirm.</li>
-</Ordered>
+On macOS and Windows, the app downloads the beta build ("Downloading… N%"), shows "Installed" and "Hippius Drive will restart now.", and restarts. You don't need to uninstall anything or download a file yourself.
 
-On macOS and Windows, Hippius downloads the beta build and restarts itself. That is the whole process; you do not need to uninstall anything or download a file by hand.
+You're done when **Settings**, **Updates** shows **Beta** selected and a version that ends in `-beta`.
 
-On Linux, the app can't install a new version by itself. The dialog tells you which file to get and opens the releases page, where you download the new package and install it with your package manager, the same way you installed Hippius. Stable updates on Linux work the same way.
+<Screenshot src="/img/desktop/beta-channel/join-beta-dialog.png" alt="The Explore the beta channel dialog" dark />
+{/* shot-todo: settings-updates join dialog | harness */}
 
-<Screenshot src="/img/desktop/beta-channel/explore-beta-menu.png" alt="Explore Beta in the address menu" dark />
+The account menu at the bottom of the sidebar has a shortcut to the same dialog, **Explore beta**. It may move in a later version, so Settings is the place to look.
 
-<Screenshot src="/img/desktop/beta-channel/join-beta-dialog.png" alt="Beta channel confirmation dialog" dark />
+<Screenshot src="/img/desktop/beta-channel/explore-beta-menu.png" alt="Explore beta in the account menu" dark />
+{/* shot-todo: account-menu | harness */}
 
-:::warning Beta builds are not fully stabilized
-The dialog says this plainly and it is worth repeating: you are opting into features that are still settling. Expect rough edges and more frequent updates.
-:::
+## Go back to Stable {#leave}
 
-## Going back to stable
+1. Open **Settings**, then **Updates**.
+2. Under **Release channel**, choose **Stable**. (On the beta, the account menu shows **Leave beta** for the same thing.)
+3. The dialog **Leave the beta channel** says you will move back to the stable version, which changes less often and is more thoroughly tested. Press **Leave beta**.
 
-Two ways, and they do the same thing:
-
-<Unordered>
-  <li>Open the address menu again and choose <BgStyledText>Leave Beta</BgStyledText>. The menu item changes to this once you are on the beta channel.</li>
-  <li>Or open <BgStyledText>Settings</BgStyledText> → <strong>Updates</strong> and pick <strong>Stable</strong> under <strong>Release channel</strong>. It also shows which channel you are currently running.</li>
-</Unordered>
-
-Hippius downloads the stable build and restarts, the same way joining did (on Linux, you install the stable package by hand).
+The app downloads the stable build and restarts, the same way joining did.
 
 <Screenshot src="/img/desktop/beta-channel/leave-beta.png" alt="Leaving the beta channel from Settings" dark />
+{/* shot-todo: settings-updates leave dialog | harness */}
 
-## What does not change
+## On Linux {#on-linux}
 
-Switching channels only changes which build of the app you run. It does not touch:
+The `.deb` package can't replace itself, so on Linux the dialog's button reads **Open GitHub Releases** instead. It opens the [releases page](https://github.com/thenervelab/hippius-desktop/releases), where you download the `.deb` for the channel you chose and install it the same way you installed the app:
 
-<Unordered>
-  <li>Your account or your recovery phrase.</li>
-  <li>Your unlock password.</li>
-  <li>Your files, or anything already synced.</li>
-  <li>Your sync folder settings.</li>
-</Unordered>
+```bash
+sudo apt install ./Hippius_<version>_amd64.deb
+```
 
-## Reporting something you find
+Stable updates on Linux work the same way.
 
-Finding problems early is the point of the beta. If something looks wrong, send it through [Help &amp; Support](/use/help-support) and say you are on the beta channel, along with the version number shown in Settings. That tells us which build to look at.
+## If the switch fails {#errors}
 
-## Where to next
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| "Could not switch channel" | The download or install didn't finish. Nothing changed. | Check your connection and try again from **Settings**, **Updates**. |
+| "Couldn't check this computer's release channel." | The app couldn't read which channel it is on. | Press **Try again** next to the message. |
 
-<Unordered>
-  <li><a href="/use/desktop/settings">Settings</a>: where the current channel is shown and can be switched.</li>
-  <li><a href="/use/help-support">Help &amp; Support</a>: how to report a problem.</li>
-</Unordered>
+## What doesn't change {#what-does-not-change}
+
+Switching channels only changes which build of the app you run. It doesn't touch:
+
+- your account or your recovery seed,
+- your unlock password,
+- your files, or anything already synced,
+- your synced folders and their settings.
+
+## Report something you find {#report}
+
+Finding problems early is the point of the beta. If something looks wrong, tell us through [Help & Support](/use/help-support). Say you are on the beta and give the version shown in **Settings**, **Updates**, so we know which build to look at.
