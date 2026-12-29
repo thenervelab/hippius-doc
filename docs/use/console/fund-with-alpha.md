@@ -63,7 +63,7 @@ That depends on how you sign in to the console.
   <li>Bridge the Alpha from your own wallet. The hAlpha arrives at your wallet's address on the Hippius network.</li>
   <li>Open <strong>Plans & Billing</strong>, click <BgStyledText>+ Top up</BgStyledText> and choose the <strong>hAlpha</strong> tab.</li>
   <li>On <strong>Send from my wallet</strong>, pick that wallet and send the hAlpha to your Hippius account. This is a transfer on the Hippius network.</li>
-  <li>On <strong>Convert balance</strong>, click <BgStyledText>Convert to credits</BgStyledText>. About 0.01 hAlpha stays on the address to pay the conversion's fee.</li>
+  <li>On <strong>Convert balance</strong>, click <BgStyledText>Convert to balance</BgStyledText>. About 0.01 hAlpha stays on the address to pay the conversion's fee.</li>
 </Ordered>
 
 You can also send hAlpha on the Hippius network from anywhere else to the address shown under **Convert balance**.

@@ -54,7 +54,7 @@ Click <BgStyledText>+ New Ticket</BgStyledText> in the top right corner to open 
   <li><strong>Drive</strong> and <strong>Shared drives</strong>: uploads, downloads, encryption, sync and sharing problems.</li>
   <li><strong>Object Storage</strong>: buckets, tokens and S3 client errors.</li>
   <li><strong>Hub</strong>: namespaces, pushes and pulls.</li>
-  <li><strong>Credits & payments</strong> and <strong>Subscription</strong>: top ups, charges and plans.</li>
+  <li><strong>Balance & payments</strong> and <strong>Subscription</strong>: top ups, charges and plans.</li>
   <li><strong>Account & sign in</strong>: access to your account.</li>
   <li><strong>Feedback</strong> and <strong>Other</strong>: feature questions and anything else.</li>
 </Unordered>

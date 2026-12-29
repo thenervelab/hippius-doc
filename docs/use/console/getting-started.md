@@ -80,7 +80,7 @@ The **sidebar on the left** is how you move between sections. Every page also ha
 | **Drive** | [My Drive](/use/console/drive) | `/dashboard/storage/drive` |
 | **Cloud** | Object Storage → [Buckets](/use/console/s3) | `/dashboard/storage/s3` |
 | | Object Storage → [Migrations](/use/console/migrations) | `/dashboard/migrations` |
-| | [CDN](/use/cdn) | `/dashboard/cdn` |
+| | [CDN & WAF](/use/cdn) | `/dashboard/cdn` |
 | | [DNS](/use/dns) | `/dashboard/dns` |
 | | [Hermes](/use/compute/hermes) | `/dashboard/hermes` |
 | | Confidential Compute → [Virtual Machines](/use/console/virtual-machines) | `/dashboard/vm` |

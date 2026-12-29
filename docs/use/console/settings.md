@@ -61,7 +61,7 @@ Click <BgStyledText>Regenerate</BgStyledText>, then <BgStyledText>Regenerate tok
 <Ordered>
   <li>Click <BgStyledText>Create a token</BgStyledText>.</li>
   <li>Type a <strong>Name</strong> that says where it will live, such as <code>ci-deploy</code>. Up to 64 characters.</li>
-  <li>Tick only the <strong>Permissions</strong> it needs. They are listed below.</li>
+  <li>Check the <strong>Permissions</strong>, listed below. All except <strong>Account</strong> are ticked at first: untick the ones the token does not need.</li>
   <li>Choose when it <strong>Expires</strong>: after <strong>7 days</strong>, <strong>30 days</strong> (the default), <strong>90 days</strong>, <strong>1 year</strong>, or <strong>Until revoked</strong>.</li>
   <li>Click <BgStyledText>Create token</BgStyledText> and copy the token now. It starts with <code>hipc_pat_</code> and <strong>is shown only once</strong>. If you lose it, revoke it and create another.</li>
 </Ordered>

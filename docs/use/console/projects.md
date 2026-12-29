@@ -17,7 +17,7 @@ Projects let you split your account into separate spaces, and billing accounts l
 
 <Unordered>
   <li>A <strong>project</strong> holds resources: virtual machines, managed databases, Kubernetes clusters, public IPv4 addresses, GitHub Actions runners, S3 buckets and access keys, and CDN zones.</li>
-  <li>A <strong>billing account</strong> is a wallet with its own credits, payments, invoices and billing profile (company, address, tax id, billing email). Each project is paid from one billing account, and several projects can share one.</li>
+  <li>A <strong>billing account</strong> is a wallet with its own balance, payments, invoices and billing profile (company, address, tax id, billing email). Each project is paid from one billing account, and several projects can share one.</li>
 </Unordered>
 
 Your account itself is the **Default** project and the billing account called **Main**. Everything you had before stays there, unchanged, and you don't have to create anything to keep working as before.
@@ -84,7 +84,7 @@ Plans for Drive, Object Storage and Hub are always paid from **Main**.
 <Unordered>
   <li><strong>Top up</strong> a billing account by card or with Bitcoin: select it, then click <BgStyledText>+ Top up</BgStyledText>. To add money automatically, give it its own <a href="/use/console/billing#auto-reload">auto-reload</a>.</li>
   <li>Its <strong>billing profile</strong>, edited with <BgStyledText>Invoice details</BgStyledText> on the <strong>Invoices</strong> tab, is printed on its invoices, which are mailed to its billing email, or to you when it has none.</li>
-  <li>Its <strong>balance</strong> pays for every project linked to it. The launch check, the runway and the low-credit alerts look at that balance against what all those projects burn.</li>
+  <li>Its <strong>balance</strong> pays for every project linked to it. The launch check, the runway and the low-balance alerts look at that balance against what all those projects burn.</li>
 </Unordered>
 
 ### Moving a project to another billing account
@@ -97,7 +97,7 @@ A move is refused while either billing account has unpaid compute usage (settle 
 
 If a billing account cannot pay its hourly charge, the usual [arrears steps](/use/compute/billing) apply to every project it pays for: a notice, then the project's VMs are stopped after the grace period, and started again once the balance is topped up.
 
-Money mails (low credits, unpaid usage, receipts, budget alerts) about a billing account go to you, to the team members who are billing admins of it, and to its billing email.
+Money mails (low balance, unpaid usage, receipts, budget alerts) about a billing account go to you, to the team members who are billing admins of it, and to its billing email.
 
 ## Access for team members
 
@@ -119,7 +119,7 @@ Costs show the hours charged or about to be charged. A project that moved to ano
 
 ## Budgets
 
-Set a **monthly budget** on a project, in credits, with **Budget** next to it on the **Projects** page: **Monthly limit (USD)**, **Alert at (% of the limit)**, and **Refuse new launches over the limit**. <BgStyledText>Remove budget</BgStyledText> takes it off again.
+Set a **monthly budget** on a project, in US dollars, with **Budget** next to it on the **Projects** page: **Monthly limit (USD)**, **Alert at (% of the limit)**, and **Refuse new launches over the limit**. <BgStyledText>Remove budget</BgStyledText> takes it off again.
 
 <Screenshot src="/img/console/projects/budget.png" alt="The Budget dialog with a monthly limit, alerts and the option to refuse new launches" dark raw />
 

@@ -67,7 +67,7 @@ If something stops you:
 
 | Account state | Object Storage (S3) | Hub (models & images) | Confidential Sandboxes | Authoritative DNS | Global CDN | Drive |
 |---|---|---|---|---|---|---|
-| **After `$1` on any rail** *(real payment `>= $1` in last 365d or real credit balance `>= $1`; 1 allowance per payer)* | **10 GiB** private *(public once exposure gate passes; then $6/TiB-mo)* | **10 GiB** private + **100 GiB** public *(public once exposure gate passes)* | **10 h / month** `nano` *(1 vCPU / 2 GiB / 4 GiB; then $0.020/hr per sec)* | **3 zones** *(50 zones at `>= $5` settled)* | **1 custom domain + 50 GB/mo Europe egress** *(then $0.010/GB FR)* | 10 GiB if OAuth, else paid plan |
+| **After `$1` on any rail** *(real payment `>= $1` in last 365d or real balance `>= $1`; 1 allowance per payer)* | **10 GiB** private *(public once exposure gate passes; then $6/TiB-mo)* | **10 GiB** private + **100 GiB** public *(public once exposure gate passes)* | **10 h / month** `nano` *(1 vCPU / 2 GiB / 4 GiB; then $0.020/hr per sec)* | **3 zones** *(50 zones at `>= $5` settled)* | **1 custom domain + 50 GB/mo Europe egress** *(then $0.010/GB FR)* | 10 GiB if OAuth, else paid plan |
 | **OAuth sign-in at `$0`** *(Google, GitHub, Apple)* | **2 GiB** private | **10 GiB** private (`0` public) | — | **3 zones** | — | **10 GiB** |
 | **Wallet or hotkey at `$0`** | `0` until first `$1` (`403 active_account_required`) | `0` until `$1` | `0` until `$1` | `0` until `$1` | `0` until `$1` | — |
 | **Hippius Pro (`$10 / month` all-inclusive)** | **100 GiB** | **Builder** (75 GiB private / 200 GiB public) | **$5 / month compute & sandboxes envelope** | **1 DNS Pro zone** (+ free zones) | **1 custom domain + 50 GB/mo Europe egress** | **100 GiB** |
@@ -170,7 +170,7 @@ How you convert depends on how you sign in.
 
 <Ordered>
   <li><strong>Send from my wallet.</strong> Pick an account from a Polkadot wallet extension (Talisman, polkadot.js, SubWallet or the Taostats Wallet), enter an amount and click <BgStyledText>Send to my Hippius account</BgStyledText>. This only moves hAlpha to your Hippius address: nothing is bought yet. You can also send hAlpha from anywhere else to the address shown under <strong>Convert balance</strong>, with <strong>Copy Hippius address</strong> or the QR code.</li>
-  <li><strong>Convert balance.</strong> Enter the amount, or click <strong>Max</strong>, and click <BgStyledText>Convert to credits</BgStyledText>. We sign the purchase from your Hippius address, and the network fee is paid in hAlpha. About 0.01 hAlpha stays on the address for fees.</li>
+  <li><strong>Convert balance.</strong> Enter the amount, or click <strong>Max</strong>, and click <BgStyledText>Convert to balance</BgStyledText>. We sign the purchase from your Hippius address, and the network fee is paid in hAlpha. About 0.01 hAlpha stays on the address for fees.</li>
 </Ordered>
 
 **With an access key or a wallet.** You hold your own key, so you sign the purchase yourself. Under **Sign with**, pick this session (your 12-word access key) or the wallet extension account that is your Hippius account, enter the amount and click <BgStyledText>Sign and buy</BgStyledText>. With a wallet extension, your wallet asks you to confirm one transaction.
@@ -210,14 +210,14 @@ hippius billing top-up --amount 50 --method bitcoin --yes    # $20 to $100,000, 
 hippius billing auto-reload get
 ```
 
-It can also convert hAlpha into credits, when the API signs the account's buys (`custodial` is true in `hippius billing native-quote`):
+It can also convert hAlpha into balance, when the API signs the account's buys (`custodial` is true in `hippius billing native-quote`):
 
 ```bash
 hippius billing native-quote                                 # price, min_alpha, native_balance, custodial
 hippius billing top-up --method halpha --alpha 1.5 --yes      # at least 0.01 hAlpha
 ```
 
-The question names the credits the quote gives and the minimum it accepts, 1% less; a price that falls further makes the chain refuse the buy. 0.01 hAlpha is kept for the fee. A conversion is final and can't be undone. An account that signs its own buys (`custodial` false, such as an access-key account) still converts in the console, as above. USDC and TAO top-ups have no `hippius` command. USDC also works over HTTP without a browser: see `x402` in the [agent reference](https://docs.hippius.com/llms-full.txt).
+The question names the balance the quote gives (as credits, one credit is one dollar) and the minimum it accepts, 1% less; a price that falls further makes the chain refuse the buy. 0.01 hAlpha is kept for the fee. A conversion is final and can't be undone. An account that signs its own buys (`custodial` false, such as an access-key account) still converts in the console, as above. USDC and TAO top-ups have no `hippius` command. USDC also works over HTTP without a browser: see `x402` in the [agent reference](https://docs.hippius.com/llms-full.txt).
 
 ## Choose a plan
 
