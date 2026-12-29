@@ -49,10 +49,12 @@ In the desktop app's menu bar window (the system tray on Windows and Linux), ope
 
 The panel shows the headline numbers first (views, people and how much they watched, with how many comments and reactions there are), then the comments, viewers and reactions, each on its own tab, so a link with dozens of comments stays easy to read. On drive.hippius.com, the line under the file name says when one of Insights, Comments or Reactions is off for the link.
 
+On drive.hippius.com, opening a capture shows a smaller panel beside the video with just the headline numbers and the comments. **Where people stopped**, the viewers and the reactions are in the full Insights panel, which opens from the views button on the capture's row on the Captures page (for example **9 views**).
+
 <Screenshot src="/img/desktop/captures/insights-panel.png" alt="The Insights panel in the desktop app next to the Captures page, showing 9 views, 5 people, 71% completion and four comments" dark raw />
 {/* shot-todo: desktop Insights panel beside Captures, summary and Comments tab | harness */}
 
-{/* shot-todo: drive.hippius.com Insights panel for a recording, Viewers tab with where people stopped | drive-harness */}
+{/* shot-todo: drive.hippius.com Insights panel for a recording, opened from the row's 9 views button, Viewers tab with where people stopped | drive-harness */}
 
 ## What the numbers mean
 
@@ -84,7 +86,9 @@ Reactions on a recording keep their moment too. Other viewers see small marks on
 
 You stay in charge of what appears on your link. From a comment's menu in Insights you can delete it for everyone, or block its author from commenting and reacting on this link, and **Unblock** undoes it. Their earlier comments stay until you delete them.
 
-{/* shot-todo: Comments tab of the Insights panel with comments at moments in a recording, an owner reply and reaction totals | drive-harness */}
+{/* shot-todo: Comments tab of the Insights panel with comments at moments in a recording and an owner reply | drive-harness */}
+
+{/* shot-todo: insights-reactions: Reactions tab of the Insights panel with reaction totals for a recording | drive-harness */}
 
 ### Mention someone in a comment
 
