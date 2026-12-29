@@ -132,6 +132,16 @@ for p in 9944 9933 9945 9934; do sudo ufw delete allow $p/tcp; done
 
 After the deployment completes, you need to configure your validator keys. This is a crucial step for participating in consensus.
 
+The keys need two different public keys from the same seed phrase. Run this on the validator and note both `Public key (hex)` values. It asks for the phrase (`URI:`) without showing it:
+
+```bash
+# Public key for imon, babe, role, acco and hips
+/opt/hippius/bin/hippius key inspect --scheme sr25519
+
+# Public key for gran
+/opt/hippius/bin/hippius key inspect --scheme ed25519
+```
+
 1. First, stop the Hippius service:
 
 ```bash
@@ -150,16 +160,6 @@ sudo /opt/hippius/bin/hippius \
     --telemetry-url "wss://telemetry.polkadot.io/submit/ 0" \
     --chain hippius \
     --node-key-file /opt/hippius/data/chains/hippius_mainnet/network/secret_ed25519
-```
-
-   The keys need two different public keys from the same seed phrase. Print them with the commands below, which ask for the phrase (`URI:`) without showing it:
-
-```bash
-# Public key for imon, babe, role, acco and hips
-/opt/hippius/bin/hippius key inspect --scheme sr25519
-
-# Public key for gran
-/opt/hippius/bin/hippius key inspect --scheme ed25519
 ```
 
 3. In a new terminal **on the validator host**, inject your validator keys. Each key is one `author_insertKey` call to the node's local RPC. Replace `pubkey_in_hex_format` with the public key of each key; you are prompted for the seed phrase.
