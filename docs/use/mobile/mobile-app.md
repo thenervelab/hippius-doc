@@ -69,10 +69,9 @@ If you have used Hippius before, sign in with the same details you use everywher
   <li>For an access key, type or paste the 12-word access key of an existing Hippius account under <strong>Access Key</strong> and tap <BgStyledText>Log In</BgStyledText>. Use this if you already have one.</li>
 </Ordered>
 
-<Screenshot src="/img/mobile/sign-in.png" alt="Choosing how to sign in to the Hippius mobile app" dark raw phone />
 {/* shot-todo: Log In to Hippius with Apple first (mobile/sign-in) | user */}
 
-You're done when the app opens on **Overview**. If sign-in fails, see [Signing in and unlocking](/use/mobile/troubleshooting#signing-in-and-unlocking).
+You're done when the app opens on **Overview**. If your account already has an unlock password, the app first shows **Unlock Your Account**: enter that password to carry on. If sign-in fails, see [Signing in and unlocking](/use/mobile/troubleshooting#signing-in-and-unlocking).
 
 :::warning
 Your access key is the key to your files, not just a password. Anyone who has it can read everything you have stored. Keep it somewhere only you can reach, and never send it to anyone, including us.
@@ -234,7 +233,7 @@ After the first sign-in the app remembers you. Open it and you land on Overview,
 
 Now and then a session runs out. The app renews it by itself when it can. When it can't, it returns to **Log In to Hippius** with **Your session expired. Sign in again.** Sign in the same way as before. Your files are safe in your Drive, and the files you keep offline open again once you are signed in with the same account.
 
-If you unlink this phone from another device, the app signs out and says **This phone was removed**. Sign in again to use it.
+If this phone is unlinked on another device, the app signs out, deletes the files kept offline on it, and says **This phone was removed**. Your files are still in your Drive. Sign in again to use the app.
 
 If you turn on **Biometric lock** in Settings, the app asks for your fingerprint or face before it opens. That lock is only on this phone, separate from your unlock password.
 
@@ -251,7 +250,7 @@ Uninstalling the app removes it from your phone, not your files. Everything you 
 <Unordered>
   <li><strong>What goes</strong> with the app: the files you kept offline on this phone and the app's cache.</li>
   <li><strong>What stays</strong>: your files, your plan and your share links. This phone also stays listed in <strong>Settings</strong>, <strong>Devices</strong> on your other devices until you unlink it there.</li>
-  <li><strong>If you give the phone away or sell it</strong>, log out first: <strong>Settings</strong>, <BgStyledText>Logout</BgStyledText>, then confirm <BgStyledText>Logout</BgStyledText>. Then unlink the phone from another device, or from Settings, Devices in Hippius Drive on the web {/* link-todo: /use/drive/web/settings */}. A phone can't unlink itself.</li>
+  <li><strong>If you give the phone away or sell it</strong>: first remove your offline copies with <strong>Settings</strong>, <strong>Offline files</strong>, <BgStyledText>Remove all offline files</BgStyledText>, because logging out keeps them on the phone, locked. Then log out (<strong>Settings</strong>, <BgStyledText>Logout</BgStyledText>, confirm <BgStyledText>Logout</BgStyledText>) and delete the app. Last, unlink the phone from another device, or from Settings, Devices in Hippius Drive on the web {/* link-todo: /use/drive/web/settings */}. A phone can't unlink itself.</li>
 </Unordered>
 
 To uninstall, delete **Hippius Drive** the way you remove any app: on iPhone, press and hold its icon and tap **Remove App**, then **Delete App**. On Android, press and hold its icon and choose **Uninstall**, or use the Play Store.

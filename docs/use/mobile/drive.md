@@ -221,7 +221,7 @@ Older Office files (XLS and PPT), audio and code files don't preview. Tapping on
 
 ### Largest file you can preview {#preview-limits}
 
-The app checks a file's size before it downloads anything. Above these sizes, it says the file is too large to preview, names the limit for that type, and asks you to download it instead:
+The app checks a file's size before it downloads anything. Above these sizes, it says the file is too large to preview or play, and asks you to download it instead:
 
 | Kind | Largest preview |
 |---|---|
@@ -234,7 +234,7 @@ The app checks a file's size before it downloads anything. Above these sizes, it
 | HTML | 25 MB |
 | Plain text, logs and JSON | 2 MB |
 | Markdown | 1 MB |
-| Videos | No limit: videos start playing while they download |
+| Videos | 250 MB. The whole video downloads before it plays. Above that, the app says **This video is too large to play in the app. Download it to watch it.** |
 
 <Screenshot src="/img/mobile/drive/preview.png" alt="A photo open in the full-screen preview" dark raw phone />
 {/* shot-todo: Photo preview with the … menu open (mobile/drive/preview) | user */}
@@ -507,7 +507,7 @@ The line at the top counts what is there, such as **128 items · 1.4 GB**. Each 
   <li>Tap <BgStyledText>Restore</BgStyledText>.</li>
 </Ordered>
 
-The item goes back to the folder it was deleted from, and the app says where, such as **Restored to Reports**. If that folder already has something with the same name, the **Name already used** sheet asks what to do: **Keep both** (the restored item gets a name such as *Report (1).pdf*), **Replace** (a file over a file only) or **Skip**. With several clashes, tick **Do this for all** to answer them all at once.
+The item goes back to the folder it was deleted from, and the app says where, such as **Restored to Reports**. If that folder already has something with the same name, the **Name already used** sheet asks what to do: **Keep both**, when it's offered (the restored item gets a name such as *Report (1).pdf*), **Replace** (a file over a file only) or **Skip**. With several clashes, tick **Do this for all** to answer them all at once.
 
 ### Delete forever {#delete-forever}
 
@@ -528,7 +528,7 @@ This can't be undone. The storage the item used is freed.
   <li>Tap <BgStyledText>Empty trash</BgStyledText>.</li>
 </Ordered>
 
-Empty Trash in a drive's **…** menu empties that drive's Trash only. On the Trash tab, it empties what is listed, so pick a drive in the chips first if you only want to empty one.
+In a drive's own Trash (**Trash** in its **…** menu), **Empty trash** empties that drive's Trash only. On the Trash tab, it empties what is listed, so pick a drive in the chips first if you only want to empty one.
 
 ### How long items stay {#how-long-items-stay}
 
@@ -547,7 +547,7 @@ Who can do what in Trash depends on the drive:
 
 Screenshots and recordings you make with Hippius on the desktop app or in your browser are kept in a drive of their own. The **Captures** tab on the Drive screen lists them by day, newest first. **Show older captures** loads more, and **Open folder** opens the whole drive.
 
-Tap a capture to preview it. Press and hold it to share it, copy its link, see its insights, download it or delete it. Captures keep the name and place they were made with, so they can't be renamed or moved, and you can't upload into Captures from your phone.
+Tap a capture to preview it. Press and hold it to share it, copy its link, see its insights, download it or move it to Trash. Captures keep the name and place they were made with, so they can't be renamed or moved, and you can't upload into Captures from your phone.
 
 To make captures, see [Screenshots and Recording](/use/captures).
 
