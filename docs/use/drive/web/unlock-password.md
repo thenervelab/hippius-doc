@@ -111,7 +111,7 @@ If you've forgotten your unlock password and lost your recovery seed, your encry
 | "Passwords do not match." | The two password fields differ. | Type the same password in both. |
 | "New password must differ from current." | The new password is the same as the old one. | Choose a different new password. |
 | "That doesn't look like a valid recovery seed. Check for typos and extra words." | The words aren't a valid seed. | Check each of the 12 words and their order. |
-| "This seed does not decrypt this account's files or shared drives. Your existing backup was not changed." | The seed is valid but belongs to another account, or it's the wrong seed. | Find the seed you saved for this account. Nothing was changed. |
+| "This seed does not decrypt this account's files or shared drives. Your existing backup was not changed." (when restoring), or "This seed does not decrypt this account's existing files or shared drives. No unlock password was created." (during setup) | The seed is valid but belongs to another account, or it's the wrong seed. | Find the seed you saved for this account. Nothing was changed. |
 | "This access key doesn't match the account you're signed in to." | The key belongs to another account. | Use the access key you sign in with. |
 | "We couldn't verify your seed right now. Check your connection and try again." | A network problem stopped the check. This doesn't mean the seed is wrong. | Try again on a steady connection. |
 | "You've hit the rate limit for recovery operations. Please wait a few minutes and try again." | Too many setups, changes or restores on this account in a short time. | Wait a few minutes, then try once. |
@@ -120,6 +120,7 @@ If you've forgotten your unlock password and lost your recovery seed, your encry
 
 ## Where to next
 
+- Your files{/* link-todo: /use/drive/web/files */}: make a drive and upload your first file.
 - [Use Hippius Drive in your browser](/use/drive/web): sign in and find your way around.
 - [Settings and your account](/use/drive/web/settings): your sign-in methods, devices and account.
 - [How Drive encryption works](/hcfs/integration-guide): what the password protects, for developers.

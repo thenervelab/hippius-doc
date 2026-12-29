@@ -22,17 +22,19 @@ Open it from **Settings** in the sidebar, or from the account menu (your name or
 
 Every change first asks you to **Confirm it's you**: **Sign with your wallet** (enter your access key), or **Email me a code** to an address already on the account. An account must keep at least one way to sign in, so the last one can't be removed.
 
-An account that only has an access key and no plan gets the banner **Your Drive is suspended**, and its files are deleted unless it acts. Linking an email address or a login here is one of the ways out, along with buying a plan.
+An account that only has an access key and no plan gets the banner **Your Drive is suspended**, which says when its files will be deleted. The banner links the ways out: **Link an email or a social login** (or **Ask support to link an email or a social login**, while linking from Settings is switched off), **Buy a Drive plan**, and **Add credits** (top up your account balance). Plans and top ups are both in Storage & Plan{/* link-todo: /use/drive/web/storage-and-plan */}. Once deletion has started, the banner reads **Your Drive files are being deleted**.
 
 ### Account address {#account-address}
 
 **Account address** is your account's address on the Hippius chain. **Copy** copies it, and **View on Hipstats** opens it on the Hipstats explorer. Some tools, such as the Drive command line for [scripts and AI agents](/use/drive/agents), ask for it.
 
-### Theme and Trash {#theme}
+### Theme {#theme}
 
 **Theme** sets **Light**, **Dark** or **System** (follow your computer). The account menu has the same choice.
 
-**Skip Trash when deleting** makes Delete remove files for good instead of moving them to Trash. Each delete still asks you to confirm first. Leave it off unless you're sure: with it on, a deleted file can't be restored. The Trash guide{/* link-todo: /use/drive/web/trash#skip-trash */} explains both ways.
+### Skip Trash when deleting {#skip-trash}
+
+**Skip Trash when deleting** makes Delete remove files for good instead of moving them to Trash. Each delete still asks you to confirm first. Leave it off unless you're sure: with it on, a deleted file can't be restored. It's saved in this browser only; other browsers and the desktop and mobile apps keep using Trash. The Trash guide{/* link-todo: /use/drive/web/trash#skip-trash */} explains both ways.
 
 ### API tokens {#api-tokens}
 
@@ -66,7 +68,7 @@ Hippius Drive has no API tokens of its own. **Developer settings**, **API tokens
 
 On the Free plan the paid rows show a **Paid** label and can't be turned on. Emails never include what a comment says: comments are encrypted, so we can't read them either.
 
-Share link emails go to the address your sign-in provider gave us. An account that signs in only with an access key has no address, so it sees "To get an email when your links are opened, sign in with Google or Apple." instead. Link Google, Apple or GitHub in [Sign-in methods](#sign-in-methods) to get them.
+Share link emails go to the address your sign-in provider gave us. An account that signs in only with an access key has no address, so it sees "To get an email when your links are opened, sign in with Google or Apple." instead. To get them, link Google, Apple or GitHub in [Sign-in methods](#sign-in-methods), then sign in with it.
 
 You can also choose emails for one link from that link's Insights page{/* link-todo: /use/drive/web/insights */}.
 
@@ -78,11 +80,11 @@ You can also choose emails for one link from that link's Insights page{/* link-t
 
 ## Team {#team}
 
-**Team** lets you invite people into your account for Cloud products. As the tab says: "Members work in your Cloud products, such as VMs and Object Storage. To share files, use a shared drive." To work on files with someone, share a drive with them instead, from **Shared** in the sidebar{/* link-todo: /use/drive/web/shared-drives */}. The [team guide](/use/console/team) covers members and roles.
+**Team** lets you invite people into your account for Cloud products. As the tab says: "Members work in your Cloud products, such as VMs and Object Storage. To share files, use a shared drive." To work on files with someone, share a drive with them instead, from **Shared** in the sidebar{/* link-todo: /use/drive/web/shared-drives */}. The [team guide](/use/console/team) covers members and roles. If someone has added you to their team, switch between your account and theirs under **Accounts** in the account menu.
 
 ## Devices {#devices}
 
-**Devices** has download buttons for the [desktop app](/use/desktop/getting-started) and the [mobile app](/use/mobile/getting-started), then **Your devices**: every computer and phone that has signed in to this account, with when each was last active. A browser is not a device, so drive.hippius.com itself isn't listed.
+**Devices** has download buttons for the [desktop app](/use/desktop/getting-started) and the [mobile app](/use/mobile/getting-started), then **Your devices**: every computer and phone that has signed in to this account, with when each was last active. A browser is not a device, so drive.hippius.com itself isn't listed. With no apps signed in yet, it says "No apps yet. The desktop and phone apps show here once you sign in to them."
 
 ### Unlink a device {#unlink-a-device}
 

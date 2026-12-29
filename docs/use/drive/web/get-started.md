@@ -27,7 +27,7 @@ You're done when **My Drive** opens.
 
 The **Create an account** link at the bottom of the card, or [drive.hippius.com/login?mode=signup](https://drive.hippius.com/login?mode=signup), opens the **Create your free account** card. It has **Sign up with Apple**, **Sign up with Google** and **Sign up with GitHub**, and they do the same as the Continue buttons. It has no access key option: access-key accounts sign in from the **Sign in to Hippius Drive** card.
 
-If you came from a plan on the pricing page, the card reads **Sign in to continue** and shows the plan you picked. After you sign in, you choose how to pay. Nothing is charged before that.
+If you came from a plan on the pricing page, the card reads **Sign in to continue** and shows the plan you picked. Only **Continue with Apple** and **Continue with Google** show at first; press **Other ways to sign in** for GitHub or an access key. After you sign in, you choose how to pay. Nothing is charged before that.
 
 {/* shot-todo: sign-in | live */}
 {/* shot-todo: create-account | live */}
@@ -82,7 +82,7 @@ Before you start: install the extension, and have an unlock password (the page o
 
 You're done when the page says **The extension is connected**. You can close the tab.
 
-The extension gets your session, the key to your Captures drive and the key to your share links. Your unlock password stays in the browser tab. It stays connected until you disconnect it in the extension or the session ends. Signing out of drive.hippius.com doesn't disconnect it. The extension's own guide covers [connecting from the extension's side](/use/browser-extension/get-started#connect-the-extension).
+The extension gets your session, the key to your Captures drive and the key to your share links. Your unlock password stays in the browser tab. It stays connected until you close the browser, disconnect it in the extension, or the session ends. After a browser restart, press **Connect** in the extension again. Signing out of drive.hippius.com doesn't disconnect it. The extension's own guide covers [connecting from the extension's side](/use/browser-extension/get-started#connect-the-extension).
 
 {/* shot-todo: connect-extension | drive-harness */}
 
@@ -90,7 +90,7 @@ The extension gets your session, the key to your Captures drive and the key to y
 
 Open the account menu (your name or picture, top right) and press **Log Out**. You're back on the sign-in card, and every drive.hippius.com tab in that browser is signed out and locked.
 
-Signing out of the browser doesn't sign out the desktop or mobile app, and it doesn't disconnect the browser extension. To sign out a computer or phone you no longer have, unlink it in [Settings, Devices](/use/drive/web/settings#devices). To close the account for good, see [Delete your account](/use/drive/web/settings#delete-your-account).
+Signing out of the browser doesn't sign out the desktop or mobile app, and it doesn't disconnect the browser extension (closing the browser does). To sign out a computer or phone you no longer have, unlink it in [Settings, Devices](/use/drive/web/settings#devices). To close the account for good, see [Delete your account](/use/drive/web/settings#delete-your-account).
 
 ## If something goes wrong {#errors}
 
@@ -106,9 +106,15 @@ Signing out of the browser doesn't sign out the desktop or mobile app, and it do
 | "This isn't the Hippius extension" | The connect page was opened by something other than the Hippius extension. Nothing was shared. | Press **Connect** in the Hippius extension to start again. |
 | "Your session has ended. Sign in again, then press Connect." | You were signed out while connecting the extension. | Sign in on drive.hippius.com, then press **Connect** in the extension again. |
 | "This browser can't work out the code, so the extension can't be connected here. Try another browser." | The browser can't show the matching code. | Connect from another browser, such as an up-to-date Chrome or Edge. |
+| "The Hippius extension didn't answer. Check it's installed and turned on in this browser, then try again." (some browsers add "and allowed on this site") | The connect page couldn't reach the extension. | Check the extension is installed and turned on, and allowed on drive.hippius.com, then press **Connect** in the extension again. |
+| "The extension is connected to a different Hippius account. ..." | The extension is already connected to another account. | Open the extension, disconnect, then press **Connect** there again. |
+| "This Connect request has expired or was already used. Press Connect in the Hippius extension to start again." | The connect tab is old, or it was already used. | Press **Connect** in the extension again, and use the new tab it opens. |
+| "This page was opened by an older version of the Hippius extension. ..." | Your extension is out of date. | Update the extension, then press **Connect** in it again. |
+| "The extension couldn't save the connection. ..." or "Something went wrong while connecting. Try again." | Connecting failed partway. | Press **Connect** in the extension again. |
 
 ## Where to next
 
+- Your files{/* link-todo: /use/drive/web/files */}: make a drive and upload your first file.
 - [Unlock password and recovery seed](/use/drive/web/unlock-password): set it up, and what to do if you forget it.
 - [Settings and your account](/use/drive/web/settings): sign-in methods, emails, devices and deleting your account.
 - [Choose your app](/use/drive/apps): what the desktop and mobile apps add.
