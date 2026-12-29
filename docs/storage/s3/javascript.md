@@ -11,6 +11,8 @@ Use the [AWS SDK v3](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/) or
 
 Connection details: [Getting Started](/use/quickstart#connection-details). Presigned PUT, ACLs, public buckets, and sub-tokens: [Advanced Usage](/storage/s3/advanced).
 
+Save the examples in `.mjs` files: they use `import` and top-level `await`. Bucket names are shared by all accounts, so replace `my-bucket` with a name of your own, or creating it fails with `BucketAlreadyExists`.
+
 ## AWS SDK v3
 
 ### Install
@@ -176,6 +178,23 @@ console.log(url);
 
 For browser-side uploads, generate a presigned `PUT` URL on your server and use it client-side, with no credentials in the browser. Same pattern, with more sharing options, is in [Advanced Usage](/storage/s3/advanced#let-a-browser-upload-without-keys):
 
+The browser sends a CORS preflight first, and it gets `403` until the bucket has a CORS rule. Set one once, with your site's origin:
+
+```javascript
+import { PutBucketCorsCommand } from "@aws-sdk/client-s3";
+
+await s3.send(new PutBucketCorsCommand({
+  Bucket: "my-bucket",
+  CORSConfiguration: {
+    CORSRules: [{
+      AllowedOrigins: ["https://example.com"],
+      AllowedMethods: ["PUT", "GET"],
+      AllowedHeaders: ["*"],
+    }],
+  },
+}));
+```
+
 **Server (Node.js):**
 
 ```javascript
@@ -204,7 +223,7 @@ await fetch(uploadUrl, {
 
 ## Complete Working Example (Node.js + AWS SDK v3)
 
-Save this script as `hippius-s3.mjs` and run it with your credentials:
+Save this script as `hippius-s3.mjs` and run it with your credentials. It creates a new bucket and deletes it at the end.
 
 ```javascript
 import {
@@ -212,7 +231,9 @@ import {
   CreateBucketCommand,
   PutObjectCommand,
   ListObjectsV2Command,
-  GetObjectCommand
+  GetObjectCommand,
+  DeleteObjectCommand,
+  DeleteBucketCommand
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
@@ -227,21 +248,13 @@ const s3 = new S3Client({
   forcePathStyle: true,
 });
 
-const bucketName = "hippius-demo-bucket";
+const bucketName = `hippius-demo-${Date.now()}`; // names are shared by all accounts
 const fileKey = "greeting.txt";
 
 async function main() {
   // 2. Create bucket
   console.log(`Creating bucket: ${bucketName}`);
-  try {
-    await s3.send(new CreateBucketCommand({ Bucket: bucketName }));
-  } catch (err) {
-    if (err.name === 'BucketAlreadyOwnedByYou' || err.name === 'BucketAlreadyExists') {
-      console.log("Bucket already exists.");
-    } else {
-      throw err;
-    }
-  }
+  await s3.send(new CreateBucketCommand({ Bucket: bucketName }));
 
   // 3. Upload string
   console.log(`Uploading file: ${fileKey}`);
@@ -273,6 +286,10 @@ async function main() {
     { expiresIn: 3600 }
   );
   console.log(` URL: ${url}`);
+
+  // 7. Clean up (the URL above stops working)
+  await s3.send(new DeleteObjectCommand({ Bucket: bucketName, Key: fileKey }));
+  await s3.send(new DeleteBucketCommand({ Bucket: bucketName }));
 }
 
 main().catch(console.error);

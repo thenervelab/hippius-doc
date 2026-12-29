@@ -14,7 +14,7 @@ Connection details: [Getting Started](/use/quickstart#connection-details). Alway
 
 ## Prerequisites
 
-Create the bucket before configuring Duplicati:
+Create the bucket before configuring Duplicati. Bucket names are shared by all accounts, so replace `duplicati-backups` with your own, here and below:
 
 ```bash
 aws s3 mb s3://duplicati-backups --endpoint-url https://s3.hippius.com
@@ -61,7 +61,7 @@ Then open `http://localhost:8200` to access the Duplicati web UI.
 | AWS Access Key | Your secret key |
 | Region | `decentralized` |
 
-4. Expand **Advanced options** and set these two options (both are required):
+4. Expand **Advanced options** and set these two options:
 
 | Option | Value |
 |---|---|
@@ -71,8 +71,8 @@ Then open `http://localhost:8200` to access the Duplicati web UI.
 5. Click **Test connection** to verify, then proceed to configure your **Source Data** and **Schedule**
 
 
-:::warning Required S3 options
-Both `s3-ext-forcepathstyle` and `s3-disable-chunk-encoding` must be set to `true`. Without path style, Duplicati cannot resolve the bucket. Without disabling chunk encoding, uploads will fail with a signature mismatch error.
+:::tip
+Keep both options set. `s3-ext-forcepathstyle` matches Hippius's path-style addressing.
 :::
 
 ## Verify

@@ -15,7 +15,7 @@ import Unordered from '@site/src/components/Unordered';
 
 <Unordered>
   <li>rclone installed: <code>brew install rclone</code> / <code>apt install rclone</code> / <a href="https://rclone.org/install">rclone.org/install</a></li>
-  <li>Hippius S3 credentials (<code>hip_...</code>) — minted headlessly via <code>hippius</code> (<code>pip install --upgrade hippius</code> → <code>hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes</code> + <code>hippius billing top-up --method x402 --amount 1</code> or <code>1.0</code> Gamma → <code>hippius s3 tokens create --kind master --secret-file ~/.config/hippius/s3.secret --yes</code> + <code>hippius s3 buckets create my-bucket --yes</code>, unlocking <strong>10 GiB free private S3</strong>) or in the browser at <a href="https://console.hippius.com">console.hippius.com</a> (Google, GitHub, or Apple sign-in includes <strong>2 GiB free private S3 at $0</strong>, and <strong>10 GiB</strong> after $1; card min $5, USDC/crypto min $1).</li>
+  <li>Hippius S3 credentials (<code>hip_...</code>) — minted headlessly via <code>hippius</code> (<code>pip install --upgrade hippius</code> → <code>hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes</code> + pay $1 as in the <a href="/use/quickstart">Quickstart</a> → <code>mkdir -p -m 700 ~/.config/hippius</code> → <code>hippius s3 tokens create --kind master --secret-file ~/.config/hippius/s3.secret --yes</code> + <code>hippius s3 buckets create my-bucket --yes</code>, unlocking <strong>10 GiB free private S3</strong>) or in the browser at <a href="https://console.hippius.com">console.hippius.com</a> (Google, GitHub, or Apple sign-in includes <strong>2 GiB free private S3 at $0</strong>, and <strong>10 GiB</strong> after $1; card min $5, USDC/crypto min $1).</li>
 </Unordered>
 
 ## Configuration
@@ -32,6 +32,12 @@ endpoint = https://s3.hippius.com
 region = decentralized
 force_path_style = true
 ```
+
+The file holds your secret key, so keep it private (`chmod 600`).
+
+With a [sub-token](/storage/s3/advanced#give-an-app-scoped-credentials) scoped to a bucket, also add `no_check_bucket = true`. Without it rclone tries to create the bucket before an upload, and the upload fails with `403 AccessDenied`. A sub-token also cannot list your buckets, so use `rclone ls hippius:my-bucket` to test it.
+
+Bucket names are shared by all accounts. Replace `my-bucket` with your own bucket's name.
 
 Verify it works:
 

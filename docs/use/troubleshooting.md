@@ -19,7 +19,8 @@ If you receive an `InvalidAccessKeyId`, `SignatureDoesNotMatch`, or `AccessDenie
 <Unordered>
   <li><strong>Check key format:</strong> your Access Key ID must start with <code>hip_</code>.</li>
   <li><strong>Verify secrets:</strong> ensure there are no leading or trailing spaces in your Secret Access Key.</li>
-  <li><strong>Token expiry:</strong> if you are using a master or sub token, confirm it has not expired in the <a href="https://console.hippius.com">Hippius Console</a>.</li>
+  <li><strong><code>InvalidAccessKeyId</code>:</strong> the key does not exist, was revoked, or has expired. Check with <code>hippius s3 tokens list</code> or in the <a href="https://console.hippius.com">Hippius Console</a>.</li>
+  <li><strong><code>SignatureDoesNotMatch</code>:</strong> the Secret Access Key does not belong to that Access Key ID.</li>
 </Unordered>
 
 ## Upload fails
@@ -28,6 +29,7 @@ If an upload fails to start or gets interrupted:
 
 <Unordered>
   <li><strong>Empty balance:</strong> your account balance must cover what you store. Check <BgStyledText>Billing</BgStyledText> in the console.</li>
+  <li><strong><code>BucketAlreadyExists</code>:</strong> bucket names are shared by all accounts, and someone else has this one. Pick another. <code>hippius s3 buckets create</code> reports it as <code>Bucket already exists</code>, also for a bucket you own.</li>
   <li><strong>Invalid bucket name:</strong> names must be 3–63 characters of lowercase letters, numbers, dots and hyphens, start and end with a letter or number, and must not look like an IP address.</li>
   <li><strong>File size:</strong> use multipart uploads for files larger than 5 GB. The console itself caps uploads at 100 MB — use a client for anything larger. See <a href="/storage/s3/advanced#upload-large-files">Upload large files</a>.</li>
   <li><strong>AccessControlListNotSupported:</strong> new buckets have ACLs disabled, as on AWS, so an upload that sets an ACL (such as <code>--acl public-read</code> or <code>--acl private</code>) returns <strong>400</strong>, and so does <code>put-object-acl</code> or <code>put-bucket-acl</code>. Upload without the ACL, or see <a href="/storage/s3/advanced#make-a-bucket-or-object-public">Make a bucket or object public</a>.</li>
@@ -38,7 +40,9 @@ If an upload fails to start or gets interrupted:
 If you can connect but cannot read or write objects:
 
 <Unordered>
-  <li><strong>Sub-token permissions:</strong> confirm the token is Object Read Only or Object Read &amp; Write, matching the operation you are trying.</li>
+  <li><strong>Sub-token permissions:</strong> confirm the token is Object Read Only or Object Read &amp; Write, matching the operation you are trying. A token scoped to one bucket cannot list your buckets or create one.</li>
+  <li><strong>rclone upload fails on <code>CreateBucket</code>:</strong> with a sub-token, add <code>no_check_bucket = true</code> to the <a href="/storage/s3/rclone#configuration">rclone remote</a>.</li>
+  <li><strong><code>One or more buckets not found</code> when creating a sub-token:</strong> a bucket made with an S3 client can take a few minutes to reach the token API. Wait and retry.</li>
   <li><strong>Account read only or suspended:</strong> on pay as you go, an unpaid balance turns Object Storage read only after 7 days and suspends it after 14. Top up in <BgStyledText>Billing</BgStyledText>. See <a href="/use/console/billing#s3-plans-and-pay-as-you-go">Object Storage plans and pay as you go</a>.</li>
   <li><strong>Bucket scope:</strong> confirm the sub-token was granted access to this specific bucket. See <a href="/storage/s3/advanced#give-an-app-scoped-credentials">Give an app scoped credentials</a>.</li>
   <li><strong>Making a bucket public:</strong> a public bucket policy returns <strong>AccessDenied</strong>, even with a master key, while the bucket's Block Public Access is on, and new buckets start with it on. See <a href="/storage/s3/advanced#make-a-bucket-or-object-public">Make a bucket or object public</a>.</li>
@@ -78,7 +82,21 @@ aws s3 rb s3://my-bucket --force \
   --endpoint-url https://s3.hippius.com
 ```
 
-A bucket with Object Lock keeps its locked versions: see [Object Lock](/storage/s3/object-lock).
+If versioning was ever enabled on the bucket, `--force` removes the current objects but not old versions, and ends with `BucketNotEmpty`. Delete the versions and delete markers, then the bucket:
+
+```bash
+aws s3api list-object-versions --bucket my-bucket --output text \
+  --query '[Versions,DeleteMarkers][].[Key,VersionId]' \
+  --endpoint-url https://s3.hippius.com |
+while IFS="$(printf '\t')" read -r key id; do
+  [ "$key" = None ] || aws s3api delete-object --bucket my-bucket --key "$key" \
+    --version-id "$id" --endpoint-url https://s3.hippius.com
+done
+
+aws s3 rb s3://my-bucket --endpoint-url https://s3.hippius.com
+```
+
+A bucket with Object Lock keeps its locked versions: see [Object Lock](/storage/s3/object-lock#clean-up).
 
 ## Getting help
 
