@@ -50,7 +50,7 @@ A screenshot or recording you take in Drive on the web gets its link the moment 
 
 ### When it already has a link {#existing-link}
 
-Choose **Share** on a file or folder that already has a live link, and the dialog shows that link first ("This file already has a link"), so you don't end up with several links by accident. From there you can copy it, press **Manage in Shared Links**, or **View insights** for a file.
+Choose **Share** on a file or folder that already has a live link, and the dialog shows that link first ("This file already has a link" or "This folder already has a link"), so you don't end up with several links by accident. From there you can copy it, press **Manage in Shared Links**, or **View insights** for a file.
 
 To make a second, separate link, for example with a different expiry for someone else, press **Create a new link**. The first link keeps working.
 
@@ -92,7 +92,7 @@ Turn on **Ask for email** and viewers confirm their email with a code before the
 
 Under **Allow list** you can go further: type emails or whole domains under **Only allow** to let only those people in, or under **Block** to keep them out. Each list takes up to 500 entries. The block list wins over the allow list.
 
-When the allow list turns someone away, you can get a "Refused viewers" email with a button that asks "Let \{email\} open your file?". Press **Allow** to add them to the list. Anyone holding the link can type any address, so the email tells you what was typed, not who tried.
+When the allow list turns someone away, you can get a "Refused viewers" email. Its **Allow** button opens a page on drive.hippius.com that asks "Let \{email\} open your file?" (sign in as yourself if it asks). Press **Allow** to add them to the allow list. The button works for about seven days. Anyone holding the link can type any address, so the email tells you what was typed, not who tried.
 
 ### Ask people to accept an NDA {#ask-people-to-accept-an-nda}
 
@@ -122,7 +122,7 @@ The **Watermark** rule draws the viewer's email (when the page knows it) and the
 
 ### Choose the day a link ends {#choose-the-day-a-link-ends}
 
-Right after you make a file link, the dialog's **Expires** row has **Pick a date**. Choose a day under **Ends on** and press **Save**. The link works until the end of that day in your own time zone. The day can be from about 2 hours to just under a year away. For longer, choose **Never** and turn the link off yourself when you're done.
+Right after you make a file link, the dialog's **Expires** row has **Pick a date**. Pick the day in the date field and press **Save**. The link works until the end of that day in your own time zone. The day can be from about 2 hours to just under a year away. For longer, choose **Never** and turn the link off yourself when you're done.
 
 ### Give each person their own link {#links-per-person}
 
@@ -157,7 +157,7 @@ More emails (New comments, Return visits, NDA accepted, Refused viewers, and a s
 
 ## Your links {#your-links}
 
-Every live link is on the **Shared** page in the sidebar, tab **Shared links**. It lists links you made anywhere: here, in the desktop app or on your phone. Each row shows the link's rules, views, size, and when it was made and expires. Press **Insights** on a row, or choose **View insights** from its menu, to see who opened it.
+Every live link is on the **Shared** page in the sidebar, tab **Shared links**. It lists links you made anywhere: here, in the desktop app or on your phone. Each row shows the link's rules, views, size, and when it was made and expires. Press **Insights** on a row (it reads **Insights off** when the link counts nothing), or choose **View insights** from its menu, to see who opened it.
 
 To copy a link again, choose **Copy link** from the row's menu. The key is kept in your account, locked with your unlock password, so after a reload or on another computer the item reads **Unlock to copy link**: enter your unlock password and we rebuild the same link. A few older links can be copied only in the session that made them. Their row says **Not available in this session**. To share one of those again, turn it off and make a new link.
 
@@ -180,9 +180,9 @@ A file link that already expired can't come back, because its copy is gone. Its 
 
 Turning a link off is how you clean up after sharing.
 
-- **Revoke a link.** In **Shared links**, choose **Revoke** from the row's menu, then **Revoke** in "Revoke this link?". Anyone with the link loses access right away, and a file link's copy is deleted, so its storage comes back. Your file stays in your drive. This can't be undone; to share again, make a new link. You can also press **Revoke Link** in **Link settings** on the insights page.
-- **Remove a chat preview.** If you turned on **Show a preview in chats**, choose **Remove chat preview** from the row's menu. The preview picture is deleted and the link keeps working. A chat that already showed the preview keeps its own copy.
-- **Clear your history.** Press **Clear all history** above History, or **Remove from history** on one entry. This only changes what this device shows.
+- Revoke a link: in **Shared links**, choose **Revoke** from the row's menu, then **Revoke** in "Revoke this link?". Anyone with the link loses access right away, and a file link's copy is deleted, so its storage comes back. Your file stays in your drive. This can't be undone; to share again, make a new link. You can also press **Revoke Link** in **Link settings** on the insights page.
+- Remove a chat preview: if you turned on **Show a preview in chats**, choose **Remove chat preview** from the row's menu. The preview picture is deleted and the link keeps working. A chat that already showed the preview keeps its own copy.
+- Clear your history: press **Clear all history** above History, then **Clear History** in "Clear Share History". Or choose **Remove from history** on one entry. This only changes what this device shows.
 
 Deleting a file does not end its links: "Share links made from it keep working. Turn them off on the Shared page, under Shared links." A folder link pauses while its folder is in Trash and works again when you restore the folder to where it was. See Trash {/* link-todo: /use/drive/web/trash */}.
 
@@ -213,7 +213,7 @@ A folder link opens a page where they can browse, **Search this folder**, previe
 - The copy is deleted when you revoke the link or it expires, and the space comes back within a few minutes. A link set to **Never** keeps using space until you revoke it.
 - Links per person share one copy, so they don't add storage.
 - A folder link uploads nothing and uses no extra storage.
-- If you're out of storage, the link isn't made. Free up space or change your plan, then try again.
+- If you're out of storage, the link isn't made and the dialog shows a message that mentions "Drive storage quota exceeded. Upgrade your plan or free space to upload." Free up space or change your plan, then press **Try again**.
 
 ## Errors and limits {#limits}
 
@@ -225,7 +225,9 @@ A folder link opens a page where they can browse, **Search this folder**, previe
 | "Each list takes up to 500 entries." | An allow or block list is full. | Remove entries, or use a domain instead of single addresses. |
 | "Links per person are available on paid Drive plans." | You're on the Free plan. | Upgrade, or send the same link to everyone. |
 | "Unlock your Drive to change these" | Some rules need your unlock password. | Unlock your Drive with your unlock password, then try again. |
-| "Couldn't create share. Try again." | The upload of the copy failed. | Check your connection and try again. |
+| "Couldn't create share. Try again." | The upload of the copy failed. | Check your connection and press **Try again**. |
+| A message that mentions "Drive storage quota exceeded. Upgrade your plan or free space to upload." | The link's copy doesn't fit in your plan. | Free up space or change your plan, then press **Try again**. |
+| "Session expired. Sign in again." | Your sign-in ended. | Sign in again, then share the file again. |
 
 Every limit across Drive on the web, with its message, is on Limits and errors {/* link-todo: /use/drive/web/limits */}.
 

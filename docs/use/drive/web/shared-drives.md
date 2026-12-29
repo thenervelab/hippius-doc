@@ -12,8 +12,8 @@ If you only want to send someone a file or folder to look at, with no account ne
 
 ## Before you start {#before-you-start}
 
-- **The owner's plan.** Sharing a drive needs Plus, Max or Scale. On Free or Starter, **New shared drive** shows "Shared drives need Plus or higher" with **See plans**. To change your plan, see Storage & Plan {/* link-todo: /use/drive/web/storage-and-plan */}.
-- **People per drive.** Each drive takes a set number of people besides you, the owner:
+- The owner's plan: sharing a drive needs Plus, Max or Scale. On Free or Starter, **New shared drive** shows "Shared drives need Plus or higher" with **See plans**. To change your plan, see Storage & Plan {/* link-todo: /use/drive/web/storage-and-plan */}.
+- People per drive: each drive takes a set number of people besides you, the owner:
 
   | Plan | People per shared drive |
   |---|---|
@@ -22,9 +22,9 @@ If you only want to send someone a file or folder to look at, with no account ne
   | Scale | 20 |
 
   Free and Starter can't share a drive. If you move to a smaller plan, nobody already in a drive loses access, but you can't add anyone new until there's room.
-- **Unlocked.** Your Drive is unlocked with your unlock password {/* link-todo: /use/drive/web/unlock-password */}. Inviting someone hands them the drive's key, which only your unlocked browser holds.
-- **The person you invite** needs a Hippius account and their own unlock password. They join on drive.hippius.com. An email invite must be opened with the address it was sent to.
-- **Storage.** Joining is free. The drive's owner pays for its storage, and files that members upload count toward the owner's plan.
+- Unlocked: your Drive is unlocked with your unlock password {/* link-todo: /use/drive/web/unlock-password */}. Inviting someone hands them the drive's key, which only your unlocked browser holds.
+- The person you invite needs a Hippius account and their own unlock password. They join on drive.hippius.com. An email invite must be opened with the address it was sent to.
+- Storage: joining is free. The drive's owner pays for its storage, and files that members upload count toward the owner's plan.
 
 ## Who can do what {#roles}
 
@@ -42,9 +42,9 @@ When an Editor deletes something, it goes to that drive's Trash. Only the owner 
 1. In the sidebar, open **Shared**. The tab **Shared drives** lists every drive shared with you or by you.
 2. Press **New shared drive**.
 3. Type a **Name**. Under **Invite people**, add emails separated by commas, and choose a **Role** (**Editor** or **Viewer**). You can also leave it empty and invite people later.
-4. Press **Create**.
+4. Press **Create**. If you added nobody, the drive's Share dialog opens next so you can invite people by email or with a link.
 
-You're done when the new drive is in the list. The people you added get an email invite.
+You're done when you see Created "(the drive's name)" and the drive is in the list. The people you added get an email invite.
 
 To share a drive you already have, press **Share a drive you already have** in the same dialog and pick it from your drives.
 
@@ -58,17 +58,17 @@ To share a drive you already have, press **Share a drive you already have** in t
 
 ### Invite by email {#invite-by-email}
 
-Type an address under **Add people by email**, choose the access, and press **Send invite**. Each person gets their own invite, just for them.
+Type an address in the **Add people by email** field, choose **Viewer** or **Editor** in the access menu next to it, and press **Send invite**. Each person gets their own invite, just for them.
 
 By email you can give **Viewer** or **Editor**. To make someone a Manager, invite them as an Editor, then change their role in the list below.
 
-They can join once they open the invite while Hippius Drive is open and unlocked in your browser, because that is where the drive's key comes from. If you can't wait, approve them under **People with access** later.
+They can join once they open the invite while Hippius Drive is open and unlocked in your browser, because that is where the drive's key comes from. If you can't wait, press **Approve** next to them under **People with access** in this dialog, or on their row under **Pending invites** in the drive's **Members** tab.
 
 If the mail service refuses an invite, it's cancelled and the dialog offers **Create invite link**, so you can send a link yourself.
 
 ### Invite with a link {#invite-links}
 
-On **By link**, choose the role the link gives and when it expires under **Link expires**: **1 day**, **7 days** (the default), **30 days** or **Never**. Press **Create link**, then copy it and send it.
+On **By link**, choose **Access** (the role the link gives) and when it expires under **Link expires**: **1 day**, **7 days** (the default), **30 days** or **Never**. Press **Create link**, then copy it and send it.
 
 - Anyone with the link can join until it expires or you revoke it, up to 50 people.
 - A Manager link works once and expires in 24 hours.
@@ -80,7 +80,7 @@ On **By link**, choose the role the link gives and when it expires under **Link 
 
 You can let someone into one folder without giving them the whole drive. On the folder's menu:
 
-- **Invite people** invites an account into that folder only, with a role.
+- **Invite people** invites an account into that folder only, with a role. Only the drive's owner or a Manager sees it.
 - **Share** makes a public [share link](/use/drive/web/share-links) that anyone can open with no account. That is a different thing.
 
 A folder invite link works once, for the first person who opens it, and lasts up to 30 days (7 days by default).
@@ -90,7 +90,7 @@ A folder invite link works once, for the first person who opens it, and lasts up
 When someone invites you, you get an email or a link that opens on drive.hippius.com.
 
 1. Open the invite. You see "You're invited to a shared drive" (or "a shared folder") and "Joining is free. The drive's owner pays for its storage."
-2. If you're signed out, press **Sign in to join** and sign in with the account the invite was sent to. If asked, unlock with your unlock password, or press **Set unlock password** if you don't have one yet.
+2. If you're signed out, press **Sign in to join** and sign in with the account the invite was sent to. Then press **Unlock to continue** and enter your unlock password. If you have no unlock password yet, the card says "Set an unlock password to join": press **Set unlock password**. If you use the desktop app with this account, set it there instead, then open the invite link again.
 3. Press **Join drive** (or **Join folder**).
 
 You're done when you see "You joined \{name\}" and the drive opens. It's in **Shared**, tab **Shared drives**.
@@ -103,9 +103,9 @@ If you see "Waiting to join", the owner's browser needs to hand over the drive's
 
 Open the drive and choose the **Members** tab, or choose **Manage access** from the drive's menu. Owners and Managers can change things here; everyone else sees who has access.
 
-- **People with access.** Change someone's role, approve someone who is waiting, or remove them ("Remove this member", **Remove**). Someone you remove loses access straight away.
-- **Pending invites.** Email invites nobody has used yet. Cancel one with "Cancel the invite to \{address\}?" and **Cancel invite**.
-- **Invite links.** Each link's role, expiry and uses left. **Revoke** ends a link. **Replace link** swaps an old link that carries the drive's key for one that doesn't.
+- People with access: change someone's role, or remove them ("Remove this member", **Remove**). Someone you remove loses access straight away.
+- **Pending invites**: email invites nobody has used yet. When an invitee has opened theirs and is waiting, press **Approve** on that invite's row. Cancel one with "Cancel the invite to \{address\}?" and **Cancel invite**.
+- **Invite links**: each link's role, expiry and uses left. **Revoke** ends a link. **Replace link** swaps an old link that carries the drive's key for one that doesn't.
 
 Search with "Search people, invites and links".
 
@@ -114,7 +114,7 @@ Search with "Search people, invites and links".
 ## Leave a shared drive {#leave}
 
 1. In **Shared**, tab **Shared drives**, open the menu on the drive and choose **Leave drive** (or **Leave folder** for a folder shared with you).
-2. In "You're about to leave \{name\}", press **Leave drive**.
+2. In "You're about to leave \{name\}", press **Leave drive** (or **Leave folder**).
 
 You lose access to the drive and anything added to it later. Files you already downloaded stay on your device. To come back, ask for a new invite.
 

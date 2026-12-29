@@ -11,7 +11,7 @@ You sent a proposal. Did they open it, did they read past page two, did they com
 ## Before you start {#before-you-start}
 
 - You're signed in at [drive.hippius.com](https://drive.hippius.com). Names, emails and comments are end-to-end encrypted with the link's key, so unlock your Drive with your unlock password {/* link-todo: /use/drive/web/unlock-password */} to read them.
-- Insights need a paid Drive plan (Starter or higher) to count views and show who viewed. On the Free plan the page shows a link's totals and a blurred sample of the rest.
+- Insights need a paid Drive plan (Starter or higher) to count views and show who viewed. On the Free plan the **Insights** switch starts off and can't be turned on. A link that still counts views shows its totals, and the rest is a blurred sample.
 - The link counts views only while its **Insights** switch is on. On a paid plan it starts on for PDF, Word and PowerPoint files, screenshots, recordings and folder links. See [Count views, comments and reactions](/use/drive/web/share-links#views-comments-and-reactions).
 
 ## Open a link's insights {#open-insights}
@@ -51,7 +51,7 @@ To copy the link, press **Copy link** at the top of the page. If it reads **Unlo
 
 When a link has **Comments** on, people who open it can comment and reply, and type `@` to mention you. They need a Hippius account to post. On the page you can sort comments by **Newest** or **Oldest**, and **Mentions you** shows only the ones that tag you.
 
-From a comment's menu you can delete it ("Delete this comment?", removed for everyone) or block the person who wrote it, so they can't comment or react on this link again. **Unblock** lets them back in.
+From a comment's menu, choose **Delete comment**, then **Delete** in "Delete this comment?". It's removed for everyone. Or block the person who wrote it, so they can't comment or react on this link again. **Unblock** lets them back in.
 
 A link with a password keeps its comments readable only on the link itself, because the page here doesn't hold the password.
 
@@ -67,13 +67,13 @@ Press **Export CSV** at the top of the page. You get one row per viewer with the
 
 ## Insights for folder links {#folder-links}
 
-A folder link counts which files in the folder were opened, how often and by how many people. Its panel shows **Views**, **Viewers** and **Files**, with tabs **Files** and **People** (who opened what). The panel's **Insights** switch turns counting on or off for that link. People who open a folder link that counts views see a short note saying so. Folder links don't take comments or reactions.
+A folder link counts which files in the folder were opened, how often and by how many people. Its panel shows **Views**, **Viewers** and **Files**, with tabs **Files** and **People** (who opened what), plus **NDA** when the link asks for one. The panel has its own **Export CSV**. The panel's **Insights** switch turns counting on or off for that link. People who open a folder link that counts views see a short note saying so. Folder links don't take comments or reactions.
 
 ## Know when someone opens a link {#link-activity}
 
 - The bell at the top of the page lists new activity on your links. Open an item to go to its insights.
 - **Email me when any link is first opened** in the share dialog sends one email the first time someone other than you opens each link.
-- For a link that counts views, **Emails about this link** in the share dialog chooses **Every visit**, **First visit** or **None** for that link alone. **None** also stops emails about its comments.
+- For a link that counts views, **Emails about this link** in the share dialog, or in **Link settings** on its insights page, chooses **Every visit**, **First visit** or **None** for that link alone. **None** also stops emails about its comments.
 - More emails (New comments, Return visits, NDA accepted, Refused viewers, and a daily or weekly summary) are in Settings, under Notifications {/* link-todo: /use/drive/web/settings */}. Emails never include what a comment says.
 
 Accounts that sign in with an access key have no email address, so they can't get link emails.
@@ -82,7 +82,7 @@ Accounts that sign in with an access key have no email address, so they can't ge
 
 | What you see | What it means | What to do |
 |---|---|---|
-| "Share link not found" | It isn't one of your links, or it was revoked or has expired. | Go back to **Shared links** and pick a live link. |
+| "Share link not found" | It isn't one of your links, or it was revoked or has expired. | Press **Back to Shared links** and pick a live link. |
 | "Unlock your Drive to see names and emails." | Viewer names are encrypted with the link's key. | Unlock your Drive with your unlock password. |
 | "Insights are off, so new views aren't counted." | The link's **Insights** switch is off. | Turn it on in **Link settings** (paid plans). |
 | "Couldn't load insights." | The page couldn't reach the server. | Press **Try again**. |
