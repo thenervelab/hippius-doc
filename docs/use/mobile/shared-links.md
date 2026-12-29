@@ -20,6 +20,15 @@ A shared link lets you send a **file or a folder** to someone who does not have 
   <li><strong>A folder link</strong> shows a live listing of that folder. Anyone with it can browse and download everything in the folder, and it always shows what is in there now, including files you add later, until the link expires or you revoke it.</li>
 </Unordered>
 
+## Before you start {#before-you-start}
+
+<Unordered>
+  <li><strong>Your own drive.</strong> Links are made from your own drives. In a drive someone shares with you, <strong>Share via Link</strong> isn't offered.</li>
+  <li><strong>Your files unlocked on this phone</strong> with your <a href="/use/mobile/settings#unlock-password">unlock password</a>, because the app encrypts a copy of the file for the link.</li>
+  <li><strong>Room in your storage</strong> for that copy. A file link's copy counts toward your storage like any other file.</li>
+  <li><strong>A paid Drive plan</strong> (Starter or above) for the rules that control a link (Ask for email, Allow list, NDA, Watermark, Download), and for Insights, comments and reactions. On the Free plan you can still make links with an expiry and a password.</li>
+</Unordered>
+
 ## Sharing a file or folder
 
 <Ordered>
@@ -32,6 +41,9 @@ A shared link lets you send a **file or a folder** to someone who does not have 
 </Ordered>
 
 <Screenshot src="/img/mobile/share-link.png" alt="Share link options: expiry and optional password" dark raw phone />
+{/* shot-todo: Share link sheet with Secure link, Expires, Pick a date and password (mobile/share-link) | user */}
+
+You're done when the sheet shows your link with **Copy link** and **Share**. If it fails, try again with a connection, and check that your storage isn't full.
 
 The finished sheet reminds you who can open the link and when it expires. If you set a password, it is shown once more under **Password, shown once**. Send it to the recipient separately from the link, for example in a different app.
 
@@ -51,7 +63,7 @@ To get an email when someone first opens one of your links, turn on **First view
 
 ## Managing your links {#seeing-and-revoking-your-links}
 
-Open **Shared Links** with the **Links** button above **All** on the Drive screen, or from the **…** menu. It lists your file and folder links that are still active, wherever you made them: on this phone, in the console or in the desktop app. Each row shows when the link ends and, on a paid plan, how many views and comments it has had. Tap the **copy** button on a row to copy that link again, or the chart button to open its [Insights](#insights). If the copy button is greyed out, this phone can't rebuild that link, so copy it where you made it.
+Open **Shared Links** with the **Links** button above **All** on the Drive screen, or from the **…** menu. It lists your file and folder links that are still active, wherever you made them: on this phone, in the desktop app or in Hippius Drive on the web. Each row shows when the link ends and, on a paid plan, how many views and comments it has had. Tap the **copy** button on a row to copy that link again, or the chart button to open its [Insights](#insights). If the copy button is greyed out, this phone can't rebuild that link, so copy it where you made it.
 
 Tap a link to open its details. From there you can:
 
@@ -68,24 +80,37 @@ An older folder link that carries its drive's key says so in its details, with <
 File links that have expired or been revoked move to **History** at the bottom of the screen. **Clear all** empties it. That only clears the list on this phone.
 
 <Screenshot src="/img/mobile/shared-links.png" alt="The Shared Links screen" dark raw phone />
+{/* shot-todo: Shared Links screen with views, comments and History (mobile/shared-links) | user */}
 
 ## Set what people can do {#link-rules}
 
-Sending something sensitive? A file link can do more than hand over the file. Its rules are listed in the link's details, and in its Insights under **Link settings**. Each one says whether it's on and what it does. Tap one to change it. Changes apply straight away and the link stays the same, so there's nothing to send again.
+Sending something sensitive? A link can do more than hand over the file. Its rules are listed in the link's details, and in its Insights under **Link settings**, in this order: **Ask for email**, **Allow list**, **NDA**, **Watermark**, **Download**, **Expiry** and **Password**. Each card says whether the rule is on and what it does. Tap one to change it. Changes apply straight away and the link stays the same, so there's nothing to send again.
+
+{/* shot-todo: Link details with the rule cards, paid account (mobile/link-rules) | user */}
+
+| Rule | What it does | Files | Folders |
+|---|---|---|---|
+| **Ask for email** | People enter their email and type the code we send them before the link opens. You see who opened it. | Paid plan | Paid plan |
+| **Allow list** | Once Ask for email is on: **Only allow** lets in only the addresses or domains you list, and **Block** keeps the ones you list out. Each list takes up to 500 entries. | Paid plan | Paid plan |
+| **NDA** | People read your terms and accept them before the link opens. | Paid plan | Paid plan |
+| **Watermark** | Puts each viewer's email and the date on every page of a shared PDF. | Paid plan | |
+| **Download** | Switch it off to make the file view only. | Paid plan | |
+| **Expiry** | When the link stops working. | Any plan | Any plan |
+| **Password** | Shows whether the link has a password. | Any plan | Any plan |
 
 To change when the link ends, open **Expiry** and choose **24 hours**, **7 days**, **30 days** or **Never**, counted from now. A file link can also **Pick a date**. Folder links have the four choices.
 
 To make a file view only, open **Download** and switch it off. The card then reads **View only**. People can still open the file in their browser, but can't download it. This discourages copying but can't prevent it.
 
-**Watermark** puts each viewer's email and the date on every page of a shared PDF. It has its own switch, so a PDF can carry it and still be downloadable. Until you change it, it follows downloads: on while downloads are off.
+**Watermark** has its own switch, so a PDF can carry it and still be downloadable. Until you change it, it follows downloads: on while downloads are off.
 
-To ask people to agree to your terms first, turn on **NDA**, write or paste your text and tap <BgStyledText>Save</BgStyledText>. Anyone who opens the link then reads it and agrees before the file opens. The NDA templates and the NDAs you've saved to your account are in the console for now.
+To ask for an email, open **Ask for email** and turn it on. To limit who gets in, add emails or domains under **Only allow** or **Block** in **Allow list**, one per line, and tap <BgStyledText>Save</BgStyledText>. A list with more than 500 entries says **Each list takes up to 500 entries.**
+
+To ask people to agree to your terms first, open **NDA**. Write or paste your text, or tap **Choose an NDA** to start from one of your saved NDAs or from a template. Tap <BgStyledText>Save</BgStyledText>. **Save to my NDAs** keeps the text for next time, and the app says **Saved to your NDAs**. Your saved NDAs belong to your account, so the ones you saved on the web are here too.
 
 **Password** shows that the link has one. A password is set when the link is made and can't be changed later.
 
-A folder link has two rules on your phone, **Expiry** and **Password**. To add an NDA to a folder link, use the [console](/use/console/shared-links).
-
-View only, the watermark and the NDA need a paid Drive plan. On the Free plan, a link's details show its expiry and password, and any of these rules the link already has. You can still remove an NDA. The [console's Shared Links page](/use/console/shared-links) explains each rule in full, including what your viewers see.
+On the Free plan, a link's details show its expiry and password, and any of the paid rules the link already has. You can still remove an NDA or an email check. What your viewers see is explained in What recipients see {/* link-todo: /use/drive/web/share-links#what-recipients-see */}.
 
 ## Insights {#insights}
 
@@ -115,7 +140,19 @@ It's on unless you turn it off: see [Link activity](/use/mobile/settings#link-ac
 
 When someone sends you a Hippius share link or an invite to a drive, tap it on your phone and it opens in the app, not in your browser. Invites are covered in [Shared Drives](/use/mobile/shared-drives#joining-a-drive).
 
-A share link opens in the app's own viewer. If the link has a password, type it in. If it has an NDA, read it and agree first. A file you open there counts as a view in the owner's Insights, the same as in a browser.
+A share link opens in the app's own viewer. A file you open there counts as a view in the owner's Insights, the same as in a browser.
+
+<Unordered>
+  <li><strong>A password</strong>: type it in.</li>
+  <li><strong>Ask for email</strong>: the app asks you to <strong>Enter your email to open this file</strong> (or folder). Type it and tap <BgStyledText>Send code</BgStyledText>. On <strong>Enter the code</strong>, type the code from the email and tap <BgStyledText>Open</BgStyledText>. <strong>Send a new code</strong> sends another. The owner sees your email and what you read. If the owner keeps your address out, no code arrives: ask them to let you in.</li>
+  <li><strong>An NDA</strong>: read it and agree first. Until you do, the app says <strong>Accept the NDA to open this file.</strong></li>
+</Unordered>
+
+| What you see | What it means | What to do |
+|---|---|---|
+| **This link has expired or been revoked.** | The link ended, or its owner turned it off. | Ask the person who sent it for a new link. |
+| **This file is too large to open in the app.** | The app opens shared files up to 250 MB. | Open the link in a browser instead. |
+
 
 Where the owner allows it, two buttons sit over the file:
 
@@ -133,5 +170,5 @@ Opening a link you made yourself shows it as your viewers see it, read only.
 <Unordered>
   <li><a href="/use/mobile/drive">Your Files</a>: browse, upload and organise.</li>
   <li><a href="/use/mobile/shared-drives">Shared Drives</a>: let people into a whole drive or a folder, with their own Hippius account.</li>
-  <li><a href="/use/console/shared-links#what-recipients-see">What recipients see</a> (console guide): what opening a link looks like on the other end.</li>
+  <li>What recipients see {/* link-todo: /use/drive/web/share-links#what-recipients-see */}: what opening a link looks like on the other end.</li>
 </Unordered>

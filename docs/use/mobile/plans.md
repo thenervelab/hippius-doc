@@ -3,7 +3,7 @@ id: plans
 title: Plans and Storage
 sidebar_label: Plans and Storage
 slug: /use/mobile/plans
-description: What your Drive plan gives you, what the mobile app shows about it, and how to subscribe to, change or cancel a plan in the Hippius Console.
+description: What your Drive plan gives you, what the mobile app shows about your storage, and how to subscribe to, change or cancel a plan on Storage & Plan at drive.hippius.com.
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -13,9 +13,17 @@ import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
-Your Drive plan sets how much encrypted storage your account has. One plan covers your whole account, on every device. Files you upload by hand, photos backed up by Camera Uploads, and anything you add from the console or the desktop app all count toward it.
+Your Drive plan sets how much encrypted storage your account has. One plan covers your whole account, on every device. Files you upload by hand, photos backed up by Camera Uploads, and anything you add from the desktop app or from Hippius Drive on the web all count toward it.
 
-The app talks about storage, not plans, on iPhone and Android alike. It shows how much storage your account has and how much of it is used, but no plan name, and it doesn't mention plans or subscriptions anywhere. Your account still has a plan. To subscribe to one, change it or cancel it, use the [Hippius Console](https://console.hippius.com) in a web browser. The app picks up the change by itself.
+The app talks about storage, not plans, on iPhone and Android alike. It shows how much storage your account has and how much of it is used, but no plan name, and it doesn't sell plans: there are no in-app purchases. Your account still has a plan. To subscribe to one, change it or cancel it, use **Storage & Plan** in Hippius Drive on the web, at [drive.hippius.com/billing](https://drive.hippius.com/billing) {/* link-todo: /use/drive/web/storage-and-plan */}. The app picks up the change by itself.
+
+## Before you start {#before-you-start}
+
+<Unordered>
+  <li><strong>A web browser</strong>, on your phone or a computer, to open <a href="https://drive.hippius.com/billing">drive.hippius.com/billing</a>.</li>
+  <li><strong>The same sign-in as on your phone</strong>: the same Apple, Google or GitHub account, or the same access key. A different one opens a different Hippius account, and the plan would not reach the app.</li>
+  <li><strong>A way to pay</strong>: a card, through Stripe, or money already in your account balance.</li>
+</Unordered>
 
 ## Which plan you start with
 
@@ -23,12 +31,28 @@ That depends on how you sign in:
 
 | How you sign in | What you get |
 | --- | --- |
-| Google, GitHub or Apple | The **Free Drive Plan**: 10 GB of encrypted storage, with no payment details needed. You can upload, back up your photos and share links straight away. |
-| Access key (your 12-word recovery phrase) | No free storage. Subscribe to a plan in the console before your first upload. |
+| Apple, Google or GitHub | The **Free** plan: 10 GB of encrypted storage, with no payment details needed. You can upload, back up your photos and share links straight away. |
+| Access key (your 12-word recovery seed) | No free storage. Subscribe to a plan on the web before your first upload. |
 
-Screenshots and screen recordings you take on a computer are stored in your Drive too, and count toward the same plan. On the Free Drive Plan, recordings stop at 5 minutes, 25 recordings can be kept in total, and captures carry a small Hippius watermark. See [Free and paid plans](/use/captures/plans).
+Screenshots and screen recordings you take on a computer are stored in your Drive too, and count toward the same plan. On the Free plan, recordings stop at 5 minutes, 25 recordings can be kept in total, and captures carry a small "Recorded with Hippius" mark. See [Free and paid plans](/use/captures/plans).
 
-When you need more space, paid plans go up to many terabytes and are billed monthly. Plans and prices change from time to time, so the console always has the current list. [Drive plans](/use/console/billing#drive-plans) in the console guide explains how paying works, including topping up your balance by card, Bitcoin, USDC, TAO, hAlpha or [gamma](/use/pay-with-gamma).
+## Plans and prices {#plans-and-prices}
+
+All plans are billed monthly.
+
+| Plan | Storage | Price | Shared drives |
+|---|---|---|---|
+| **Free** | 10 GB | $0 | No |
+| **Starter** | 500 GB | $4 a month | No |
+| **Plus** | 2 TB | $7 a month | Up to 3 people in each drive |
+| **Max** | 10 TB | $22 a month | Up to 8 people in each drive |
+| **Scale** | 25 TB | $50 a month | Up to 20 people in each drive |
+
+People counts don't include you, the drive's owner. Every paid plan adds link rules, Insights, comments and reactions to your share links (see [Sharing Files](/use/mobile/shared-links#link-rules)). Max and Scale can also go past their storage, billed for what you use: $2.20 per TB a month on Max, up to 20 TB by default, and $2.00 per TB a month on Scale, up to 50 TB by default.
+
+:::note For developers
+Sizes are binary: 1 GB here is 1 GiB (1,073,741,824 bytes).
+:::
 
 ## What the app shows {#what-the-app-shows}
 
@@ -49,45 +73,48 @@ Tap the card to open the **Storage** screen, which shows what is using your spac
 <Unordered>
   <li>A ring chart with how much you have used out of your plan's total.</li>
   <li>How much space goes to <strong>Videos</strong>, <strong>Images</strong>, <strong>Files</strong> and <strong>Others</strong>, as a share and a size. Tap a row to highlight it in the chart.</li>
-  <li><strong>Upload sources</strong>: how many of your files were added from the <strong>Desktop</strong> app, the <strong>Console</strong> and <strong>Mobile</strong>. <strong>Other</strong> covers files uploaded before Hippius started tracking where uploads come from.</li>
-  <li>A <strong>Notice</strong> once you pass 80% of your storage, and a stronger one at 95% that says exactly how much space is left.</li>
+  <li><strong>Upload sources</strong>: how many of your files were added from the <strong>Desktop</strong> app, the <strong>Web</strong> and <strong>Mobile</strong>. <strong>Other</strong> covers files uploaded before Hippius started tracking where uploads come from.</li>
+  <li>A <strong>Notice</strong> once you pass 80% of your storage, and a stronger one at 95% that says exactly how much space is left. It reminds you that items in Trash still use space: <strong>Delete files you no longer need and empty Trash to free up space.</strong></li>
 </Unordered>
 
 It is the quickest way to see whether photos or videos are filling your Drive.
 
-<Screenshot src="/img/mobile/plans/storage.png" alt="The Storage screen with the storage breakdown" dark raw phone />
+{/* shot-todo: Storage screen with the Web upload source (mobile/plans/storage) | user */}
 
 ## Subscribing to a plan {#subscribing-to-a-plan}
 
-You can't subscribe in the app, on iPhone or Android, and the app doesn't point you anywhere to do it. You subscribe in the console, in your phone's browser or on a computer. It is the same account either way.
+You can't subscribe in the app, on iPhone or Android, and the app doesn't point you anywhere to do it. You subscribe on **Storage & Plan** in Hippius Drive on the web, in your phone's browser or on a computer. It is the same account either way.
 
 <Ordered>
-  <li>Open <a href="https://console.hippius.com">console.hippius.com</a> in a web browser.</li>
-  <li>Sign in <strong>the same way you sign in to the app</strong>: the same Google, GitHub or Apple account, or the same access key. A different one opens a different Hippius account, and the plan would not reach the app. See <a href="/use/console/getting-started#signing-in">Signing In</a> in the console guide.</li>
-  <li>Open <strong>Billing</strong> from the sidebar. On the <strong>Drive</strong> card, click <BgStyledText>Upgrade</BgStyledText>. It reads <BgStyledText>Subscribe</BgStyledText> if your account has no plan yet. This opens the <strong>Storage Plans</strong> page.</li>
-  <li>Pick the plan you want and click <BgStyledText>Subscribe</BgStyledText> on its card.</li>
-  <li>Choose how to pay: <strong>Card</strong>, through Stripe, or <strong>Account balance</strong>, if you have already topped up your balance.</li>
-  <li>Click <BgStyledText>Make Payment</BgStyledText> and finish paying. After a card payment the console shows the plan activating, which usually takes under a minute.</li>
+  <li>Open <a href="https://drive.hippius.com/billing">drive.hippius.com/billing</a> in a web browser.</li>
+  <li>Sign in <strong>the same way you sign in to the app</strong>: the same Apple, Google or GitHub account, or the same access key. If you are asked for your unlock password, enter it.</li>
+  <li>On <strong>Storage &amp; Plan</strong>, find the plan you want under the plans and click <BgStyledText>Choose</BgStyledText>.</li>
+  <li>Under <strong>Payment method</strong>, choose <strong>Card</strong> (you pay on Stripe, and it renews monthly) or <strong>Account Balance</strong> (paid from money you have topped up). If your balance is too low, the button reads <BgStyledText>Add funds</BgStyledText> so you can top up first.</li>
+  <li>Click <BgStyledText>Make payment</BgStyledText> and finish paying. The page says <strong>Payment successful</strong> once the plan is active.</li>
   <li>Go back to the Hippius app. It checks your plan again whenever it comes back to the screen, so the <strong>Storage</strong> card updates within a few seconds.</li>
 </Ordered>
 
-<Screenshot src="/img/console/billing/drive-plans.png" alt="The Storage Plans page in the Hippius Console" dark raw />
+{/* shot-todo: Storage & Plan on drive.hippius.com with the plans (drive-web storage-and-plan) | drive-harness */}
 
-Your files stay where they are, and nothing is uploaded again. The new plan only changes how much you can store: the **Storage** card measures your usage against the new total.
+You're done when the **Storage** card in the app shows your new total. Your files stay where they are, and nothing is uploaded again. The new plan only changes how much you can store.
 
 ## Changing or cancelling your plan {#changing-or-cancelling-your-plan}
 
-Both happen on the console's **Storage Plans** page. Open **Billing**. While you are on a paid plan, the button on the Drive card reads <BgStyledText>Manage plan</BgStyledText>.
+Both happen on **Storage & Plan** at [drive.hippius.com/billing](https://drive.hippius.com/billing), signed in the same way as on your phone.
 
 <Unordered>
-  <li><strong>Moving to a bigger or smaller plan.</strong> Click <BgStyledText>Upgrade</BgStyledText> or <BgStyledText>Downgrade</BgStyledText> on the plan you want and confirm. The change is paid from your account balance and takes effect straight away. You can't move to a plan smaller than what you already store, so free up space first.</li>
-  <li><strong>Cancelling.</strong> Click <BgStyledText>Cancel subscription</BgStyledText> on your current plan, then <BgStyledText>Cancel plan</BgStyledText> to confirm. Accounts that sign in with Google, GitHub or Apple go back to the Free Drive Plan. Access key accounts are left with no storage.</li>
+  <li><strong>Moving to a bigger plan.</strong> Click <BgStyledText>Choose</BgStyledText> on the plan you want, check what changes, and click <BgStyledText>Confirm</BgStyledText>.</li>
+  <li><strong>Moving to a smaller plan.</strong> Click <BgStyledText>Choose</BgStyledText> on it, then <BgStyledText>Switch to</BgStyledText> and the plan's name. The move happens at the end of the period you have paid for, and until then your plan shows <strong>Scheduled</strong>.</li>
+  <li><strong>Cancelling.</strong> Open the menu on your current plan and choose <strong>Cancel plan</strong>. The dialog <strong>Cancel</strong> and your plan's name shows when the plan ends and what you are on afterwards. Click <BgStyledText>Cancel plan</BgStyledText> to confirm, or keep the plan. Until it ends, you can resume it and nothing changes.</li>
 </Unordered>
 
 The app picks up either change the next time you open it.
 
-:::warning Access key accounts without a plan cannot upload
-Only access key accounts can end up with no plan, because every other account falls back to the Free Drive Plan. Without a plan, the account can't upload anything new. The files already in its Drive stay readable for a grace period and may then be removed; contact support if you need more time. Subscribe to any plan to upload again.
+:::warning What happens when a plan ends
+<Unordered>
+  <li><strong>Apple, Google and GitHub accounts</strong> go back to the Free plan, with 10 GB. If you store more than that, your Drive moves to the smallest plan that fits, paid from your account balance. If that can't be paid, your Drive becomes read-only and your files are deleted after a grace period, unless you choose a plan or free up space.</li>
+  <li><strong>Access key accounts</strong> have no free storage, so they are left with no plan. Files you have already uploaded are permanently deleted after 30 days without a plan. Subscribe again before then to keep them.</li>
+</Unordered>
 :::
 
 ## When your storage is full {#when-your-storage-is-full}
@@ -97,8 +124,8 @@ The app warns you before you run out. The **Storage** bar turns amber at 80% and
 When your Drive is full, new uploads and Camera Uploads stop, and the app shows **Storage Full**. Your files stay available. The app only suggests deleting files, because you can't get more storage in it. To carry on, either:
 
 <Unordered>
-  <li><strong>Free up space.</strong> Delete files you no longer need. See <a href="/use/mobile/drive#deleting">Deleting</a>.</li>
-  <li><strong>Get more space.</strong> Subscribe, or move to a bigger plan, in the console. See <a href="#subscribing-to-a-plan">Subscribing to a plan</a> or <a href="#changing-or-cancelling-your-plan">Changing or cancelling your plan</a>.</li>
+  <li><strong>Free up space.</strong> Delete files you no longer need, then empty Trash: items in Trash still use your storage until they are deleted forever. See <a href="/use/mobile/drive#deleting">Move to Trash</a>.</li>
+  <li><strong>Get more space.</strong> Subscribe, or move to a bigger plan, on Storage &amp; Plan at drive.hippius.com. See <a href="#subscribing-to-a-plan">Subscribing to a plan</a> or <a href="#changing-or-cancelling-your-plan">Changing or cancelling your plan</a>.</li>
 </Unordered>
 
 Then retry anything that failed from **Your Uploads**. See [Following the backup](/use/mobile/camera-uploads#following-the-backup).
@@ -106,7 +133,7 @@ Then retry anything that failed from **Your Uploads**. See [Following the backup
 ## Where to next
 
 <Unordered>
-  <li><a href="/use/console/billing">Billing</a> (console guide): plans, prices, topping up and transaction history.</li>
+  <li>Storage &amp; Plan on the web {/* link-todo: /use/drive/web/storage-and-plan */}: plans, topping up your account balance, and your payment history.</li>
   <li><a href="/use/mobile/camera-uploads">Camera Uploads</a>: back up your photos automatically.</li>
   <li><a href="/use/mobile/settings">Settings</a>: your account, storage breakdown and preferences.</li>
 </Unordered>
