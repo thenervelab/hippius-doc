@@ -8,6 +8,8 @@ description: Organise your Hippius compute, Object Storage and CDN into projects
 
 import Ordered from '@site/src/components/Ordered';
 import Unordered from '@site/src/components/Unordered';
+import BgStyledText from '@site/src/components/BgStyledText';
+import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
@@ -15,10 +17,10 @@ Projects let you split your account into separate spaces, and billing accounts l
 
 <Unordered>
   <li>A <strong>project</strong> holds resources: virtual machines, managed databases, Kubernetes clusters, public IPv4 addresses, GitHub Actions runners, S3 buckets and access keys, and CDN zones.</li>
-  <li>A <strong>billing account</strong> is a wallet with its own credits, payments, invoices and billing profile (company, address, tax id, billing email). Each project is paid from one billing account, and several projects can share one.</li>
+  <li>A <strong>billing account</strong> is a wallet with its own balance, payments, invoices and billing profile (company, address, tax id, billing email). Each project is paid from one billing account, and several projects can share one.</li>
 </Unordered>
 
-Your account itself is the **Default project** and the **Default billing account**. Everything you had before stays there, unchanged, and you don't have to create anything to keep working as before.
+Your account itself is the **Default** project and the billing account called **Main**. Everything you had before stays there, unchanged, and you don't have to create anything to keep working as before.
 
 Projects work with [shared accounts](/use/console/team): team members can be given access to the whole account, or to one project only.
 
@@ -27,12 +29,23 @@ Where things are in the console:
 <Unordered>
   <li>The <strong>project switcher</strong> is the button showing the current project's name, at the top right next to your account card. Its menu lists your projects, with <strong>Create project</strong>, <strong>Archive</strong> for the current project, and <strong>Manage projects</strong>.</li>
   <li>The <strong>Projects</strong> page is in the sidebar, under <strong>Team</strong>.</li>
-  <li>The <strong>Billing Accounts</strong> page is in the sidebar, under <strong>Account</strong>, next to <strong>Billing</strong>.</li>
+  <li><strong>Billing accounts</strong> have no page of their own. Open <strong>Plans & Billing</strong> and click the billing account's name, <strong>Main</strong> at first, beside the balance. A panel lists them all.</li>
 </Unordered>
+
+<Screenshot src="/img/console/projects/overview.png" alt="The Projects page with a Default and a production project, each with its actions" dark raw />
 
 ## Projects
 
-Create a project with **Create project**, in the project switcher or at the top of the **Projects** page. Give it a name and, optionally, a billing account to pay for it. Without one, it is paid from your Default billing account. An account can have up to 50 projects that aren't archived.
+<Ordered>
+  <li>Click <BgStyledText>Create project</BgStyledText>, in the project switcher or at the top of the <strong>Projects</strong> page.</li>
+  <li>Type a <strong>Name</strong>.</li>
+  <li>Under <strong>Bill to</strong>, choose the billing account that pays for it, or <strong>New billing account…</strong> to make one on the spot. Leave it on <strong>Main</strong> if you're not sure. You can change it later.</li>
+  <li>Click <BgStyledText>Create project</BgStyledText>.</li>
+</Ordered>
+
+<Screenshot src="/img/console/projects/create.png" alt="The Create a project dialog with a name and a billing account" dark raw />
+
+An account can have up to 50 projects that aren't archived.
 
 Pick a project in the project switcher, or choose **Open** next to it on the **Projects** page, to work in it. VMs, databases, clusters, runners, buckets, S3 keys and CDN zones are listed and created in the selected project. Switching projects is like switching accounts: each one has its own resources.
 
@@ -46,23 +59,32 @@ Pick a project in the project switcher, or choose **Open** next to it on the **P
 Buckets, S3 access keys and CDN zones belong to the project they are created in, so you see and manage them per project, and team members can be given Object Storage or CDN access for one project only.
 
 <Unordered>
-  <li><strong>Object Storage is paid at the account level.</strong> The bytes of every project add up under your account: your account's Object Storage plan covers them first, then pay-as-you-go from your Default billing account. A project's billing account never pays for its Object Storage, and Object Storage plans are bought, changed and cancelled by the account owner only.</li>
+  <li><strong>Object Storage is paid at the account level.</strong> The bytes of every project add up under your account: your account's Object Storage plan covers them first, then pay-as-you-go from Main. A project's billing account never pays for its Object Storage, and Object Storage plans are bought, changed and cancelled by the account owner only.</li>
   <li><strong>CDN traffic follows the project.</strong> A zone's traffic and custom domains are charged to the project's billing account, hour by hour, like its compute.</li>
   <li><strong>Access keys in a project are object keys.</strong> A project has no master key. Its access keys work on named buckets of the project only: a key for every bucket, or one that can list or manage all buckets, is refused. Your own account-level keys (from the Default project) still see every project's buckets.</li>
   <li><strong>A CDN zone serves a bucket of its own project.</strong> A bucket that a CDN zone serves cannot be deleted: delete the zone first.</li>
   <li><strong>S3 migrations</strong> stay at the account level, as before.</li>
 </Unordered>
 
-In a project other than the Default one, the Object Storage page says that the project's storage is covered by the account's Object Storage plan and billed on the Default billing account, and the migrations page says that migrations import into the Default project's Object Storage. A team member with Object Storage access to the project can see the account's Object Storage plan there. Uploads and deletions you start in a project stay in that project, even if you switch projects before they finish.
+In a project other than the Default one, the Object Storage page says that the project's storage is covered by the account's Object Storage plan and billed to Main, and the migrations page says that migrations import into the Default project's Object Storage. A team member with Object Storage access to the project can see the account's Object Storage plan there. Uploads and deletions you start in a project stay in that project, even if you switch projects before they finish.
 
 ## Billing accounts
 
-Create a billing account with **Create billing account** on the **Billing Accounts** page, up to 50 per account. It gets a wallet of its own, separate from your Default one. Choose **Open** next to a billing account to see its balance, the projects it pays for, and its **Costs**, **Invoices**, **Billing details** and **Members** tabs.
+<Ordered>
+  <li>Open <strong>Plans & Billing</strong> and click the billing account's name beside the balance. The <strong>Billing accounts</strong> panel opens.</li>
+  <li>Click <BgStyledText>New billing account</BgStyledText>, type a name and click <BgStyledText>Create</BgStyledText>. You can have up to 50 per account.</li>
+</Ordered>
+
+It gets a wallet of its own, separate from Main. Click a billing account in the panel to show it on the page: its balance, the projects it pays for, and its **History**, **Invoices** and **Costs** tabs. **Rename** and **Billing roles** are in the panel too.
+
+<Screenshot src="/img/console/billing/billing-accounts.png" alt="The Billing accounts panel with Main and Client work" dark raw />
+
+Plans for Drive, Object Storage and Hub are always paid from **Main**.
 
 <Unordered>
-  <li><strong>Top up</strong> a billing account with a card (one-off or recurring) or with Bitcoin, the same way you top up your account, with <strong>Top up</strong> on its page.</li>
-  <li>Its <strong>billing profile</strong>, edited in the <strong>Billing details</strong> tab, is printed on its invoices, which are mailed to its billing email, or to you when it has none.</li>
-  <li>Its <strong>balance</strong> pays for every project linked to it. The launch check, the runway and the low-credit alerts look at that balance against what all those projects burn.</li>
+  <li><strong>Top up</strong> a billing account by card or with Bitcoin: select it, then click <BgStyledText>+ Top up</BgStyledText>. To add money automatically, give it its own <a href="/use/console/billing#auto-reload">auto-reload</a>.</li>
+  <li>Its <strong>billing profile</strong>, edited with <BgStyledText>Invoice details</BgStyledText> on the <strong>Invoices</strong> tab, is printed on its invoices, which are mailed to its billing email, or to you when it has none.</li>
+  <li>Its <strong>balance</strong> pays for every project linked to it. The launch check, the runway and the low-balance alerts look at that balance against what all those projects burn.</li>
 </Unordered>
 
 ### Moving a project to another billing account
@@ -75,7 +97,7 @@ A move is refused while either billing account has unpaid compute usage (settle 
 
 If a billing account cannot pay its hourly charge, the usual [arrears steps](/use/compute/billing) apply to every project it pays for: a notice, then the project's VMs are stopped after the grace period, and started again once the balance is topped up.
 
-Money mails (low credits, unpaid usage, receipts, budget alerts) about a billing account go to you, to the team members who are billing admins of it, and to its billing email.
+Money mails (low balance, unpaid usage, receipts, budget alerts) about a billing account go to you, to the team members who are billing admins of it, and to its billing email.
 
 ## Access for team members
 
@@ -83,7 +105,7 @@ In a shared account, a member's access can be limited to one project or one bill
 
 <Unordered>
   <li>Access given <strong>for the whole account</strong> works as before, in every project.</li>
-  <li>Access given <strong>for one project</strong> works in that project only, never in another one or in the Default project.</li>
+  <li>Access given <strong>for one project</strong> works in that project only, never in another one or in Default.</li>
   <li>The <strong>Billing</strong> role has two levels: <strong>Viewer</strong> reads balances, invoices and costs; <strong>Admin</strong> can also top up, edit the billing profile and move projects onto a billing account. It can be given for the whole account or for one billing account. Only the owner or a billing admin of the whole account can create billing accounts.</li>
 </Unordered>
 
@@ -91,17 +113,19 @@ A team manager can only give access they hold themselves, project by project. Wh
 
 ## Costs
 
-Each billing account has a **Costs** tab on its page (also reachable with **Costs** next to it on the **Billing Accounts** page, the Default billing account included): what it paid, per project, per kind of usage (VM time, public IP, bandwidth, backup storage, database and Kubernetes management fees, CDN traffic, requests and custom domains) and per day, for any period up to a year. Choose the days with **From** and **To**, the breakdown with **Split by** (**Project**, **Kind**, **Day**), and download it with **Download CSV** for your own reporting.
+Each billing account, Main included, has a **Costs** tab at the bottom of **Plans & Billing**. It shows what the account paid, per project, per kind of usage (VM time, public IP, bandwidth, backup storage, database and Kubernetes management fees, CDN traffic, requests and custom domains) and per day, for any period up to a year. Choose the days with **From** and **To**, the breakdown with **Split by** (**Project**, **Kind**, **Day**), and download it with **Download CSV** for your own reporting.
 
 Costs show the hours charged or about to be charged. A project that moved to another billing account appears on each billing account for the hours that one paid. Each project's Object Storage usage is shown for information: it is paid at the account level (see above).
 
 ## Budgets
 
-Set a **monthly budget** on a project, in credits, with **Budget** next to it on the **Projects** page: **Monthly limit (USD)**, **Alert at (% of the limit)**, and **Refuse new launches over the limit**. A billing viewer can also open a project's budget from the projects listed on its billing account's page.
+Set a **monthly budget** on a project, in US dollars, with **Budget** next to it on the **Projects** page: **Monthly limit (USD)**, **Alert at (% of the limit)**, and **Refuse new launches over the limit**. <BgStyledText>Remove budget</BgStyledText> takes it off again.
+
+<Screenshot src="/img/console/projects/budget.png" alt="The Budget dialog with a monthly limit, alerts and the option to refuse new launches" dark raw />
 
 <Unordered>
-  <li>You get an email when the project's spending for the month reaches each threshold you choose (by default 50%, 90% and 100% of the budget), once per threshold and month.</li>
-  <li>Optionally, <strong>stop new launches</strong> once the budget is reached: until the next month, or until you raise the budget, nothing new that costs money can be launched in the project. What already runs keeps running and is billed.</li>
+  <li>You get an email when the project's spending for the month reaches each threshold you choose (by default 50%, 90% and 100% of the budget), once per threshold and month. You can set up to five.</li>
+  <li>Optionally, <strong>stop new launches</strong> once the budget is reached: until the next month, or until you raise the budget, nothing new that costs money can be launched in the project, and a launch answers with an error that says so. What already runs keeps running and is billed.</li>
 </Unordered>
 
 ## Quotas
@@ -150,7 +174,7 @@ curl -H "Authorization: Token $TOKEN" -H "X-Hippius-Billing: bill_9f8e7d6c5b4a39
      https://api.hippius.com/api/billing/credits/balance/
 ```
 
-Without these headers, requests act on the Default project and the Default billing account, exactly as before. A route that does not take a project or a billing account refuses the header (`403`, code `project_scope_unsupported` or `billing_scope_unsupported`).
+Without these headers, requests act on the Default project and on Main, exactly as before. A route that does not take a project or a billing account refuses the header (`403`, code `project_scope_unsupported` or `billing_scope_unsupported`).
 
 Projects, billing accounts, costs (`?export=csv`), budgets, quotas and transfers are managed under `/api/accounts/`. `GET /api/accounts/` says whether projects are on (`projects_enabled`) and whether you can create them (`projects_available`).
 
@@ -159,5 +183,5 @@ Projects, billing accounts, costs (`?export=csv`), budgets, quotas and transfers
 <Unordered>
   <li><a href="/use/console/team">Shared accounts</a>: invite team members and give them access.</li>
   <li><a href="/use/compute/billing">Compute billing</a>: hourly charges, runway, quotas and unpaid usage.</li>
-  <li><a href="/use/console/billing">Billing</a>: top-ups, invoices and the billing profile.</li>
+  <li><a href="/use/console/billing">Plans & Billing</a>: top-ups, invoices and the billing profile.</li>
 </Unordered>

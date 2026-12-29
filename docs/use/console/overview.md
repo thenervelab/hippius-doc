@@ -3,7 +3,7 @@ id: overview
 title: Overview
 sidebar_label: Overview
 slug: /use/console/overview
-description: What the console home page shows in Normal and Pro mode. Your latest uploads, your balance, storage per product, and shortcuts into Drive, Object Storage, Hub and Billing.
+description: What the console home page shows in Normal and Pro mode. Your latest uploads, your balance, storage per product, and shortcuts into Drive, Object Storage, Hub and Plans & Billing.
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -18,37 +18,36 @@ The **Overview** is your console home page. Every time you sign in, this is wher
 
 You can switch between **Normal** and **Pro** view at any time from [Settings](/use/console/settings).
 
-Want to show someone what's on your screen? Take a screenshot or record it from **Captures**, under Drive in the sidebar. See [Screenshots and Recording](/use/captures).
+Want to show someone what's on your screen? You can take a screenshot or record it with Hippius Drive. See [Screenshots and Recording](/use/captures).
 
-<Screenshot src="/img/console/overview/overview.png" alt="Overview page" dark />
+<Screenshot src="/img/console/overview/overview.png" alt="Overview page in Pro view, with a plan for each product, the balance, and storage cards" dark raw />
 
 ## Normal View
 
 Normal is the simpler view, built around your Drive: your latest uploads, your balance and how much storage you use.
 
-The page is titled **Welcome to Hippius**. Its header has <BgStyledText>+ Top up</BgStyledText>, which opens [Billing](/use/console/billing), and three Drive buttons: <BgStyledText>New Folder</BgStyledText>, <BgStyledText>Upload Folder</BgStyledText> and <BgStyledText>Upload File</BgStyledText>. To save space they read **Folder**, **Folder** and **File**: the plus icon means new, the arrow means upload.
+The page is titled **Welcome to Hippius**. Its header has <BgStyledText>+ Top up</BgStyledText>, which opens [Plans & Billing](/use/console/billing), and three Drive buttons: <BgStyledText>New Folder</BgStyledText>, <BgStyledText>Upload Folder</BgStyledText> and <BgStyledText>Upload File</BgStyledText>. To save space they read **Folder**, **Folder** and **File**: the plus icon means new, the arrow means upload.
 
 Three panels sit across the top of the page:
 
 <Unordered>
-  <li><strong>Last Uploads</strong>: your most recently uploaded files with their file type and upload time.</li>
+  <li><strong>Recent Drive Uploads</strong>: your most recently uploaded files with their file type and upload time.</li>
   <li><strong>Account Balance</strong>: your current balance. Click the graph icon to expand the spending chart and see how your spending has changed over time.</li>
   <li><strong>Storage Usage (Drive + Object Storage)</strong>: how much you store in Drive and Object Storage together. Click the graph icon to expand your usage chart over time.</li>
 </Unordered>
 
-Below the panels, the **Files** section shows all your Drive folders in a searchable table. Your total storage size and file count are shown at the top of the section.
+Below the panels, the **Drive** section shows all your Drive folders in a searchable table. Your total storage size and file count are shown at the top of the section.
 
-<Screenshot src="/img/console/overview/normal.png" alt="Normal view" dark />
+<Screenshot src="/img/console/overview/normal.png" alt="Normal view with recent uploads, balance, storage usage and Drive folders" dark raw />
 
 ## Pro View
 
 Pro view is for when you use more than one product. It puts everything on one page: what plan you're on for each product, how full your storage is, and what's in each one.
-
-<Screenshot src="/img/console/overview/pro.png" alt="Pro view" dark raw />
+The picture at the top of this page shows it.
 
 ### Your plans
 
-The top row shows your plan for Drive, Object Storage and Hub, plus your balance. When there's a better plan for you, for example because you're on a free plan or paying for Object Storage by the hour, you'll see an <BgStyledText>Upgrade</BgStyledText> button next to it. Click any product to open its plans, or <BgStyledText>+ Top up</BgStyledText> to add to your balance. [Billing](/use/console/billing) explains how plans and your balance fit together.
+The top row shows your plan for Drive, Object Storage and Hub, plus your balance. When there's a better plan for you, for example because you're on a free plan or paying for Object Storage by the hour, you'll see an <BgStyledText>Upgrade</BgStyledText> button next to it. Click any product to open its plans, or <BgStyledText>+ Top up</BgStyledText> to add to your balance. [Plans & Billing](/use/console/billing) explains how plans and your balance fit together.
 
 ### How full your storage is
 
@@ -76,7 +75,9 @@ This means the absence of a banner on a page is itself information: that product
 
 A banner can be dismissed once you have read it. It comes back if the situation changes.
 
-<Screenshot src="/img/console/overview/service-status-banner.png" alt="A service status banner on a product page" dark />
+Banners are about your own account's products. For the network as a whole, including planned maintenance, open the [status page](/use/status).
+
+<Screenshot src="/img/console/overview/service-status-banner.png" alt="A service status banner on the Object Storage page" dark raw />
 
 ## Where to next
 
@@ -87,7 +88,7 @@ A banner can be dismissed once you have read it. It comes back if the situation 
   <li><a href="/use/console/hub">Hub</a>: your container images and AI models.</li>
   <li><a href="/use/console/wallet">Wallet</a>: check your hAlpha balance, send and receive tokens.</li>
   <li><a href="/use/console/staking">Staking</a>: stake hAlpha to earn rewards, from the Wallet page.</li>
-  <li><a href="/use/console/billing">Billing</a>: your plans, your balance, and how to top it up.</li>
+  <li><a href="/use/console/billing">Plans & Billing</a>: your plans, your balance, and how to top it up.</li>
   <li><a href="/use/console/referrals">Referrals</a>: invite people to Hippius and earn commission on what they spend.</li>
   <li><a href="/use/console/settings">Settings</a>: switch between Normal and Pro view.</li>
   <li><a href="/use/console/projects">Projects</a>: split your resources into projects, each billed to a billing account.</li>

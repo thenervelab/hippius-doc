@@ -80,6 +80,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Pay or call the API with a Bittensor subnet 75 hotkey, no browser | [Pay with Gamma](https://docs.hippius.com/use/pay-with-gamma) |
 | Turn subnet 75 Alpha into balance | [Fund with Alpha](https://docs.hippius.com/use/console/fund-with-alpha) |
 | Give a team access to your account, or work in someone else's | [Shared accounts](https://docs.hippius.com/use/console/team): `hippius account` |
+| Other console pages | https://docs.hippius.com/use/console/overview ; swap overview for billing (auto-reload), hub, settings, projects, migrations, wallet, staking, bridge, referrals, support. Outages: /use/status |
 | Read prices without an account, or call the REST API | [Management API](https://docs.hippius.com/use/api) |
 | Give a coding agent shared memory | [hippius-mem llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-mem/main/llms.txt) |
 | Run a storage miner or a validator | [Miner guide](https://docs.hippius.com/earn/arion/running-miner), [arion llms.txt](https://raw.githubusercontent.com/thenervelab/arion/main/llms.txt), [Validator guide](https://docs.hippius.com/earn/installing-validator) |
