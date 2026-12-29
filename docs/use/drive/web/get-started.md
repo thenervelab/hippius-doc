@@ -6,6 +6,8 @@ slug: /use/drive/web
 description: Sign in to Hippius Drive at drive.hippius.com, create a free account, find your way around, stay signed in, connect the browser extension and sign out.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 Hippius Drive works in any up-to-date browser at [drive.hippius.com](https://drive.hippius.com), with nothing to install. Your files are encrypted in the browser before they upload, and the same account and files open in the [desktop app](/use/desktop/getting-started) and the [mobile app](/use/mobile/getting-started).
 
 ## Before you start
@@ -29,8 +31,9 @@ The **Create an account** link at the bottom of the card, or [drive.hippius.com/
 
 If you came from a plan on the pricing page, the card reads **Sign in to continue** and shows the plan you picked. Only **Continue with Apple** and **Continue with Google** show at first; press **Other ways to sign in** for GitHub or an access key. After you sign in, you choose how to pay. Nothing is charged before that.
 
-{/* shot-todo: sign-in | live */}
-{/* shot-todo: create-account | live */}
+<Screenshot src="/img/drive-web/get-started/sign-in.png" alt="The Sign in to Hippius Drive card on drive.hippius.com, with Continue with Apple, Continue with Google, Continue with GitHub and Continue with access key, and a Create an account link below" dark raw />
+
+<Screenshot src="/img/drive-web/get-started/create-account.png" alt="The Create your free account card, with Sign up with Apple, Sign up with Google and Sign up with GitHub, and a Log in link for people who already have an account" dark raw />
 
 ## Set up encryption the first time
 
@@ -84,7 +87,7 @@ You're done when the page says **The extension is connected**. You can close the
 
 The extension gets your session, the key to your Captures drive and the key to your share links. Your unlock password stays in the browser tab. It stays connected until you close the browser, disconnect it in the extension, or the session ends. After a browser restart, press **Connect** in the extension again. Signing out of drive.hippius.com doesn't disconnect it. The extension's own guide covers [connecting from the extension's side](/use/browser-extension/get-started#connect-the-extension).
 
-{/* shot-todo: connect-extension | drive-harness */}
+<Screenshot src="/img/drive-web/get-started/connect-extension.png" alt="The Connect the Hippius extension page on drive.hippius.com: it explains what the extension gets, shows a six-digit code to compare with the one in the extension, a tick box for The Hippius extension shows the same code, and a Connect button" dark raw />
 
 ## Sign out {#sign-out}
 

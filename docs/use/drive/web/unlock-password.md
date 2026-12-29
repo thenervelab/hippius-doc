@@ -6,6 +6,8 @@ slug: /use/drive/web/unlock-password
 description: Set your unlock password and save your recovery seed on drive.hippius.com, unlock Drive in each new tab, change the password, and get back in if you forget it.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 Your files are encrypted in your browser before they upload, so nobody else can read them, us included. The key that opens them is your 12-word recovery seed (or, if you sign in with an access key, your access key). We store a copy of that key sealed with your **unlock password**, and the password opens the sealed copy whenever Hippius Drive needs it. It is the same unlock password the desktop and mobile apps ask for.
 
 Two things follow from this:
@@ -31,8 +33,9 @@ You see the 12 words only this once. Hippius Drive on the web can't show them ag
 
 If you signed in with an access key, there is no seed to save: your access key already is the key. If this tab doesn't hold your access key any more, step 2 is **Confirm your access key**. Paste the 12 words of your access key and press **Continue**. They stay in the browser.
 
-{/* shot-todo: unlock-step-1 | drive-harness */}
-{/* shot-todo: recovery-seed-hidden | drive-harness (mock words only) */}
+<Screenshot src="/img/drive-web/unlock/unlock-step-1.png" alt="Step 1 of 2, the Set an unlock password dialog, with a password typed in Password and Confirm password, the strength meter reading Strong, and a Continue button" dark raw />
+
+<Screenshot src="/img/drive-web/unlock/recovery-seed-hidden.png" alt="Step 2 of 2, the Save your recovery seed dialog, with the 12 words hidden until you press Reveal, a Copy button, the I saved my recovery seed safely tick box and a Continue to Drive button" dark raw />
 
 ### If your account already has files {#existing-files}
 
@@ -60,7 +63,7 @@ When the tab is locked, **My Drive** shows a bar that says why, for example "You
 Expect the **Unlock Drive** dialog after every page load and in every new tab, even within the same 30-day sign-in. Opening a link in a new tab, or a full reload, means unlocking again before any file action.
 :::
 
-{/* shot-todo: unlock-dialog | drive-harness */}
+<Screenshot src="/img/drive-web/unlock/unlock-dialog.png" alt="The Unlock Drive dialog over My Drive, with an Unlock Password field, a Forgot your password link, and Cancel and Unlock buttons" dark raw />
 
 ## If you forget it {#forgot}
 
@@ -78,7 +81,7 @@ You're done when the message "Access restored. New password set." appears. Hippi
 
 If the account has no files or shared drives yet, Hippius Drive can't check the words. It asks you to tick **I understand, use this seed for my account** and press **Continue**. Only do that if you're sure the words are right.
 
-{/* shot-todo: restore-access | drive-harness */}
+<Screenshot src="/img/drive-web/unlock/restore-access.png" alt="The Restore access dialog with 12 boxes for the recovery seed, fields for New unlock password and Confirm password, and Back and Restore buttons" dark raw />
 
 ## Change it {#change}
 

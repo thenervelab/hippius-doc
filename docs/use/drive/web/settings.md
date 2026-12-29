@@ -6,6 +6,8 @@ slug: /use/drive/web/settings
 description: Manage your Hippius Drive account at drive.hippius.com. Add or remove sign-in methods, choose your emails, change your unlock password, see your devices and unlink one, and delete your account.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 Settings is where you manage your Hippius account from the browser: how you sign in, which emails we send, your unlock password, your team and the computers and phones linked to your account.
 
 Open it from **Settings** in the sidebar, or from the account menu (your name or picture, top right). The address is [drive.hippius.com/settings](https://drive.hippius.com/settings). It has five tabs: **Account**, **Notifications**, **Security**, **Team** and **Devices**. Switches and choices save as soon as you change them.
@@ -40,7 +42,7 @@ An account that only has an access key and no plan gets the banner **Your Drive 
 
 Hippius Drive has no API tokens of its own. **Developer settings**, **API tokens** says "Managed in Cloud console.", and **Open** takes you to the console's Settings, where you create and revoke tokens. See [Console settings](/use/console/settings).
 
-{/* shot-todo: settings-account | drive-harness */}
+<Screenshot src="/img/drive-web/settings/settings-account.png" alt="Settings on drive.hippius.com, Account tab: Sign-in methods with the linked email and Google login and buttons to add an email, connect GitHub and connect Apple, the Account address with Copy and View on Hipstats, Theme, the Skip Trash when deleting switch, and API tokens with an Open button" dark raw />
 
 ## Notifications {#notifications}
 
@@ -102,7 +104,7 @@ What happens:
 
 You're done when the device is gone from **Your devices**.
 
-{/* shot-todo: settings-devices | drive-harness */}
+<Screenshot src="/img/drive-web/settings/settings-devices.png" alt="Settings on drive.hippius.com, Devices tab: download buttons for the desktop app and the mobile app, then Your devices, listing a Mac, an iPhone and a Windows computer, each with when it was last active and an Unlink button" dark raw />
 
 ## Delete your account {#delete-your-account}
 
