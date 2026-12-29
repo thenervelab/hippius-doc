@@ -98,7 +98,7 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "category",
-          label: "CDN",
+          label: "CDN & WAF",
           collapsed: true,
           items: [
             { type: "doc", id: "use/cdn", label: "Overview" },
