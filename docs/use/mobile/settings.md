@@ -270,7 +270,7 @@ Off by default, so deleting moves things to Trash {/* link-todo: /use/mobile/dri
 Turn it on if you would rather deletes were permanent. Then the menu reads **Delete File** or **Delete Folder**, and the app always asks first, for example **Delete "Holiday.jpg" forever?** with **This can't be undone.** Tap <BgStyledText>Delete forever</BgStyledText> to go ahead or <BgStyledText>Cancel</BgStyledText> to keep it. Nothing deleted this way can be restored.
 
 :::note
-**Confirm before deleting** ("Ask every time you delete a file") takes this row's place only on a server without Trash. Hippius has Trash, so you see Skip Trash when deleting.
+Versions of the app before Trash had **Confirm before deleting** ("Ask every time you delete a file") in this place. If you still see it, update the app.
 :::
 
 ### Backup notifications {#backup-notifications}
@@ -292,8 +292,8 @@ Choose the emails we send about your share links:
 | Email | When it comes |
 |---|---|
 | **First views** | When someone first opens a link. |
-| **Return visits** | When someone comes back a day or more later. |
 | **New comments** | At most one an hour per link. |
+| **Return visits** | When someone comes back a day or more later. |
 | **NDA accepted** | When someone accepts a link's NDA. |
 | **Refused viewers** | When a link's email list turns someone away. |
 | **Summary email** | A round-up of views and comments across all your links: **Daily**, **Weekly** or **Off**. |

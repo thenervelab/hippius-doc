@@ -88,8 +88,8 @@ You can't subscribe in the app, on iPhone or Android, and the app doesn't point 
 <Ordered>
   <li>Open <a href="https://drive.hippius.com/billing">drive.hippius.com/billing</a> in a web browser.</li>
   <li>Sign in <strong>the same way you sign in to the app</strong>: the same Apple, Google or GitHub account, or the same access key. If you are asked for your unlock password, enter it.</li>
-  <li>On <strong>Storage &amp; Plan</strong>, find the plan you want under the plans and click <BgStyledText>Choose</BgStyledText>.</li>
-  <li>Under <strong>Payment method</strong>, choose <strong>Card</strong> (you pay on Stripe, and it renews monthly) or <strong>Account Balance</strong> (paid from money you have topped up). If your balance is too low, the button reads <BgStyledText>Add funds</BgStyledText> so you can top up first.</li>
+  <li>On <strong>Storage &amp; Plan</strong>, click <BgStyledText>Choose</BgStyledText> on the plan you want.</li>
+  <li>Under <strong>Select payment method</strong>, choose <strong>Card</strong> (you pay on Stripe, and it renews monthly) or <strong>Account Balance</strong> (paid from money you have topped up). If your balance is too low, the button reads <BgStyledText>Add funds</BgStyledText> so you can top up first.</li>
   <li>Click <BgStyledText>Make payment</BgStyledText> and finish paying. The page says <strong>Payment successful</strong> once the plan is active.</li>
   <li>Go back to the Hippius app. It checks your plan again whenever it comes back to the screen, so the <strong>Storage</strong> card updates within a few seconds.</li>
 </Ordered>
@@ -103,9 +103,9 @@ You're done when the **Storage** card in the app shows your new total. Your file
 Both happen on **Storage & Plan** at [drive.hippius.com/billing](https://drive.hippius.com/billing), signed in the same way as on your phone.
 
 <Unordered>
-  <li><strong>Moving to a bigger plan.</strong> Click <BgStyledText>Choose</BgStyledText> on the plan you want, check what changes, and click <BgStyledText>Confirm</BgStyledText>.</li>
+  <li><strong>Moving to a bigger plan.</strong> Click <BgStyledText>Choose</BgStyledText> on the plan you want, check what changes, and click <BgStyledText>Confirm</BgStyledText>. The dialog shows the way you already pay under <strong>Pay with</strong>. On a plan paid by card, if your account balance doesn't cover the change, the button reads <strong>Pay $N by card</strong> instead, with the amount that is missing.</li>
   <li><strong>Moving to a smaller plan.</strong> Click <BgStyledText>Choose</BgStyledText> on it, then <BgStyledText>Switch to</BgStyledText> and the plan's name. The move happens at the end of the period you have paid for, and until then your plan shows <strong>Scheduled</strong>.</li>
-  <li><strong>Cancelling.</strong> Open the menu on your current plan and choose <strong>Cancel plan</strong>. The dialog <strong>Cancel</strong> and your plan's name shows when the plan ends and what you are on afterwards. Click <BgStyledText>Cancel plan</BgStyledText> to confirm, or keep the plan. Until it ends, you can resume it and nothing changes.</li>
+  <li><strong>Cancelling.</strong> Open the menu on your current plan and choose <strong>Cancel plan</strong>. The dialog, for example <strong>Cancel Starter?</strong>, shows when the plan ends and what you move to afterwards. Click <BgStyledText>Cancel plan</BgStyledText> to confirm, or <BgStyledText>Keep Starter</BgStyledText> to change nothing. Until the plan ends, <BgStyledText>Resume Starter</BgStyledText> on its card undoes the cancel.</li>
 </Unordered>
 
 The app picks up either change the next time you open it.
