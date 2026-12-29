@@ -20,7 +20,7 @@ You are signed in to the desktop app. The bell is at the top right of the window
 | --- | --- |
 | **Account balance** | Low balance warnings and completed top ups. |
 | **Drive** | Finished syncs and failures, with the files involved. |
-| **Chat** | New messages and mentions in team chat, where your team uses chat in the app. |
+| **Chat** | Team chat messages and mentions. Team chat isn't in the released app yet, so this switch has no effect for now. |
 | **Link activity** | New views on your shared links. See [Get notified about new views](/use/desktop/shared-links#link-activity). |
 
 App update notices always show. You choose the other kinds in [Settings, Notifications](/use/desktop/settings#notifications). Emails about your links, such as first views and comments, are set in [Emails about your links](/use/desktop/settings#emails-about-your-links).

@@ -16,7 +16,7 @@ The sections are listed on the left in three groups:
 - **ACCOUNT**: [Security](#security), [Devices](#devices)
 - **APP**: [Updates](#updates), [Network](#network)
 
-To find a setting fast, press Cmd+K (Ctrl+K on Windows and Linux) or click **Search settings** at the top of the list, and type what you are looking for, such as "dark" or "password". Most switches save as soon as you change them.
+To find a setting fast, press ⌘K (Ctrl+K) or click **Search settings** at the top of the list, and type what you are looking for, such as "dark" or "password". Most switches save as soon as you change them.
 
 Your plan, payments and invoices are not in Settings: they are on **Storage & Plan** in the sidebar. See [Storage & Plan](/use/desktop/billing).
 
@@ -32,7 +32,7 @@ The everyday choices: how the app looks, what Delete does, how long quick links 
 
 ### Files and links {#files-and-links}
 
-- **Skip Trash when deleting**: off by default. Turn it on and what you delete from your own drives is removed for good instead of going to Trash: "Items you delete from your own drives are removed for good." A delete in the app then always asks you first. A file you delete from a synced folder in Finder or Explorer is removed for good too, with no question. Deletes in drives shared with you still go to Trash. See Trash{/* link-todo: /use/desktop/trash */}.
+- **Skip Trash when deleting**: off by default. "Items you delete from your own drives are removed for good." What that means for your files, and what still goes to Trash, is in Trash{/* link-todo: /use/desktop/trash */}.
 - **Links expire after**: **1 day**, **7 days**, **30 days** or **Never**. It is **30 days** until you change it. It applies "For links made with Copy link or after a capture", that is, the links the app makes in one click. Links you make in the **Share via link** dialog have their own expiry, chosen in the dialog. See [Share links](/use/desktop/shared-links).
 
 ### This computer {#this-computer}
@@ -50,7 +50,7 @@ Choose what the app tells you about, in the app and by email. Every switch saves
 | --- | --- |
 | **Account balance** | Low balance warnings and completed top ups. |
 | **Drive** | Finished syncs and failures. |
-| **Chat** | New messages and mentions in team chat, where your team uses chat in the app. |
+| **Chat** | Team chat messages and mentions. Team chat isn't in the released app yet, so this switch has no effect for now. |
 | **Link activity** | New views on your shared links. See [Get notified about new views](/use/desktop/shared-links#link-activity). |
 
 Only the kinds you turn on show in the bell and on the Notifications page. See [Notifications](/use/desktop/notifications).
@@ -119,8 +119,8 @@ Your capture shortcuts, where captures are saved, and what happens after each on
 
 ### Shortcuts
 
-- **Screenshot shortcut**: Command Shift 2 on a Mac, Ctrl Shift 2 on Windows and Linux. "From any app, drag over an area to capture it and copy its link."
-- **Recording shortcut**: Option Shift Command 2 on a Mac, Ctrl Alt Shift 2 on Windows and Linux. "From any app, open the capture bar ready to record. Press again to stop." Shown where Hippius can record.
+- **Screenshot shortcut**: ⌘⇧2 (Ctrl+Shift+2). "From any app, drag over an area to capture it and copy its link."
+- **Recording shortcut**: ⌥⇧⌘2 (Ctrl+Alt+Shift+2). "From any app, open the capture bar ready to record. Press again to stop." Shown where Hippius can record.
 
 Press **Change** and then the new keys to pick others (Esc cancels). **Turn off** and **Turn on** do what they say. Hippius won't let both shortcuts use the same keys, and refuses keys your system already uses for its own screenshots.
 
@@ -208,8 +208,8 @@ If you unlink this computer from somewhere else, the app signs out the next time
 
 Which version you run, and which builds this computer gets.
 
-- The **App updates** row shows the version you run, for example "Version 0.7.0". Press **Check for updates** to look for a newer one now.
-- **Release channel**: **Stable** (the default) or **Beta**. "The beta channel gets new features first, before they are fully stabilized." Choosing the other one opens a dialog to confirm. See [Beta channel](/use/desktop/beta-channel).
+- Under **App updates**, the first row shows the version you run, for example "Version 0.7.0", with **Check for updates** to look for a newer one now.
+- **Release channel**: **Stable** (the default) or **Beta**. "The beta channel gets new features first, before they are fully stabilized." When a beta is out, the line ends with its version, for example "Currently publishing 0.7.1-beta.2." Choosing the other one opens a dialog to confirm. See [Beta channel](/use/desktop/beta-channel).
 
 On macOS and Windows, the app downloads the update and restarts. On Linux it can't install a new version by itself: download the new `.deb` from the [releases page](https://github.com/thenervelab/hippius-desktop/releases) and install it the same way you installed the app.
 

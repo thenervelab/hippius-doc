@@ -30,14 +30,14 @@ If you rely on Hippius for work you can't afford to interrupt, stay on Stable. Y
 
 1. Open **Settings**, then **Updates**.
 2. Under **Release channel**, choose **Beta**.
-3. The dialog **Explore the beta channel** says: "You get the newest features first. They are not fully stabilized, so expect rough edges. You can go back to the stable version at any time in Settings." Press **Switch to Beta**.
+3. The dialog **Explore the beta channel** says: "You get the newest features first. They are not fully stabilized, so expect rough edges. You can go back to the stable version at any time in Settings." It ends with the version it will install, for example "Hippius Drive will download 0.7.1-beta.2 and restart." Press **Switch to Beta**.
 
 On macOS and Windows, the app downloads the beta build ("Downloading… N%"), shows "Installed" and "Hippius Drive will restart now.", and restarts. You don't need to uninstall anything or download a file yourself.
 
 You're done when **Settings**, **Updates** shows **Beta** selected and a version that ends in `-beta`.
 
 <Screenshot src="/img/desktop/beta-channel/join-beta-dialog.png" alt="The Explore the beta channel dialog" dark />
-{/* shot-todo: settings-updates join dialog | harness */}
+{/* shot-todo: settings-updates-join-dialog | harness */}
 
 The account menu at the bottom of the sidebar has a shortcut to the same dialog, **Explore beta**. It may move in a later version, so Settings is the place to look.
 
@@ -53,7 +53,7 @@ The account menu at the bottom of the sidebar has a shortcut to the same dialog,
 The app downloads the stable build and restarts, the same way joining did.
 
 <Screenshot src="/img/desktop/beta-channel/leave-beta.png" alt="Leaving the beta channel from Settings" dark />
-{/* shot-todo: settings-updates leave dialog | harness */}
+{/* shot-todo: settings-updates-leave-dialog | harness */}
 
 ## On Linux {#on-linux}
 
