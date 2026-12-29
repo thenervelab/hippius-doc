@@ -41,8 +41,7 @@ On drive.hippius.com, press <BgStyledText>Record</BgStyledText> at the top of th
 
 On the bar, choose what to record: an area, a window or the entire screen. Turn your camera and microphone on or off, and pick which ones to use if you have more than one. The microphone shows a live level, so you can check you're being heard before you start. On drive.hippius.com the bar also shows a small round preview of your camera, so you can check how you look.
 
-<Screenshot src="/img/desktop/captures/capture-bar.png" alt="The capture bar in the desktop app set to record the entire screen, with screen, camera and microphone switches and the free plan note" raw />
-{/* shot-todo: desktop capture bar on Record with Options open | harness */}
+<Screenshot src="/img/desktop/captures/capture-bar.png" alt="The capture bar in the desktop app set to record the entire screen, with the Screen, camera and microphone switches above it, Options and Record buttons, and the free plan note below it" dark raw />
 
 <BgStyledText>Options</BgStyledText> has a few more settings:
 
@@ -54,7 +53,9 @@ On the bar, choose what to record: an area, a window or the entire screen. Turn 
   <li>On the web, <strong>Also download a copy of each recording</strong> saves the video to your browser's downloads folder as well. In the desktop app, the same thing is <strong>Also save a copy to the Desktop</strong> with <strong>Include recordings</strong> in Settings. Both are off to begin with.</li>
 </Unordered>
 
-{/* shot-todo: drive.hippius.com capture bar on Record with Options open (Recording countdown, Record tab or computer sound, Show a preview in chats) | drive-harness */}
+<Screenshot src="/img/desktop/captures/capture-bar-options.png" alt="The desktop capture bar with Options open: Save to, Recording countdown with None, 3 seconds and 5 seconds, Record system audio, Show mouse clicks, Copy a share link after capture, Open the link in your browser and Show a preview in chats" dark raw />
+
+<Screenshot src="/img/drive-web/captures/capture-bar-record-options.png" alt="The capture bar on drive.hippius.com with Options open: Also download a copy of each recording, Recording countdown with None, 3 seconds and 5 seconds, Record tab or computer sound, and Show a preview in chats" dark raw />
 
 The bar remembers your choices for next time.
 
@@ -91,7 +92,7 @@ You don't have to find the controls to finish.
 
 Hover over Stop and it shows the keys.
 
-{/* shot-todo: drive.hippius.com recording controls with the Stop tooltip showing Alt+Shift+X | drive-harness */}
+<Screenshot src="/img/drive-web/captures/recording-controls.png" alt="The recording controls on drive.hippius.com at the bottom of the page, with the timer, pause, restart, stop and discard buttons, and the tooltip Stop and save, Alt+Shift+X, over the stop button" dark raw />
 
 ### When you stop
 

@@ -39,7 +39,9 @@ In the desktop app you can edit pictures in your own drives. On drive.hippius.co
 | **Numbered step** | C | Numbered dots for step-by-step instructions |
 | **Blur** and **Pixelate** | B, P | Hiding names, email addresses, passwords or anything private |
 
-{/* shot-todo: the screenshot editor with a rectangle and an arrow drawn on a screenshot (desktop and drive.hippius.com) | harness, drive-harness */}
+<Screenshot src="/img/desktop/captures/editor.png" alt="The screenshot editor in the desktop app: a toolbar of drawing tools at the top, a screenshot of a chart with a red rectangle and a red arrow drawn on it, Copy image and Save copy buttons at the top right, and the zoom at the bottom" dark raw />
+
+<Screenshot src="/img/drive-web/captures/editor.png" alt="The screenshot editor on drive.hippius.com: the same toolbar of drawing tools, a screenshot with a red rectangle and a red arrow drawn on it, and Copy image and Save copy buttons at the top right" dark raw />
 
 Each tool can take a colour and a thickness (thin, medium or thick). Undo and redo work as you'd expect, and the zoom controls fit the picture to the window (<BgStyledText>Command 0</BgStyledText> or <BgStyledText>Ctrl 0</BgStyledText>).
 

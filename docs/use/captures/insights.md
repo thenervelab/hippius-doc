@@ -23,7 +23,7 @@ Insights, comments and reactions need a paid Drive plan (Starter or bigger). On 
 
 ## Open a capture's Insights
 
-Insights open in a panel on the right, so the list you were looking at stays in view. In **Captures**, click the Insights button on a capture's row, or choose <BgStyledText>View insights</BgStyledText> from its menu (in the desktop app it's under **Share**). In the desktop app the button shows how many views the capture's link has had, for example **12 views**, or **Insights off** when the link isn't counting views.
+Insights open in a panel on the right, so the list you were looking at stays in view. In **Captures**, click the Insights button on a capture's row, or choose <BgStyledText>View insights</BgStyledText> from its menu (in the desktop app it's under **Share**). In the desktop app the button is a small chart icon at the end of the row's name: point at it to see how many views the capture's link has had, for example "9 views", or "Insights off" when the link isn't counting views. On drive.hippius.com the button shows the same words on the row, for example **9 views**.
 
 You can also open them from:
 
@@ -45,16 +45,17 @@ If you shared a capture from somewhere else, such as the [browser extension](/us
 
 In the desktop app's menu bar window (the system tray on Windows and Linux), open a recent capture's menu and choose <BgStyledText>View insights</BgStyledText>, right after **Share via link…**. Hippius opens on the Captures page with that capture's Insights already open, ready for you to read the comments or make a link.
 
-{/* shot-todo: Captures page with a 9 views Insights button on a recording's row (desktop harness, and drive.hippius.com) | harness, drive-harness */}
+<Screenshot src="/img/desktop/captures/captures-insights-button.png" alt="The Captures page in the desktop app: each capture's row has a link icon and a chart icon at the end of its name, and pointing at a recording's chart icon shows the tooltip 9 views. View insights" dark raw />
+
+<Screenshot src="/img/drive-web/captures/captures-insights-button.png" alt="The Captures page on drive.hippius.com: each row has a views button on the right, reading 9 views, 4 views, 21 views, Insights off or Insights" dark raw />
 
 The panel shows the headline numbers first (views, people and how much they watched, with how many comments and reactions there are), then the comments, viewers and reactions, each on its own tab, so a link with dozens of comments stays easy to read. On drive.hippius.com, the line under the file name says when one of Insights, Comments or Reactions is off for the link.
 
 On drive.hippius.com, opening a capture shows a smaller panel beside the video with just the headline numbers and the comments. **Where people stopped**, the viewers and the reactions are in the full Insights panel, which opens from the views button on the capture's row on the Captures page (for example **9 views**).
 
-<Screenshot src="/img/desktop/captures/insights-panel.png" alt="The Insights panel in the desktop app next to the Captures page, showing 9 views, 5 people, 71% completion and four comments" dark raw />
-{/* shot-todo: desktop Insights panel beside Captures, summary and Comments tab | harness */}
+<Screenshot src="/img/desktop/captures/insights-panel.png" alt="The Insights panel in the desktop app beside the Captures page: the recording with a player, its link with Copy link, the totals 9 views, 5 viewers and 71% watched, and the Comments tab with a comment at 0:06 and the owner's reply" dark raw />
 
-{/* shot-todo: drive.hippius.com Insights panel for a recording, opened from the row's 9 views button, Viewers tab with where people stopped | drive-harness */}
+<Screenshot src="/img/drive-web/captures/insights-viewers.png" alt="The Insights panel on drive.hippius.com, Viewers tab: a Where people stopped chart across the recording, and a list of viewers with how long each watched and how much they saw" dark raw />
 
 ## What the numbers mean
 
@@ -86,9 +87,9 @@ Reactions on a recording keep their moment too. Other viewers see small marks on
 
 You stay in charge of what appears on your link. From a comment's menu in Insights you can delete it for everyone, or block its author from commenting and reacting on this link, and **Unblock** undoes it. Their earlier comments stay until you delete them.
 
-{/* shot-todo: Comments tab of the Insights panel with comments at moments in a recording and an owner reply | drive-harness */}
+<Screenshot src="/img/drive-web/captures/insights-comments.png" alt="The Comments tab of the Insights panel on drive.hippius.com: comments marked with the moment in the recording they refer to, an Owner reply under the first one, and Newest and Oldest sorting" dark raw />
 
-{/* shot-todo: insights-reactions: Reactions tab of the Insights panel with reaction totals for a recording | drive-harness */}
+<Screenshot src="/img/drive-web/captures/insights-reactions.png" alt="The Reactions tab of the Insights panel on drive.hippius.com, with a bar and a total for each emoji people reacted with" dark raw />
 
 ### Mention someone in a comment
 
@@ -102,8 +103,7 @@ Each link has three switches: **Insights** (counting views and watch time), **Co
 
 You'll find them in the share dialog when you make a link, and later in the link's Insights, behind the gear at the top of the panel (**Link settings**). Changes apply straight away. Turning one off stops new views, comments or reactions from being added, and what was already collected stays in your Insights.
 
-<Screenshot src="/img/desktop/captures/link-settings.png" alt="Link settings opened from the gear in the Insights panel, with Insights, Comments and Reactions switched on" dark raw />
-{/* shot-todo: desktop Link settings view in the Insights panel | harness */}
+<Screenshot src="/img/desktop/captures/link-settings.png" alt="Link settings opened from the gear in the desktop Insights panel: Watermark, Allow download, Expiry set to a date, Password, the Insights, Comments and Reactions switches turned on, and Emails about this link" dark raw />
 
 ### Where the switches start
 
@@ -135,8 +135,7 @@ Choose them in the desktop app under [Settings, Notifications, Emails about your
 
 An account that signs in with an access key has no email address, so there's nowhere to send these. The web app says *To get an email when your links are opened, sign in with Google or Apple.*
 
-<Screenshot src="/img/desktop/captures/settings-link-emails.png" alt="Emails about your links in the desktop app's notification settings, with First views, New comments and a weekly Summary" dark raw />
-{/* shot-todo: desktop Settings, Notifications, Emails about your links | harness */}
+<Screenshot src="/img/desktop/captures/settings-link-emails.png" alt="Emails about your links in the desktop app's Settings, Notifications: switches for First views, Return visits, New comments, NDA accepted and Refused viewers, and Summary set to Weekly" dark raw />
 
 The apps can tell you too. The [desktop app](/use/desktop/shared-links#link-activity) shows a notification when your links get new views, and so does the [mobile app](/use/mobile/shared-links) on a paid plan.
 

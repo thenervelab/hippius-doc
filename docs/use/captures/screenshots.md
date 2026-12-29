@@ -109,7 +109,7 @@ Hippius Drive on the web works in Chrome, Edge, Safari and Firefox on a computer
   <li>For an area, choose the screen it's on. A still picture of that screen fills the page. Drag out the area, then double-click or press <BgStyledText>Enter</BgStyledText>.</li>
 </Ordered>
 
-{/* shot-todo: drive.hippius.com capture bar on Screenshot, Options open with Timer and Show a preview in chats | drive-harness */}
+<Screenshot src="/img/drive-web/captures/capture-bar-screenshot-options.png" alt="The capture bar on drive.hippius.com set to take a screenshot, with Options open: Also download a copy of each screenshot, Timer with None, 5 seconds and 10 seconds, and Show a preview in chats" dark raw />
 
 The browser's sharing dialog is the browser's own, and it is the only way a website can see your screen. Hippius uses it for that one picture and stops sharing straight after.
 

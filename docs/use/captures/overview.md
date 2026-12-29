@@ -71,14 +71,13 @@ Captures are named after the moment you took them, so they sort naturally:
 
 To see them, open **Captures** in the sidebar. In the desktop app it sits under **FILES**, and it's only shown on computers where Hippius can capture. On drive.hippius.com it's under Files in the sidebar. Captures lists your newest first, with the same search, filters and row menu as any drive, and a quick way into the [Insights](/use/captures/insights) of each capture's link.
 
-{/* shot-todo: Captures page on drive.hippius.com, Free plan, 3 of 25 free recordings used, rows with view counts | drive-harness */}
+<Screenshot src="/img/drive-web/captures/captures-free-plan.png" alt="The Captures page on drive.hippius.com on the Free plan: 3 of 25 free recordings used at the top, All, Screenshots and Recordings tabs, and rows of screenshots and recordings with their views button, size and upload date" dark raw />
 
 ### Choose where captures are saved {#choose-where-captures-are-saved}
 
 In the desktop app, your first capture asks once where to keep your captures on your computer. Hippius suggests a `hippius-captures` folder in Documents, and you can pick any other folder instead, with any name you like. The capture you just took waits on your computer while you decide, and uploads as soon as the folder is ready.
 
-<Screenshot src="/img/desktop/captures/captures-folder.png" alt="The desktop app asking where to keep captures, suggesting Documents › hippius-captures, with Choose another location and Create folder" dark raw />
-{/* shot-todo: desktop captures folder dialog on the first capture | harness */}
+<Screenshot src="/img/desktop/captures/captures-folder.png" alt="The A folder for your captures dialog in the desktop app, suggesting Documents › hippius-captures, with Choose another location, Not now and Create folder" dark raw />
 
 Captures go straight into the folder you choose. If that's a big folder, like your home folder, Documents, Desktop, Downloads or the top of a drive, Hippius makes a `hippius-captures` folder inside it so it never uploads the whole thing, and the dialog shows you exactly where before you confirm.
 

@@ -29,7 +29,7 @@ When a link expires, anyone who opens it sees that it's no longer available, and
 
 The key that unlocks the file is inside the link, after the `#`, so it never reaches us (see [Privacy and encryption](/use/captures#privacy-and-encryption)). The page shows the file and nothing about you: no email address, no account details.
 
-{/* shot-todo: a capture link opened signed out on drive.hippius.com | user */}
+<Screenshot src="/img/drive-web/captures/capture-link-signed-out.png" alt="A recording's link opened on drive.hippius.com by someone who is not signed in: the video with comment markers on its timeline, reaction buttons under it, a note that the owner can see views, and a Comments panel with a Sign in to comment button" dark raw />
 
 Sharing is unlimited on every plan, including Free.
 
@@ -56,8 +56,7 @@ A capture link can also tell you how many people watched, and let people reply. 
 
 Each link has its own Insights, Comments and Reactions switches, in the share dialog and in the link's Insights. On paid Drive plans they start on for screenshots and recordings; on the Free plan they start off. People need no account to open the link, and need to sign in to comment or react.
 
-<Screenshot src="/img/desktop/captures/share-dialog.png" alt="The Share via link dialog in the desktop app with Show a preview in chats, Insights, Comments and Reactions switches" dark raw />
-{/* shot-todo: desktop Share via link dialog for a capture with the preview, Insights, Comments and Reactions switches | harness */}
+<Screenshot src="/img/desktop/captures/share-dialog.png" alt="The Share link dialog in the desktop app for a recording: Expires choices, the Require a password, Insights, Comments, Reactions, Email me when any of my links is first opened and Show a preview in chats switches, and Cancel and Create share link buttons" dark raw />
 
 How views are counted, what the Free plan shows, emails about your links and the privacy details are all in [Insights, comments and reactions](/use/captures/insights).
 
@@ -88,7 +87,7 @@ To delete forever in the desktop app, hold <BgStyledText>Option</BgStyledText> (
 
 The [browser extension](/use/browser-extension/captures#delete-a-capture) works differently: deleting a capture from its popup turns off the capture's links first, wherever they were made, and then deletes the file.
 
-{/* shot-todo: desktop Delete forever dialog for a capture with Also turn off its links ticked | harness */}
+<Screenshot src="/img/desktop/captures/delete-forever-links.png" alt="The Delete forever dialog in the desktop app for a recording, which says it will be deleted and can't be undone, with Also turn off its links ticked, and Cancel and Delete forever buttons" dark raw />
 
 Edits work much the same way. If you [edit a screenshot](/use/captures/edit) and replace the original, a link made before the edit keeps showing the old picture. The exception is the desktop app's capture card: replacing the original from there gives the edited picture a new link and turns the old one off.
 
