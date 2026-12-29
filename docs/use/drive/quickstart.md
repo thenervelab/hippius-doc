@@ -6,6 +6,8 @@ slug: /use/drive
 description: Store your first file in Hippius Drive in about five minutes at drive.hippius.com. Sign in, set your unlock password, make a drive, upload, open and share a file, then add your computer and phone.
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 Hippius Drive is your private, end-to-end encrypted file storage. This guide gets your first file into it in about five minutes, in your browser at [drive.hippius.com](https://drive.hippius.com), with nothing to install. Then it adds your computer and your phone, which see the same files.
 
 :::tip Looking for Object Storage?
@@ -30,7 +32,7 @@ The Hippius command line, with its Drive extension (`hippius drive install`), up
 
 You're done when **My Drive** opens. Your account is created the first time you sign in, so there is no separate sign-up step. More on signing in, sessions and signing out: Use Hippius Drive in your browser{/* link-todo: /use/drive/web#sign-in */}.
 
-{/* shot-todo: sign-in | live */}
+<Screenshot src="/img/drive-web/get-started/sign-in.png" alt="The Sign in to Hippius Drive card on drive.hippius.com, with Continue with Apple, Continue with Google, Continue with GitHub and Continue with access key, and a Create an account link below" dark raw />
 
 ## 2. Set your unlock password and save your recovery seed {#unlock-password}
 
@@ -51,7 +53,7 @@ Those 12 words are the only way back into your files if you forget your unlock p
 
 The full flow, and what to do if you forget the password: Unlock password and recovery seed{/* link-todo: /use/drive/web/unlock-password#set-up */}.
 
-{/* shot-todo: unlock-step-1 | drive-harness */}
+<Screenshot src="/img/drive-web/unlock/unlock-step-1.png" alt="Step 1 of 2, the Set an unlock password dialog, with a password typed in Password and Confirm password, the strength meter reading Strong, and a Continue button" dark raw />
 
 ## 3. Make your first drive {#new-folder}
 
@@ -62,7 +64,7 @@ Files live in drives: the top-level folders of **My Drive**.
 
 You're done when the new drive shows on **My Drive**. Inside a drive, **New folder** makes an ordinary folder. If you skip this step, your first upload makes a drive called **My Files** for you.
 
-{/* shot-todo: new-menu | drive-harness */}
+<Screenshot src="/img/drive-web/files/new-menu.png" alt="The + New menu open, with New folder under Create, Upload files and Upload folder under Upload, and Record screen and Take screenshot under Capture" dark raw />
 
 ## 4. Upload a file {#upload}
 
@@ -74,7 +76,7 @@ You're done when the file shows in the drive. Each file is encrypted in your bro
 
 The browser takes files of up to 100 MB each. For bigger files, use the [desktop app](/use/desktop/getting-started), which has no browser size limit. Uploading never replaces a file: a name already in the folder fails with `"<name>" already exists in this folder.`, so rename your copy and upload it again. Every upload rule and message is in Your files{/* link-todo: /use/drive/web/files#upload */}.
 
-{/* shot-todo: my-drive | drive-harness */}
+<Screenshot src="/img/drive-web/files/my-drive.png" alt="My Drive on drive.hippius.com: storage used with an Upgrade button, Recent files, and a list of three drives with their size and upload date, with + New at the top right" dark raw />
 
 ## 5. Open your file {#preview}
 
@@ -82,7 +84,7 @@ Click the file's name. It opens in a preview, decrypted in your browser. Press *
 
 Photos, videos, PDFs, Word, Excel and PowerPoint files, text and Markdown all open this way. The size limits for each kind are in Preview files{/* link-todo: /use/drive/web/files#previews */}.
 
-{/* shot-todo: preview-pdf | drive-harness */}
+<Screenshot src="/img/drive-web/files/preview-pdf.png" alt="A PDF open in the preview: page thumbnails on the left, the first page in the middle, and Share, Download and Details buttons at the top" dark raw />
 
 ## 6. Share it {#share}
 
@@ -94,7 +96,7 @@ You're done when the dialog shows the link. It's already on your clipboard and w
 
 You can see your links and turn them off later under **Shared**, on the **Shared links** tab. See Share links{/* link-todo: /use/drive/web/share-links */}.
 
-{/* shot-todo: share-new-link | drive-harness */}
+<Screenshot src="/img/drive-web/sharing/share-new-link.png" alt="The Share link dialog: Expires with Never, 1 day, 7 days and 30 days, the Require a password and Email me when any link is first opened switches, and Cancel and Create share link buttons" dark raw />
 
 ## 7. Add your computer {#desktop}
 
