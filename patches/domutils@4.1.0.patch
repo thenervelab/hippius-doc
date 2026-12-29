@@ -1,0 +1,19 @@
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index c55fb099d336a6ce734af89296e6e9538ceafb7b..7f1a02f06d108e5a813e218c3549eb99689b46bd 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -6,3 +6,4 @@ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
+ //# sourceMappingURL=index.d.ts.map
++export { hasChildren, isCDATA, isComment, isDocument, isTag, isText } from "domhandler";
+diff --git a/dist/index.js b/dist/index.js
+index 6ad123e0a01223041414bdc70c94fc6e0815e1c2..22dd0165876b8437b5617adb609dbf4739fcd67b 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -6,3 +6,5 @@ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
+ //# sourceMappingURL=index.js.map
++// domutils 3 exported these. css-select 4 and 5 and cheerio-select 2 still need them.
++export { hasChildren, isCDATA, isComment, isDocument, isTag, isText } from "domhandler";

@@ -76,7 +76,11 @@
       "http-cache-semantics@<4.3.0": "4.3.0",
       "hast-util-raw@<9.2.2": "9.2.2",
       "parse5@7": "8.1.1",
-      "parse5-htmlparser2-tree-adapter@7": "8.0.2"
+      "parse5-htmlparser2-tree-adapter@7": "8.0.2",
+      "domutils@<4.1.0": "4.1.0"
+    },
+    "patchedDependencies": {
+      "domutils@4.1.0": "patches/domutils@4.1.0.patch"
     }
   }
 }

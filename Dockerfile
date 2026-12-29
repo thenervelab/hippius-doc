@@ -5,6 +5,7 @@ WORKDIR /app
 # Copy package.json and lock files
 COPY package*.json ./
 COPY pnpm-lock.yaml ./
+COPY patches ./patches
 
 # Install dependencies
 # Pinned to the version package.json declares in "packageManager". Unpinned,
