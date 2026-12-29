@@ -7,10 +7,11 @@ description: Install the Hippius Drive desktop app on macOS, Windows or Linux, k
 ---
 
 import DownloadLinks from '@site/src/components/DownloadLinks';
+import Screenshot from '@site/src/components/Screenshot';
 
 The Hippius Drive desktop app keeps folders on your computer in sync with your Hippius Drive. Files are encrypted on your computer before they are uploaded, so we can't read them. This page covers installing the app, keeping it running, updating it, and removing it again.
 
-{/* shot-todo: overview | harness */}
+<Screenshot src="/img/desktop/overview.png" alt="The Overview page of the Hippius Drive desktop app: the sidebar with Overview, My Drive, Shared, Captures, Starred, Trash, Storage & Plan and Settings, a storage card showing 212 GB of 2 TB used, a card with the number of files uploaded, and a list of recent files" dark raw />
 
 ## Before you start {#before-you-start}
 
@@ -96,7 +97,7 @@ When the app opens, sign in with Apple, Google, GitHub or your access key. [Sign
 You're done when:
 
 - **Overview** opens after you sign in.
-- **My Drive** lists your folder with **On this computer** under its name.
+- **My Drive** lists your folder marked **Syncing**, with its path on your computer under its name (for example `/Users/alex/Photos`).
 - The sync panel at the bottom right says your files are done, for example **Uploaded 12 files** or **Sync complete**.
 
 ## Keep sync running {#keep-sync-running}
