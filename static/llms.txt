@@ -82,6 +82,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Give a team access to your account, or work in someone else's | [Shared accounts](https://docs.hippius.com/use/console/team): `hippius account` |
 | Read prices without an account, or call the REST API | [Management API](https://docs.hippius.com/use/api) |
 | Give a coding agent shared memory | [hippius-mem llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-mem/main/llms.txt) |
+| Chain explorer | [Hipstats](https://docs.hippius.com/blockchain/hipstats) |
 | Run a storage miner or a validator | [Miner guide](https://docs.hippius.com/earn/arion/running-miner), [arion llms.txt](https://raw.githubusercontent.com/thenervelab/arion/main/llms.txt), [Validator guide](https://docs.hippius.com/earn/installing-validator) |
 
 ## Account and keys
