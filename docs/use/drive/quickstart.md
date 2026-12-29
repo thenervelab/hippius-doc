@@ -43,6 +43,8 @@ You're done when "Your Drive is encrypted and ready" appears.
 
 If you signed in with an access key, there is no seed to save: your access key already is your recovery seed. Already set an unlock password in the desktop or mobile app? Then the browser asks for that password instead of setting a new one.
 
+If your account already has files from the desktop app but no unlock password yet, step 2 is **Recover existing files** instead: enter your existing 12-word recovery seed and press **Verify and continue**. If the page shows **Finish setup on desktop**, nothing was changed: set the unlock password in the desktop app instead. See If your account already has files{/* link-todo: /use/drive/web/unlock-password#existing-files */}.
+
 :::danger The recovery seed is shown once
 Those 12 words are the only way back into your files if you forget your unlock password. We don't keep a copy and can't reset either one for you. Hippius Drive on the web can't show the words again later.
 :::

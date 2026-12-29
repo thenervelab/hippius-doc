@@ -177,7 +177,7 @@ An agent that holds your recovery seed can read every file you have ever stored,
 
 3. **Join from the agent's machine.** Joining and working inside a joined drive is done in Python for now: the `hippius drive` commands don't handle shared drives yet. The [shared drive section of the SDK quickstart](https://github.com/thenervelab/hippius-drive-sdk/blob/main/docs/quickstart.md#a-shared-drive) shows how. Keep the invite link in a file only you can read, and delete it after joining.
 
-4. **Remove it when you're done.** At drive.hippius.com, open the drive, choose its **Members** tab and remove the agent's account (Manage members{/* link-todo: /use/drive/web/shared-drives#members */}). It loses access straight away, though it keeps any copies it already downloaded.
+4. **Remove it when you're done.** At drive.hippius.com, open the drive and choose its **Members** tab. The **Folder access** filter lists people you let into one folder; choose **Remove access** in the agent's row menu (Manage members{/* link-todo: /use/drive/web/shared-drives#members */}). It loses access straight away, though it keeps any copies it already downloaded.
 
 Keep files the agent must never see in a different drive, not just a different folder. A folder invite carries the key for the drive it sits in, and it is our servers that keep the agent inside that one folder.
 

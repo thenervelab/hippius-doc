@@ -28,7 +28,7 @@ If you forget the unlock password, your 12-word recovery seed (or your access ke
 
 ## Previewing files {#previewing-files}
 
-Click a file at drive.hippius.com to preview it in the browser. The size limit for each kind of file is in Preview files{/* link-todo: /use/drive/web/files#previews */}.
+Click a file's name at drive.hippius.com to preview it in the browser. The size limit for each kind of file is in Preview files{/* link-todo: /use/drive/web/files#previews */}.
 
 ## File details {#file-details}
 

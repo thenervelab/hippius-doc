@@ -19,7 +19,7 @@ Hippius Drive is one account and one set of files in three apps: on the web at [
 | **Sync a folder on your device** | No | Yes | No. **Offline files** keeps chosen files on the phone. |
 | **Back up photos** | No | No | Yes, with **Camera Uploads** |
 | **Screenshots and screen recording** | Yes, on a computer (**+ New**) | Yes | No. The **Captures** tab shows the ones you made elsewhere. |
-| **New share link lasts** | 1 day, unless you choose otherwise | 1 day from the share dialog; 30 days for **Copy link** and capture links (a setting) | 7 days, unless you choose otherwise |
+| **New share link lasts** | 1 day from **Share**, unless you choose otherwise. Links to screenshots and recordings never expire. | 1 day from the share dialog; 30 days for **Copy link** and capture links (a setting) | 7 days, unless you choose otherwise |
 | **Shared drives** | Yes | Yes | Yes |
 | **Trash** | Yes, 30 days | Yes, 30 days | Yes, 30 days |
 | **Change your plan** | **Storage & Plan** | **Storage & Plan** in the app | On the web: **Storage & Plan** at drive.hippius.com |
@@ -29,6 +29,8 @@ Hippius Drive is one account and one set of files in three apps: on the web at [
 Sharing a drive with other people needs the Plus, Max or Scale plan in every app. The [Hippius browser extension](/use/browser-extension) also takes screenshots and recordings and saves them to the same Captures drive.
 
 ## Hippius Drive on the web {#web}
+
+<span id="console"></span>
 
 Use drive.hippius.com when you want your files without installing anything: on a computer that isn't yours, or for a quick upload, preview or share.
 
@@ -44,7 +46,9 @@ Use drive.hippius.com when you want your files without installing anything: on a
 
 ## Desktop app {#desktop}
 
-Use the desktop app to keep folders on your computer backed up and in sync across your computers. It has no browser size limit on files, sorts out conflicts when the same file changes on two devices, and lets you share from Finder on a Mac and from GNOME Files, Dolphin and Nemo on Linux. Sync runs while the app is running.
+<span id="desktop-app"></span>
+
+Use the desktop app to keep folders on your computer backed up and in sync across your computers. It has no browser size limit on files, sorts out conflicts when the same file changes on two devices, and lets you share from Finder on a Mac and from GNOME Files, Dolphin and Nemo on Linux (Caja and Thunar after a one-time setup script). Sync runs while the app is running.
 
 - [Install the app](/use/desktop/getting-started): install, update, sign out and uninstall.
 - [Using the app](/use/desktop/using-the-app): sign in and sync your first folder.
@@ -56,6 +60,8 @@ Use the desktop app to keep folders on your computer backed up and in sync acros
 - Troubleshooting{/* link-todo: /use/desktop/troubleshooting */}: sign-in, sync and upload problems, and where the logs are.
 
 ## Mobile app {#mobile}
+
+<span id="mobile-app"></span>
 
 Use the mobile app for your files on the go, and to back up your phone's photos and videos without thinking about it.
 
@@ -69,7 +75,7 @@ Use the mobile app for your files on the go, and to back up your phone's photos 
 - [Permissions](/use/mobile/permissions): photo access, notifications and background backup.
 - [Troubleshooting](/use/mobile/troubleshooting): when a backup stops or doesn't start.
 
-## Scripts and AI agents {#agents}
+## Scripts and AI agents {#scripts-and-ai-agents}
 
 To use Drive from your own code, or to let an AI agent such as Claude Code, Cursor or Codex work with your files, use the Hippius command line with its Drive extension (`hippius drive install`, then `hippius drive files`), or the `hippius-drive` Python SDK it is built on. They encrypt files on the machine they run on, just like the apps. [AI Agents and Scripts](/use/drive/agents) covers installing them, signing in without pasting keys into a chat, and giving an agent access to one folder instead of your whole account.
 
