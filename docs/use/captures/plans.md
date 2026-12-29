@@ -42,17 +42,17 @@ Recordings made with Hippius count, whichever app or computer you made them on. 
 To free a slot, delete the recording and remove it from Trash: delete it forever, or delete it and then empty Trash. See [Remove a capture completely](/use/captures/share-links#remove-a-capture).
 
 <Screenshot src="/img/desktop/captures/captures-page.png" alt="The Captures page in the desktop app showing 3 of 25 free recordings used above the list of captures" dark raw />
-{/* shot-todo: desktop Captures page, Free plan, 3 of 25 free recordings used, rows with N views and one Insights off | harness */}
+{/* shot-todo: retake first, the kept image shows the pre-0.7 window. Desktop Captures page, Free plan, 3 of 25 free recordings used, rows with N views and one Insights off | harness */}
 
-When you've used all 25, Hippius tells you as soon as you press Record, before anything is recorded, so you never lose a take. The dialog says *You've used your 25 free recordings* and *Upgrade your plan to record more, or delete an older recording.*, with three buttons:
+When you've used all 25, Hippius tells you as soon as you press Record, before anything is recorded, so you never lose a take. The message says *You've used your 25 free recordings* and *Upgrade your plan to record more, or delete an older recording.*
 
 <Unordered>
-  <li><strong>Not now</strong> closes it.</li>
-  <li><strong>Open Captures</strong> takes you to your captures, to delete an older recording.</li>
   <li><strong>Upgrade</strong> opens Storage &amp; Plan, to choose a paid plan.</li>
+  <li><strong>Not now</strong> closes it.</li>
+  <li><strong>Open Captures</strong> takes you to your captures, to delete an older recording. It's there on drive.hippius.com, and in the desktop app when you started from the menu bar or system tray, a menu or the recording shortcut. The prompt on the desktop capture bar has only <strong>Not now</strong> and <strong>Upgrade</strong>: open <strong>Captures</strong> in the sidebar yourself.</li>
 </Unordered>
 
-{/* shot-todo: the recording limit dialog with Not now, Open Captures and Upgrade | harness */}
+{/* shot-todo: the desktop capture bar's recording limit prompt with Not now and Upgrade, and the main-window dialog with Not now, Open Captures and Upgrade | harness */}
 
 ## The watermark
 

@@ -94,7 +94,7 @@ When someone tags you as the owner, you see it in Insights, on drive.hippius.com
 
 ## Choose what each link collects
 
-Each link has three switches: **Insights** (counting views and watch time), **Comments** and **Reactions**. A fourth, **Allow download**, decides whether people can download the file or only view it (a paid plan feature, see [Share links in the desktop app](/use/desktop/shared-links#control-what-people-can-do)). When Insights is on, people who open the link see a short note on the page: *The owner can see how many people viewed*. What you actually see is how many views and viewers the link had, and a name only for people who commented under their name.
+Each link has three switches: **Insights** (counting views and watch time), **Comments** and **Reactions**. A fourth, **Allow download**, decides whether people can download the file or only view it (a paid plan feature, see [Share links in the desktop app](/use/desktop/shared-links#control-what-people-can-do)). When Insights is on, people who open the link see a short note on the page: *The owner can see views and reading time*. What you actually see is how many views and viewers the link had, how long they spent, and a name only for people who commented under their name.
 
 You'll find them in the share dialog when you make a link, and later in the link's Insights, behind the gear at the top of the panel (**Link settings**). Changes apply straight away. Turning one off stops new views, comments or reactions from being added, and what was already collected stays in your Insights.
 

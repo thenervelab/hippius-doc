@@ -49,7 +49,7 @@ On the bar, choose what to record: an area, a window or the entire screen. Turn 
 <Unordered>
   <li><strong>Recording countdown</strong> gives you 3 seconds (or 5, or none) to get ready after you press Record.</li>
   <li><strong>Record system audio</strong> in the desktop app, or <strong>Record tab or computer sound</strong> on the web, adds what your computer plays, such as a video or a call. It's off to begin with, because with speakers your voice gets recorded twice; headphones avoid that.</li>
-  <li><strong>Show mouse clicks</strong> in the desktop app, where your computer supports it (on a Mac, macOS 15 or later).</li>
+  <li><strong>Show mouse clicks</strong>, in the desktop app on a Mac with macOS 15 or later.</li>
   <li><strong>Show a preview in chats</strong> makes the link show the recording's first frame when you paste it in a chat (see <a href="/use/captures/share-links#a-preview-when-you-paste-the-link-in-a-chat">chat previews</a>).</li>
   <li>On the web, <strong>Also download a copy of each recording</strong> saves the video to your browser's downloads folder as well. In the desktop app, the same thing is <strong>Also save a copy to the Desktop</strong> with <strong>Include recordings</strong> in Settings. Both are off to begin with.</li>
 </Unordered>
@@ -65,9 +65,9 @@ In the desktop app, turn **Screen** off on the bar to record only your camera. T
 ## Record
 
 <Ordered>
-  <li>Press <BgStyledText>Record</BgStyledText> (or <BgStyledText>Enter</BgStyledText>).</li>
+  <li>Press <BgStyledText>Record</BgStyledText> (or <BgStyledText>Enter</BgStyledText>, <BgStyledText>Return</BgStyledText> on a Mac).</li>
   <li>Choose what to record. In the desktop app you click the screen or window, or drag the area, as for a <a href="/use/captures/screenshots">screenshot</a>. On drive.hippius.com, and in the desktop app on Linux with Wayland, a sharing dialog asks which screen or window to record. For an area, you then drag it out on the screen you picked.</li>
-  <li>The countdown runs. <BgStyledText>Start now</BgStyledText> skips it and <BgStyledText>Cancel</BgStyledText> stops before anything is recorded.</li>
+  <li>The countdown runs. In the desktop app it's a large number on the screen: click the number or press <BgStyledText>Enter</BgStyledText> (<BgStyledText>Return</BgStyledText> on a Mac) to start at once, or press <BgStyledText>Esc</BgStyledText> to stop the countdown and go back to the bar. On drive.hippius.com, and in the desktop app on Linux with Wayland, the countdown has <BgStyledText>Start now</BgStyledText> and <BgStyledText>Cancel</BgStyledText> buttons instead (in the desktop app, Cancel is the X).</li>
   <li>Record what you need to.</li>
 </Ordered>
 
@@ -97,7 +97,7 @@ Hover over Stop and it shows the keys.
 
 The recording is saved and uploaded, and its link is copied. In the desktop app the link can be copied while the video is still uploading: the card then says **Link copied, uploading…** and *Keep Hippius open until the upload finishes*, because quitting Hippius before the upload ends leaves a link that won't open. When the upload is done it says **Public link copied**. On drive.hippius.com the card says **Link ready**; keep the tab open until it does.
 
-From the card you can copy the link again, open it, show the recording in Captures, see its [Insights](/use/captures/insights), or manage the link. Recordings start playing straight away for the people you send them to. They don't have to download the whole video first.
+From the card you can copy the link again, open it and see its [Insights](/use/captures/insights). In the desktop app, the card's <BgStyledText>More</BgStyledText> menu also has **Show in Finder** (**Show in Explorer** on Windows, **Show in file manager** on Linux) and **Manage link**. On drive.hippius.com, the card has <BgStyledText>Open</BgStyledText>, <BgStyledText>Download</BgStyledText>, <BgStyledText>Show in folder</BgStyledText> and <BgStyledText>View insights</BgStyledText>. In most browsers, recordings start playing straight away for the people you send them to, without downloading the whole video first.
 
 ## The camera bubble
 
@@ -131,7 +131,7 @@ The Hippius browser extension for Chrome and Edge doesn't have these limits. See
 
 ## On a Mac {#on-a-mac}
 
-Screen recording needs macOS 13 or later, and recording your microphone needs macOS 15 or later. On an older Mac, Record is greyed out with the reason. The first time, macOS asks you to allow Hippius to record your screen. Hippius explains what to do and opens the right page in System Settings. Turn Hippius on there, then quit and reopen Hippius: macOS only applies the change after a restart.
+Screen recording needs macOS 13 or later, and recording your microphone needs macOS 15 or later. On an older Mac, Record is greyed out with the reason. The first time, macOS asks you to allow Hippius to record your screen. In the **Allow screen recording** dialog, switch Hippius on in System Settings, then press **Relaunch Hippius**: macOS only applies the change after a restart. The steps are in [The first time on a Mac](/use/captures/screenshots#the-first-time-on-a-mac), and the fix for a Mac that still won't record is in [Nothing gets captured on a Mac](/use/captures/troubleshooting#nothing-gets-captured-on-a-mac).
 
 ## On Windows {#on-windows}
 
@@ -149,7 +149,7 @@ What Windows needs, and what Hippius says if it's missing:
 
 Hippius records on Linux too. Linux doesn't let an app hide a window from a recording, so the controls are kept small, without labels until you hover over them, and they will show in your video. The first time, Hippius reminds you. Muting or switching the microphone, switching the camera and resizing the bubble aren't available on Linux yet.
 
-On Wayland (most recent GNOME and KDE desktops, including recent Ubuntu and Fedora), your desktop's own sharing dialog asks which screen or window to record, and the countdown starts once you've answered it. Keyboard shortcuts on Wayland are added in your desktop's own keyboard settings, and Settings shows you the exact command for each. They then work even when Hippius is closed: Hippius starts and opens the recording as soon as you're signed in.
+On Wayland (most recent GNOME and KDE desktops, including recent Ubuntu and Fedora), your desktop's own sharing dialog asks which screen or window to record, and the countdown starts once you've answered it. Keyboard shortcuts on Wayland are added in your desktop's own keyboard settings. Settings shows the exact command for each, with a **Copy command** button. The recording shortcut always needs adding by hand (on GNOME, **Add for me** covers only the screenshot shortcut). The shortcuts then work even when Hippius is closed: Hippius starts and opens the recording once you're signed in, as long as you sign in within 2 minutes.
 
 <details>
 <summary>What the Linux package installs for recording</summary>

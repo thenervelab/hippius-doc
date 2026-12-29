@@ -19,6 +19,12 @@ Most capture problems come down to one of three things: the capture couldn't rea
 
 ## Troubleshooting
 
+<a id="a-capture-couldnt-be-uploaded"></a>
+<a id="capture-says-checking-your-plan-or-we-couldnt-check-your-plan"></a>
+<a id="capture-says-my-account-doesnt-include-free-storage"></a>
+<a id="the-capture-was-saved-but-has-no-link"></a>
+<a id="record-doesnt-start"></a>
+
 ### Messages in the desktop app {#desktop-messages}
 
 The card in the corner after a capture, and the capture bar before one, say what went wrong in these words.
@@ -29,7 +35,7 @@ The card in the corner after a capture, and the capture bar before one, say what
 | We couldn't check your plan. Check your connection and try again. | The plan check failed, usually because you're offline. Nothing was captured. | Check your connection, then press **Retry**. |
 | Captures are saved to Hippius Drive, and this account has no Drive storage yet. Choose a plan to start capturing. | Your account signs in with an access key and has no plan, so there's nowhere to save captures. | Press **Upgrade** and choose a plan in Storage &amp; Plan (see [Storage & Plan](/use/desktop/billing)). |
 | We couldn't check how many free recordings you've used. Check your connection and try again. | On the Free plan, Hippius counts your recordings before it records. The count couldn't be read. | Check your connection, then try again. |
-| You've used your 25 free recordings | All 25 Free plan recordings are used. Nothing was recorded. | **Upgrade** for unlimited recordings, or **Open Captures** and delete an older recording, then remove it from Trash (see [Free and paid plans](/use/captures/plans)). |
+| You've used your 25 free recordings | All 25 Free plan recordings are used. Nothing was recorded. | **Upgrade** for unlimited recordings, or open **Captures** and delete an older recording, then remove it from Trash (see [Free and paid plans](/use/captures/plans)). The prompt on the capture bar has only **Not now** and **Upgrade**; the dialog in the main window also has **Open Captures**. |
 | You've used your 25 free recordings, so this one is kept on this computer. Upgrade, or delete an older recording and retry. | The recording was made, but the server won't take a 26th free one. It's safe on your computer. | Upgrade, or delete an older recording and remove it from Trash, then press **Retry** on the card. |
 | Free recordings stop at 5 minutes. Upgrade for longer recordings. | A Free plan recording reached 5 minutes and stopped. It's saved and shared as usual. | Nothing, or **Upgrade** for longer recordings. |
 | Link copied, uploading… with *Keep Hippius open until the upload finishes.* | The link is on your clipboard, but the file is still uploading. | Keep Hippius open until the card says **Public link copied**. If you quit first, the link won't open. |
@@ -43,6 +49,8 @@ The card in the corner after a capture, and the capture bar before one, say what
 | Couldn't save to your Desktop. | **Save to Desktop** or **Also save a copy to the Desktop** couldn't write the copy. The capture in your Drive is fine. | Press **Save to Desktop** in the card's More menu to try again. |
 
 Recording on each system has its own requirements. The messages are listed in [Record your screen](/use/captures/recording): [On a Mac](/use/captures/recording#on-a-mac), [On Windows](/use/captures/recording#on-windows) and [On Linux](/use/captures/recording#on-linux).
+
+<a id="the-console-opened-no-new-tab"></a>
 
 ### Messages on drive.hippius.com {#web-messages}
 
@@ -80,6 +88,8 @@ Sometimes the system or the browser doesn't let Hippius use the clipboard, for e
 
 A link stops working when you revoke it, when it expires, or when you delete the capture forever with **Also turn off its links** ticked. Desktop capture links expire after 30 days unless you changed **Links expire after** in Settings, General. Make a new link for the capture: in **Captures**, open its menu and choose **Share**, then **Share via link** (desktop) or **Share** (web). See [Share links for captures](/use/captures/share-links#who-can-open-a-capture-link).
 
+<a id="theres-no-screenshot-or-record-button-in-the-console"></a>
+
 ### There's no Screenshot or Record button
 
 In the desktop app, they're in the **New** menu at the top of the sidebar (under **Capture**), on the **Captures** page, and on the Hippius icon in your menu bar or system tray. If **Captures** isn't in the sidebar at all, this computer can't capture: check the requirements in [Pick your app](/use/captures#where-you-can-use-it).
@@ -98,7 +108,7 @@ On drive.hippius.com, Safari and Firefox only record the camera with **Entire sc
 
 In the desktop app, check the keys in [Settings, Screenshots &amp; Recording](/use/desktop/settings#screenshots--recording). If another app already uses them, press **Change** and pick new ones, or **Reset** to put the original keys back. **Turn off** stops a shortcut altogether. Hippius won't take keys your system uses for its own screenshots.
 
-On Linux with Wayland, apps can't listen for keys on their own, so the shortcut only works once you've added it in your desktop's keyboard settings. Settings shows you the command to paste.
+On Linux with Wayland, apps can't listen for keys on their own, so the shortcut only works once you've added it in your desktop's keyboard settings. Settings shows the command for each shortcut: press **Copy command** and add it as a custom shortcut. On GNOME, **Add for me** adds the screenshot shortcut for you. The recording shortcut always needs adding by hand: copy its command (it ends in `--record`) from Settings.
 
 On drive.hippius.com, the stop shortcut (<BgStyledText>Option Shift X</BgStyledText> on a Mac, <BgStyledText>Alt Shift X</BgStyledText> elsewhere) only works while the Hippius Drive tab or its floating controls window is in front.
 
@@ -108,9 +118,13 @@ That depends on where you recorded. In the desktop app on a Mac and Windows they
 
 ### Nothing gets captured on a Mac
 
-macOS needs your permission before any app can see the screen. If Hippius asks, follow its steps to allow it in System Settings, then quit and reopen Hippius. macOS only applies the change after a restart.
+macOS needs your permission before any app can see the screen. In the **Allow screen recording** dialog, follow the steps to switch Hippius on in System Settings, then press **Relaunch Hippius**. macOS only applies the change after a restart. The steps are in [The first time on a Mac](/use/captures/screenshots#the-first-time-on-a-mac).
+
+If Hippius still can't record after you relaunch it, macOS is holding an old entry for Hippius. The dialog says so and its button changes to **Allow again**. In System Settings, Privacy &amp; Security, **Screen &amp; System Audio Recording** (**Screen Recording** on macOS 13), select Hippius and remove it with the minus button, then press **Allow again** in Hippius. **Allow again** can also remove the old entry for you; if it can't, Hippius says so.
 
 Screen recording also needs macOS 13 or later, and recording your microphone needs macOS 15 or later. On an older Mac, Record is shown greyed out with the reason.
+
+<a id="theres-no-record-on-windows"></a>
 
 ### Record doesn't work on Windows
 
@@ -129,6 +143,8 @@ A chat preview needs **Show a preview in chats** to be on when the link is made,
 ### Insights ask me to unlock before showing comments
 
 Comments are end-to-end encrypted with the link's key. On drive.hippius.com, Hippius Drive only asks when it can't find that key anywhere in your browser: not in this tab, not in your Drive if it's unlocked, and not in another Hippius Drive tab you have open. Enter your unlock password and the comments appear. For a link with a password, comments can only be read on the link's own page. See [Insights, comments and reactions](/use/captures/insights#privacy).
+
+<a id="i-dont-see-insights-in-the-desktop-app"></a>
 
 ### A capture's Insights button is grey
 
