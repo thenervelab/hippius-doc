@@ -3,12 +3,12 @@ id: shared-links
 title: Shared Links
 sidebar_label: Shared Links
 slug: /use/console/shared-links
-description: Share links have moved from the console to Hippius Drive on the web at drive.hippius.com. Where to share a file or folder, set the rules, change the expiry, see insights and turn a link off.
+description: Share links are now in the Drive web app at drive.hippius.com. Where to share a file or folder, set the rules, change the expiry, see insights and turn a link off.
 ---
 
-Drive has moved to Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com). The console's **My Drive** page still opens, with **Open the new Drive**.
+Drive is now its own app: the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com), documented in the Drive Web App section{/* link-todo: /use/drive/web */}. The console's **My Drive** page still opens, with **Open the new Drive**.
 
-Sign in at drive.hippius.com with the same account you use for the console. Links you made in the console keep working, and you manage them under **Shared**, on the **Shared links** tab. Each section below says where a topic from this page is covered now. The full guide is Share links{/* link-todo: /use/drive/web/share-links */}.
+Sign in at drive.hippius.com with the same account you use for the console. Links you made in the console keep working, and you manage them under **Shared**, on the **Shared links** tab. Each section below says where to find a topic now. The full guide is Share links{/* link-todo: /use/drive/web/share-links */}.
 
 ## Share a file or folder {#creating-a-share}
 

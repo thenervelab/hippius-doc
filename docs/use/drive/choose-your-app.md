@@ -3,14 +3,20 @@ id: choose-your-app
 title: Choose your app
 sidebar_label: Choose Your App
 slug: /use/drive/apps
-description: Use Hippius Drive on the web at drive.hippius.com, in the desktop app or in the mobile app. What each one is best at, where to change your plan, find your recovery seed or sign out, and how to bring files from Google Drive, Dropbox or iCloud.
+description: Use Hippius Drive in the Drive web app at drive.hippius.com, the desktop app or the mobile app. What each one is best at, where to change your plan, find your recovery seed or sign out, and how to bring files from Google Drive, Dropbox or iCloud.
 ---
 
-Hippius Drive is one account and one set of files in three apps: on the web at [drive.hippius.com](https://drive.hippius.com), the desktop app and the mobile app. Sign in to any of them with the same account, enter your unlock password, and your files are there. Most people use more than one.
+Hippius Drive is one account and one set of files in three apps. Sign in to any of them with the same account, enter your unlock password, and your files are there. Most people use more than one. Start with the section for the app you want:
+
+- Drive web app{/* link-todo: /use/drive/web */}: the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com).
+- [Desktop app](/use/desktop/getting-started): for macOS, Windows and Linux.
+- [Mobile app](/use/mobile/getting-started): for iPhone and Android.
+
+For screenshots and screen recordings from any web page, we also make a [browser extension](/use/browser-extension).
 
 ## Compare the apps {#compare}
 
-| | Web (drive.hippius.com) | Desktop app | Mobile app |
+| | Drive web app | Desktop app | Mobile app |
 |---|---|---|---|
 | **Runs on** | Any up-to-date browser | macOS 11 or newer, Windows (64-bit), and Linux (`.deb` for Debian and Ubuntu, x86_64) | iPhone with iOS 16.4 or later, and Android 7.0 or later |
 | **Get it** | [drive.hippius.com](https://drive.hippius.com) | [Download](/use/desktop/getting-started#installing-the-desktop-app) | **Hippius Drive** on the [App Store](/use/mobile/getting-started#install-iphone) or [Google Play](/use/mobile/getting-started#install-android) |
@@ -24,15 +30,15 @@ Hippius Drive is one account and one set of files in three apps: on the web at [
 | **Trash** | Yes, 30 days | Yes, 30 days | Yes, 30 days |
 | **Change your plan** | **Storage & Plan** | **Storage & Plan** in the app | On the web: **Storage & Plan** at drive.hippius.com |
 | **Sign out** | Account menu, **Log Out** | Account menu, **Log Out** | Settings, **Logout** |
-| **Delete your account** | Settings, Account, **Delete your account** | Not in the app: use the web | Settings, Account, **Delete my account** |
+| **Delete your account** | Settings, Account, **Delete your account** | Not in the app: use the web app | Settings, Account, **Delete my account** |
 
-Sharing a drive with other people needs the Plus, Max or Scale plan in every app. The [Hippius browser extension](/use/browser-extension) also takes screenshots and recordings and saves them to the same Captures drive.
+Sharing a drive with other people needs the Plus, Max or Scale plan in every app. Our [browser extension](/use/browser-extension) also takes screenshots and recordings, in Chrome and Edge, and saves them to the same Captures drive.
 
-## Hippius Drive on the web {#web}
+## Drive web app {#web}
 
 <span id="console"></span>
 
-Use drive.hippius.com when you want your files without installing anything: on a computer that isn't yours, or for a quick upload, preview or share.
+Get to your files without installing anything, for example on a computer that isn't yours, or for a quick upload, preview or share. The web app is at [drive.hippius.com](https://drive.hippius.com).
 
 - Get started{/* link-todo: /use/drive/web */}: sign in, find your way around, sign out.
 - Unlock password{/* link-todo: /use/drive/web/unlock-password */}: set it up, and get back in if you forget it.
@@ -48,7 +54,7 @@ Use drive.hippius.com when you want your files without installing anything: on a
 
 <span id="desktop-app"></span>
 
-Use the desktop app to keep folders on your computer backed up and in sync across your computers. It has no browser size limit on files, sorts out conflicts when the same file changes on two devices, and lets you share from Finder on a Mac and from GNOME Files, Dolphin and Nemo on Linux (Caja and Thunar after a one-time setup script). Sync runs while the app is running.
+Keep folders on your computer backed up and in sync across your computers. Our desktop app has no browser size limit on files, sorts out conflicts when the same file changes on two devices, and lets you share from Finder on a Mac and from GNOME Files, Dolphin and Nemo on Linux (Caja and Thunar after a one-time setup script). Sync runs while the app is running.
 
 - [Install the app](/use/desktop/getting-started): install, update, sign out and uninstall.
 - [Using the app](/use/desktop/using-the-app): sign in and sync your first folder.
@@ -77,27 +83,27 @@ Use the mobile app for your files on the go, and to back up your phone's photos 
 
 ## Scripts and AI agents {#scripts-and-ai-agents}
 
-To use Drive from your own code, or to let an AI agent such as Claude Code, Cursor or Codex work with your files, use the Hippius command line with its Drive extension (`hippius drive install`, then `hippius drive files`), or the `hippius-drive` Python SDK it is built on. They encrypt files on the machine they run on, just like the apps. [AI Agents and Scripts](/use/drive/agents) covers installing them, signing in without pasting keys into a chat, and giving an agent access to one folder instead of your whole account.
+To use Drive from your own code, or to let an AI agent such as Claude Code, Cursor or Codex work with your files, use our command line with its Drive extension (`hippius drive install`, then `hippius drive files`), or the `hippius-drive` Python SDK it is built on. They encrypt files on the machine they run on, as the apps do. [AI Agents and Scripts](/use/drive/agents) covers installing them, signing in without pasting keys into a chat, and giving an agent access to one folder instead of your whole account.
 
 ## One unlock password in every app {#unlock-password}
 
-You set your unlock password once, and the same one then opens your files in every app. Each app asks for it at a different moment:
+Set your unlock password once, and the same one opens your files in every app. Each app asks for it at a different moment:
 
 | App | Asks you to set it | Asks for it again |
 |---|---|---|
-| **Web** | On a new account, with the **Set an unlock password** card, or the first time you upload, open or share | In every new tab, after a reload, after you sign out, and after 5 minutes with the tab in the background |
+| **Drive web app** | On a new account, with the **Set an unlock password** card, or the first time you upload, open or share | In every new tab, after a reload, after you sign out, and after 5 minutes with the tab in the background |
 | **Desktop app** | Around your first sign-in, with **Protect your account** | When you sign in on a new computer |
 | **Mobile app** | Before your first upload or Camera Uploads on a new account | Once on a new phone, right after you sign in |
 
-If you forget it, your 12-word recovery seed sets a new one. Each app has its own steps: web{/* link-todo: /use/drive/web/unlock-password#forgot */}, desktop app{/* link-todo: /use/desktop/using-the-app#protect-your-account */} and [mobile app](/use/mobile/settings#restore-access).
+If you forget it, your 12-word recovery seed sets a new one. Each app has its own steps: Drive web app{/* link-todo: /use/drive/web/unlock-password#forgot */}, desktop app{/* link-todo: /use/desktop/using-the-app#protect-your-account */} and [mobile app](/use/mobile/settings#restore-access).
 
 ## Find your recovery seed {#recovery-seed}
 
-Your recovery seed is the 12 words that open your files if you forget your unlock password. Nobody can reset it for you, us included.
+Your recovery seed is the 12 words that open your files if you forget your unlock password. We never see it, so we can't reset it for you, and nobody else can either.
 
 | App | Where it is |
 |---|---|
-| **Web** | Shown once, when you set up your unlock password. The web can't show it again: use the desktop or mobile app. |
+| **Drive web app** | Shown once, when you set up your unlock password. The web app can't show it again: use the desktop or mobile app. |
 | **Desktop app** | Settings, Security, under **Encryption**: **Back up** on the **Recovery seed** row. |
 | **Mobile app** | Settings, Security, **Recovery Seed**. |
 
@@ -105,16 +111,16 @@ If you sign in with a 12-word access key, that access key is your recovery seed.
 
 ## One plan for every app {#plans}
 
-Your plan covers your whole account. Everything you upload from any app counts toward the same storage, and items in Trash count until they are deleted forever.
+One plan covers your whole account. Everything you upload from any app counts toward the same storage, and items in Trash count until they are deleted forever.
 
-- On the web, and if you use the mobile app: subscribe, change or cancel on **Storage & Plan** at drive.hippius.com{/* link-todo: /use/drive/web/storage-and-plan */}. Sign in with the same account you use on your phone, and the app picks up the new plan on its own. The mobile app shows your storage but doesn't sell plans.
+- In the Drive web app, and if you use the mobile app: subscribe, change or cancel on **Storage & Plan** at drive.hippius.com{/* link-todo: /use/drive/web/storage-and-plan */}. Sign in with the same account you use on your phone, and the app picks up the new plan on its own. The mobile app shows your storage but doesn't sell plans.
 - In the desktop app: [Storage & Plan](/use/desktop/billing) in the app's sidebar.
 
-Plans and prices are the same everywhere: Free (10 GB), Starter (500 GB, $4 a month), Plus (2 TB, $7 a month), Max (10 TB, $22 a month) and Scale (25 TB, $50 a month).
+Our plans and prices are the same everywhere: Free (10 GB), Starter (500 GB, $4 a month), Plus (2 TB, $7 a month), Max (10 TB, $22 a month) and Scale (25 TB, $50 a month).
 
 ## Bring files from Google Drive, Dropbox or iCloud {#bring-files-from-other-clouds}
 
-There is no one-click import from another cloud service yet. You bring files over by getting them onto your computer first, then letting the desktop app upload them.
+We don't have a one-click import from other cloud services yet. You bring files over by getting them onto your computer first, then letting the desktop app upload them.
 
 Before you start: install the [desktop app](/use/desktop/getting-started) and sign in. Check your plan has room for everything you're bringing over.
 
@@ -132,4 +138,4 @@ If the other service's own app keeps a folder on your computer (Google Drive for
 
 For photos and videos on your phone, [Camera Uploads](/use/mobile/camera-uploads) backs up the phone's photo library. On an iPhone that keeps photos in iCloud Photos, the app downloads each one from iCloud before it backs it up.
 
-For a handful of files, you can also upload them on the web: up to 100 MB each, with **+ New**, **Upload files** or **Upload folder** at drive.hippius.com.
+For a handful of files, you can also upload them in the Drive web app: up to 100 MB each, with **+ New**, **Upload files** or **Upload folder** at drive.hippius.com.

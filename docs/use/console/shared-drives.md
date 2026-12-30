@@ -3,16 +3,16 @@ id: shared-drives
 title: Shared Drives
 sidebar_label: Shared Drives
 slug: /use/console/shared-drives
-description: Shared drives have moved from the console to Hippius Drive on the web at drive.hippius.com. Where to share a drive or one folder, join, manage members, leave, and how many people each plan allows.
+description: Shared drives are now in the Drive web app at drive.hippius.com. Where to share a drive or one folder, join, manage members, leave, and how many people each plan allows.
 ---
 
-Drive has moved to Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com). The console's **My Drive** page still opens, with **Open the new Drive**.
+Drive is now its own app: the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com), documented in the Drive Web App section{/* link-todo: /use/drive/web */}. The console's **My Drive** page still opens, with **Open the new Drive**.
 
-Sign in at drive.hippius.com with the same account you use for the console. Drives you shared, and drives shared with you, are already there under **Shared**. Each section below says where a topic from this page is covered now. The full guide is Shared drives{/* link-todo: /use/drive/web/shared-drives */}.
+Sign in at drive.hippius.com with the same account you use for the console. Drives you shared, and drives shared with you, are already there under **Shared**. Each section below says where to find a topic now. The full guide is Shared drives{/* link-todo: /use/drive/web/shared-drives */}.
 
 ## Sharing a single folder {#sharing-a-single-folder}
 
-To let someone into one folder without the rest of its drive, choose **Invite people** on the folder's menu. A folder invite link works once, for the first person who opens it, and lasts up to 30 days. **Share** on the same menu makes a public link instead. See Share one folder{/* link-todo: /use/drive/web/shared-drives#sharing-a-single-folder */}.
+To let someone into one folder and not the rest of its drive, choose **Invite people** on the folder's menu. A folder invite link works once, for the first person who opens it, and lasts up to 30 days. **Share** on the same menu makes a public link instead. See Share one folder{/* link-todo: /use/drive/web/shared-drives#sharing-a-single-folder */}.
 
 ## Joining a shared drive {#joining-a-shared-drive}
 

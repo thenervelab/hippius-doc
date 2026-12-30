@@ -3,7 +3,7 @@ id: uploads
 title: Uploads
 sidebar_label: Uploads
 slug: /use/console/uploads
-description: How uploads to Object Storage work in the console. The 100 MB limit, the shared queue, the progress widget, and what to do when a file fails. Drive uploads now happen at drive.hippius.com.
+description: How uploads to Object Storage work in the console. The 100 MB limit, the shared queue, the progress widget, and what to do when a file fails. Drive uploads now happen in the Drive web app at drive.hippius.com.
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -19,7 +19,7 @@ Uploads to an **S3 bucket** in the Hippius Console go through one system: a shar
 This page explains the full upload flow from start to finish.
 
 :::info Uploading to Drive?
-Drive has moved to Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com). The console's **My Drive** page still opens, with **Open the new Drive**. How to upload there, the 100 MB limit per file in the browser, and every upload message are in Upload files and folders{/* link-todo: /use/drive/web/files#upload */}.
+Drive is now its own app: the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com), documented in the Drive Web App section{/* link-todo: /use/drive/web */}. The console's **My Drive** page still opens, with **Open the new Drive**. How to upload there, the 100 MB limit per file in the browser, and every upload message are in Upload files and folders{/* link-todo: /use/drive/web/files#upload */}.
 :::
 
 ## File Size Limit
@@ -40,7 +40,7 @@ You can also drag files from your file manager (Finder, Explorer) directly insid
 
 ### The Drive upload dialog {#the-drive-upload-dialog}
 
-Drive uploads happen at drive.hippius.com now. See Upload files and folders{/* link-todo: /use/drive/web/files#upload */}.
+Upload Drive files in the Drive web app at drive.hippius.com. See Upload files and folders{/* link-todo: /use/drive/web/files#upload */}.
 
 ### The Object Storage Upload Dialog {#the-s3-upload-dialog}
 
@@ -57,7 +57,7 @@ Drive uploads happen at drive.hippius.com now. See Upload files and folders{/* l
 
 ### Drive {#drive}
 
-Drive files are encrypted on your device before they upload, at drive.hippius.com and in the desktop and mobile apps. See Unlock password and recovery seed{/* link-todo: /use/drive/web/unlock-password */} for how the key is kept.
+We encrypt your Drive files on your device before they upload, in the web, desktop and mobile apps. See Unlock password and recovery seed{/* link-todo: /use/drive/web/unlock-password */} for how the key is kept.
 
 ### Object Storage {#s3}
 
