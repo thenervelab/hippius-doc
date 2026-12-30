@@ -13,9 +13,9 @@ import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
-Everything you can change about how the app behaves on this phone. Open it with the **gear** button at the top right of Overview or Drive.
+Settings is where you choose how the app behaves on this phone. Open it with the **gear** button at the top right of Overview or Drive.
 
-{/* shot-todo: Settings, full list with Skip Trash visible (mobile/settings) | user */}
+<Screenshot src="/img/mobile/settings.png" alt="The Settings screen with the Account and Storage cards, then Camera Uploads, Offline files, Biometric lock, Security, Devices, Upload on Wi-Fi only, Skip Trash when deleting, Backup notifications, Link activity and Link emails" dark raw phone />
 
 ## What's on the Settings screen {#settings-at-a-glance}
 
@@ -62,7 +62,6 @@ Everything on that screen is covered in [Camera Uploads](/use/mobile/camera-uplo
 </Unordered>
 
 <Screenshot src="/img/mobile/settings/offline-files.png" alt="Offline files with Use cellular data and Remove all offline files above the kept files" dark raw phone />
-{/* shot-todo: Offline files settings, retake only if changed (mobile/settings/offline-files) | user */}
 
 To choose what is kept, see [Offline files](/use/mobile/drive#offline-files).
 
@@ -109,11 +108,11 @@ Open <BgStyledText>Settings</BgStyledText> → <BgStyledText>Security</BgStyledT
   <li>Your <strong>unlock password</strong>, which lets you open your files on a new phone without typing the seed.</li>
 </Unordered>
 
-{/* shot-todo: Security (mobile/settings/security) | user */}
+<Screenshot src="/img/mobile/settings/security.png" alt="The Security screen with the Recovery Seed card and Back Up Recovery Seed, a reminder to keep the seed safe, and the Unlock Password card with Change Unlock Password" dark raw phone />
 
 ### Recovery Seed {#mnemonic-seed}
 
-Every file you upload is encrypted on your phone before it leaves it. The key that does the encrypting is a 12-word **recovery seed** that belongs to your account. Hippius never has this seed in a readable form, which is why nobody but you can open your files, and also why nobody at Hippius can get them back for you if the seed is lost.
+We encrypt every file you upload on your phone before it leaves it. The key that does the encrypting is a 12-word **recovery seed** that belongs to your account. We never have this seed in a readable form. That's why nobody but you can open your files, and also why we can't get them back for you if the seed is lost.
 
 **If you signed in with Apple, Google or GitHub**, the seed was created for you and lives in your phone's secure storage. You should back it up once, so that you can still reach your files if you lose this phone. The <strong>Recovery Seed</strong> card on the Security screen is where you do that.
 
@@ -128,8 +127,7 @@ Every file you upload is encrypted on your phone before it leaves it. The key th
   <li>When you are done, tap <BgStyledText>I Have Written It Down</BgStyledText>.</li>
 </Ordered>
 
-<Screenshot src="/img/mobile/settings/mnemonic-backup-tips.png" alt="Secure Your Recovery Seed step with handling tips" dark raw phone />
-{/* shot-todo: Secure Your Recovery Seed tips (mobile/settings/mnemonic-backup-tips) | user */}
+<Screenshot src="/img/mobile/settings/mnemonic-backup-tips.png" alt="Secure Your Recovery Seed, with handling tips and the I Understand, Show My Recovery Seed button" dark raw phone />
 
 Two more options on the same screen:
 
@@ -144,14 +142,14 @@ Never share your seed with anyone, including support staff. Never store it in em
 
 ### Unlock Password {#unlock-password}
 
-Your files are encrypted with your recovery seed, not with a password. The **unlock password** does not replace the seed. It protects an encrypted copy of your seed that Hippius stores for your account, so that you can open your files on another phone by typing a password instead of the 12 words.
+Your files are encrypted with your recovery seed, not with a password. The **unlock password** doesn't replace the seed. It protects an encrypted copy of your seed that we keep for your account, so you can open your files on another phone by typing a password instead of the 12 words.
 
-When you enter your unlock password, the app downloads that encrypted copy, unlocks it on your phone, and keeps the seed in the phone's secure storage. Files are encrypted and decrypted on the phone. The seed and the password are never sent to Hippius.
+When you enter your unlock password, the app downloads that encrypted copy, unlocks it on your phone, and keeps the seed in the phone's secure storage. Files are encrypted and decrypted on the phone. The seed and the password are never sent to us.
 
 The same unlock password works everywhere you use Hippius. If you also use the Hippius desktop app or Hippius Drive on the web, you are asked for it there too, and a password set or changed in one place applies to all of them.
 
 :::danger Your unlock password cannot be recovered
-Hippius never sees your unlock password, so it cannot be reset for you. If you forget it, the only way back in is your recovery seed. Keep both somewhere safe. See [Forgot Your Password? Restore Access](#restore-access).
+We never see your unlock password, so we can't reset it for you. If you forget it, the only way back in is your recovery seed. Keep both somewhere safe. See [Forgot Your Password? Restore Access](#restore-access).
 :::
 
 When you are asked for it:
@@ -184,8 +182,7 @@ Before saving, the app checks whether your account already has an unlock passwor
 
 After you sign in on a phone that has not seen your account before, the app shows <strong>Unlock Your Account</strong>. Enter your unlock password and tap <BgStyledText>Unlock</BgStyledText>. The app fetches your encrypted seed copy, opens it, and you land on your files. You are not asked again on this phone until you sign out.
 
-<Screenshot src="/img/mobile/unlock-your-account.png" alt="Unlock Your Account sheet" dark raw phone />
-{/* shot-todo: Unlock Your Account (mobile/unlock-your-account) | user */}
+<Screenshot src="/img/mobile/unlock-your-account.png" alt="The Unlock Your Account sheet with the Unlock Password field, Unlock and Forgot your password?" dark raw phone />
 
 #### Changing Your Unlock Password {#changing-your-unlock-password}
 
@@ -196,8 +193,7 @@ After you sign in on a phone that has not seen your account before, the app show
   <li>Tap <BgStyledText>Change Password</BgStyledText>.</li>
 </Ordered>
 
-<Screenshot src="/img/mobile/settings/change-unlock-password.png" alt="Change Unlock Password sheet" dark raw phone />
-{/* shot-todo: Change Unlock Password (mobile/settings/change-unlock-password) | user */}
+<Screenshot src="/img/mobile/settings/change-unlock-password.png" alt="The Change Unlock Password sheet with Current Password, New Password, Confirm New Password, Forgot current password? and Change Password" dark raw phone />
 
 The app opens your encrypted seed copy with the current password, re-encrypts the same seed with the new password, and replaces the copy. Your seed does not change and your files are not re-encrypted, so nothing is re-uploaded. Use the new password from now on, on every device.
 
@@ -215,23 +211,23 @@ The <strong>Restore Access</strong> sheet asks for your seed and a new password:
   <li>Tap <BgStyledText>Restore and Set Password</BgStyledText>.</li>
 </Ordered>
 
-<Screenshot src="/img/mobile/restore-access.png" alt="Restore Access sheet" dark raw phone />
-{/* shot-todo: Restore Access (mobile/restore-access) | user */}
+<Screenshot src="/img/mobile/restore-access.png" alt="The Restore Access sheet with Recovery Seed, New Unlock Password, Confirm Password, Restore and Set Password, and Back to unlock password" dark raw phone />
 
 The app checks that the seed belongs to the account you are signed in to before anything is replaced. A seed for a different account is rejected and your existing backup is not touched. If it matches, the app creates a new encrypted copy of the same seed, protected by your new password. Your files are not re-encrypted, and the seed never leaves your phone.
 
 **If this phone already holds your seed**, for example because you signed in with an access key, the action reads **Set a new password**, and the sheet skips the seed field and only asks for the new password, with <BgStyledText>Set New Password</BgStyledText>.
 
+<Screenshot src="/img/mobile/unlock-forgot-password.png" alt="Unlock Your Account after Forgot your password? on a phone that already holds the seed, with Set a new password" dark raw phone />
+
 :::warning Lost both?
-Hippius never sees the password or the seed, so neither can be recovered for you. If you lose both, your encrypted files cannot be decrypted. Back up your seed while you still have it.
+We never see the password or the seed, so we can't recover either of them for you. If you lose both, your encrypted files cannot be decrypted. Back up your seed while you still have it.
 :::
 
 ## Devices {#devices}
 
 **Devices** lists the phones and computers that upload to your account: phones with the Hippius app and computers with the [desktop app](/use/desktop/getting-started). A device appears once it has uploaded something. Each one shows its name, what it is, and when it was last active. This phone comes first, marked **This device**.
 
-<Screenshot src="/img/mobile/settings/devices.png" alt="The Devices screen with this phone and a computer" dark raw phone />
-{/* shot-todo: Devices (mobile/settings/devices) | user */}
+<Screenshot src="/img/mobile/settings/devices.png" alt="The Devices screen with this phone marked This device, and other phones and computers each with Unlink" dark raw phone />
 
 To remove a phone or computer you no longer use, such as a phone you sold:
 
@@ -298,7 +294,7 @@ Choose the emails we send about your share links:
 | **Refused viewers** | When a link's email list turns someone away. |
 | **Summary email** | A round-up of views and comments across all your links: **Daily**, **Weekly** or **Off**. |
 
-{/* shot-todo: Link emails settings (mobile/settings/link-emails) | user */}
+<Screenshot src="/img/mobile/settings/link-emails.png" alt="The Link emails screen with First views, New comments, Return visits, NDA accepted, Refused viewers and Summary email set to Weekly" dark raw phone />
 
 Each link can also have its own setting, under **Emails about this link** in its details: **Every visit**, **First visit** or **None**. These need **First views** on, and say **Turn on First views in Link emails to get these.** until it is.
 
