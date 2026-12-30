@@ -13,7 +13,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 Some things are quicker to show than to explain. Take a screenshot or record your screen with Hippius, and by the time you let go, we've saved the capture and put its link on your clipboard. Paste it into a chat, an email or a ticket, and the person on the other end opens it in their browser. They don't need an account.
 
-The difference is where your captures live. Most screen recorders keep your videos on their servers in a form they can read. We encrypt every capture on your computer before it leaves it, and store it in a drive in your own account. The key that opens it travels inside the link, so the people you send it to can watch it, and we can't.
+We encrypt every capture on your computer before it leaves it, and store it in a drive in your own account. The key that opens it travels inside the link, so the people you send it to can watch it, and we can't.
 
 A link can do more than play the video. You can see how many people opened it and, on a paid plan, how far into a recording they got. The people you sent it to can comment right next to it, and we encrypt their comments with the same key as the capture.
 
