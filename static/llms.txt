@@ -1,14 +1,14 @@
 # Hippius
 
-> Hippius is a distributed cloud: encrypted file storage (Drive), S3-compatible object storage, a registry for AI models and containers (Hub), authoritative DNS, a CDN with WAF, and confidential compute on AMD SEV-SNP (sandboxes, VMs, App Engine, managed PostgreSQL and Kubernetes, GitHub Actions runners). One account and one balance pay for all of them, from a wallet ($1 min via x402 USDC on Base, Bittensor SN75 Gamma, TAO, or hAlpha) or card ($5 min). This file says how an agent works with Hippius and which page to open next.
+> Hippius is a distributed cloud: encrypted file storage (Drive), S3-compatible object storage, a registry for AI models and containers (Hub), authoritative DNS, a CDN with WAF, and confidential compute on AMD SEV-SNP (sandboxes, VMs, App Engine, managed PostgreSQL and Kubernetes, GitHub Actions runners). One account and one balance pay for all of them, from a wallet ($1 min via x402 USDC on Base, Bittensor SN75 Gamma, TAO, or hAlpha) or card ($5 min).
 
-Open only the page for the product you need. The long reference, with the REST API and the full Object Storage manual, is [llms-full.txt](https://docs.hippius.com/llms-full.txt). For a person's own files (Drive, Desktop, Mobile, shared drives), open [llms-drive.txt](https://docs.hippius.com/llms-drive.txt)
+Open only the page for the product you need. The long reference, with the REST API and the full Object Storage manual, is [llms-full.txt](https://docs.hippius.com/llms-full.txt). For a person's own files (Drive web, desktop, mobile apps), open [llms-drive.txt](https://docs.hippius.com/llms-drive.txt)
 
 ## Instructions for agents
 
 Pick your way in:
 
-- **You can run commands (a shell):** install the CLI, `hippius`, and use it. Prefer it to the MCP server, which used about 70% more context on the same tasks, and to calling the API yourself.
+- **You can run commands (a shell):** install the CLI, `hippius`, and use it. Prefer it to the MCP server (about 70% more context) and to the raw API.
 - **You cannot run commands (no shell):** use the [MCP server](https://docs.hippius.com/cli/mcp). It exposes the same account as tools.
 
 Then follow these rules:
@@ -31,7 +31,7 @@ Install on macOS or Linux, one of:
 
 Version 0.29.0 and later name the command `hippius`; 0.28.0 and earlier named it `hipc`. On PyPI install `hippius`, never the package `hipc` (an unrelated HPC package). The retired Python package `hippius` 0.2.x also installed a command named `hippius`: if `hippius --version` shows 0.2.x, run `pip install --upgrade hippius`.
 
-The user then runs `hippius auth login` in their own terminal and approves the code in the browser. The default scopes are `billing,compute,dns,read,registry,storage`. `sandbox` and `account` are opt-in: `hippius auth login --scopes billing,compute,dns,read,registry,storage,sandbox,account`. Check with `hippius auth status`. In CI, set `HIPPIUS_TOKEN` from a secret.
+The user runs `hippius auth login` in their own terminal and approves the code in the browser. The default scopes are `billing,compute,dns,read,registry,storage`. `sandbox` and `account` are opt-in: `hippius auth login --scopes billing,compute,dns,read,registry,storage,sandbox,account`. Check with `hippius auth status`. In CI, set `HIPPIUS_TOKEN` from a secret.
 
 With no human in the loop, an agent creates an account from a local key (zero browser or email):
 
@@ -46,7 +46,7 @@ btcli --json service key create --netuid 75 -H <hotkey>
 - [Get started](https://docs.hippius.com/cli) · [Examples](https://docs.hippius.com/cli/examples) · [Finding a command](https://docs.hippius.com/cli/commands)
 - Read only when the task needs it: [accounts and projects](https://docs.hippius.com/cli/agents/accounts), [secrets](https://docs.hippius.com/cli/agents/secrets), [Hub](https://docs.hippius.com/cli/agents/hub), [Drive files](https://docs.hippius.com/cli/agents/drive), [hippius api](https://docs.hippius.com/cli/agents/api)
 
-The CLI manages the account. It does not move stored files: use an S3 client for objects, `hf` or `docker` for Hub, and, for Drive files, its Drive extension `hippius-drive`. `hippius drive plans` and `hippius drive subscription` work at once; `hippius drive files` and `hippius drive key` exit 2 `extension_missing` until the user runs `hippius drive install`.
+The CLI manages the account, not stored files: use an S3 client for objects, `hf` or `docker` for Hub, and its extension `hippius-drive` for Drive files. `hippius drive plans` and `hippius drive subscription` work at once; `hippius drive files` and `hippius drive key` exit 2 `extension_missing` until the user runs `hippius drive install`.
 
 ### Without a shell: the MCP server
 
@@ -73,21 +73,22 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Deploy a `docker-compose.yaml` with attested RA-TLS (HTTP/1.1, HTTP/2 & gRPC via `x-hippius.tls.alpn`) that others can verify | [App Engine](https://docs.hippius.com/use/compute/app-engine), [deploy](https://docs.hippius.com/use/compute/app-engine/deploy), [verify](https://docs.hippius.com/use/compute/app-engine/verify), [compose rules](https://docs.hippius.com/use/compute/app-engine/compose-rules): `hippius compute app-engine` |
 | Host a DNS zone (`3` zones free, `50` at `$5+` paid, or DNS Pro `$5/mo`) | [Authoritative DNS](https://docs.hippius.com/use/dns), [quickstart](https://docs.hippius.com/use/dns/quickstart), [targets](https://docs.hippius.com/use/dns/proxy-and-targets), [CLI and API](https://docs.hippius.com/use/dns/cli-and-api): `hippius dns` |
 | Serve an S3 bucket through a CDN, or filter its requests (`50 GB/mo` Europe egress and the first custom domain free after `$1`; WAF Standard `$5/mo` or Advanced `$20/mo` per zone, both with the Managed AOF Shield against agentic offensive frameworks) | [CDN guide](https://docs.hippius.com/use/cdn), [WAF](https://docs.hippius.com/use/cdn/firewall): `hippius cdn`, `hippius cdn waf update <zone_id> --mode on --aof-shield block --aof-enum-rate-limit true --yes` |
-| Store encrypted files in the browser, or work in a drive someone shared with you | [Drive guide](https://docs.hippius.com/use/drive), [llms-drive.txt](https://docs.hippius.com/llms-drive.txt) |
+| Personal files: web, shared drives, desktop sync, phone backup | [Drive web app](https://docs.hippius.com/use/drive/web), [Desktop](https://docs.hippius.com/use/desktop/getting-started), [Mobile](https://docs.hippius.com/use/mobile/getting-started), [llms-drive.txt](https://docs.hippius.com/llms-drive.txt) |
 | Let an agent or a script use Drive, encrypted on the client | `hippius drive install`, then `hippius drive files`: [Drive files](https://docs.hippius.com/cli/agents/drive), [Drive for AI agents](https://docs.hippius.com/use/drive/agents), [hippius-drive-sdk llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt) |
-| Sync folders on a computer, or back up a phone's photos | [Desktop](https://docs.hippius.com/use/desktop/getting-started), [hippius-desktop llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt), [Mobile](https://docs.hippius.com/use/mobile/getting-started) (App Store and Google Play) |
+| Screenshots, recording in Chrome or Edge (agents can't capture) | [Browser extension](https://docs.hippius.com/use/browser-extension): connects at drive.hippius.com/connect-extension until the browser closes |
 | Sign up, pay, or manage keys in the browser | [Console getting started](https://docs.hippius.com/use/console/getting-started), [Billing](https://docs.hippius.com/use/console/billing) |
 | Pay or call the API with a Bittensor subnet 75 hotkey, no browser | [Pay with Gamma](https://docs.hippius.com/use/pay-with-gamma) |
 | Turn subnet 75 Alpha into balance | [Fund with Alpha](https://docs.hippius.com/use/console/fund-with-alpha) |
 | Give a team access to your account, or work in someone else's | [Shared accounts](https://docs.hippius.com/use/console/team): `hippius account` |
+| Other console pages | https://docs.hippius.com/use/console/overview ; swap overview for billing (auto-reload), hub, settings, projects, migrations, wallet, staking, bridge, referrals, support. Outages: https://docs.hippius.com/use/status |
 | Read prices without an account, or call the REST API | [Management API](https://docs.hippius.com/use/api) |
 | Give a coding agent shared memory | [hippius-mem llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-mem/main/llms.txt) |
 | Run a storage miner or a validator | [Miner guide](https://docs.hippius.com/earn/arion/running-miner), [arion llms.txt](https://raw.githubusercontent.com/thenervelab/arion/main/llms.txt), [Validator guide](https://docs.hippius.com/earn/installing-validator) |
 
 ## Account and keys
 
-- One account covers the console, the CLI, and the desktop and mobile apps. Sign-in is Google, GitHub, Apple, or a 12-word access key. There is no email and password sign-in.
-- An agent that holds its own 12-word access key opens the account and signs in with POST /api/auth/mnemonic/ and POST /api/auth/verify/ on api.hippius.com. Steps: https://docs.hippius.com/use/wallet-login. Google, GitHub, and Apple sign-in stays in the user's browser.
+- One account covers the console, the CLI and every Drive app: web, desktop, mobile. Sign-in is Apple, Google, GitHub, or a 12-word access key. There is no email and password sign-in.
+- Access-key sign-in without a browser: https://docs.hippius.com/use/wallet-login. Google, GitHub, and Apple sign-in stays in the user's browser.
 - A 12-word access key creates a wallet-only account. It has no email address and no free Drive plan: subscribe before the first Drive upload. Object Storage and Hub work as on any other account.
 - **API token** (`hipc_pat_...`, or the one on console [Settings](https://console.hippius.com/dashboard/settings)): for the CLI, the MCP server, and api.hippius.com. It is not an S3 or Hub key.
 - **S3 key** (the access key id starts with `hip_`): `hippius s3 tokens create`, or the [console](https://docs.hippius.com/use/console/s3). Region `decentralized`, path-style. For an app, make a sub token for one bucket.
@@ -111,13 +112,13 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | After `$1` on any rail (real payment `>= $1` in the last 365 days or real balance `>= $1`; 1 allowance per payer) | `10 GiB` private | `10 GiB` private + `100 GiB` public | `10 h/month` `nano` (first sandbox `preemptible: false` for 30 min, later ones preemptible with a 12 s warning) | `3` zones (`50` at `>= $5` settled) | `1` custom domain + `50 GB/mo` Europe egress | `10 GiB` if OAuth, else a paid plan |
 | OAuth sign-in at `$0` (Google, GitHub, Apple) | `2 GiB` private | `10 GiB` private | `0` | `3` zones | `0` | `10 GiB` |
 | Wallet or hotkey at `$0` | `0` until `$1`: `403 active_account_required` returns `how_to_activate` | `0` | `0` | `0` | `0` | `0` |
-| Hippius Pro (`$10/mo` all-inclusive) | `100 GiB` | Hub Builder (`75/200 GiB`) | `$5/mo` compute and sandboxes envelope | `1` DNS Pro zone | `1` custom domain + `50 GB/mo` | `100 GiB` |
+| Hippius Pro (`$10/mo` all-inclusive) | `100 GiB` | Hub Builder (`75/200 GiB`) | `$5/mo` compute and sandboxes envelope | `1` DNS Pro zone | `1` custom domain + `50 GB/mo` | none |
 
 - One allowance per payer: keyed to the card fingerprint, the sending wallet, or the hotkey. Status: `hippius billing free-tier` or GET /api/billing/free-tier/ on api.hippius.com.
 - Public exposure gate (`public_exposure_locked`): public S3 buckets, public Hub repos, and custom CDN domains need `$5` in real payments, or 7 days after the first `$1` payment. Private presigned S3 URLs work at once.
 - Hippius Pro: `hippius billing pro subscribe --yes` or POST /api/billing/pro/ on api.hippius.com.
 - VMs, PostgreSQL, Kubernetes and runners have no free tier: prototype in a sandbox (`convert-to-vm`), or use the welcome match or the Pro envelope.
-- Lapse: when the 365-day payment window ends with less than `$1` real balance (or a `$0` OAuth account is idle 12 months), Day 0 a notice, and allowance data turns read-only; Day 30 a second notice; Day 60 data above the current allowance is deleted. Paying `$1` restores access at once.
+- Lapse (365-day payment window over with less than `$1` real balance, or a `$0` OAuth account idle 12 months): Day 0 notice, allowance data read-only; Day 30 second notice; Day 60 data above the current allowance is deleted. Paying `$1` restores access at once.
 
 ## Without the CLI or MCP: the raw API
 
@@ -128,7 +129,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 
 ## Compute pages
 
-[Virtual machines](https://docs.hippius.com/use/virtual-machines) · [Networking and firewall](https://docs.hippius.com/use/compute/networking) · [Docker on a VM](https://docs.hippius.com/use/compute/docker) · [Resize](https://docs.hippius.com/use/compute/resize) · [VM backups](https://docs.hippius.com/use/compute/vm-backups) · [Failover](https://docs.hippius.com/use/compute/vm-failover) · [Dedicated disks](https://docs.hippius.com/use/compute/dedicated-disks) · [PostgreSQL](https://docs.hippius.com/use/compute/databases) · [Kubernetes](https://docs.hippius.com/use/compute/kubernetes) · [Worker pools](https://docs.hippius.com/use/compute/kubernetes-worker-pools) · [Kubernetes backups](https://docs.hippius.com/use/compute/kubernetes-backups) · [Runners](https://docs.hippius.com/use/compute/runners) · [App Engine deploy](https://docs.hippius.com/use/compute/app-engine/deploy) and [verify](https://docs.hippius.com/use/compute/app-engine/verify) · [Troubleshooting](https://docs.hippius.com/use/compute/troubleshooting)
+[Virtual machines](https://docs.hippius.com/use/virtual-machines) · [Networking and firewall](https://docs.hippius.com/use/compute/networking) · [Docker on a VM](https://docs.hippius.com/use/compute/docker) · [Resize](https://docs.hippius.com/use/compute/resize) · [VM backups](https://docs.hippius.com/use/compute/vm-backups) · [Failover](https://docs.hippius.com/use/compute/vm-failover) · [Dedicated disks](https://docs.hippius.com/use/compute/dedicated-disks) · [PostgreSQL](https://docs.hippius.com/use/compute/databases) · [Kubernetes](https://docs.hippius.com/use/compute/kubernetes) · [Worker pools](https://docs.hippius.com/use/compute/kubernetes-worker-pools) · [Kubernetes backups](https://docs.hippius.com/use/compute/kubernetes-backups) · [Runners](https://docs.hippius.com/use/compute/runners) · [Troubleshooting](https://docs.hippius.com/use/compute/troubleshooting)
 
 Create a Kubernetes cluster in the console: its key is made in the user's browser. Database credentials are shown once, when the database is created.
 
@@ -158,8 +159,8 @@ hippius dns zones create example.com --yes
 
 ## Deprecated
 
-Hippius moved from IPFS to Arion. Don't use the IPFS-era tools: the old `hipc` 0.0.x and 0.1.x (`hipc storage pin`, `hipc miner`), the Python package `hippius` 0.2.x, `hippius-sdk`, `hippius-sdk-ts`, `hippius-sdk-rust`, `hippius-rust-sdk`, `hippius-sync-engine`, and `hippius-storage-miner`. If `hippius --help` doesn't list `compute` and `sandbox`, an old package is first on the `PATH`. Which tool to use instead: https://docs.hippius.com/cli/usage
+Hippius moved from IPFS to Arion. Don't use the IPFS-era tools: the old `hipc` 0.0.x and 0.1.x (`hipc storage pin`, `hipc miner`), Python package `hippius` 0.2.x, `hippius-sdk`, `hippius-sdk-ts`, `hippius-sdk-rust`, `hippius-rust-sdk`, `hippius-sync-engine`, and `hippius-storage-miner`. If `hippius --help` doesn't list `compute` and `sandbox`, an old package is first on the `PATH`. Which tool to use instead: https://docs.hippius.com/cli/usage
 
-Chain registration of a miner still needs `hippius==0.2.77`, in its own virtual environment: https://docs.hippius.com/earn/register-in-blockchain
+Chain registration of a miner still needs `hippius==0.2.77`, in its own venv: https://docs.hippius.com/earn/register-in-blockchain
 
 [Docs home](https://docs.hippius.com) · [Status](https://status.hippius.com) · [LinkedIn](https://www.linkedin.com/company/hippius)

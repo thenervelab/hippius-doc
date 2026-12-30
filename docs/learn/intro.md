@@ -14,7 +14,7 @@ Hippius is a distributed cloud. It gives you **Drive**, encrypted file storage f
 
 | Product | What it does | Start here |
 |---|---|---|
-| **Drive** | Your files, encrypted on your device before upload. Sync folders, back up your phone's photos, share by link, and share whole drives with a team. Free plan of 10 GiB with Google, GitHub, or Apple sign-in. | [Drive quickstart](/use/drive) |
+| **Drive** | Your files, encrypted on your device before upload. Sync folders, back up your phone's photos, share by link, and share whole drives with a team. Free plan of 10 GiB with Apple, Google or GitHub sign-in. | [Drive quickstart](/use/drive) |
 | **Object Storage** | An S3-compatible API at `s3.hippius.com`. Works with the AWS CLI, rclone, boto3 and any S3 tool. Includes 10 GiB free private storage after $1 (2 GiB free at $0 on OAuth sign-in), then pay as you go at $6 per TiB per month with no egress fees. One-click migration from any S3 provider. | [Object Storage quickstart](/use/quickstart) |
 | **CDN** | Serves the files in your Hippius Object Storage buckets from edge locations in France and Australia, over HTTPS. Custom domains, cache rules, purge, static website mode and a monthly spend cap per zone. Includes 50 GB/month of Europe egress and 1st custom domain free after $1; then $0.010 per GB in France, $0.060 per GB in Australia, $0.002 per 10,000 requests, $1 per additional custom domain per month. | [CDN guide](/use/cdn) |
 | **Authoritative DNS** | Globally distributed authoritative DNS on `hippiusdns.com` with 64-pair anti-hijacking delegation, apex `ALIAS` flattening, offline ECDSA P-256 DNSSEC, and 1-click Edge CDN + WAF or Direct RA-TLS targets. 3 free zones ($0 OAuth or after $1; 50 at $5+). | [DNS guide](/use/dns) |
@@ -25,7 +25,8 @@ Hippius is a distributed cloud. It gives you **Drive**, encrypted file storage f
 
 | Surface | What it's for | Guide |
 |---|---|---|
-| **Web console** | Everything: Drive, S3 keys and buckets, migrations, CDN zones, Hub, Confidential Compute, your balance and plans, team members, referrals, staking and the token bridge, support tickets. | [Console guide](/use/console/getting-started) |
+| **Web console** | Our Cloud products: S3 keys and buckets, migrations, CDN zones, Hub, Confidential Compute, your balance and plans, team members, referrals, staking and the token bridge, support tickets. | [Console guide](/use/console/getting-started) |
+| **Drive web app** | Drive in your browser at [drive.hippius.com](https://drive.hippius.com), with nothing to install: upload, preview, share links, shared drives, Trash, and your Drive plan. | [Drive web app guide](/use/drive/web) |
 | **Desktop app** | Drive on Mac, Windows and Linux: sync folders, share from Finder, notifications. | [Desktop guide](/use/desktop/getting-started) |
 | **Mobile app** | Drive on your phone: photo and video backup, browse, preview and share. On iPhone and Android. | [Mobile guide](/use/mobile/getting-started) |
 | **Browser extension** | Screenshots and screen recording from the toolbar of Chrome or Edge, saved encrypted to your Drive with a share link copied for you. | [Extension guide](/use/browser-extension) |
@@ -33,7 +34,7 @@ Hippius is a distributed cloud. It gives you **Drive**, encrypted file storage f
 
 ## Signing in and paying
 
-Sign in with Google, GitHub or Apple at [console.hippius.com](https://console.hippius.com). A 12-word access key also signs in; an account created that way has no email address and no free Drive plan, so it needs a plan before its first upload. There is no email and password sign-in.
+Sign in with Apple, Google or GitHub at [drive.hippius.com](https://drive.hippius.com) for Drive, or at [console.hippius.com](https://console.hippius.com) for everything else. It is the same account. A 12-word access key also signs in; an account created that way has no email address and no free Drive plan, so it needs a plan before its first upload. There is no email and password sign-in.
 
 Everything is paid from one balance. Top up by card, Bitcoin, USDC, TAO, hAlpha or [gamma](/use/pay-with-gamma). Drive, Object Storage and Hub have plans; Object Storage can also be pay as you go, and CDN and Confidential Compute are pay as you go. [How paying works](/use/console/billing).
 
