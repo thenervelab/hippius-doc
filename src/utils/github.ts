@@ -15,15 +15,18 @@ export interface DownloadLinks {
   version: string;
 }
 
-// Fallback URLs in case the GitHub API fails
+const LATEST_RELEASE_URL =
+  "https://github.com/thenervelab/hippius-desktop/releases/latest";
+
+// Used before the GitHub API answers and when it fails (for example when it
+// rate limits). Only the macOS file name has no version in it, so it can be a
+// direct link to the latest release. The Windows and Linux file names carry the
+// version, so they open the latest release page, never an old version.
 export const FALLBACK_DOWNLOAD_URLS: DownloadLinks = {
-  windows:
-    "https://github.com/thenervelab/hippius-desktop/releases/download/v0.6.4/Hippius_0.6.4_x64-setup.exe",
-  macos:
-    "https://github.com/thenervelab/hippius-desktop/releases/download/v0.6.4/Hippius_universal.dmg",
-  linux:
-    "https://github.com/thenervelab/hippius-desktop/releases/download/v0.6.4/Hippius_0.6.4_amd64.deb",
-  version: "0.6.4",
+  windows: LATEST_RELEASE_URL,
+  macos: `${LATEST_RELEASE_URL}/download/Hippius_universal.dmg`,
+  linux: LATEST_RELEASE_URL,
+  version: "latest",
 };
 
 export async function getLatestReleaseUrls(): Promise<DownloadLinks> {
@@ -48,14 +51,16 @@ export async function getLatestReleaseUrls(): Promise<DownloadLinks> {
     };
 
     return {
+      // Installers only. The release also carries build notes such as
+      // configure-flags-windows-x86_64.txt, so loose name patterns like
+      // /windows/ would match a text file. The setup .exe comes first because
+      // the docs tell Windows users to run it.
       windows:
-        findAsset([/\.msi$/i, /windows/i, /win/i, /x64_en-US\.msi$/i]) ||
+        findAsset([/_x64-setup\.exe$/i, /\.exe$/i, /\.msi$/i]) ||
         FALLBACK_DOWNLOAD_URLS.windows,
-      macos:
-        findAsset([/\.dmg$/i, /mac/i, /darwin/i, /\.app\.tar\.gz$/i]) ||
-        FALLBACK_DOWNLOAD_URLS.macos,
+      macos: findAsset([/\.dmg$/i]) || FALLBACK_DOWNLOAD_URLS.macos,
       linux:
-        findAsset([/\.AppImage$/i, /\.deb$/i, /linux/i]) ||
+        findAsset([/_amd64\.deb$/i, /\.deb$/i, /\.AppImage$/i]) ||
         FALLBACK_DOWNLOAD_URLS.linux,
       version,
     };

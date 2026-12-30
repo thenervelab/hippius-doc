@@ -20,7 +20,7 @@ Because it settles on our chain, you can verify what you have been paid without 
 
 Find it in the sidebar at <BgStyledIconWithText text="Referrals" icon="User" />.
 
-<Screenshot src="/img/console/referrals/overview.png" alt="The Referrals page, showing your link, your earnings and your referral links" dark />
+<Screenshot src="/img/console/referrals/overview.png" alt="The Referrals page, showing your link, your earnings and your referral links" dark raw />
 
 ## Sharing your link
 
@@ -42,7 +42,7 @@ You can create as many links as you like, each labelled with where you plan to s
   <li>Select <strong>Create Link</strong>. The new link appears in the table below, ready to copy or share.</li>
 </Ordered>
 
-<Screenshot src="/img/console/referrals/new-link.png" alt="The New Referral Link dialog with the platform list" dark />
+<Screenshot src="/img/console/referrals/new-link.png" alt="The New Referral Link dialog with the platform list" dark raw />
 
 Each link carries the platform label, so a signup that arrives through your YouTube link is counted separately from one that arrives through Discord. You can see it in the link itself: `ref` is your referral code, which is the same on every link you make, and `src` is the platform label.
 
@@ -99,6 +99,6 @@ The figures there come from the chain itself, which is why they match what the c
 ## Where to next
 
 <Unordered>
-  <li><a href="/use/console/billing">Billing</a>: top ups, plans and your transaction history.</li>
+  <li><a href="/use/console/billing">Plans & Billing</a>: top ups, plans and your transaction history.</li>
   <li><a href="/use/console/wallet">Wallet</a>: where your hAlpha balance lives.</li>
 </Unordered>

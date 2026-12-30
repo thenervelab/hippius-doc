@@ -3,7 +3,7 @@ id: settings
 title: Settings
 sidebar_label: Settings
 slug: /use/console/settings
-description: API token, sign-in methods, the devices linked to your account, email notifications and emails about your share links, theme, Normal or Pro mode, table text size, your unlock password, your Drive plan and account deletion in the Hippius Console.
+description: Create, limit and revoke API tokens, regenerate your account token, manage sign-in methods, the devices linked to your account, email notifications and emails about your share links, theme, Normal or Pro mode, table text size, your unlock password, your Drive plan and account deletion in the Hippius Console.
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -14,31 +14,77 @@ import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
-The **Settings** page is where you personalise the console and manage your account preferences. You can grab your API token, add or remove ways to sign in, see and unlink the phones and computers linked to your account, control which emails Hippius sends you (including emails about your share links), pick a theme, change your dashboard layout, set or change your unlock password, adjust table text size, and see your Drive plan.
+The **Settings** page is where you personalise the console and manage your account preferences. You can create and revoke API tokens, add or remove ways to sign in, see and unlink the phones and computers linked to your account, control which emails Hippius sends you (including emails about your share links), pick a theme, change your dashboard layout, set or change your unlock password, adjust table text size, and see your Drive plan.
 
 To reach Settings, click your identity card in the top right corner to open the account menu, then click **Settings**.
 
-All changes save automatically. There is no save button anywhere on this page.
+Toggles and choices save as soon as you click them.
 
-<Screenshot src="/img/console/settings/overview.png" alt="Settings page" dark  raw />
+<Screenshot src="/img/console/settings/overview.png" alt="Settings page, with the API token at the top" dark raw />
 
 ## API Token
 
-Your **API Token** lets you make direct API calls to Hippius on your behalf, for example in a script or integration. This section is shown when you signed in with Google, GitHub or Apple. If you sign in with a 12-word access key, get a token through the [access key sign-in API](/use/wallet-login).
+Your **API Token** is your console session. It lets you call the Hippius API as yourself, and it has **full access** to your account. This section is shown when you signed in with Google, GitHub or Apple. If you sign in with a 12-word access key, get a token through the [access key sign-in API](/use/wallet-login).
 
-The token is hidden by default. Click the **eye** icon to reveal it, then the **copy** icon to copy it to your clipboard. Click the eye again to hide it.
+The token is hidden by default. Click the **eye** icon to reveal it, then the **copy** icon to copy it to your clipboard. Click the eye again to hide it. **Usage Example** below it has the finished header, with its own copy icon:
 
 ```http
 Authorization: Token <your-token>
 ```
 
-See [Hippius API](/use/api) for available endpoints.
+To check that it works, ask for your balance. Put the token in `HIPPIUS_TOKEN` first, so it stays out of your shell history:
 
-On your own machine you don't need to copy this token: [`hippius`](/cli), the command line, signs in through your browser with `hippius auth login` and stores a token limited to the scopes you approve. To store this one instead, run `hippius auth login --paste` and paste it at the hidden prompt.
+```bash
+read -rs HIPPIUS_TOKEN && export HIPPIUS_TOKEN   # paste the token, then press Enter
+curl -s https://api.hippius.com/api/billing/credits/balance/ \
+  -H "Authorization: Token $HIPPIUS_TOKEN"
+```
 
-:::warning Keep this token private
-Anyone with this token has full access to your account. Never paste it into public documents, repositories, screenshots, or chat messages. If you believe it has been compromised, contact our support team immediately.
+A wrong or replaced token answers `401`. See [Hippius API](/use/api) for the available endpoints.
+
+:::warning Don't use this token on other machines
+Anyone with it has full access to your account. Don't put it on dev machines, in CI, in apps or in AI agents, and never paste it into documents, repositories, screenshots or chats. Use something you can limit and revoke instead: an [API token](#api-tokens) with only the permissions the job needs, a [Hub key](/use/console/hub#hub-keys) for the Hub, or a [master token](/use/console/s3#master-tokens) for Object Storage.
 :::
+
+### Replace a leaked token
+
+Click <BgStyledText>Regenerate</BgStyledText>, then <BgStyledText>Regenerate token</BgStyledText>. The old token stops working at once, everywhere it was pasted. This browser stays signed in with the new one. You don't need to contact support.
+
+## API tokens {#api-tokens}
+
+**API tokens** are separate tokens for your machines and scripts: one each, with its own permissions and expiry. Revoking one does not sign the others out.
+
+<Screenshot src="/img/console/settings/create-token.png" alt="The form that creates an API token, with a name, permissions and expiry" dark raw />
+
+### Create a token
+
+<Ordered>
+  <li>Click <BgStyledText>Create a token</BgStyledText>.</li>
+  <li>Type a <strong>Name</strong> that says where it will live, such as <code>ci-deploy</code>. Up to 64 characters.</li>
+  <li>Check the <strong>Permissions</strong>, listed below. All except <strong>Account</strong> are ticked at first: untick the ones the token does not need.</li>
+  <li>Choose when it <strong>Expires</strong>: after <strong>7 days</strong>, <strong>30 days</strong> (the default), <strong>90 days</strong>, <strong>1 year</strong>, or <strong>Until revoked</strong>.</li>
+  <li>Click <BgStyledText>Create token</BgStyledText> and copy the token now. It starts with <code>hipc_pat_</code> and <strong>is shown only once</strong>. If you lose it, revoke it and create another.</li>
+</Ordered>
+
+| Permission | What the token can do |
+| --- | --- |
+| **Read** | View your resources, usage and billing. No changes, and no secrets or keys. |
+| **Compute** | Create, change and delete your VMs, apps and other compute resources. |
+| **Storage** | Read and write your storage: S3 buckets, access keys and files. |
+| **Registry** | Push, pull and manage the images and keys of your container registry. |
+| **DNS** | Create, change and delete DNS zones, records and DNSSEC settings. |
+| **Billing** | Manage your balance, top-ups, plans and spending limits. |
+| **Account** | Manage the account itself: API tokens, other sign-ins, SSH keys and sign-in methods. Off by default. Leave it off unless you need it. |
+
+Send it the same way as the account token: `Authorization: Token hipc_pat_...`. A request outside its permissions is refused.
+
+### Sign in the command line
+
+You don't need to copy a token to use [`hippius`](/cli), the command line. `hippius auth login` opens your browser, asks you to approve the permissions, and stores a token of its own, which then shows up in this list. To store a token you already have, run `hippius auth login --paste` and paste it at the hidden prompt.
+
+### Revoke a token
+
+Each row shows the token's permissions, when it was made, when it was last used and from which country, and when it expires. Click <BgStyledText>Revoke</BgStyledText> and confirm. The machine or script that uses it is signed out at once. Your other tokens and your own session are not affected.
 
 ## Sign-in methods
 
@@ -96,10 +142,17 @@ Hippius can also email you about your [share links](/use/console/shared-links), 
 | Email | When it comes |
 | --- | --- |
 | **Email me when a link gets its first views** | When one of your links is opened for the first time. |
-| **Email me about new comments** | When people comment on your links. Comments are end-to-end encrypted, so the email says how many there are, not what they say. |
+| **Email me about new comments** | When people comment on your links, at most one email an hour per link. Comments are end-to-end encrypted, so the email says how many there are, not what they say. |
+| **Return visits** | When someone opens a link again a day or more later. At most one an hour per link. |
+| **NDA accepted** | When someone accepts a link's NDA. At most one an hour per link. |
+| **Refused viewers** | When a link's email list turns an address away. The email has a link to let that address in. |
 | **Summary email** | A round-up of views and comments across your links: **Off**, **Daily** or **Weekly**. |
 
 Each email has a link to stop that kind of email. See [Insights, comments and reactions](/use/captures/insights).
+
+## Node provider emails
+
+**New advice for your nodes (providers dashboard)** emails you when the providers dashboard has new advice for a node you run, at most once a day. It only matters if you run nodes on Hippius.
 
 ## Theme
 
@@ -115,6 +168,10 @@ Choose between two dashboard layouts:
 
 The change takes effect the next time you load the Overview page (or immediately if you're already on it).
 
+## Discover Card
+
+Turn the **Discover** card at the bottom of the sidebar on or off.
+
 ## Unlock Password
 
 The **Unlock Password** row shows <BgStyledText>Set Password</BgStyledText> if you have not set one yet, and <BgStyledText>Change Password</BgStyledText> once you have. Changing asks for the current password, then a new one of at least 10 characters that the meter rates Strong. If you have forgotten the current one, <BgStyledText>Forgot current password?</BgStyledText> opens Restore Access, where your 12-word recovery seed sets a new password. See [Unlock Password](/use/console/unlock-password).
@@ -129,7 +186,7 @@ A preview row at the top of this section updates live as you switch options, so 
 
 The **Drive Plan** card shows your Drive plan's name, its price (or **Included** for the free plan), and when it renews.
 
-Click <BgStyledText>Change Plan</BgStyledText>, or <BgStyledText>Subscribe to a Plan</BgStyledText> if you don't have one, to open [Billing](/use/console/billing), where every product's plan is managed. For how Drive plans work, see [Billing → Drive plans](/use/console/billing#drive-plans).
+Click <BgStyledText>Change Plan</BgStyledText>, or <BgStyledText>Subscribe to a Plan</BgStyledText> if you don't have one, to open [Plans & Billing](/use/console/billing), where every product's plan is managed. For how Drive plans work, see [Billing → Drive plans](/use/console/billing#drive-plans).
 
 ## Delete Account
 
@@ -150,7 +207,7 @@ The first screen of the dialog is not a warning, it is an **inventory**. It read
 | **Storage**              | Everything in Drive and in your S3 buckets.                     |
 | **Compute**              | Virtual machines and managed databases.                         |
 | **Hub and network**      | Hub projects and images, and your network peers.                 |
-| **Subscriptions**        | Any active Drive, Object Storage or Hub plan, which is cancelled. |
+| **Subscriptions**        | Any active Drive, Object Storage or Hub plan, which is cancelled. Unused time goes back to your balance, which is then forfeited. |
 | **Account balance**      | Your remaining balance, which is forfeited, and any saved card. |
 | **Access and account**   | API tokens, S3 keys, SSH keys and every way of signing in.      |
 
@@ -216,7 +273,7 @@ Some deletions are final from the moment they are confirmed. When that is the ca
 ## Where to next
 
 <Unordered>
-  <li><a href="/use/console/billing">Billing</a>: your balance and the plan for each product.</li>
+  <li><a href="/use/console/billing">Plans & Billing</a>: your balance and the plan for each product.</li>
   <li><a href="/use/console/support">Help & Support</a>: open a ticket if something isn't working as expected.</li>
   <li><a href="/use/console/getting-started">Getting Started</a>: a refresher on signing in and navigating the console.</li>
 </Unordered>

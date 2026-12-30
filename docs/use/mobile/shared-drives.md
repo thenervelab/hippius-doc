@@ -9,6 +9,7 @@ description: Share a drive or a single folder from the Hippius mobile app, invit
 import Ordered from '@site/src/components/Ordered';
 import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
+import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
@@ -16,9 +17,16 @@ A shared drive lets a group of people work in the same encrypted files, each sig
 
 Every drive belongs to one person, its owner, who decides who gets in and what each person can do. In the app, each drive under **Drive** → **My drives** is a drive you can share, as a whole or one folder at a time.
 
-Everything stays end-to-end encrypted. The people you invite get the key to the drive, and we never see it.
+Everything stays end-to-end encrypted. The people you invite get the key to the drive. We never see it.
 
 If you only want to send a file or folder to someone without a Hippius account, a [shared link](/use/mobile/shared-links) is the simpler choice.
+
+## Before you start {#before-you-start}
+
+<Unordered>
+  <li><strong>To share a drive or a folder</strong>, you need the Plus, Max or Scale plan. Plus lets up to 3 people into each drive, Max up to 8 and Scale up to 20, not counting you. Free and Starter can't share a drive. The app doesn't sell plans: subscribe on <strong>Storage &amp; Plan</strong> at <a href="https://drive.hippius.com/billing">drive.hippius.com/billing</a>. See <a href="/use/mobile/plans">Plans and Storage</a>.</li>
+  <li><strong>To join a drive</strong> someone shares with you, any plan works, including Free. You need your own Hippius account and your <a href="/use/mobile/settings#unlock-password">unlock password</a>.</li>
+</Unordered>
 
 ## Who can do what
 
@@ -27,8 +35,8 @@ When you let someone into a whole drive, you give them one of three roles:
 | Role | What they can do |
 |---|---|
 | **Viewer** | Open and download files. |
-| **Editor** | Open, download, upload, rename and delete files. |
-| **Manager** | Everything an Editor can do, plus invite people, change their roles, remove them and revoke links. |
+| **Editor** | Open, download, upload, rename and delete files. Their deletes go to the drive's Trash, and they can restore from it. |
+| **Manager** | Everything an Editor can do, plus invite people, change their roles, remove them, revoke links, delete items forever and empty the drive's Trash. |
 
 A single folder can be shared as **Viewer** or **Editor**. The drive's owner and its Managers look after who has it.
 
@@ -79,6 +87,8 @@ The **People** screen lists everyone who can get in. Open it from **Manage** bes
   <li><strong>Links</strong>: invite links that still work.</li>
 </Unordered>
 
+<Screenshot src="/img/mobile/shared-drives/people.png" alt="The People screen for a drive: you as Owner, then each person with their role, and the Invite button" dark raw phone />
+
 Tap a row to act on it. If you own the drive or are one of its Managers, you can:
 
 <Unordered>
@@ -106,7 +116,9 @@ Once you've joined, the drive appears on the **Shared** tab.
 
 ## The Shared tab {#the-shared-tab}
 
-**Shared** in Drive lists the drives other people share with you and the drives you share. The chips at the top switch between **All**, **Shared with you** and **Shared by you**.
+**Shared** in Drive lists the drives other people share with you and the drives you share. The chips at the top switch between them and count each, such as **All 5**, **Shared with you 3** and **Shared by you 2**.
+
+<Screenshot src="/img/mobile/shared.png" alt="The Shared tab with Share a drive, the All, Shared with you and Shared by you chips, drives shared with you and drives you share with Manage, and Your share links" dark raw phone />
 
 <Unordered>
   <li>A drive shared with you shows its owner and your role. Tap it to open it.</li>
@@ -114,7 +126,7 @@ Once you've joined, the drive appears on the **Shared** tab.
   <li><strong>Your share links</strong>, at the bottom, opens the <a href="/use/mobile/shared-links#seeing-and-revoking-your-links">Shared Links</a> you made for people without an account.</li>
 </Unordered>
 
-If your Drive plan doesn't include sharing, **Share a drive** isn't offered. Drives other people share with you still list and open as usual, on any plan. Which plans include sharing is explained in the [console guide](/use/console/shared-drives).
+If your Drive plan doesn't include sharing, **Share a drive** isn't offered. Drives other people share with you still list and open as usual, on any plan. Sharing needs Plus, Max or Scale (see [Before you start](#before-you-start)). If a drive already has as many people as its plan allows, inviting someone says **This drive is full.**
 
 ## Working in a shared drive
 
@@ -125,9 +137,21 @@ A shared drive works much like your own. What you can do depends on your role:
   <li><strong>Editors and Managers</strong> can also upload, create folders, rename and delete, and select several items at once. You can send files to a shared drive from other apps too. See <a href="/use/mobile/drive#from-other-apps">From other apps</a>.</li>
 </Unordered>
 
-Some things only work in your own drives: moving files, keeping them [available offline](/use/mobile/drive#offline-files), and creating share links. To move files into or out of a shared drive, use [Move to… in the console](/use/console/drive#moving-files-and-folders).
+Some things only work in your own drives: moving files, keeping them [available offline](/use/mobile/drive#offline-files), and creating share links. To move files into or out of a shared drive, use Move to… in [Hippius Drive on the web](/use/drive/web/files#moving-files-and-folders).
 
 If an upload is refused, the app says why, for example because your role doesn't allow it. A drive can also become **Read-only** for a while because of its owner's account. Everything still opens, but nothing new can be added until the owner sorts it out.
+
+### Trash in a shared drive {#trash-in-a-shared-drive}
+
+When an Editor or Manager deletes something in a shared drive, it goes to that drive's Trash, not their own. Open it with **Trash** in the drive's **…** menu.
+
+<Unordered>
+  <li><strong>Editors and Managers</strong> can see the drive's Trash and restore from it. An Editor of a single shared folder sees only what was deleted from that folder.</li>
+  <li><strong>Only the owner and Managers</strong> can delete forever and empty the drive's Trash.</li>
+  <li><strong>Viewers</strong> have no Trash, since they can't delete.</li>
+</Unordered>
+
+Items stay in Trash for 30 days, and count toward the owner's storage until they are deleted forever. See [Trash](/use/mobile/drive#trash).
 
 ## Leaving a drive or folder
 
@@ -140,6 +164,6 @@ The same menu has **Report**, to tell us about a drive that breaks the rules.
 <Unordered>
   <li><a href="/use/mobile/drive">Your Files</a>: browse, upload and organise.</li>
   <li><a href="/use/mobile/shared-links">Sharing Files</a>: send a file or folder to someone without a Hippius account.</li>
-  <li><a href="/use/console/shared-drives">Shared Drives in the console</a>: the same drives in your browser, with plan details.</li>
+  <li><a href="/use/drive/web/shared-drives">Shared drives in Hippius Drive on the web</a>: the same drives in your browser.</li>
   <li><a href="/use/desktop/shared-drives">Shared Drives in the desktop app</a>: share drives and sync the ones shared with you on your computer.</li>
 </Unordered>

@@ -17,7 +17,7 @@ The bridge moves tokens between the **Bittensor** network (Alpha) and the **Hipp
 
 You bridge from the **Bridge Tokens** panel on the [Wallet](/use/console/wallet) page, above **Stake hAlpha**.
 
-<Screenshot src="/img/console/wallet/bridge-dialog.png" alt="Bridge dialog" dark />
+<Screenshot src="/img/console/wallet/bridge-dialog.png" alt="The Bridge to hAlpha dialog with the minimum, both balances and the estimated time" dark raw />
 
 Before you start, here is what we ask of every bridge:
 
@@ -43,6 +43,8 @@ Bridging is the first half. [Fund Your Account with Alpha](/use/console/fund-wit
   <li><strong>Bridge hAlpha to Alpha</strong>: sends tokens back out to Bittensor.</li>
 </Unordered>
 
+The dialog opens on **Bridge to hAlpha**. The arrows between the two boxes switch it to **Bridge to Alpha**, and back.
+
 Enter an amount and we show you the estimated time and gas before you commit to anything.
 
 ## Bridging Alpha to hAlpha
@@ -51,7 +53,7 @@ This is the more involved direction, because the work happens on Bittensor and n
 
 <Ordered>
   <li>Click <BgStyledText>Bridge Tokens</BgStyledText> on the Wallet page.</li>
-  <li>Choose <strong>Bridge Alpha to hAlpha</strong>.</li>
+  <li>Check that the title reads <strong>Bridge to hAlpha</strong>. If it doesn't, click the arrows between the two boxes.</li>
   <li>Enter the amount. It must be at least 15 Alpha.</li>
   <li>Click <BgStyledText>Bridge</BgStyledText>.</li>
   <li>Read the <strong>Before you bridge</strong> panel and tick <BgStyledText>I understand and accept these risks</BgStyledText>. We ask for this on every single bridge, not just the first.</li>
@@ -99,7 +101,7 @@ The Bittensor side is paid for in TAO, not Alpha. If you see *"Failed to add esc
 This direction is a single signature.
 
 <Ordered>
-  <li>Click <BgStyledText>Bridge Tokens</BgStyledText> and choose <strong>Bridge hAlpha to Alpha</strong>.</li>
+  <li>Click <BgStyledText>Bridge Tokens</BgStyledText>, then the arrows between the two boxes. The title now reads <strong>Bridge to Alpha</strong>.</li>
   <li>Enter the amount. It must be at least 15 hAlpha.</li>
   <li>Click <BgStyledText>Bridge</BgStyledText>, accept the risk disclaimer, then click <BgStyledText>Confirm Bridge</BgStyledText>.</li>
   <li>Approve the signature. We track progress and confirm when the destination chain settles.</li>
@@ -141,7 +143,7 @@ A bridge touches two chains, so each row carries a status, block and extrinsic f
 
 The column to watch is **VOTES**. It counts how many of our guardians have confirmed the transfer, and turns green once it reaches three. Until then the bridge is still in flight, however settled the source chain looks.
 
-<Screenshot src="/img/console/wallet/bridge-tx.png" alt="Bridge transactions tab" dark />
+<Screenshot src="/img/console/wallet/bridge-tx.png" alt="The Bridge Transactions tab with the amount, votes and the state on both chains" dark raw />
 
 ### Following a bridge on the explorer
 

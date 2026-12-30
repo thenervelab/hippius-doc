@@ -113,7 +113,24 @@ DRIVE_FACTS = (
     "https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt",
     "/api/drive/subscription/",
     "10 GiB",
+    "https://drive.hippius.com",
+    "https://docs.hippius.com/use/drive/web",
+    "https://docs.hippius.com/use/captures",
+    "https://docs.hippius.com/use/desktop/trash",
+    "https://docs.hippius.com/use/mobile/drive",
+    "recovery seed",
 )
+
+# Old Drive facts an agent must not be sent to: the desktop app has no wallet or staking,
+# Drive has no "Hippius balance" and no "mnemonic seed", and Hippius Pro is not a Drive plan.
+DRIVE_FORBIDDEN = (
+    "via Desktop App",
+    "Hippius balance",
+    "0.6.4",
+    "mnemonic seed",
+    "includes `100 GiB` Drive",
+)
+FULL = REPO_ROOT / "static" / "llms-full.txt"
 
 # Facts that must stay in the leaf file once it is on the default branch.
 LEAF_FACTS = {
@@ -197,6 +214,12 @@ def page_in_checkout(url: str) -> bool:
             head = candidate.read_text(encoding="utf-8")[:1024]
             if re.search(rf"^slug:\s*/?{re.escape(path)}\s*$", head, MULTILINE := re.MULTILINE):
                 return True
+    # A page whose file name differs from its URL, such as docs/use/drive/web/get-started.md
+    # with `slug: /use/drive/web`.
+    slug_re = re.compile(rf"^slug:\s*/?{re.escape(path)}/?\s*$", re.MULTILINE)
+    for candidate in DOCS.rglob("*.md*"):
+        if slug_re.search(candidate.read_text(encoding="utf-8")[:1024]):
+            return True
     return False
 
 
@@ -229,9 +252,15 @@ def main() -> None:
     for fact in DRIVE_FACTS:
         if fact not in drive_text:
             failures.append(f"llms-drive.txt is missing {fact!r}")
-    for banned in ROOT_FORBIDDEN:
+    for banned in ROOT_FORBIDDEN + DRIVE_FORBIDDEN:
         if banned in drive_text:
             failures.append(f"llms-drive.txt advertises {banned}")
+    if "\u2014" in drive_text or "\u2013" in drive_text:
+        failures.append("llms-drive.txt has an em or en dash")
+    full_text = FULL.read_text()
+    for banned in DRIVE_FORBIDDEN:
+        if banned in full_text:
+            failures.append(f"llms-full.txt advertises {banned}")
 
     all_urls: list[str] = []
     seen_urls: set[str] = set()
