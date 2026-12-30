@@ -1,14 +1,14 @@
 ---
 id: beta-channel
 title: Beta channel
-sidebar_label: Beta Channel
+sidebar_label: Beta channel
 slug: /use/desktop/beta-channel
 description: Join the Hippius Drive desktop beta to get new features before they are fully stabilized, and go back to the stable version whenever you want, from Settings, Updates, Release channel.
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
 
-The desktop app comes on two release channels: **Stable**, which everyone gets by default, and **Beta**, which gets new features first, before they are fully stabilized. You can move between them whenever you like. Your account, files and synced folders stay as they are.
+We ship the desktop app on two release channels: **Stable**, which everyone gets by default, and **Beta**, which gets new features first, before they are fully stabilized. You can move between them whenever you like, and your account, files and synced folders stay as they are.
 
 :::info Before you start
 - You are signed in to the desktop app.
@@ -24,13 +24,13 @@ The desktop app comes on two release channels: **Stable**, which everyone gets b
 | How tested it is | More thoroughly | Less: features are still settling |
 | Version looks like | A plain number | A number ending in `-beta`, such as `0.7.1-beta.2` |
 
-If you rely on Hippius for work you can't afford to interrupt, stay on Stable. You don't need the beta for anything already released: [screenshots and screen recording](/use/captures), for example, are part of the stable app.
+If you rely on Hippius for work you can't afford to interrupt, stay on Stable. You don't need the beta for anything we have already released: [screenshots and screen recording](/use/captures), for example, are part of the stable app.
 
 ## Join the beta {#join}
 
 1. Open **Settings**, then **Updates**.
 2. Under **Release channel**, choose **Beta**.
-3. The dialog **Explore the beta channel** says: "You get the newest features first. They are not fully stabilized, so expect rough edges. You can go back to the stable version at any time in Settings." It ends with the version it will install, for example "Hippius Drive will download 0.7.1-beta.2 and restart." Press **Switch to Beta**.
+3. The dialog **Explore the beta channel** says: "You get the newest features first. They are not fully stabilized, so expect rough edges. You can go back to the stable version at any time in Settings." It ends with the version it will install: "Hippius Drive will download <version> and restart." Press **Switch to Beta**.
 
 On macOS and Windows, the app downloads the beta build ("Downloading… N%"), shows "Installed" and "Hippius Drive will restart now.", and restarts. You don't need to uninstall anything or download a file yourself.
 
@@ -54,7 +54,7 @@ The app downloads the stable build and restarts, the same way joining did.
 
 ## On Linux {#on-linux}
 
-The `.deb` package can't replace itself, so on Linux the dialog's button reads **Open GitHub Releases** instead. It opens the [releases page](https://github.com/thenervelab/hippius-desktop/releases), where you download the `.deb` for the channel you chose and install it the same way you installed the app:
+The `.deb` package can't replace itself, so on Linux the dialog's button reads **Open GitHub Releases** instead. It opens the [releases page](https://github.com/thenervelab/hippius-desktop/releases). Download the `.deb` for the channel you chose and install it the same way you installed the app:
 
 ```bash
 sudo apt install ./Hippius_<version>_amd64.deb
@@ -80,4 +80,4 @@ Switching channels only changes which build of the app you run. It doesn't touch
 
 ## Report something you find {#report}
 
-Finding problems early is the point of the beta. If something looks wrong, tell us through [Help & Support](/use/help-support). Say you are on the beta and give the version shown in **Settings**, **Updates**, so we know which build to look at.
+Finding problems early is the whole point of the beta, so we want to hear from you. If something looks wrong, tell us through [Help & Support](/use/help-support). Say you are on the beta and give the version shown in **Settings**, **Updates**, so we know which build to look at.

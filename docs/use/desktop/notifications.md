@@ -8,7 +8,7 @@ description: Read and clear notifications in the Hippius Drive desktop app from 
 
 import Screenshot from '@site/src/components/Screenshot';
 
-Notifications tell you what happened while you were busy: a sync that finished or failed, a low account balance, new views on your links, and app updates. They are kept on this computer, so you can read them later.
+Notifications tell you what happened while you were busy: a sync that finished or failed, a low account balance, new views on your links, and app updates. The app keeps them on this computer, so you can read them later.
 
 :::info Before you start
 You are signed in to the desktop app. The bell is at the top right of the window, next to **?**. There is no Notifications entry in the sidebar.
@@ -23,11 +23,11 @@ You are signed in to the desktop app. The bell is at the top right of the window
 | **Chat** | Team chat messages and mentions. Team chat isn't in the released app yet, so this switch has no effect for now. |
 | **Link activity** | New views on your shared links. See [Get notified about new views](/use/desktop/shared-links#link-activity). |
 
-App update notices always show. You choose the other kinds in [Settings, Notifications](/use/desktop/settings#notifications). Emails about your links, such as first views and comments, are set in [Emails about your links](/use/desktop/settings#emails-about-your-links).
+You always see app update notices. You choose the other kinds in [Settings, Notifications](/use/desktop/settings#notifications). Emails about your links, such as first views and comments, are set in [Emails about your links](/use/desktop/settings#emails-about-your-links).
 
 ## Check your notifications from the bell {#bell}
 
-Press the bell. A number on it shows how many you haven't read.
+Press the bell. The number on it is how many you haven't read.
 
 - Pick a kind from the menu at the top right of the panel to see only those.
 - **Mark all as read** marks everything as read.
@@ -38,7 +38,7 @@ Press the bell. A number on it shows how many you haven't read.
 
 ## Use the Notifications page {#notifications-page}
 
-The page lists your notifications on the left and the one you select on the right.
+The page lists your notifications on the left and shows the one you select on the right.
 
 - The tabs at the top show **All** or one kind at a time. Only the kinds you turned on in Settings have a tab.
 - **All** and **Unread** switch between every notification and only the ones you haven't read.
@@ -58,7 +58,7 @@ Select a notification to read it in full on the right. A **Drive** notification 
 
 ## Choose what you get {#notification-settings}
 
-Open **Settings**, then **Notifications**, and turn each kind on or off under **In the app**. The change saves at once, and the bell and the page then show only the kinds that are on. The same section has your email choices. See [Settings, Notifications](/use/desktop/settings#notifications).
+Open **Settings**, then **Notifications**, and turn each kind on or off under **In the app**. The change saves at once, and from then on the bell and the page show only the kinds that are on. The same section has your email choices. See [Settings, Notifications](/use/desktop/settings#notifications).
 
 If every kind is off, the bell and the page say "Notifications are off" and "Choose what you want to hear about.", with **Notification settings** to take you there.
 
