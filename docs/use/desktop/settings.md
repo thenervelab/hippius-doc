@@ -1,435 +1,223 @@
 ---
 id: settings
-title: App Settings
-sidebar_label: App Settings
+title: Settings
+sidebar_label: Settings
 slug: /use/desktop/settings
-description: Manage sync folders, screenshot and recording shortcuts, the devices linked to your account, security, notifications, appearance, your API token, and the blockchain RPC endpoint from the Hippius desktop Settings page.
+description: Change how the Hippius Drive desktop app works on this computer. Set the theme, Skip Trash and how long quick links last, choose notifications, manage synced folders and capture settings, back up your recovery seed, unlink devices, update the app and change the RPC endpoint.
 ---
 
-import DocAccordion, { DocAccordionItem } from '@site/src/components/DocAccordion';
-import Ordered from '@site/src/components/Ordered';
-import Unordered from '@site/src/components/Unordered';
-import BgStyledIconWithText from '@site/src/components/BgStyledIconWithText';
-import BgStyledText from '@site/src/components/BgStyledText';
 import Screenshot from '@site/src/components/Screenshot';
 
-The **Settings** page is organized into sections you can open from the left sidebar: **Sync & Storage**, **Screenshots & Recording**, **Devices**, **Security**, **Notifications**, **Billing**, **Appearance**, **Updates**, and **Customize RPC**. Screenshots &amp; Recording only shows on a computer that can take captures. Billing has [its own page](/use/desktop/billing). Each section has a short description and an info (ⓘ) tooltip next to its title.
+Settings is where you change how the desktop app works on this computer. Open it from **Settings** in the sidebar, under **ACCOUNT**, or from the account menu at the bottom of the sidebar.
 
-<DocAccordion defaultValue="sync-storage">
+The sections are listed on the left in three groups:
 
-## Sync & Storage
+- **GENERAL**: [General](#general), [Notifications](#notifications), [Synced folders](#synced-folders), [Screenshots & Recording](#screenshots--recording)
+- **ACCOUNT**: [Security](#security), [Devices](#devices)
+- **APP**: [Updates](#updates), [Network](#network)
 
-<DocAccordionItem value="sync-storage" isFirst> <>
-Sync & Storage
-</>
-<>
+To find a setting fast, press ⌘K (Ctrl+K) or click **Search settings** at the top of the list, and type what you are looking for, such as "dark" or "password". Most switches save as soon as you change them.
 
-    The **Sync & Storage** section lets you set your device name, manage the folders you sync from this device, and sync folders shared from your other devices.
+Your plan, payments and invoices are not in Settings: they are on **Storage & Plan** in the sidebar. See [Storage & Plan](/use/desktop/billing).
 
-    ### Device Name
+## General {#general}
 
-    <p>Your device name appears at the top of the section under <strong>Device Name</strong>. By default it matches your computer's name. It's the label other devices see, so you can tell which device a folder was synced from (it's shown on remote folder cards and when choosing a sync destination).</p>
+The everyday choices: how the app looks, what Delete does, how long quick links last, and this computer's name.
 
-    <Ordered>
-      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>Sync &amp; Storage</strong>.</li>
-      <li>Click <BgStyledText>Edit Name</BgStyledText> under <strong>Device Name</strong>.</li>
-      <li>Type a new name (for example, "Work MacBook"), then click <BgStyledText>Save</BgStyledText> (or <BgStyledText>Cancel</BgStyledText> to keep the current one).</li>
-    </Ordered>
+<Screenshot src="/img/desktop/settings/general.png" alt="Settings, General: Theme with Light, Dark and System; under Files and links, the Skip Trash when deleting switch and Links expire after with 1 day, 7 days, 30 days and Never; under This computer, the Show Share with Hippius in Finder switch and the Device name with an Edit button" dark raw />
 
-    <Screenshot src="/img/desktop/settings/sync-and-storage-settings.png" alt="Sync & Storage settings" dark />
+### Appearance {#appearance}
 
-    ### Local Sync Folders
+**Theme**: **Light**, **Dark**, or **System** to follow your computer. The change applies right away, and only on this computer. You can also switch it from the account menu.
 
-    <p>The <strong>Local Sync Folders</strong> section lists every folder you sync from this device. Each folder syncs independently and shows its own status.</p>
+### Files and links {#files-and-links}
 
-    #### Adding a Folder
+- **Skip Trash when deleting**: off by default. "Items you delete from your own drives are removed for good." What that means for your files, and what still goes to Trash, is in Trash{/* link-todo: /use/desktop/trash */}.
+- **Links expire after**: **1 day**, **7 days**, **30 days** or **Never**. It is **30 days** until you change it. It applies "For links made with Copy link or after a capture", that is, the links the app makes in one click. Links you make in the **Share via link** dialog have their own expiry, chosen in the dialog. See [Share links](/use/desktop/shared-links).
 
-    <Ordered>
-      <li>In <strong>Local Sync Folders</strong>, click <BgStyledText>+ Add Folder</BgStyledText>.</li>
-      <li>Choose a folder on your device.</li>
-      <li>Confirm to add it. Syncing starts automatically.</li>
-    </Ordered>
+### This computer {#this-computer}
 
-    <p>Each local folder card shows:</p>
-    <Unordered>
-      <li>Folder name and a <strong>status badge</strong>: <strong>Syncing</strong> (green), <strong>Paused</strong> (grey), or <strong>Error</strong> (red)</li>
-      <li>Total size, file count, and the last-synced time</li>
-      <li>The full local path</li>
-      <li>A three-dot (⋮) menu of folder actions</li>
-    </Unordered>
+- **Show "Share with Hippius" in Finder** (macOS only): "Right-click a file in your Hippius folder to share it." Turn it off to take the item out of Finder's menu. See [Share from your file manager](/use/desktop/share-from-finder).
+- **Device name**: "Shown on your other devices and on files you upload here." Press the edit button next to the name, type a new one (for example "Work MacBook") and save it. The same name shows in [Devices](#devices) and in a file's **Uploaded from** detail.
 
-    <p>If you haven't added anything yet, the section reads "No Folder Syncing Yet", with a line underneath: "Add a folder to get started with encrypted sync."</p>
+## Notifications {#notifications}
 
-    #### Per-Folder Actions
+Choose what the app tells you about, in the app and by email. Every switch saves as you change it.
 
-    <p>Click the three-dot (⋮) menu on any local folder card (or right-click the card) for these options:</p>
-    <Unordered>
-      <li><strong>Browse Contents</strong>: open a browser to inspect the folder's files.</li>
-      <li><strong>Pause Sync</strong> / <strong>Resume Sync</strong>: pause syncing for this folder, or resume a paused one. Pausing asks you to confirm first.</li>
-      <li><strong>Open in Finder</strong> / <strong>Open in Explorer</strong>: reveal the folder in your operating system's file manager.</li>
-      <li><strong>Remove from Sync</strong>: stop syncing this folder. Your local files stay on your device, and remote files remain on the server.</li>
-      <li><strong>Delete from Server</strong>: permanently delete all remote files for this folder. You must type the folder name to confirm.</li>
-    </Unordered>
+### In the app {#in-the-app}
 
-    <Screenshot src="/img/desktop/settings/settings-folder-menu.png" alt="Folder menu options" dark />
+| Switch | What it covers |
+| --- | --- |
+| **Account balance** | Low balance warnings and completed top ups. |
+| **Drive** | Finished syncs and failures. |
+| **Chat** | Team chat messages and mentions. Team chat isn't in the released app yet, so this switch has no effect for now. |
+| **Link activity** | New views on your shared links. See [Get notified about new views](/use/desktop/shared-links#link-activity). |
 
-    :::danger Deleting from Server is permanent
-    **Delete from Server** permanently removes all remote files for that folder and cannot be undone. You'll be required to type the exact folder name, then click **Delete Permanently**, to confirm.
-    :::
+Only the kinds you turn on show in the bell and on the Notifications page. See [Notifications](/use/desktop/notifications).
 
-    <Screenshot src="/img/desktop/settings/settings-delete-server-dialog.png" alt="Delete from server confirmation" dark />
+<Screenshot src="/img/desktop/settings/settings-notifications.png" alt="Settings, Notifications: In the app switches for Account balance, Drive, Chat and Link activity, then the Email section and the start of Emails about your links" dark raw />
 
-    ### Syncing from Other Devices
+### Email {#email}
 
-    <p>Folders you sync on your other devices appear under <strong>Sync from Other Devices</strong>. Each remote folder card shows the folder name, its total size, file count, last-modified date, and the <strong>device</strong> it was synced from. From here you can pull a folder down to this device.</p>
+**Email notifications** turns all account emails on or off. Under it, choose **Low account balance alerts**, **Zero balance alerts** and **Marketing emails & newsletter** one by one.
 
-    <Ordered>
-      <li>In <strong>Sync from Other Devices</strong>, find the folder you want.</li>
-      <li>Open its three-dot (⋮) menu and choose <BgStyledText>Sync to This Device</BgStyledText>.</li>
-      <li>In the <strong>Choose Destination</strong> dialog, click <BgStyledText>Choose Destination Folder</BgStyledText> and pick a local location.</li>
-      <li>Click <BgStyledText>Start Syncing</BgStyledText> to begin downloading and keeping the folder in sync.</li>
-    </Ordered>
+Emails go to the address of your Apple, Google or GitHub sign-in. If you signed in with an access key, there is no address to write to, and the section says "Sign in with Apple, Google or GitHub to manage email notifications."
 
-    <Screenshot src="/img/desktop/settings/settings-sync-destination-dialog.png" alt="Sync destination dialog" dark />
+### Emails about your links {#emails-about-your-links}
 
-    <p>The remote folder ⋮ menu also offers <strong>Browse Contents</strong> and <strong>Delete from Server</strong>.</p>
+Hippius can email you about your share links and their [insights](/use/captures/insights):
 
-    ### Finder
+- **First views**: when a link is opened for the first time.
+- **Return visits**: when people come back to a link a day or more later.
+- **New comments**: comments are encrypted, so the email says how many, not what they say.
+- **NDA accepted**: when people accept the NDA on a link.
+- **Refused viewers**: when your allow list turns someone away, with a link to let them in.
+- **Summary**: views and comments across all your links, **Weekly**, **Daily** or **Off**.
 
-    <p>On a Mac, the <strong>Finder</strong> card at the bottom of the section has a switch, <strong>Show "Share with Hippius" in Finder</strong>. Turn it on to share files straight from Finder's right-click menu (see <a href="/use/desktop/share-from-finder">Share from Finder</a>), or off to take the item out of the menu. If macOS doesn't let Hippius turn the Finder extension on, the app tells you.</p>
+These switches cover your whole account and are the same on the web. The share dialog's "Email me when any of my links is first opened" is the same switch as **First views**. Link emails need an account with an email address, so an access-key account gets none. More in [Get emails about your links](/use/desktop/shared-links#link-emails).
 
-</>
-</DocAccordionItem>
+<Screenshot src="/img/desktop/captures/settings-link-emails.png" alt="Emails about your links in Settings, Notifications: switches for First views, Return visits, New comments, NDA accepted and Refused viewers, and Summary set to Weekly, with Daily and Off" dark raw />
 
-## Screenshots & Recording
+## Synced folders {#synced-folders}
 
-<DocAccordionItem value="screenshots-recording">
-  <>
-  Screenshots &amp; Recording
-  </>
-  <>
-    <p>Set your capture shortcuts, choose where captures are saved, and decide what happens after each one. This section appears on computers where Hippius can take <a href="/use/captures">screenshots and recordings</a>.</p>
+The folders this computer syncs, under **On this computer**. To add one, press **Sync a folder**, then choose a folder or drop one on the dialog. Its files are encrypted on this computer, then kept in sync with your other devices. You'll see "Folder added. Your sync will start soon." With nothing added yet, the list says "No synced folders yet".
 
-    <Ordered>
-      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>Screenshots &amp; Recording</strong>.</li>
-    </Ordered>
+<Screenshot src="/img/desktop/settings/sync-and-storage-settings.png" alt="Settings, Synced folders: under On this computer, three folders marked Syncing, each with its size, file count, last change and folder path, and a Sync a folder button" dark raw />
 
-    <p>If this computer can take screenshots but not recordings, a note at the bottom of the section says why. On Linux with Wayland, a note explains that screenshots go through your desktop's own screenshot tool.</p>
+Each folder's menu offers:
 
-    ### Shortcuts
+- **Open**: opens it in My Drive.
+- **Pause syncing** or **Resume syncing**. See Pause and resume syncing{/* link-todo: /use/desktop/drive#pause-and-resume */}.
+- **Open in Finder** (**Open in Explorer** on Windows, **Open in file manager** on Linux).
+- **Sync exclusions**: leave files out of sync, on your own drives. See Leave files out of sync{/* link-todo: /use/desktop/drive#sync-exclusions */}.
+- **Stop syncing on this device**: the dialog asks `Stop syncing <name>?` and says its files stay on this computer but are no longer kept up to date. Press **Stop syncing**. Nothing is deleted, online or here.
+- **Leave shared drive**, instead of the item above, for a drive someone shared with you. The dialog `Leave <name>?` says you lose access and it stops syncing. Files already on this computer stay. Press **Leave drive**.
 
-    <p>Two keyboard shortcuts work from any app while Hippius is running, even with its window closed:</p>
-    <Unordered>
-      <li><strong>Recording shortcut</strong>: <BgStyledText>Option Shift Command 2</BgStyledText> on a Mac, <BgStyledText>Ctrl Alt Shift 2</BgStyledText> on Windows and Linux. It opens the capture bar ready to record. Shown on computers where Hippius can record.</li>
-      <li><strong>Screenshot shortcut</strong>: <BgStyledText>Command Shift 2</BgStyledText> on a Mac, <BgStyledText>Ctrl Shift 2</BgStyledText> on Windows and Linux. Drag over an area and let go, and the screenshot is saved and its link copied, in one step.</li>
-    </Unordered>
-    <p>Press either one during a recording to stop it. To pick other keys, click <BgStyledText>Change</BgStyledText> on a card and press the new keys (<BgStyledText>Esc</BgStyledText> cancels). <BgStyledText>Reset</BgStyledText> puts the original keys back, and <BgStyledText>Turn off</BgStyledText> and <BgStyledText>Turn on</BgStyledText> do what they say. Hippius won't let both shortcuts use the same keys, and it refuses keys your system already uses for its own screenshots, such as <BgStyledText>Command Shift 3</BgStyledText> to <BgStyledText>Command Shift 6</BgStyledText> on a Mac or the Print Screen keys.</p>
+<Screenshot src="/img/desktop/settings/settings-folder-menu.png" alt="The menu of the Work folder in Settings, Synced folders, listing Open, Pause syncing, Open in Finder, Sync exclusions and Stop syncing on this device" dark raw />
 
-    :::note On Linux with Wayland
-    Apps can't grab keys there on their own, so each card shows a short command to add as a custom shortcut in your desktop's keyboard settings. The shortcut then works even when Hippius is closed: Hippius starts and opens the capture as soon as you're signed in. On the beta channel, Hippius can also ask desktops that support it to set up the screenshot shortcut for you, and your desktop may ask you to confirm.
-    :::
+To delete a drive and everything in it, or to sync a drive from another computer, use the drive's menu in **My Drive**. See Stop syncing or delete a drive{/* link-todo: /use/desktop/drive#stop-syncing-or-delete */} and Sync a drive from another computer{/* link-todo: /use/desktop/drive#sync-to-this-computer */}.
 
-    ### Capture folder
+<Screenshot src="/img/desktop/settings/settings-delete-server-dialog.png" alt="The Delete drive forever dialog for Work: every file in it is deleted for good and drives don't go to Trash, share links to its files keep working with an Open Shared Links link, a field to type the name to confirm, and Cancel and Delete forever buttons" dark raw />
 
-    <p>Shows where your screenshots and recordings are kept on this computer. That folder is backed up as your captures drive, the same drive the console uses. Click <BgStyledText>Show in Finder</BgStyledText> (<BgStyledText>Show in folder</BgStyledText> on Windows and Linux) to open it.</p>
+<Screenshot src="/img/desktop/settings/settings-sync-destination-dialog.png" alt="The Sync Studio Projects to this computer dialog, with No folder chosen and a Choose folder button, a line saying the drive comes from STUDIO-PC with its file count and size, and Cancel and Start syncing buttons" dark raw />
 
-    <p>Click <BgStyledText>Change</BgStyledText> to save new captures somewhere else, any folder with any name, including a folder inside one of your drives. The captures you already took stay where they are.</p>
+## Screenshots & Recording {#screenshots--recording}
 
-    <p>Your first capture asks where to keep captures and suggests a folder called <code>hippius-captures</code> in Documents. If you haven't taken one yet, <BgStyledText>Set up</BgStyledText> lets you choose now. See <a href="/use/captures#choose-where-captures-are-saved">Choose where captures are saved</a>.</p>
+Your capture shortcuts, where captures are saved, and what happens after each one. This section shows only on a computer where Hippius can take [screenshots and recordings](/use/captures). If this computer can take screenshots but not recordings, a **Screen recording** row says why.
 
-    <Screenshot src="/img/desktop/captures/settings-captures.png" alt="The Screenshots and Recording settings with both shortcuts, the capture folder in Documents › hippius-captures, and the after-capture switches" dark raw />
+<Screenshot src="/img/desktop/captures/settings-captures.png" alt="Settings, Screenshots and Recording: the Recording shortcut and Screenshot shortcut with Change buttons, the Capture folder in Documents, hippius-captures, the Also save a copy to the Desktop switch, When saving an edited image, and Copy a share link after capture" dark raw />
 
-    ### After a capture
+### Shortcuts
 
-    <p>All of these start on except <strong>Record system audio</strong>, and most are also in the capture bar's <strong>Options</strong> menu. Changing them in either place changes both.</p>
-    <Unordered>
-      <li><strong>Copy a share link after capture</strong>: each screenshot and recording gets a public link that is copied once it's uploaded. Turn it off and captures are only saved to your drive, so you can share them later. See <a href="/use/captures/share-links">Share links for captures</a>.</li>
-      <li><strong>Open the link in your browser</strong>, while links are being made: opens each capture's link as soon as it's ready, so you can check it.</li>
-      <li><strong>Show a preview in chats</strong>: when you paste a capture's link into a chat, it shows the screenshot or the recording's first frame. The preview picture and file name aren't encrypted. See <a href="/use/captures/share-links#a-preview-when-you-paste-the-link-in-a-chat">chat previews</a>.</li>
-      <li><strong>Track views, comments and reactions</strong>: links to your screenshots and recordings count views and watch time and let viewers comment and react. You can still turn any of it off for a single link. On the Free plan it's marked as a paid feature and starts off. See <a href="/use/captures/insights">Insights, comments and reactions</a>.</li>
-      <li><strong>Recording countdown</strong>: none, 3 seconds or 5 seconds between pressing Record and the recording starting.</li>
-      <li><strong>Record system audio</strong>: adds what your computer plays to recordings, where your computer supports it. With speakers your voice may be recorded twice, and headphones avoid that.</li>
-    </Unordered>
+- **Screenshot shortcut**: ⌘⇧2 (Ctrl+Shift+2). "From any app, drag over an area to capture it and copy its link."
+- **Recording shortcut**: ⌥⇧⌘2 (Ctrl+Alt+Shift+2). "From any app, open the capture bar ready to record. Press again to stop." Shown where Hippius can record.
 
-    ### When saving an edited image
+Press **Change** and then the new keys to pick others (Esc cancels). **Turn off** and **Turn on** do what they say. Hippius won't let both shortcuts use the same keys, and refuses keys your system already uses for its own screenshots.
 
-    <p>What <strong>Save</strong> does in the <a href="/use/captures/edit">screenshot editor</a>: <strong>Ask</strong> each time, always <strong>Save a copy</strong> next to the original, or always <strong>Replace the original</strong>.</p>
+:::note On Linux with Wayland
+Apps can't grab keys there on their own, so each shortcut shows a short command to add as a custom shortcut in your desktop's keyboard settings. Some desktops ask you to confirm the screenshot shortcut instead.
+:::
 
-</>
-</DocAccordionItem>
+### Saving
 
-{/*
-  ───────────────────────────────────────────────────────────────────────
-  WALLETS SECTION: hidden while the wallet feature is gated off in the
-  desktop app (WALLET_FEATURE_ENABLED = false in app/lib/featureFlags.ts).
-  Preserved for future release: to restore, delete this comment wrapper
-  (this opening line and the closing line at the bottom of the section),
-  and re-add **Wallets** to the sidebar list in the intro paragraph above.
-  ───────────────────────────────────────────────────────────────────────
+- **Capture folder**: where screenshots and recordings are kept on this computer. **Show in Finder** (**Show in folder** on Windows and Linux) opens it. **Change** saves new captures to another folder, any name, even a folder inside one of your drives; the captures you already took stay where they are. Before your first capture the button reads **Set up**, and the first capture suggests a folder called `hippius-captures` in Documents. See [Choose where captures are saved](/use/captures#choose-where-captures-are-saved).
+- **Also save a copy to the Desktop**: off by default. Every screenshot is also copied to your Desktop, as well as the one in your drive.
+- **Include recordings**: off by default, and only once the switch above is on. Recordings can be large.
+- **When saving an edited image**: what **Save** does in the [screenshot editor](/use/captures/edit): **Ask**, **Save a copy** or **Replace**.
 
-## Wallets
+### Sharing
 
-<DocAccordionItem value="wallets">
-  <>
-  Wallets
-  </>
-  <>
-    <p>The <strong>Wallets</strong> section manages the local wallets stored on this device: "Switch between them, rename, export a backup, or remove ones you no longer use."</p>
+These start on, except where your plan doesn't include them. Most are also in the capture bar's **Options** menu, and changing them in either place changes both.
 
-    <Ordered>
-      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>Wallets</strong>.</li>
-    </Ordered>
+- **Copy a share link after capture**: each capture gets a link that anyone can view, copied once it's uploaded. Turn it off and captures are only saved to your drive, so you can share them later. The link lasts as long as **Links expire after** in [General](#files-and-links) says. See [Share links for captures](/use/captures/share-links).
+- **Open the link in your browser**: opens each capture's link as soon as it's ready. Needs the switch above.
+- **Show a preview in chats**: a pasted link shows the picture. The preview picture and file name aren't encrypted. See [chat previews](/use/captures/share-links#a-preview-when-you-paste-the-link-in-a-chat).
+- **Track views, comments and reactions**: links to your captures count how many people view them and for how long, and let viewers comment and react. On paid Drive plans. On the Free plan it is marked as a paid feature and stays off. See [Insights, comments and reactions](/use/captures/insights).
 
-    <p>The table lists each wallet with its <strong>Wallet</strong> name (with an <strong>Active</strong> badge on the current one), full <strong>Address</strong> (with a copy button), and the date it was <strong>Added</strong>. Use <BgStyledText>Create wallet</BgStyledText> or <BgStyledText>Import</BgStyledText> in the header to add more.</p>
+### Recording
 
-    <p>Each row's three-dot (⋮) menu offers <strong>Set as active</strong>, <strong>Copy address</strong>, <strong>View on Hipstats</strong>, <strong>Export backup</strong>, <strong>Rename</strong>, and <strong>Delete</strong>.</p>
+- **Countdown**: **None**, **3 seconds** or **5 seconds** after you press Record. 3 seconds until you change it.
+- **Record system audio**: off by default. Adds what your computer plays, where your computer supports it. Use headphones so your voice isn't recorded twice.
 
-    <Screenshot src="/img/desktop/wallet/wallet-settings.png" alt="Wallet settings" dark />
+## Security {#security}
 
-    :::note
-    Here you can create, import, export backups, rename, and delete the local wallets stored on this device. Renaming or deleting a wallet here only affects what's stored on this device; the underlying account on Hippius is unchanged. Always export a backup before deleting.
-    :::
+Your account address, your recovery seed and your unlock password.
 
-</>
-</DocAccordionItem>
+<Screenshot src="/img/desktop/settings/security-settings-tab.png" alt="Settings, Security: the Account address with Copy and View on Hipstats, Recovery seed with a Back up button, and Unlock password, set, with a Change button" dark raw />
 
-  ───────────────────────────────────────────────────────────────────────
-*/}
+### Account {#account}
+
+**Account address** shows the address of your Hippius account. **Copy** copies it ("Address copied"), and **View on Hipstats** opens it on Hipstats.
+
+### Back up your recovery seed {#recovery-seed}
+
+Your **recovery seed** is the 12 words that belong to your account. If you lose it and forget your unlock password, you lose your encrypted files for good. Nobody can recover it for you, not even us.
+
+1. Under **Encryption**, press **Back up** on the **Recovery seed** row.
+2. The dialog **Secure your recovery seed** lists how to keep it safe: on paper, a second copy in another place, never shared (not even with support), never in email, cloud storage or a photo. Press **Show my recovery seed**.
+3. In **Your recovery seed**, press **Show the words** and write down each word in order. You can also press **Copy**, or press **Encrypted file** and then **Save encrypted file** to save the words as a password-protected ZIP file where you choose. That password needs at least 8 characters. Keep the file and its password apart.
+4. Press **I have written it down**.
+
+You're done when the dialog closes. Hide the words again before you step away.
+
+:::warning
+Anyone with your recovery seed can open your files. Never type it into a website or send it to anyone, including Hippius support.
+:::
+
+### Unlock password {#unlock-password}
+
+The row says whether your unlock password is set, and opens your files on the web and on other computers. Press **Set** to create one, or **Change** to change it. The steps, rules and messages are in [Your unlock password](/use/desktop/drive#unlock-password).
+
+<Screenshot src="/img/desktop/change-unlock-password-dialog.png" alt="The Change unlock password dialog with fields for Current password, New password and Confirm new password, a Forgot current password link, and Cancel and Change password buttons" dark raw />
 
 ## Devices {#devices}
 
-<DocAccordionItem value="devices">
-  <>
-  Devices
-  </>
-  <>
-    <p>The <strong>Devices</strong> section lists the phones and computers linked to your account: "Phones and computers linked to your account." Every phone with the <a href="/use/mobile/getting-started">mobile app</a> and every computer with the desktop app that has signed in is here, with its name, what it is, and when it was last active.</p>
+The phones and computers linked to your account. Every phone with the [mobile app](/use/mobile/getting-started) and every computer with the desktop app that has signed in is listed, with its name, what it is and when it was last active ("Active today").
 
-    <Ordered>
-      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>Devices</strong>.</li>
-    </Ordered>
+This computer comes first, marked **This device**. It is added the first time you sign in. It has no **Unlink** here, and signing out doesn't remove it: it stays in the list, and signing in again is the same computer. To remove it, unlink it from **Devices** on your phone, another computer or [drive.hippius.com](https://drive.hippius.com).
 
-    <p>This computer comes first, marked <strong>This device</strong>. It is added the first time you sign in. It has no Unlink here, and signing out of the app doesn't remove it: it stays in the list, and signing in again is the same computer. To remove it, unlink it from <strong>Devices</strong> on your phone, on another computer or in the <a href="/use/console/settings#devices">web console</a>. If the app is still signed in, it then signs out by itself (see below).</p>
+<Screenshot src="/img/desktop/settings/devices.png" alt="Settings, Devices: this computer first, marked This device, then a phone and another computer, each with its system, when it was last active and an Unlink button" dark raw />
 
-    <Screenshot src="/img/desktop/settings/devices.png" alt="The Devices section with this computer and a phone" dark raw />
+### Unlink a device {#unlink-a-device}
 
-    ### Unlinking a device
+To remove a phone or computer you no longer use, press **Unlink** on its row. The dialog `Unlink <name>?` says what will happen. Press **Unlink** to confirm. You'll see `"<name>" unlinked`.
 
-    <p>To remove a phone or computer you no longer use, click <BgStyledText>Unlink</BgStyledText> on its row, read what will happen, then click <BgStyledText>Unlink</BgStyledText> to confirm.</p>
+- **A phone**: files kept offline on it are deleted from it, and Camera Uploads stops on it.
+- **A computer**: it's signed out the next time it's open and online, and stops syncing.
 
-    <Unordered>
-      <li><strong>A phone</strong> is signed out the next time it opens the app with a connection. The files it kept offline are deleted from it, and Camera Uploads stops on it.</li>
-      <li><strong>A computer</strong> is signed out the next time the desktop app is open and online, and stops syncing.</li>
-    </Unordered>
+Everything the device uploaded stays in your drive. Sign in on it again any time to link it back, and a phone's backup carries on where it left off.
 
-    <p>Everything the device uploaded stays in your Drive. Sign in on it again anytime to link it back, and a phone's Camera Uploads backup carries on where it left off.</p>
+### When this computer is unlinked {#when-this-computer-is-unlinked}
 
-    ### When this computer is unlinked
+If you unlink this computer from somewhere else, the app signs out the next time it is open and online, and the sign-in screen says **This computer was unlinked**. Sign in again to link it back. The files in your synced folders on this computer are not touched.
 
-    <p>If you unlink this computer from your phone or another computer, the app signs out the next time it is open and online. The sign in screen then says <strong>This computer was unlinked</strong>. Sign in again to link it back. The files in your sync folders on this computer are not touched, and everything it uploaded stays in your Drive.</p>
+## Updates {#updates}
 
-    <p>The <strong>Uploaded from</strong> row in a file's <a href="/use/desktop/drive#file-details">details</a> uses the same device names.</p>
+Which version you run, and which builds this computer gets.
 
-</>
-</DocAccordionItem>
+- Under **App updates**, the first row shows the version you run, for example "Version 0.7.0", with **Check for updates** to look for a newer one now.
+- **Release channel**: **Stable** (the default) or **Beta**. "The beta channel gets new features first, before they are fully stabilized." When a beta is out, the line ends with its version, for example "Currently publishing 0.7.1-beta.2." Choosing the other one opens a dialog to confirm. See [Beta channel](/use/desktop/beta-channel).
 
-## Security
+On macOS and Windows, the app downloads the update and restarts. On Linux it can't install a new version by itself: download the new `.deb` from the [releases page](https://github.com/thenervelab/hippius-desktop/releases) and install it the same way you installed the app.
 
-<DocAccordionItem value="security">
-  <>
-  Security
-  </>
-  <>
-    <p>The <strong>Security</strong> section lets you back up your mnemonic seed and set or change your unlock password: "Backup your mnemonic seed and set an unlock password to access your encrypted files on other devices."</p>
+<Screenshot src="/img/desktop/settings/updates.png" alt="Settings, Updates: the installed version with a Check for updates button, and Release channel with Stable selected and Beta" dark raw />
 
-    <Ordered>
-      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>Security</strong>.</li>
-    </Ordered>
+## Network {#network}
 
-    <Screenshot src="/img/desktop/settings/security-settings-tab.png" alt="Security settings tab" dark />
+**RPC endpoint** is the address Hippius uses to reach the blockchain. The default is `wss://rpc.hippius.network`. Change it only to use a provider you trust or your own node, for example to improve speed in your region.
 
-    ### Mnemonic Seed Backup
+1. Under **Blockchain**, press the edit button on **RPC endpoint** and enter the new address. It must start with `wss://`. Plain `ws://` works only for a node on this computer (localhost).
+2. Press **Save changes**. The app checks that the endpoint answers first.
+3. In the **Confirm RPC endpoint** dialog, press **Update & Restart**. The app restarts to use it.
 
-    <p>Your <strong>mnemonic seed</strong> is the only way to restore access to your wallet and encrypted files. Click <BgStyledText>Backup Mnemonic Seed</BgStyledText> to start the backup.</p>
+To go back, enter `wss://rpc.hippius.network` again the same way.
 
-    :::danger Keep your mnemonic key secure
-    If you lose your mnemonic seed, you will permanently lose access to your encrypted files. There is no way to recover it.
-    :::
+| What you see | What to do |
+| --- | --- |
+| "Invalid endpoint format. The URL must start with ws:// or wss://." | Check the address. Use `wss://` for any node that is not on this computer. |
+| "Plaintext ws:// is only allowed for localhost. Use wss:// for remote nodes." | Change `ws://` to `wss://`. |
+| "Connection refused. The server might be down or not accepting connections." | Check the address and that the node is running. |
+| "Connection timed out. The server might be too slow to respond or unreachable." | Try again, or use another endpoint. |
+| "SSL/TLS certificate error. The connection is not secure or the certificate is invalid." | The node's certificate is not valid. Use a provider you trust. |
 
-    #### Backup Flow
-
-    <p>The backup runs in two steps:</p>
-
-    <Ordered>
-      <li><strong>Secure Your Mnemonic Seed</strong>: review the best-practice tips (write it on paper, store it somewhere safe, never share it, keep copies in multiple secure locations, and never store it in email, cloud, or screenshots). Click <BgStyledText>I Understand, Show My Mnemonic Seed</BgStyledText>.</li>
-      <li><strong>Your Mnemonic Seed</strong>: your seed phrase is shown (blurred until you click <BgStyledText>Show</BgStyledText>). You can <BgStyledText>Copy</BgStyledText> it (the clipboard is auto-cleared after 30 seconds) or click <BgStyledText>Download Encrypted Backup</BgStyledText> to save a password-protected ZIP. When you're done, click <BgStyledText>I Have Written It Down</BgStyledText>.</li>
-    </Ordered>
-
-    :::tip Encrypted backup
-    Choosing **Download Encrypted Backup** lets you protect your seed with a password (minimum 8 characters) and save it as a ZIP in your Downloads folder. Keep both the file and that password safe.
-    :::
-
-    ### Unlock Password
-
-    <p>Your <strong>unlock password</strong> protects your encrypted files when previewing or downloading them on other devices and on the <a href="https://console.hippius.com">Hippius Console</a>. For how it works, see the <a href="/use/desktop/drive#unlock-password">Unlock Password</a> section in the Drive guide.</p>
-
-    <p>If you haven't set one yet, the row shows <BgStyledText>Set Unlock Password</BgStyledText>. Once it's set, the row reads "Your unlock password is set. You can change it at any time."</p>
-
-    #### Changing Your Unlock Password
-
-    <Ordered>
-      <li>Click <BgStyledText>Change Unlock Password</BgStyledText>.</li>
-      <li>Enter your <strong>current password</strong>.</li>
-      <li>Choose a <strong>new password</strong> (a strength meter helps you pick a strong one) and confirm it.</li>
-      <li>Click <BgStyledText>Change password</BgStyledText>.</li>
-    </Ordered>
-
-    <Screenshot src="/img/desktop/change-unlock-password-dialog.png" alt="Change unlock password dialog" dark />
-
-    <p>Changing the password re-encrypts the sealed backup on the server. Your mnemonic seed and the files on your desktop app are not affected.</p>
-
-</>
-</DocAccordionItem>
-
-## Notifications
-
-<DocAccordionItem value="notifications">
-  <>
-   Notifications
-  </>
-  <>
-    <p>Choose which updates Hippius sends you, in the app and by email.</p>
-
-    <Ordered>
-      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>Notifications</strong>.</li>
-    </Ordered>
-
-    ### Notification Preferences
-
-    <p>Under <strong>Notification Preferences</strong>, each in-app notification type has a checkbox and an <strong>On</strong> / <strong>Off</strong> badge:</p>
-    <Unordered>
-      <li><strong>Credits</strong>: "Notifications for account credits, including low balance warnings and credit additions."</li>
-      <li><strong>Drive</strong>: "Notifications for file operations including sync completion and failures."</li>
-      <li><strong>Link activity</strong>: "Desktop notifications when your shared links get new views." On unless you turn it off. See <a href="/use/desktop/shared-links#link-activity">Get notified about new views</a>.</li>
-    </Unordered>
-
-    <Screenshot src="/img/desktop/settings/settings-notifications.png" alt="Notifications screen" dark />
-
-    ### Email Notification
-
-    <p>The <strong>Email Notification</strong> card depends on how you signed in:</p>
-    <Unordered>
-      <li>If you signed in with an access key, the card reads "Sign in with Google, GitHub, or Email to manage email notifications." There is no email sign-in; the card means Google, GitHub or Apple.</li>
-      <li>If you signed in with Google, GitHub or Apple, a <strong>Receive Email Notifications</strong> toggle appears with sub-options: <strong>Low account balance alerts</strong>, <strong>Zero balance alerts</strong>, and <strong>Marketing emails &amp; newsletter</strong>.</li>
-    </Unordered>
-
-    <p>After changing anything, click <BgStyledText>Save Changes</BgStyledText> (or <BgStyledText>Cancel</BgStyledText> to discard). These buttons stay disabled until you have unsaved changes.</p>
-
-    <Screenshot src="/img/desktop/settings/email-preference.png" alt="Email notification preferences" dark />
-
-    ### Emails about your links
-
-    <p>This card lets Hippius email you about your share links and their <a href="/use/captures/insights">Insights</a>: <strong>First views</strong> when a link is opened for the first time, <strong>Return visits</strong> when people come back a day or more later, <strong>New comments</strong> when people comment (the email says how many, since comments are encrypted), <strong>NDA accepted</strong> when someone accepts the NDA on a link, <strong>Refused viewers</strong> when your allow list turns someone away, and a <strong>Summary</strong> of views and comments, weekly, daily or off. These switches cover your whole account, and the share dialog's <strong>Email me when any link is first opened</strong> is the same as First views. You can choose the same emails in the console. If you signed in with an access key, the card asks you to sign in with Google or Apple instead, because there is no email address to write to. More in <a href="/use/desktop/shared-links#link-emails">Get emails about your links</a>.</p>
-
-    <Screenshot src="/img/desktop/captures/settings-link-emails.png" alt="Emails about your links with First views, New comments and a weekly Summary" dark raw />
-
-</>
-</DocAccordionItem>
-
-## Appearance
-
-<DocAccordionItem value="appearance">
-  <>
-  Appearance
-  </>
-  <>
-    <p>The <strong>Appearance</strong> section controls how Hippius looks on this device: "Personalize how Hippius looks on this device."</p>
-
-    <Ordered>
-      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>Appearance</strong>.</li>
-    </Ordered>
-
-    ### Theme
-
-    <p>Under <strong>Theme</strong>, pick the look you want: <strong>Light</strong>, <strong>Dark</strong>, or <strong>System</strong> to follow your operating system. The change applies right away.</p>
-
-    :::note
-    Your theme choice is stored locally, so it only affects this device. Your other devices and the <a href="https://console.hippius.com">Hippius Console</a> keep their own setting.
-    :::
-
-    <Screenshot src="/img/desktop/settings/appearance-settings.png" alt="Appearance screen" dark />
-
-
-</>
-</DocAccordionItem>
-
-## Updates
-
-<DocAccordionItem value="updates">
-  <>
-  Updates
-  </>
-  <>
-    <p>The <strong>Updates</strong> section shows which release channel this computer is on and lets you change it. Under <strong>Release channel</strong>, pick <strong>Stable</strong> (the default) or <strong>Beta</strong>, which gets new features first, before they are fully stabilized. Hippius asks you to confirm before it switches. See <a href="/use/desktop/beta-channel">Beta Channel</a> for what changes and what doesn't.</p>
-
-    <p>On macOS and Windows, Hippius downloads the new build and restarts. On Linux it can't install a new version by itself: it points you to the releases page, where you download the new package and install it with your package manager.</p>
-
-</>
-</DocAccordionItem>
-
-{/* The API Token section is hidden in the app for now. Restore this block when it comes back.
-
-## API Token
-
-<DocAccordionItem value="api-token">
-  <>
-  API Token
-  </>
-  <>
-    <p>The <strong>API Token</strong> section gives you the token that authenticates API requests to the Hippius platform: "Manage your API token for secure file operations and delegated access."</p>
-
-    <Ordered>
-      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>API Token</strong>.</li>
-      <li>Under <strong>API Token</strong>, use the eye icon to reveal the token and the copy icon to copy it.</li>
-      <li>Use <strong>API Token Usage Example</strong> as a reference: it shows the <code>Authorization: Token &lt;token&gt;</code> header, which you can copy directly.</li>
-    </Ordered>
-
-    <p>Include this header in your API requests to access storage control, file upload, and other authenticated endpoints.</p>
-
-    :::warning Keep your API key secure
-    Never share your API token with anyone. It provides full access to your account and should be treated like a password.
-    :::
-
-    <Screenshot src="/img/desktop/settings/settings-api-token.png" alt="API token screen" dark />
-
-</>
-</DocAccordionItem>
-
-*/}
-
-## Customize RPC
-
-<DocAccordionItem value="customize-rpc">
-  <>
-  Customize RPC
-  </>
-  <>
-    <p>The <strong>RPC Setting</strong> section controls which blockchain endpoint the app connects to: "Customize your connection by updating the blockchain RPC endpoint." The default is <code>wss://rpc.hippius.network</code>. A custom endpoint can improve performance in some regions or point at your own node. Only use a provider you trust.</p>
-
-    <Ordered>
-      <li>Click on <BgStyledIconWithText text="Settings" icon="Settings" />, then open <strong>Customize RPC</strong>.</li>
-      <li>Edit the value in the <strong>RPC Endpoint</strong> field (it must start with <code>ws://</code> or <code>wss://</code>).</li>
-      <li>Click <BgStyledText>Save Changes</BgStyledText>. The app verifies the endpoint is reachable before applying it.</li>
-      <li>Confirm in the <strong>Confirm RPC Endpoint</strong> dialog by clicking <BgStyledText>Update &amp; Restart</BgStyledText>.</li>
-    </Ordered>
-
-    :::note The app restarts
-    Changing the RPC endpoint affects your blockchain connection, so the application restarts automatically to apply the change.
-    :::
-
-    <Screenshot src="/img/desktop/settings/settings-rpc.png" alt="Custom RPC screen" dark />
-
-</>
-</DocAccordionItem>
-
-</DocAccordion>
+<Screenshot src="/img/desktop/settings/settings-rpc.png" alt="Settings, Network: the RPC endpoint, wss://rpc.hippius.network, with an Edit button" dark raw />

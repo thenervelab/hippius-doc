@@ -3,90 +3,70 @@ id: notifications
 title: Notifications
 sidebar_label: Notifications
 slug: /use/desktop/notifications
-description: Stay on top of activity in Hippius Desktop — review drive and balance notifications from the header bell or the Notifications Hub, open a notification for full details, and choose which updates you receive.
+description: Read and clear notifications in the Hippius Drive desktop app from the bell or the Notifications page, open one for details, and choose which kinds you get in Settings, Notifications.
 ---
 
-import Ordered from '@site/src/components/Ordered';
-import Unordered from '@site/src/components/Unordered';
-import BgStyledText from '@site/src/components/BgStyledText';
 import Screenshot from '@site/src/components/Screenshot';
 
-## Introduction
+Notifications tell you what happened while you were busy: a sync that finished or failed, a low account balance, new views on your links, and app updates. They are kept on this computer, so you can read them later.
 
-Notifications keep you informed about what's happening in your account — files syncing to the Hippius network and changes to your balance. Every notification is stored locally on your device so you can review it at any time.
+:::info Before you start
+You are signed in to the desktop app. The bell is at the top right of the window, next to **?**. There is no Notifications entry in the sidebar.
+:::
 
-Notifications are grouped into two categories:
+## What you can get notified about {#categories}
 
-<Unordered>
-  <li><strong>Drive</strong> — file activity such as uploads, downloads, and deletions across your sync folders.</li>
-  <li><strong>Credits</strong> — changes to your balance.</li>
-</Unordered>
+| Kind | What it covers |
+| --- | --- |
+| **Account balance** | Low balance warnings and completed top ups. |
+| **Drive** | Finished syncs and failures, with the files involved. |
+| **Chat** | Team chat messages and mentions. Team chat isn't in the released app yet, so this switch has no effect for now. |
+| **Link activity** | New views on your shared links. See [Get notified about new views](/use/desktop/shared-links#link-activity). |
 
-There's also <strong>Link activity</strong>, a notification when your shared links get new views. It's on unless you turn it off, and it's covered in <a href="/use/desktop/shared-links#link-activity">Get notified about new views</a>. Emails about your links, such as first views and comments, are chosen in <a href="/use/desktop/settings#emails-about-your-links">Settings, Notifications</a> and described in <a href="/use/desktop/shared-links#link-emails">Get emails about your links</a>.
+App update notices always show. You choose the other kinds in [Settings, Notifications](/use/desktop/settings#notifications). Emails about your links, such as first views and comments, are set in [Emails about your links](/use/desktop/settings#emails-about-your-links).
 
-You decide which of these categories you want to receive — see [Notification Settings](#notification-settings).
+## Check your notifications from the bell {#bell}
 
+Press the bell. A number on it shows how many you haven't read.
 
+- Pick a kind from the menu at the top right of the panel to see only those.
+- **Mark all as read** marks everything as read.
+- **Clear all** deletes them all, after you confirm.
+- Click a notification to open it on the Notifications page, or press **View more** at the bottom to open the page.
 
-## Open Notifications
+<Screenshot src="/img/desktop/notifications/notifications-dropdown.png" alt="The notifications panel open under the bell, with Mark all as read, Clear all and a filter at the top, recent notifications with unread dots, and View more at the bottom" dark raw />
 
-All notifications are accessed from the **bell icon** in the top right of the app — there is no Notifications entry in the left sidebar.
+## Use the Notifications page {#notifications-page}
 
-### The notifications dropdown
+The page lists your notifications on the left and the one you select on the right.
 
-Click the **bell icon** to open the notifications dropdown. A badge on the bell shows your number of unread notifications.
+- The tabs at the top show **All** or one kind at a time. Only the kinds you turned on in Settings have a tab.
+- **All** and **Unread** switch between every notification and only the ones you haven't read.
+- **Mark all as read** marks everything as read.
+- **Clear all** asks "Delete all notifications?" and says this can't be undone. Press **Delete all** to confirm. You'll see "All notifications deleted".
 
-<Ordered>
-  <li>Use the category dropdown in the top right of the panel to filter by <BgStyledText>All</BgStyledText>, <BgStyledText>Drive</BgStyledText>, or <BgStyledText>Credits</BgStyledText>.</li>
-  <li>Click any notification to open it on the full Notifications page.</li>
-  <li>Click <BgStyledText>View More</BgStyledText> at the bottom to open the Notifications Hub.</li>
-</Ordered>
+<Screenshot src="/img/desktop/notifications/notifications-hub.png" alt="The Notifications page: tabs for All, Drive, Account balance, Chat, Link activity and Hippius, All and Unread, Mark all as read and Clear all buttons, the list of notifications, and an empty panel saying Select a notification to view details" dark raw />
 
-<Screenshot src="/img/desktop/notifications/notifications-dropdown.png" alt="Notifications dropdown from the header bell" dark />
+## Open a notification {#details}
 
-### The Notifications Hub
+Select a notification to read it in full on the right. A **Drive** notification lists the files that were uploaded, downloaded or deleted, with their sizes.
 
-Click <BgStyledText>View More</BgStyledText> at the bottom of the dropdown to open the full **Notifications Hub**. The page is split into a list of notifications on the left and a details panel on the right.
+- **Mark as read** or **Mark as unread** changes its state.
+- The **⋯** menu at the top right of the panel has the same choices and **Delete this notification**.
 
-<Screenshot src="/img/desktop/notifications/notifications-hub.png" alt="Notifications Hub page" dark />
+<Screenshot src="/img/desktop/notifications/notification-details.png" alt="A New views notification opened on the Notifications page: the panel on the right shows the message with Mark as read and View insights buttons" dark raw />
 
-## Filter and Manage Notifications
+## Choose what you get {#notification-settings}
 
-The toolbar at the top of the Notifications Hub gives you several controls:
+Open **Settings**, then **Notifications**, and turn each kind on or off under **In the app**. The change saves at once, and the bell and the page then show only the kinds that are on. The same section has your email choices. See [Settings, Notifications](/use/desktop/settings#notifications).
 
-<Unordered>
-  <li><strong>Category tabs</strong> — switch between <BgStyledText>All</BgStyledText> and each enabled category (Drive, Credits).</li>
-  <li><strong>All / Unread toggle</strong> — show every notification or only the ones you haven't read yet.</li>
-  <li><strong>Mark all as read</strong> — clear the unread state for everything in the current view.</li>
-  <li><strong>Clear all</strong> — permanently delete every notification after a confirmation prompt.</li>
-  <li><strong>Notifications Settings</strong> — open the settings dialog to choose which categories you receive.</li>
-</Unordered>
+If every kind is off, the bell and the page say "Notifications are off" and "Choose what you want to hear about.", with **Notification settings** to take you there.
 
-## View Notification Details
+## If something goes wrong {#errors}
 
-Select a notification from the list to open it in the details panel on the right.
-
-<Unordered>
-  <li><strong>Drive</strong> notifications show a summary of how many files were uploaded, downloaded, or deleted, along with a list of each file and its size.</li>
-  <li>Use <BgStyledText>Mark as read</BgStyledText> / <BgStyledText>Mark as unread</BgStyledText> to change a notification's status.</li>
-  <li>Open the three dot menu (⋮) in the top right of the panel to mark the notification as read/unread or <BgStyledText>Delete this notification</BgStyledText>.</li>
-</Unordered>
-
-<Screenshot src="/img/desktop/notifications/notification-details.png" alt="Notification details panel" dark />
-
-
-## Notification Settings {#notification-settings}
-
-You choose which notifications reach your inbox. On the Notifications Hub, click the <BgStyledText>Notifications Settings</BgStyledText> button (top right) to open the settings dialog:
-
-<Ordered>
-  <li>Tick the categories you want to receive — <BgStyledText>Drive</BgStyledText> and <BgStyledText>Credits</BgStyledText>.</li>
-  <li>Untick any category you'd like to mute.</li>
-  <li>Click <BgStyledText>Save Changes</BgStyledText>.</li>
-</Ordered>
-
-The same preferences are also available in the **Notifications** section of the [Settings page](/use/desktop/settings#notifications), which additionally includes email notification options.
-
-Only enabled categories appear as tabs in the dropdown and on the Notifications Hub. If you haven't enabled any categories, the Hub and the bell dropdown prompt you to turn them on from settings.
-
-<Screenshot src="/img/desktop/notifications/notifications-settings.png" alt="Notifications settings dialog" dark />
+| What you see | What to do |
+| --- | --- |
+| "Couldn't load notifications." | Press **Try again**. If it stays, restart the app. |
+| "Couldn't mark your notifications as read" | Try again in a moment. |
+| "Failed to delete notifications" | Try **Clear all** again. |
+| "Couldn't load your notification settings." in Settings | Press **Try again** next to the message. |
