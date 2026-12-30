@@ -3,12 +3,12 @@ id: unlock-password
 title: Unlock password and recovery seed
 sidebar_label: Unlock password
 slug: /use/drive/web/unlock-password
-description: Set your unlock password and save your recovery seed on drive.hippius.com, unlock Drive in each new tab, change the password, and get back in if you forget it.
+description: Protect your files in the Hippius Drive web app. Set your unlock password, save your recovery seed, unlock each new tab, and get back in if you forget it.
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
 
-Your files are encrypted in your browser before they upload, so nobody else can read them, us included. The key that opens them is your 12-word recovery seed (or, if you sign in with an access key, your access key). We store a copy of that key sealed with your **unlock password**, and the password opens the sealed copy whenever Hippius Drive needs it. It is the same unlock password the desktop and mobile apps ask for.
+We encrypt your files in your browser before they upload, so nobody else can read them, us included. In the Hippius Drive web app at drive.hippius.com, your **unlock password** is how you open them. The key behind it is your 12-word recovery seed (or, if you sign in with an access key, your access key). We store a copy of that key sealed with your unlock password, and the password opens the sealed copy whenever the web app needs it. Our desktop and mobile apps ask for the same unlock password.
 
 Two things follow from this:
 
@@ -17,7 +17,7 @@ Two things follow from this:
 
 ## Set it up {#set-up}
 
-A new account shows a card on **My Drive** that says **Set an unlock password**. The same setup opens the first time you try to upload, open, share or create something, and from **Settings**, **Security**, **Unlock password**, **Set password**.
+Set it up once and your files are ready to use. A new account shows a card on **My Drive** that says **Set an unlock password**. The same setup opens the first time you try to upload, open, share or create something, and from **Settings**, **Security**, **Unlock password**, **Set password**.
 
 Before you start: you're signed in at drive.hippius.com, and you have somewhere to write down 12 words (paper, or a password manager).
 
@@ -29,7 +29,7 @@ Before you start: you're signed in at drive.hippius.com, and you have somewhere 
 
 You're done when the message "Your Drive is encrypted and ready" appears. You can upload straight away.
 
-You see the 12 words only this once. Hippius Drive on the web can't show them again later.
+You see the 12 words only this once. The web app can't show them again later.
 
 If you signed in with an access key, there is no seed to save: your access key already is the key. If this tab doesn't hold your access key any more, step 2 is **Confirm your access key**. Paste the 12 words of your access key and press **Continue**. They stay in the browser.
 
@@ -41,13 +41,13 @@ If you signed in with an access key, there is no seed to save: your access key a
 
 An account that already holds encrypted files or shared drives (for example from the desktop app) already has a seed. Making a new one would lock you out of everything encrypted with the old one, so setup never does that.
 
-Instead, step 2 is **Recover existing files**. Enter your original 12-word seed in **Recovery seed** and press **Verify and continue**. Hippius Drive checks the seed by opening one of your files in the browser before it saves anything.
+Instead, step 2 is **Recover existing files**. Enter your original 12-word seed in **Recovery seed** and press **Verify and continue**. We check the seed by opening one of your files in your browser before anything is saved.
 
 If the account has a seed but no file to check it against, you see **Finish setup on desktop** and "Nothing was changed". Set the unlock password in the [desktop app](/use/desktop/getting-started) instead, which still holds your seed. Your files and shared drives stay as they are.
 
 ## When it asks again {#when-it-asks-again}
 
-The unlocked key lives only in the memory of the tab you unlocked. It is never saved in the browser. So Hippius Drive asks for your unlock password again:
+To keep your files safe, the unlocked key lives only in the memory of the tab you unlocked. We never save it in the browser. So the web app asks for your unlock password again:
 
 - in every new tab or window,
 - after you reload the page, or when an update reloads it,
@@ -77,15 +77,15 @@ You need your recovery seed or your access key to set a new password.
 3. In **Restore access**, enter your 12 words in **Recovery seed** (or **Access key**), then a new password in **New unlock password** and **Confirm password**.
 4. Press **Restore**.
 
-You're done when the message "Access restored. New password set." appears. Hippius Drive checks the words against your files before it saves anything, so a wrong seed changes nothing.
+You're done when the message "Access restored. New password set." appears. We check the words against your files before anything is saved, so a wrong seed changes nothing.
 
-If the account has no files or shared drives yet, Hippius Drive can't check the words. It asks you to tick **I understand, use this seed for my account** and press **Continue**. Only do that if you're sure the words are right.
+If the account has no files or shared drives yet, we have nothing to check the words against. The web app asks you to tick **I understand, use this seed for my account** and press **Continue**. Only do that if you're sure the words are right.
 
 <Screenshot src="/img/drive-web/unlock/restore-access.png" alt="The Restore access dialog with 12 boxes for the recovery seed, fields for New unlock password and Confirm password, and Back and Restore buttons" dark raw />
 
 ## Change it {#change}
 
-You need your current unlock password.
+You can pick a new password at any time with your current one.
 
 1. Go to **Settings**, then the **Security** tab ([drive.hippius.com/settings?tab=security](https://drive.hippius.com/settings?tab=security)).
 2. Next to **Unlock password**, press **Change**.
@@ -99,7 +99,7 @@ You're done when the message "Password updated." appears. Your files and your re
 - **Apple, Google or GitHub account:** the seed is the 12 words you saved at setup. The web app shows them only once. If the desktop app is signed in to the same account, it can show them again (**Settings**, **Security**, **Encryption**, **Recovery seed**, **Back up**). On the mobile app, it's **Settings**, **Security**, **Recovery Seed**.
 - **Access-key account:** your 12-word access key is your recovery seed.
 
-Nobody can reset or recover a seed for you, us included.
+We can't reset or recover a seed for you, and nobody else can.
 
 ## If you've lost both {#lost-both}
 
@@ -124,6 +124,6 @@ If you've forgotten your unlock password and lost your recovery seed, your encry
 ## Where to next
 
 - Your files{/* link-todo: /use/drive/web/files */}: make a drive and upload your first file.
-- [Use Hippius Drive in your browser](/use/drive/web): sign in and find your way around.
+- [Use the Hippius Drive web app](/use/drive/web): sign in and find your way around.
 - [Settings and your account](/use/drive/web/settings): your sign-in methods, devices and account.
 - [How Drive encryption works](/hcfs/integration-guide): what the password protects, for developers.
