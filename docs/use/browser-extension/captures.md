@@ -16,7 +16,7 @@ Everything you capture is kept in your Hippius Drive, and the extension's popup 
 
 Click the Hippius button to see everything in your Captures drive, newest first and grouped by day, including captures from the Hippius desktop app and from Hippius Drive on the web. Choose **All**, **Recordings** or **Screenshots**, or type in **Search by name**. Each capture is named after the moment you took it, such as <code>Recording 2026-10-22 at 15.46.24.mp4</code>, and the list shows it as "Recording at 3:46 PM".
 
-<Screenshot src="/img/extension/popup-captures.png" alt="The connected popup with Record, Screenshot and Upload at the top, a list of captures grouped by day with their view counts, and the account at the bottom marked Connected" dark raw />
+<Screenshot src="/img/extension/popup-captures.png" alt="The connected popup with Record, Screenshot and Upload at the top, a list of captures grouped by day, and the account at the bottom marked Connected" dark raw />
 
 Click a capture to open it in Hippius Drive. Hover over it to copy its link, and use its three-dot menu for the rest:
 
@@ -28,6 +28,8 @@ Click a capture to open it in Hippius Drive. Hover over it to copy its link, and
   <li><strong>Download</strong> saves a copy to your computer.</li>
   <li><strong>Delete from Drive</strong> (<a href="#delete-a-capture">below</a>).</li>
 </Unordered>
+
+<Screenshot src="/img/extension/popup-row-menu.png" alt="The menu of a capture with no link yet: View in Hippius, Copy link, Download and Delete from Drive" dark raw />
 
 At the bottom of the popup, next to your account, two buttons open **Captures** and **My Drive** at drive.hippius.com.
 
@@ -69,7 +71,7 @@ We try again by ourselves when your connection comes back and whenever you open 
 
 The card's <BgStyledText>Download</BgStyledText> keeps a copy on your computer whatever happens. A capture saved for another account opens only once that account is connected.
 
-<Screenshot src="/img/extension/popup-not-saved.png" alt="The popup with a screenshot under Not saved yet, a note saying why it's waiting, and a Retry button" dark raw />
+<Screenshot src="/img/extension/popup-not-saved.png" alt="The popup with captures under Not saved yet, each with a note on why it's waiting and a Retry or Save button" dark raw />
 
 A capture taken while you were connected is encrypted from the start, and it only ever uploads to the account that took it. A capture taken while you weren't connected waits unencrypted until you connect ([why](/use/browser-extension/account#captures-you-take-while-youre-not-connected)).
 

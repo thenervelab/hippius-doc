@@ -51,6 +51,8 @@ With **Record a screen or window** and the camera on, your camera and the record
 
 With **Record an area** and the camera on, you place your camera inside the area before you start, and it's always in the video there.
 
+<Screenshot src="/img/extension/area-on-screen.png" alt="An area drawn on a picture of the screen, with the camera bubble placed inside it" dark raw />
+
 ### Options {#options}
 
 <BgStyledText>Options</BgStyledText> on the bar shows where the recording is saved (**Hippius Captures**, or "This browser, until you connect"), and sets:

@@ -56,8 +56,6 @@ On a paid plan, every link the extension makes comes with insights, comments and
 
 To look, find the capture in the popup. A capture with a link shows its views at the end of its row, with reactions and comments once there are some, and the views turn blue when there's something new. Choose <BgStyledText>View insights</BgStyledText> from the row's three-dot menu to open the link's insights page at drive.hippius.com: who watched, for how long, and what they said. It works for any capture with a live link, wherever the link was made.
 
-<Screenshot src="/img/extension/popup-row-menu.png" alt="A capture's menu in the popup, with View in Hippius, View insights, Copy link, Open link, Download and Delete from Drive" dark raw />
-
 Comments are encrypted with the link's key, so only people with the link can read them. We can't. Reactions and view counts aren't encrypted, because we have to count them. On a paid plan, you can switch insights, comments or reactions off, or back on, for any link at drive.hippius.com.
 
 Insights, comments and reactions are part of the paid plans, so links you make on the Free plan start with them off, and opening insights on the Free plan shows what upgrading adds. [Plans and limits](/use/browser-extension/plans) compares the plans.
