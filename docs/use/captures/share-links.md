@@ -20,7 +20,7 @@ Anyone you send the link to can open it in a browser, with no Hippius account, a
 How long the link keeps working depends on the app that made it:
 
 <Unordered>
-  <li><strong>Desktop app</strong>: 30 days, unless you changed <strong>Links expire after</strong> in Settings, General, Files and links {/* link-todo: /use/desktop/settings#files-and-links */} (1 day, 7 days, 30 days or Never). The card after a capture says so, for example <em>Anyone with the link can view. Expires in 30 days.</em> The same setting decides how long a link from <strong>Copy link</strong> lasts.</li>
+  <li><strong>Desktop app</strong>: 30 days, unless you changed <strong>Links expire after</strong> in Settings, General, <a href="/use/desktop/settings#files-and-links">Files and links</a> (1 day, 7 days, 30 days or Never). The card after a capture says so, for example <em>Anyone with the link can view. Expires in 30 days.</em> The same setting decides how long a link from <strong>Copy link</strong> lasts.</li>
   <li><strong>Hippius Drive on the web</strong>: until you turn it off. The card says <em>Anyone with the link can view. Never expires.</em></li>
   <li><strong>Browser extension</strong>: until you turn it off.</li>
 </Unordered>
@@ -33,7 +33,7 @@ The key that unlocks the file is inside the link, after the `#`, so it never rea
 
 Sharing is unlimited on every plan, including Free.
 
-A capture link is an ordinary share link, so it shows up next to the links you made yourself, and you manage it there the same way: in the desktop app under **Shared**, tab **Shared links** (see [Share links in the desktop app](/use/desktop/shared-links)), and on drive.hippius.com under **Shared**, tab **Shared links** (see share links on the web {/* link-todo: /use/drive/web/share-links */}). The only difference is how it starts: a link you make yourself asks you for an expiry first, while a capture link is ready the moment you need it.
+A capture link is an ordinary share link, so it shows up next to the links you made yourself, and you manage it there the same way: in the desktop app under **Shared**, tab **Shared links** (see [Share links in the desktop app](/use/desktop/shared-links)), and on drive.hippius.com under **Shared**, tab **Shared links** (see [share links on the web](/use/drive/web/share-links)). The only difference is how it starts: a link you make yourself asks you for an expiry first, while a capture link is ready the moment you need it.
 
 ## A preview when you paste the link in a chat {#a-preview-when-you-paste-the-link-in-a-chat}
 
@@ -83,7 +83,7 @@ A share link is its own encrypted copy of the file, made when the link was creat
   <li><strong>Delete forever</strong> asks first. When you delete a capture forever from Captures or a drive (not from Trash) and it has links, the dialog offers <strong>Also turn off its links</strong>, ticked to begin with. Leave it ticked and the links stop working when the capture is deleted. Untick it and they keep working: <em>The links keep working. You can turn them off in Shared Links.</em> (desktop) or <em>Its links keep working. You can turn them off on the Shared page, under Shared links.</em> (web).</li>
 </Unordered>
 
-To delete forever in the desktop app, hold <BgStyledText>Option</BgStyledText> (<BgStyledText>Alt</BgStyledText> on Windows and Linux) while you open the menu, or press <BgStyledText>⌘⌥⌫</BgStyledText> (<BgStyledText>Shift+Delete</BgStyledText> on Windows and Linux). On drive.hippius.com, press <BgStyledText>Shift+Delete</BgStyledText>. A capture already in Trash has no **Also turn off its links**: revoke its links in **Shared**, **Shared links** first. In both apps, **Skip Trash when deleting** in Settings makes every delete a Delete forever. See Trash in the desktop app {/* link-todo: /use/desktop/trash */} and Trash on the web {/* link-todo: /use/drive/web/trash */}.
+To delete forever in the desktop app, hold <BgStyledText>Option</BgStyledText> (<BgStyledText>Alt</BgStyledText> on Windows and Linux) while you open the menu, or press <BgStyledText>⌘⌥⌫</BgStyledText> (<BgStyledText>Shift+Delete</BgStyledText> on Windows and Linux). On drive.hippius.com, press <BgStyledText>Shift+Delete</BgStyledText>. A capture already in Trash has no **Also turn off its links**: revoke its links in **Shared**, **Shared links** first. In both apps, **Skip Trash when deleting** in Settings makes every delete a Delete forever. See [Trash in the desktop app](/use/desktop/trash) and [Trash on the web](/use/drive/web/trash).
 
 The [browser extension](/use/browser-extension/captures#delete-a-capture) works differently: deleting a capture from its popup turns off the capture's links first, wherever they were made, and then deletes the file.
 
@@ -125,7 +125,7 @@ We check for room before we upload a link's copy. If you're at your plan's limit
 
 <Unordered>
   <li><a href="/use/captures/insights">Insights, comments and reactions</a>: how many people watched, what they said, and what each link collects.</li>
-  <li><a href="/use/desktop/shared-links">Share links in the desktop app</a> and share links on the web {/* link-todo: /use/drive/web/share-links */}: everything about managing links.</li>
+  <li><a href="/use/desktop/shared-links">Share links in the desktop app</a> and <a href="/use/drive/web/share-links">share links on the web</a>: everything about managing links.</li>
   <li><a href="/use/captures/edit">Edit a screenshot</a> before you share it.</li>
   <li><a href="/use/captures/troubleshooting">Troubleshooting &amp; FAQ</a>, including custom domains for links.</li>
 </Unordered>

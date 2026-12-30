@@ -38,7 +38,7 @@ You're signed in when **Overview** opens.
 | "Couldn't open the Google sign-in page. Check that this computer has a default browser, then try again." (or Apple, or GitHub) | Set a default web browser in your system settings, then press the button again. |
 | "Invalid access key. Please ensure you've entered a valid 12-word mnemonic phrase." | Check each word's spelling and order, with one space between words. |
 
-For other sign-in messages, such as being offline or "This computer was unlinked", see sign-in problems in the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#sign-in-problems */}.
+For other sign-in messages, such as being offline or "This computer was unlinked", see sign-in problems in [the desktop troubleshooting page](/use/desktop/troubleshooting#sign-in-problems).
 
 ## Recover files with your recovery seed {#recover-an-account}
 
@@ -123,7 +123,7 @@ You're done when the app says the folder was added to sync (for example "Photos 
 
 <Screenshot src="/img/desktop/add-local-folder.png" alt="The Sync a folder dialog, with a Choose a folder, or drop one here area, and Cancel and Sync a folder buttons" dark raw />
 
-To sync more folders, do the same again. Each folder syncs on its own. On a Mac, folders inside iCloud Drive, Google Drive or Dropbox, and the Desktop, Documents and Downloads folders, may not get Finder badges. See "Finder badges or Share with Hippius missing" in the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#finder-problems */}.
+To sync more folders, do the same again. Each folder syncs on its own. On a Mac, folders inside iCloud Drive, Google Drive or Dropbox, and the Desktop, Documents and Downloads folders, may not get Finder badges. See "Finder badges or Share with Hippius missing" in [the desktop troubleshooting page](/use/desktop/troubleshooting#finder-problems).
 
 ## Upload files or folders {#upload}
 
@@ -153,7 +153,7 @@ If the app says "You have no drive to put a folder in yet. Sync a folder first."
 
 While files sync, a sync panel appears at the bottom right of the window. Its title tells you what is happening, such as **Preparing sync**, **Uploading 12 files**, **Sync complete**, **2 failed** or **Retrying sync**. Press **Show files** to see each file and **Hide files** to fold the list away. Point at the panel to see counts, speed and time left.
 
-If files fail, see "Sync problems" in the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#sync-problems */}.
+If files fail, see "Sync problems" in [the desktop troubleshooting page](/use/desktop/troubleshooting#sync-problems).
 
 <Screenshot src="/img/desktop/syncing-progress-widget.png" alt="The sync panel at the bottom right of My Drive, titled Uploading 3 files, listing a file at 21%, one Pending and one Synced" dark raw />
 
@@ -176,7 +176,7 @@ On macOS (menu bar) and Windows (system tray), the app keeps a small window you 
 - A **More** menu with your balance, your plan, **Open Hippius Drive**, **Open captures folder**, **Settings**, **Help & Support** and **Quit Hippius Drive**.
 - Your account at the bottom, with an **Open Hippius Drive** button that brings the main window to the front.
 
-Links made with **Copy link** expire after 30 days. To change that, use **Links expire after** in Settings{/* link-todo: /use/desktop/settings#files-and-links */}.
+Links made with **Copy link** expire after 30 days. To change that, use **Links expire after** in [Settings](/use/desktop/settings#files-and-links).
 
 Right-click the Hippius icon for a short menu with **Open Drive** and **Quit Hippius Drive**. On Linux there is no small window: clicking the icon opens this menu, which starts with **Open Hippius Drive**.
 

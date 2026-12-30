@@ -239,7 +239,7 @@ If you turn on **Biometric lock** in Settings, the app asks for your fingerprint
 
 ## Your plan {#your-plan}
 
-The app shows your storage, not your plan: how much you have and how much you have used, on the **Storage** card. The app doesn't sell plans, and has no in-app purchases. You subscribe, change or cancel a plan on **Storage & Plan** in Hippius Drive on the web, at [drive.hippius.com/billing](https://drive.hippius.com/billing) {/* link-todo: /use/drive/web/storage-and-plan */}, signed in the same way as on your phone.
+The app shows your storage, not your plan: how much you have and how much you have used, on the **Storage** card. The app doesn't sell plans, and has no in-app purchases. You subscribe, change or cancel a plan on **Storage & Plan** in Hippius Drive on the web, at [drive.hippius.com/billing](https://drive.hippius.com/billing), signed in the same way as on your phone.
 
 Once you subscribe there, the app picks the plan up on its own. There is nothing to enter twice. [Plans and Storage](/use/mobile/plans) walks through it step by step, and shows what the app looks like before and after.
 
@@ -250,7 +250,7 @@ Uninstalling removes the app from your phone, not your files. Everything you upl
 <Unordered>
   <li><strong>What goes</strong> with the app: the files you kept offline on this phone and the app's cache.</li>
   <li><strong>What stays</strong>: your files, your plan and your share links. This phone also stays listed in <strong>Settings</strong>, <strong>Devices</strong> on your other devices until you unlink it there.</li>
-  <li><strong>If you give the phone away or sell it</strong>: first remove your offline copies with <strong>Settings</strong>, <strong>Offline files</strong>, <BgStyledText>Remove all offline files</BgStyledText>, because logging out keeps them on the phone, locked. Then log out (<strong>Settings</strong>, <BgStyledText>Logout</BgStyledText>, confirm <BgStyledText>Logout</BgStyledText>) and delete the app. Last, unlink the phone from another device, or from Settings, Devices in Hippius Drive on the web {/* link-todo: /use/drive/web/settings */}. A phone can't unlink itself.</li>
+  <li><strong>If you give the phone away or sell it</strong>: first remove your offline copies with <strong>Settings</strong>, <strong>Offline files</strong>, <BgStyledText>Remove all offline files</BgStyledText>, because logging out keeps them on the phone, locked. Then log out (<strong>Settings</strong>, <BgStyledText>Logout</BgStyledText>, confirm <BgStyledText>Logout</BgStyledText>) and delete the app. Last, unlink the phone from another device, or from Settings, Devices in <a href="/use/drive/web/settings">Hippius Drive on the web</a>. A phone can't unlink itself.</li>
 </Unordered>
 
 To uninstall, delete **Hippius Drive** the way you remove any app: on iPhone, press and hold its icon and tap **Remove App**, then **Delete App**. On Android, press and hold its icon and choose **Uninstall**, or use the Play Store.

@@ -43,7 +43,7 @@ Once you've used all 25, the popup says "All 25 free recordings are saved. Delet
 
 A paid Drive plan lifts the recording limits: record as many videos as you like, as long as you like, with no watermark. Links you make get insights, comments and reactions, switched on from the start (see [See who watched](/use/browser-extension/sharing#see-who-watched)). The only limit is your plan's storage.
 
-You choose or change a plan in **Storage &amp; Plan** at [drive.hippius.com/billing](https://drive.hippius.com/billing), which is where **See plans**, **Upgrade** and **Choose a plan** in the extension take you. Storage &amp; Plan{/* link-todo: /use/drive/web/storage-and-plan */} in the Hippius Drive guide explains how, and [hippius.com/pricing](https://hippius.com/pricing) lists the prices. If you use the desktop app, its own Storage &amp; Plan page works too.
+You choose or change a plan in **Storage &amp; Plan** at [drive.hippius.com/billing](https://drive.hippius.com/billing), which is where **See plans**, **Upgrade** and **Choose a plan** in the extension take you. [Storage &amp; Plan](/use/drive/web/storage-and-plan) in the Hippius Drive guide explains how, and [hippius.com/pricing](https://hippius.com/pricing) lists the prices. If you use the desktop app, its own Storage &amp; Plan page works too.
 
 ## No plan {#no-plan}
 

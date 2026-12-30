@@ -13,7 +13,7 @@ import Screenshot from '@site/src/components/Screenshot';
 :::info Before you start
 - You have the Hippius Drive desktop app installed and you are signed in. See [Install Hippius Drive on your computer](/use/desktop/getting-started) and [Sign in and find your way around](/use/desktop/using-the-app).
 - You have an unlock password. After an Apple, Google or GitHub sign-in the app asks for one straight away. With an access key, you set it yourself: see [Set your unlock password](#unlock-password).
-- To add files, see [Sync your first folder](/use/desktop/using-the-app#set-up-your-first-sync-folder) and the upload steps on the same page{/* link-todo: /use/desktop/using-the-app#upload */}.
+- To add files, see [Sync your first folder](/use/desktop/using-the-app#set-up-your-first-sync-folder) and [the upload steps on the same page](/use/desktop/using-the-app#upload).
 :::
 
 ## We encrypt your files on this computer {#encryption}
@@ -55,7 +55,7 @@ Forgot the current one? This computer is already unlocked, so press **Forgot cur
 
 ### Find your recovery seed
 
-Open **Settings**, **Security**, and under **Encryption** press **Back up** on the **Recovery seed** row. If you lose your recovery seed and also forget your unlock password, nobody can get your files back, not even us. The full steps are in Settings, Back up your recovery seed{/* link-todo: /use/desktop/settings#recovery-seed */}.
+Open **Settings**, **Security**, and under **Encryption** press **Back up** on the **Recovery seed** row. If you lose your recovery seed and also forget your unlock password, nobody can get your files back, not even us. The full steps are in Settings, [Back up your recovery seed](/use/desktop/settings#recovery-seed).
 
 ## Browse your files {#browse}
 
@@ -74,7 +74,7 @@ Inside a drive you can:
 - Switch between **List View** and **Card View** with the buttons at the top right of the file list.
 - Sort from the menu on the drive or folder name, under **Sort by**: **Name**, **Size**, **Date Added** or **File Type**.
 - Narrow the list with the **File Type**, **Size** and **Date Range** filters. Shared drives add **Added by**.
-- Search the drive you are in with the search button next to **Files**, or every drive at once with **Search Files** in the top bar, ⌘F (Ctrl+F). How search works is in Sign in and find your way around, Search{/* link-todo: /use/desktop/using-the-app#search */}.
+- Search the drive you are in with the search button next to **Files**, or every drive at once with **Search Files** in the top bar, ⌘F (Ctrl+F). How search works is in [Sign in and find your way around, Search](/use/desktop/using-the-app#search).
 
 <Screenshot src="/img/desktop/file-view-modes.png" alt="A folder's files in Card View: a grid of cards with a preview or file type icon, the name, and who changed it and when, with the list and card view buttons at the top right" dark raw />
 
@@ -145,7 +145,7 @@ To rename a file or folder, select it and press F2, or choose **Rename** in its 
 
 A name can't be empty, contain `/`, `\` or `:`, end with `.`, be a name your operating system reserves, or be longer than 255 bytes. While an item is still uploading or downloading, or failed to sync, **Rename** is greyed out with the hint "This item is still syncing. Try again when sync finishes." Wait for sync to finish and try again.
 
-To make a folder, press **New** at the top of the sidebar and choose **New folder**. Pick the drive under **Drive**, type a name, and press **Create**. The steps and messages are in Sign in and find your way around, New folder{/* link-todo: /use/desktop/using-the-app#new-folder */}.
+To make a folder, press **New** at the top of the sidebar and choose **New folder**. Pick the drive under **Drive**, type a name, and press **Create**. The steps and messages are in [Sign in and find your way around, New folder](/use/desktop/using-the-app#new-folder).
 
 ## Move files and folders {#moving-files-and-folders}
 
@@ -217,7 +217,7 @@ To delete forever instead (the app always asks first, and you can't undo it):
 
 - hold Option (Alt on Windows and Linux) while the menu is open, so **Move to Trash** turns into **Delete forever**, or
 - press Shift+Delete, or ⌘⌥⌫ (Ctrl+Alt+Backspace), or
-- turn on **Skip Trash when deleting** in Settings, under **General**, **Files and links**{/* link-todo: /use/desktop/settings#files-and-links */}. It applies to your own drives.
+- turn on **Skip Trash when deleting** in Settings, under **General**, [**Files and links**](/use/desktop/settings#files-and-links). It applies to your own drives.
 
 In a drive shared with you, deletes always go to that drive's Trash, and only the owner or a Manager can delete forever. A whole drive never goes to Trash: see [Stop syncing or delete a drive](#stop-syncing-or-delete).
 

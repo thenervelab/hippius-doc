@@ -108,7 +108,7 @@ To ask people to agree to your terms first, open **NDA**. Write or paste your te
 
 **Password** shows that the link has one. A password is set when the link is made and can't be changed later.
 
-On the Free plan, a link's details show its expiry and password, and whether downloads are off or a watermark is on. If the link has an NDA or an email check, you can remove it, but not change it. What your viewers see is explained in What recipients see {/* link-todo: /use/drive/web/share-links#what-recipients-see */}.
+On the Free plan, a link's details show its expiry and password, and whether downloads are off or a watermark is on. If the link has an NDA or an email check, you can remove it, but not change it. What your viewers see is explained in [What recipients see](/use/drive/web/share-links#what-recipients-see).
 
 ## Insights {#insights}
 
@@ -168,5 +168,5 @@ Opening a link you made yourself shows it as your viewers see it, read only.
 <Unordered>
   <li><a href="/use/mobile/drive">Your Files</a>: browse, upload and organise.</li>
   <li><a href="/use/mobile/shared-drives">Shared Drives</a>: let people into a whole drive or a folder, with their own Hippius account.</li>
-  <li>What recipients see {/* link-todo: /use/drive/web/share-links#what-recipients-see */}: what opening a link looks like on the other end.</li>
+  <li><a href="/use/drive/web/share-links#what-recipients-see">What recipients see</a>: what opening a link looks like on the other end.</li>
 </Unordered>

@@ -32,7 +32,7 @@ The everyday choices: how the app looks, what Delete does, how long quick links 
 
 ### Files and links {#files-and-links}
 
-- **Skip Trash when deleting**: off by default. "Items you delete from your own drives are removed for good." What that means for your files, and what still goes to Trash, is explained in Trash{/* link-todo: /use/desktop/trash */}.
+- **Skip Trash when deleting**: off by default. "Items you delete from your own drives are removed for good." What that means for your files, and what still goes to Trash, is explained in [Trash](/use/desktop/trash).
 - **Links expire after**: **1 day**, **7 days**, **30 days** or **Never**. It starts on **30 days**. It applies "For links made with Copy link or after a capture", which means the links the app makes in one click. Links you make in the **Share via link** dialog have their own expiry, which you choose in the dialog. See [Share links](/use/desktop/shared-links).
 
 ### This computer {#this-computer}
@@ -87,15 +87,15 @@ Here you see the folders this computer syncs, under **On this computer**. To add
 Each folder's menu offers:
 
 - **Open**: opens it in My Drive.
-- **Pause syncing** or **Resume syncing**. See Pause and resume syncing{/* link-todo: /use/desktop/drive#pause-and-resume */}.
+- **Pause syncing** or **Resume syncing**. See [Pause and resume syncing](/use/desktop/drive#pause-and-resume).
 - **Open in Finder** (**Open in Explorer** on Windows, **Open in file manager** on Linux).
-- **Sync exclusions**: leave files out of sync, on your own drives. See Leave files out of sync{/* link-todo: /use/desktop/drive#sync-exclusions */}.
+- **Sync exclusions**: leave files out of sync, on your own drives. See [Leave files out of sync](/use/desktop/drive#sync-exclusions).
 - **Stop syncing on this device**: the dialog asks `Stop syncing <name>?` and says its files stay on this computer but are no longer kept up to date. Press **Stop syncing**. Nothing is deleted, online or here.
 - **Leave shared drive**, instead of the item above, for a drive someone shared with you. The dialog `Leave <name>?` says you lose access and it stops syncing. Files already on this computer stay. Press **Leave drive**.
 
 <Screenshot src="/img/desktop/settings/settings-folder-menu.png" alt="The menu of the Work folder in Settings, Synced folders, listing Open, Pause syncing, Open in Finder, Sync exclusions and Stop syncing on this device" dark raw />
 
-To delete a drive and everything in it, or to sync a drive from another computer, use the drive's menu in **My Drive**. See Stop syncing or delete a drive{/* link-todo: /use/desktop/drive#stop-syncing-or-delete */} and Sync a drive from another computer{/* link-todo: /use/desktop/drive#sync-to-this-computer */}.
+To delete a drive and everything in it, or to sync a drive from another computer, use the drive's menu in **My Drive**. See [Stop syncing or delete a drive](/use/desktop/drive#stop-syncing-or-delete) and [Sync a drive from another computer](/use/desktop/drive#sync-to-this-computer).
 
 <Screenshot src="/img/desktop/settings/settings-delete-server-dialog.png" alt="The Delete drive forever dialog for Work: every file in it is deleted for good and drives don't go to Trash, share links to its files keep working with an Open Shared Links link, a field to type the name to confirm, and Cancel and Delete forever buttons" dark raw />
 

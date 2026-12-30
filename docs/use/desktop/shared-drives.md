@@ -149,7 +149,7 @@ If the panel says "Links are locked. Enter your unlock password to show and copy
 
 You're done when the page says "You joined" with the drive's name. The drive then shows in the desktop app on the **Shared** page, under **Shared with you**. If the page says "Waiting to join", the owner or a Manager still has to approve you: keep the page open or come back to the link later.
 
-{/* link-todo: /use/drive/web/shared-drives */}
+Joining from the Drive web app works the same way. See [Shared drives in the Drive web app](/use/drive/web/shared-drives).
 
 ## The Shared page {#drives-shared-with-you}
 

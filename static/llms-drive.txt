@@ -49,7 +49,7 @@ Start here: [Drive quickstart, first file in five minutes on drive.hippius.com](
 
 - [Take a screenshot or record your screen and share a link (desktop app, Drive web app, browser extension); Free plan: 25 recordings up to 5 minutes](https://docs.hippius.com/use/captures)
 - [Capture link expiry per app](https://docs.hippius.com/use/captures/share-links), [insights and comments](https://docs.hippius.com/use/captures/insights), [troubleshooting](https://docs.hippius.com/use/captures/troubleshooting)
-- [Browser extension for Chrome and Edge: install, connect, capture, share](https://docs.hippius.com/use/browser-extension)
+- [Browser extension: install, connect, capture, share](https://docs.hippius.com/use/browser-extension). Chrome and Edge only. It connects to the account at https://drive.hippius.com/connect-extension, and the connection ends when the browser closes (connect again after a restart). Signing out of drive.hippius.com doesn't disconnect it. It is a tool for a person at the screen: an agent can't take captures with it.
 
 ## For agents and scripts
 

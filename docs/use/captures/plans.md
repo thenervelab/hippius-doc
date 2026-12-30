@@ -72,7 +72,7 @@ Insights, comments and reactions only work on a paid plan. New links on the Free
 
 A capture is a file, so it counts toward your storage like any other: 10 GB on the Free plan, or your paid plan's size. Its share link keeps a separate encrypted copy, and that copy counts too, so a shared capture uses about twice its size until you turn the link off or it expires (see [Share links for captures](/use/captures/share-links#storage)). A capture in Trash still uses storage until it's deleted forever.
 
-To see how much room you have, or to change plan, open **Storage &amp; Plan**: in the desktop app's sidebar (see [Storage & Plan in the desktop app](/use/desktop/billing)), or on drive.hippius.com, which is also where mobile app users subscribe (see Storage & Plan on the web {/* link-todo: /use/drive/web/storage-and-plan */}).
+To see how much room you have, or to change plan, open **Storage &amp; Plan**: in the desktop app's sidebar (see [Storage & Plan in the desktop app](/use/desktop/billing)), or on drive.hippius.com, which is also where mobile app users subscribe (see [Storage & Plan on the web](/use/drive/web/storage-and-plan)).
 
 ## Where to go next
 
