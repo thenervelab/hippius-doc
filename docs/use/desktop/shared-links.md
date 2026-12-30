@@ -8,9 +8,9 @@ description: Share a file or folder from the Hippius Drive desktop app with a li
 
 import Screenshot from '@site/src/components/Screenshot';
 
-A share link lets anyone open a file or folder in their browser, without a Hippius account. You choose when the link expires and whether it needs a password. On a paid plan you can also add rules, such as view only or an NDA, and see who opened it.
+A share link lets anyone open a file or folder in their browser, no Hippius account needed. You choose when the link expires and whether it needs a password. On a paid plan you can also add rules, such as view only or an NDA, and see who opened it.
 
-Links open on drive.hippius.com. Every link you make is listed on the **Shared** page, on the **Shared links** tab, where you can copy it again, change when it expires, or turn it off.
+Links open in Hippius Drive on the web (drive.hippius.com). Every link you make is listed on the **Shared** page, on the **Shared links** tab, where you can copy it again, change when it expires, or turn it off.
 
 Screenshots and recordings get a link of their own. See [Share links for captures](/use/captures/share-links).
 
@@ -23,9 +23,9 @@ A share link gives anyone who has it a view of one file or folder, no account ne
 ## Before you start {#before-you-start}
 
 - You're signed in to the desktop app.
-- You have room in your storage. A file link uploads a new encrypted copy of the file, and that copy counts toward your storage. If you're full, the app tells you instead of making the link. See [Storage & Plan](/use/desktop/billing).
+- You have room in your storage. A file link uploads a new encrypted copy of the file, and that copy counts toward your storage. If you're full, the app tells you so instead of making the link. See [Storage & Plan](/use/desktop/billing).
 - Making a link, setting a password and choosing an expiry work on every plan, Free included. Rules (view only, watermark, NDA, ask for email, allow list, links per person), insights, comments and reactions need a paid Drive plan (Starter or higher).
-- Some actions need your Drive unlocked, such as copying a link the app has to unlock first or turning on **Ask for email**. The app asks for your unlock password when it needs it.
+- Some actions need your Drive unlocked, such as copying a link the app has to unlock first, or turning on **Ask for email**. The app asks for your unlock password when it needs it.
 
 ## Share a file or folder with a link {#creating-a-share}
 
@@ -52,13 +52,13 @@ Some links are made in one press, without the dialog: **Copy link** on a recent 
 
 ### Add a password {#requiring-a-password}
 
-Turn on **Require a password** before you press **Create share link**. The app fills in a strong password, which you can change. It must be at least 8 characters. Press **Copy password** to copy it.
+Turn on **Require a password** before you press **Create share link**. The app fills in a strong password for you, and you can change it. It needs at least 8 characters. Press **Copy password** to copy it.
 
 :::warning Copy the password now
-The password is shown once, in this dialog. It can't be recovered or changed later. Send it to the person separately from the link, for example in a different app. If you lose it, revoke the link and make a new one.
+We show the password once, in this dialog. We don't keep it, so nobody can recover or change it later. Send it to the person separately from the link, for example in a different app. If you lose it, revoke the link and make a new one.
 :::
 
-The **Show a preview in chats** switch is only in the dialog where you make the link, before and right after you press **Create share link**. Once you close that dialog, the preview can only go by revoking the link.
+The **Show a preview in chats** switch is only in the dialog where you make the link, before and right after you press **Create share link**. Once you close that dialog, the only way to remove the preview is to revoke the link.
 
 A password link never gets a chat preview, can't have comments (they could only be read on the link's page), and can't have an NDA.
 
@@ -67,15 +67,15 @@ A password link never gets a chat preview, can't have comments (they could only 
 Choose **Share via link** on a folder to share everything in it. Expiry and password work the same way as for a file.
 
 :::info A folder link shows the folder as it is now
-"Recipients can browse the folder and download files. The link always shows the current contents." Anything you add later is visible to everyone who has the link. Share single files if you want a fixed set.
+"Recipients can browse the folder and download files. The link always shows the current contents." Anything you add later is visible to everyone who has the link. If you want a fixed set, share single files instead.
 :::
 
-A link to a folder in your drives uploads nothing, so it uses no extra storage. A folder from outside your drives (shared from Finder or your file manager) is uploaded as a copy: later changes don't reach the link, and the copy is removed when the link expires or you revoke it.
+A link to a folder in your drives uploads nothing, so it uses no extra storage. A folder from outside your drives (shared from Finder or your file manager) is uploaded as a copy: later changes don't reach the link, and we remove the copy when the link expires or you revoke it.
 
 Recipients can browse subfolders, preview files, download one file, or download the whole folder as a zip.
 
 :::warning Replace old folder links
-Older folder links carry your drive's key, so anyone who ever had one keeps that key, even after the link stops working. On the **Shared links** tab they have an **Old link** badge. Choose **Reshare with a safer link** in the row's menu: the app makes a new link to the same folder and turns the old one off. Send the new link instead.
+Older folder links carry your drive's key, so anyone who ever had one keeps that key, even after the link stops working. A new folder link opens only that folder's files. On the **Shared links** tab they have an **Old link** badge. Choose **Reshare with a safer link** in the row's menu: the app makes a new link to the same folder and turns the old one off. Send the new link instead.
 :::
 
 ## Control what people can do {#control-what-people-can-do}
@@ -86,7 +86,7 @@ To find them, press **More settings** in the **Share link** dialog once the link
 
 Most rules are for file links. A folder link has an expiry, a password if you set one when you made it, and the rules for asking for an email, the allow list and an NDA, behind the gear in its Insights.
 
-The rules need a paid Drive plan. On the Free plan a rule shows an upgrade prompt instead, and you can always turn a rule off on any plan.
+The rules need a paid Drive plan. On the Free plan a rule shows an upgrade prompt instead. You can turn a rule off on any plan.
 
 ### Choose the day a link ends {#choose-the-day-a-link-ends}
 
@@ -145,7 +145,7 @@ A folder link whose folder is in Trash shows **Paused**: it's off while the fold
 1. On **Shared**, **Shared links**, open the link's menu and choose **Revoke**. (Or press **Revoke share** in the link's dialog.)
 2. In "Revoke this link?", press **Revoke link**.
 
-You're done when you see "Share link revoked" and the link moves to **History** as **Revoked**. Anyone with the link loses access at once. This can't be undone. The encrypted copy is deleted, and its storage comes back within a few minutes.
+You're done when you see "Share link revoked" and the link moves to **History** as **Revoked**. Anyone with the link loses access at once, and you can't undo it. We delete the encrypted copy, and the storage comes back within a few minutes.
 
 You can revoke links made on any device. To stop a single person's link from [Links per person](#links-per-person), revoke just that one.
 
@@ -157,7 +157,7 @@ Each file link is its own encrypted copy, so it keeps working after you delete o
 
 ## What recipients see {#what-recipients-see}
 
-The link opens a page on drive.hippius.com in the recipient's browser, for example `https://drive.hippius.com/share/...` for a file or `https://drive.hippius.com/share/folder/...` for a folder. No Hippius account is needed.
+The link opens a page in Hippius Drive on the web, in the recipient's browser, for example `https://drive.hippius.com/share/...` for a file or `https://drive.hippius.com/share/folder/...` for a folder. No Hippius account is needed.
 
 The decryption key is the part of the link after the `#`. Browsers never send that part to a server, so we never see the key. Send the whole link.
 
@@ -200,7 +200,7 @@ If you signed in with an access key, your account has no email address, so the a
 Every file link stores a separate encrypted copy of the file:
 
 - It counts toward your storage, on top of the file in your drive. Sharing a 1 GB file uses another 1 GB while the link is live, and sharing it twice uses 2 GB.
-- It's deleted when you revoke the link or it expires, and the space comes back within a few minutes. A link that never expires uses space until you revoke it.
+- We delete it when you revoke the link or it expires, and the space comes back within a few minutes. A link that never expires uses space until you revoke it.
 - The chat preview picture doesn't count toward your storage.
 
 A link to a folder in your drives uploads nothing and uses no extra storage. Revoke links you no longer need.
@@ -211,12 +211,12 @@ A link to a folder in your drives uploads nothing and uses no extra storage. Rev
 | --- | --- | --- |
 | "Not enough storage", or "You're over your plan's storage" | The link's copy doesn't fit in your storage. | Free up space or choose a bigger plan on [Storage & Plan](/use/desktop/billing), then try again. |
 | "Use at least 8 characters." | The password is too short. | Make it 8 characters or longer. |
-| "Couldn't create share link" | The link could not be made. | Press **Try again**. Check your connection if it keeps failing. |
+| "Couldn't create share link" | The app couldn't make the link. | Press **Try again**. Check your connection if it keeps failing. |
 | "Modified moments ago. If it is still downloading, wait for it to finish before sharing." | The file changed seconds ago and may not be complete. | Wait until it has finished downloading or saving, then share it. |
 | **Unlock to copy link** in a file's menu | The link's key is locked. | Choose it and enter your unlock password. |
 | "This link was made on another device or in the browser, so its key isn't on this computer." | This computer can't rebuild the link. | Copy it on the device that made it, or use **Share via link** to make a new one. |
 | "Your account has as many links asking for an email as it can have. Remove one to add another." | You reached the limit of links with **Ask for email** on. | Turn off **Ask for email** on a link you no longer need, or revoke it. |
-| "Couldn't load shared links" | The list could not be read. "Links you sent still work." | Press the refresh button, or try again in a moment. |
+| "Couldn't load shared links" | The app couldn't load the list. Your links still work ("Links you sent still work."). | Press the refresh button, or try again in a moment. |
 | "Could not revoke share link: ..." | The revoke did not go through. | Check your connection and try again. |
 | An upgrade prompt on a rule or switch | That feature needs a paid Drive plan. | Choose a plan on [Storage & Plan](/use/desktop/billing), or leave it off. |
 
