@@ -1,113 +1,116 @@
 ---
 id: get-started
-title: Install and Connect the Extension
-sidebar_label: Install and Connect
+title: Install and connect the extension
+sidebar_label: Install and connect
 slug: /use/browser-extension/get-started
-description: Install the Hippius extension from the Chrome Web Store, pin it, make a free Hippius account, set your unlock password, connect the extension, and take your first capture.
+description: Install the Hippius extension from the Chrome Web Store, pin it, connect it to your Hippius account on drive.hippius.com (with a free account and unlock password if you're new), take your first capture, and remove the extension when you no longer need it.
 ---
 
 import Ordered from '@site/src/components/Ordered';
 import BgStyledText from '@site/src/components/BgStyledText';
 import Screenshot from '@site/src/components/Screenshot';
 
-Five minutes from now you can have your first link on your clipboard. You'll install the extension, pin it where you can reach it, and connect it to a Hippius account, which is where your captures are kept. If you don't have an account yet, you'll make a free one along the way.
+In about five minutes you'll have your first link on your clipboard. You install the extension, pin it where you can reach it, and connect it to your Hippius account, which is where we keep your captures. If you don't have an account yet, you make a free one along the way.
 
-## Install the extension
+## Before you start
 
-The extension is for Chrome and Microsoft Edge on a computer, version 130 or later. Both install it from the Chrome Web Store.
+- Google Chrome or Microsoft Edge, version 130 or later, on a computer. To check, open the browser's menu, then **Help**, then **About Google Chrome** (or **About Microsoft Edge**).
+- A way to sign in to Hippius: an Apple, Google or GitHub account, or a 12-word access key.
+- About five minutes, and somewhere safe to write down 12 words if your account is new.
+
+## Install the extension {#install-the-extension}
+
+Chrome and Edge both install it from the Chrome Web Store.
 
 <Ordered>
   <li>Open <a href="https://chromewebstore.google.com/detail/hippius/ndpfdlfaechmhnffnmkbfgddhneehgld">Hippius on the Chrome Web Store</a> and click <BgStyledText>Add to Chrome</BgStyledText>. In Edge, the store first asks whether to allow extensions from other stores. Allow it, then click the button again.</li>
-  <li>Your browser lists what the extension may do. Confirm with <BgStyledText>Add extension</BgStyledText>. Wondering why it asks for each one? <a href="/use/browser-extension/privacy#why-it-asks-for-each-permission">Privacy and Permissions</a> explains.</li>
+  <li>Your browser lists what the extension may do. Confirm with <BgStyledText>Add extension</BgStyledText>. Wondering why it asks for each one? <a href="/use/browser-extension/privacy#why-it-asks-for-each-permission">Privacy and permissions</a> explains.</li>
   <li>A <strong>Welcome to Hippius</strong> tab opens.</li>
 </Ordered>
 
-The welcome tab has four short steps: pin Hippius, connect your account, allow your camera and microphone, and take your first capture. Each one ticks itself off when it's done, and you can skip any of them. The sections below follow the same order. To see the welcome tab again later, click the help button at the top of the popup and choose <BgStyledText>Getting started</BgStyledText>.
+The welcome tab has four short steps: **Pin Hippius to your toolbar**, **Connect your Hippius account**, **Allow your camera and microphone** and **Take your first capture**. Each one ticks itself off when it's done, and you can skip any of them. The sections below follow the same order. To see the welcome tab again later, click the help button at the top of the popup and choose <BgStyledText>Getting started</BgStyledText>.
 
-<Screenshot src="/img/extension/welcome.png" alt="The Welcome to Hippius tab with its four setup steps, three of them done" dark raw />
+<Screenshot src="/img/extension/welcome.png" alt="The Welcome to Hippius tab with its four setup steps: pin Hippius, connect your account, allow your camera and microphone, and take your first capture" dark raw />
 
-## Pin it to your toolbar
+## Pin it to your toolbar {#pin-it-to-your-toolbar}
 
-New extensions hide behind the puzzle piece at the top right of your browser. Pin Hippius so it sits in your toolbar on every page. That button is where you'll start most captures, stop a recording and find your captures.
+New extensions hide behind the puzzle piece at the top right of your browser. Pin Hippius so its button sits in your toolbar on every page. That button is where you start most captures, stop a recording and find your captures.
 
 <Ordered>
   <li>Click the puzzle piece (<strong>Extensions</strong>) at the top right of your browser.</li>
   <li>Click the pin next to <strong>Hippius</strong>.</li>
 </Ordered>
 
-Once it's pinned, the button also tells you what's happening: it shows <strong>REC</strong> while you record and <strong>II</strong> while you're paused.
+Once it's pinned, the button also tells you what's happening: it shows <strong>REC</strong> while you record, <strong>II</strong> while you're paused, and <strong>!</strong> when something couldn't run.
 
-## Create a free account
+## Create a free account {#create-a-free-account}
 
-Every capture is saved to your own Hippius Drive, so the extension needs an account to save to. [Your Account and Password](/use/browser-extension/account#why-you-need-a-hippius-account) explains why that's a good thing.
+Every capture is saved to your own Hippius Drive, so the extension needs an account to save to. If you already use Hippius Drive, the desktop app or the mobile app, you already have one: go straight to [Connect the extension](#connect-the-extension).
 
-If you already use Hippius (the console, the desktop app or the mobile app), you already have an account. Skip to [Connect the extension](#connect-the-extension).
-
-<Ordered>
-  <li>Go to <a href="https://console.hippius.com">console.hippius.com</a>. This is the Hippius console, the website where you manage your account and your files.</li>
-  <li>Choose <strong>Continue with Google</strong>, <strong>GitHub</strong> or <strong>Apple</strong>. There's no separate sign-up form: the first time you sign in, your Hippius account is made.</li>
-  <li>The console asks how you'd like the dashboard laid out. Either choice is fine for the extension, and you can change it later.</li>
-</Ordered>
-
-<Screenshot src="/img/extension/console-sign-in.png" alt="The Log In to Hippius page in the console, with Continue with Google, GitHub, Apple and Access Key" dark raw phone />
-
-Accounts made with Google, GitHub or Apple start on the Free plan, with no card needed: 10 GB of encrypted storage, unlimited screenshots and share links, and 25 recordings of up to 5 minutes, with a small Hippius watermark. [Plans and Limits](/use/browser-extension/plans) explains what paid plans add.
+You don't need a separate sign-up step. When you connect, Hippius Drive asks you to sign in, and signing in with Apple, Google or GitHub for the first time creates your account. It starts on the Free plan, with no card needed: 10 GB of encrypted storage, unlimited screenshots and share links, and 25 recordings of up to 5 minutes, with a small Hippius watermark. [Plans and limits](/use/browser-extension/plans) explains what paid plans add.
 
 :::note Signing in with an access key
-The console also offers <strong>Continue with Access Key</strong>, a 12-word key instead of Google, GitHub or Apple. An account made that way has no free storage, so it needs a paid plan before the extension can save anything. The [console's Getting Started guide](/use/console/getting-started#signing-in) explains each way to sign in.
+Hippius Drive also offers **Continue with access key**, a 12-word key instead of Apple, Google or GitHub. An account made that way has no free storage, so it needs a paid plan before the extension can save anything. The popup says **No storage plan yet** until you choose one.
 :::
 
-## Set your unlock password
+## Set your unlock password {#set-your-unlock-password}
 
-Signing in with Google proves who you are. Your files are protected by something else: an unlock password that only you know, which Hippius never sees. Connecting the extension asks for it, so if your account is brand new, set it first.
+Signing in with Google proves who you are. Your files are protected by something else: an unlock password that only you know, which we never see. Connecting needs it, because the keys the extension receives are opened with it.
 
-<Ordered>
-  <li>In the console, click your account at the top right and choose <strong>Settings</strong>.</li>
-  <li>Find <strong>Unlock Password</strong> and click <BgStyledText>Set Password</BgStyledText>. If the button says <BgStyledText>Change Password</BgStyledText>, you already have one, and you can skip to the next section.</li>
-  <li>The console shows you 12 words, your recovery phrase. Write them down somewhere safe and offline.</li>
-  <li>Choose a password of at least 10 characters. The meter has to read <strong>Strong</strong> before you can save it.</li>
-</Ordered>
+A new account doesn't have one yet. You don't need to set it beforehand: the connect page notices and offers **Set unlock password** (see step 4 below). If you'd rather do it first, sign in at [drive.hippius.com](https://drive.hippius.com) and follow the **Set an unlock password** card. Either way:
+
+- The password needs at least 10 characters, and the strength meter must read **Strong**.
+- If you signed in with Apple, Google or GitHub, you then see your 12-word **recovery seed** once. Write the words down in order and keep them somewhere safe and offline.
 
 :::warning Keep your 12 words safe
-The 12 words are the only way back into your files if you forget your unlock password. We don't keep a copy, and nobody can reset the password for you.
+Your recovery seed is the only way back into your files if you forget your unlock password. We don't keep a copy, and nobody can reset the password for you. Hippius Drive on the web shows the words only this once.
 :::
 
-[Settings](/use/console/settings#unlock-password) and [Unlock Password](/use/console/unlock-password) in the console guide have more on both.
+Unlock password and recovery seed{/* link-todo: /use/drive/web/unlock-password */} in the Hippius Drive guide has more on both.
 
-## Connect the extension
+## Connect the extension {#connect-the-extension}
 
-Connecting lets the extension save to your captures drive and make links for what you capture. It never gets your password or your 12 words, and it can't open the rest of your Drive. [Privacy and Permissions](/use/browser-extension/privacy#what-the-extension-gets-when-you-connect) lists exactly what it receives.
+Connecting lets the extension save to your Captures drive and make links for what you capture. It never gets your password or your recovery seed, and it can't open the rest of your Drive. [Privacy and permissions](/use/browser-extension/privacy#what-the-extension-gets-when-you-connect) lists exactly what it receives.
 
-<Screenshot src="/img/extension/popup-signed-out.png" alt="The Hippius popup before connecting, with Connect account and Capture without saving" dark raw />
+<Screenshot src="/img/extension/popup-signed-out.png" alt="The Hippius popup before connecting: Connect your Hippius account, a Connect account button, and Capture without saving below it" dark raw />
 
 <Ordered>
-  <li>Click the Hippius button in your toolbar, then <BgStyledText>Connect account</BgStyledText>.</li>
-  <li>The console opens its <strong>Connect the Hippius extension</strong> page in a new tab. Sign in if it asks you to.</li>
-  <li>Click <BgStyledText>Connect</BgStyledText>.</li>
-  <li>The <strong>Connect Extension</strong> dialog asks for your password. Enter your unlock password, the one you set in Settings, not your Google, GitHub or Apple password. Then click <BgStyledText>Connect</BgStyledText>.</li>
+  <li>Click the Hippius button in your toolbar, then <BgStyledText>Connect account</BgStyledText>. A new tab opens on drive.hippius.com.</li>
+  <li>If you're signed out, the <strong>Sign in to Hippius Drive</strong> card appears. Choose <strong>Continue with Apple</strong>, <strong>Continue with Google</strong>, <strong>Continue with GitHub</strong> or <strong>Continue with access key</strong>, and finish signing in. You come back to the connect page by yourself.</li>
+  <li>The page says <strong>Connect the Hippius extension</strong> and explains what the extension gets.</li>
+  <li>If your account has no unlock password yet, the page says <strong>Set an unlock password to connect</strong>. Press <BgStyledText>Set unlock password</BgStyledText>, choose your password, save your recovery seed, tick <strong>I saved my recovery seed safely</strong> and press <BgStyledText>Continue to connect</BgStyledText>. Connecting carries on by itself: skip to step 6.</li>
+  <li>Otherwise press <BgStyledText>Connect</BgStyledText>. If this tab is locked, the <strong>Unlock Drive</strong> dialog asks for your unlock password, the one you set in Hippius, not your Apple, Google or GitHub password. Type it and press <BgStyledText>Connect</BgStyledText>.</li>
   <li>The page says <strong>The extension is connected</strong>. You can close the tab.</li>
 </Ordered>
 
-<Screenshot src="/img/extension/console-connect-page.png" alt="The console's Connect the Hippius extension page, explaining what the extension gets, with a Connect button" dark raw phone />
+You're done when the popup shows your account at the bottom with a green **Connected**, followed by your plan, for example **Connected · Free plan**.
 
-<Screenshot src="/img/extension/console-connect-password.png" alt="The Connect Extension dialog asking for your unlock password, with Connect and Forgot your password?" dark raw phone />
+The connection lasts until you close your browser, so you'll connect again after a restart. It takes a few seconds, and if you're still signed in to Hippius Drive you only press **Connect**. [Staying connected](/use/browser-extension/account#staying-connected) explains why. Connecting through the Drive connect page from a Hippius Drive tab is also covered in the Hippius Drive guide, under Connect the browser extension{/* link-todo: /use/drive/web#connect-the-extension */}.
 
-If you've already entered your unlock password in this console tab, the dialog doesn't appear and the page connects straight away.
+If a step shows an error instead, [Connecting and your password](/use/browser-extension/troubleshooting#connecting-and-your-password) has each message and what to do.
 
-<Screenshot src="/img/extension/console-connected.png" alt="The console saying The extension is connected" dark raw />
-
-The connection lasts until you close your browser, so you'll connect again after a restart. It takes a few seconds. [Staying connected](/use/browser-extension/account#staying-connected) explains why.
-
-## Allow your camera and microphone
+## Allow your camera and microphone {#allow-your-camera-and-microphone}
 
 The welcome tab's third step asks your browser to let Hippius use your camera and microphone. You allow them once, on a Hippius page, and the websites you record never get access to them. You still choose for every recording whether to turn them on. If you only want screenshots, skip this step and allow them when you first record.
 
-## Take your first capture
+## Take your first capture {#take-your-first-capture}
 
-Go to any web page and press <BgStyledText>Alt Shift S</BgStyledText> (<BgStyledText>Option Shift S</BgStyledText> on a Mac). A small card appears in the corner while Hippius encrypts and saves the screenshot, and a moment later its link is on your clipboard. Paste it into a new tab: that's exactly what the people you share with will see.
+Go to any website and press <BgStyledText>Alt Shift S</BgStyledText> (<BgStyledText>Option Shift S</BgStyledText> on a Mac). A small card appears in the corner while we encrypt and save the screenshot, a moment later its link is on your clipboard, and the link opens in a new tab: that's exactly what the people you share with will see.
 
 Prefer clicking? Click the Hippius button, then <BgStyledText>Screenshot</BgStyledText> or <BgStyledText>Record</BgStyledText>. If a shortcut does nothing, see [A shortcut does nothing](/use/browser-extension/troubleshooting#a-shortcut-does-nothing).
 
+## Remove the extension {#remove-the-extension}
+
+Removing the extension doesn't touch your Hippius account. Your saved captures stay in your Drive, and their links keep working until you turn them off.
+
+<Ordered>
+  <li>Open the Hippius popup first and check there's nothing under <strong>Not saved yet</strong>. Those captures live only in this browser, and removing the extension deletes them. Save or download them first (<a href="/use/browser-extension/captures#if-a-capture-isnt-saved-yet">how</a>).</li>
+  <li>Right-click the Hippius button in your toolbar and choose <strong>Remove from Chrome</strong> (<strong>Remove from Microsoft Edge</strong> in Edge). Or open <code>chrome://extensions</code> (<code>edge://extensions</code> in Edge), find <strong>Hippius</strong> and click <strong>Remove</strong>.</li>
+  <li>Confirm with <strong>Remove</strong>.</li>
+</Ordered>
+
+The extension's settings and its connection to your account go with it. To stop people opening links you shared, turn them off at drive.hippius.com ([Turn a link off](/use/browser-extension/sharing#turn-a-link-off)). To close your Hippius account itself, see Delete your account{/* link-todo: /use/drive/web/settings#delete-your-account */} in the Hippius Drive guide.
+
 ## What's next
 
-Now that the link is on your clipboard, [Take a Screenshot](/use/browser-extension/screenshots) shows the other ways to capture, and [Record Your Screen](/use/browser-extension/recording) walks you through your first video. Curious how your password and the connection work? Read [Your Account and Password](/use/browser-extension/account).
+[Take a screenshot](/use/browser-extension/screenshots) shows the other ways to capture, and [Record your screen](/use/browser-extension/recording) walks you through your first video. Curious how your password and the connection work? Read [Your account and password](/use/browser-extension/account).
