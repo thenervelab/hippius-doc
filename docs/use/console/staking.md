@@ -15,7 +15,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 Staking locks your hAlpha to help secure the Hippius network, and pays you rewards for doing it. hAlpha sitting in your balance earns nothing, so staking is how you put it to work.
 
-You stake from the **Stake hAlpha** panel on the [Wallet](/use/console/wallet) page. Every transaction is signed by your own extension, and we never take custody of your tokens.
+You stake from the **Stake hAlpha** panel on the [Wallet](/use/console/wallet) page. You need a [wallet extension](/use/console/wallet#connecting-your-wallet) with some hAlpha in it. Every transaction is signed by your own extension, and we never take custody of your tokens.
 
 :::info We choose the validator for you
 Some networks ask you to pick a validator and manage your nomination. We do not. Staking here is a single amount-and-confirm step, and we handle the nomination behind it.
@@ -60,12 +60,12 @@ You can see the figures behind it on the [Staking page](https://hipstats.com/sta
   <li>Open the <a href="/use/console/wallet">Wallet</a> page and check that the right account is selected.</li>
   <li>Click <BgStyledText>Stake hALPHA</BgStyledText> in the top right of the Stake panel.</li>
   <li>Enter the amount to stake, or click <BgStyledText>MAX</BgStyledText> to stake everything available.</li>
-  <li>Click <BgStyledText>Stake</BgStyledText> and review the confirmation showing the amount and estimated gas fee.</li>
-  <li>Click <BgStyledText>Confirm Staking</BgStyledText> and approve the signature in your extension.</li>
+  <li>Click <BgStyledText>Stake</BgStyledText> and review the amount.</li>
+  <li>Click <BgStyledText>Confirm Stake</BgStyledText> and approve the signature in your extension.</li>
   <li>We show a success screen once the transaction finalizes.</li>
 </Ordered>
 
-<Screenshot src="/img/console/wallet/stake-dialog.png" alt="Stake dialog" dark />
+<Screenshot src="/img/console/wallet/stake-dialog.png" alt="The Stake dialog with an amount and the MAX button" dark raw />
 
 :::note Why MAX is not your whole balance
 We hold back a small amount for gas. If you staked every last token you would have nothing left to pay for the unstake later, so we leave you the headroom deliberately.
@@ -78,11 +78,11 @@ The **Unstake** button only appears once you have something staked.
 <Ordered>
   <li>Click <BgStyledText>Unstake</BgStyledText>.</li>
   <li>Enter the amount to unstake, or click <BgStyledText>MAX</BgStyledText>.</li>
-  <li>Click <BgStyledText>Unstake</BgStyledText>, review the confirmation, then click <BgStyledText>Confirm Unstaking</BgStyledText>.</li>
+  <li>Click <BgStyledText>Unstake</BgStyledText>, review the confirmation, then click <BgStyledText>Confirm Unstake</BgStyledText>.</li>
   <li>Approve the signature in your extension.</li>
 </Ordered>
 
-<Screenshot src="/img/console/wallet/unstake-dialog.png" alt="Unstake dialog" dark />
+<Screenshot src="/img/console/wallet/unstake-dialog.png" alt="The Unstake dialog with the staked amount" dark raw />
 
 The amount moves into **Unstaking** and stops earning rewards straight away. Once the unbonding period ends we move it to **Redeemable**.
 
@@ -100,7 +100,7 @@ The **Redeem** button becomes available once you have a redeemable balance. Whil
   <li>Approve the signature. The amount moves into your free balance and shows as <strong>Unstaked</strong>.</li>
 </Ordered>
 
-<Screenshot src="/img/console/wallet/redeem-dialog.png" alt="Redeem dialog" dark />
+<Screenshot src="/img/console/wallet/redeem-dialog.png" alt="The Redeem dialog with the amount that is ready" dark raw />
 
 ## Checking your rewards on the explorer
 
