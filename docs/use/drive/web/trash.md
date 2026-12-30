@@ -3,35 +3,37 @@ id: trash
 title: Trash
 sidebar_label: Trash
 slug: /use/drive/web/trash
-description: Get back a file or folder you deleted in Hippius Drive at drive.hippius.com. Restore from Trash within 30 days, delete forever, empty Trash, and how Trash works in shared drives.
+description: Get back a file or folder you deleted in the Hippius Drive web app at drive.hippius.com. We keep it in Trash for 30 days. Restore it, delete it forever, or empty Trash, including in shared drives.
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
 
-When you delete a file or folder in Hippius Drive, it goes to **Trash** first. It stays there for 30 days, and you can put it back where it was at any time until then. After 30 days it is deleted forever.
+Deleted something by mistake? In the Hippius Drive web app at drive.hippius.com, the files and folders you delete go to **Trash** first. We keep them there for 30 days, and you can put them back where they were at any time until then. After that, we delete them forever.
 
 Open Trash from **Trash** in the sidebar, under **Files**, or at [drive.hippius.com/trash](https://drive.hippius.com/trash).
 
 ## Before you start
 
 - You're signed in and the tab is unlocked{/* link-todo: /use/drive/web/unlock-password#when-it-asks-again */}.
-- Trash shows your own drives. A shared drive's Trash is there too when you're its Editor or Manager: pick it in the drive filter, where it's listed as "name (shared)". Viewers don't see a shared drive's Trash.
+- You see the Trash of your own drives. You can see a shared drive's Trash too when you're its Editor or Manager: pick it in the drive filter, where it's listed as "name (shared)". Viewers don't see a shared drive's Trash.
 
 ## Move something to Trash, and undo it {#move-to-trash}
 
-Press **Move to Trash** in a file's or folder's menu, or select items and press the Delete key (Fn+Delete on a Mac keyboard). There is no question first. The message "Moved to Trash" (or "Moved N items to Trash") has **Undo**, which puts everything straight back.
+Press **Move to Trash** in a file's or folder's menu, or select items and press the Delete key (Fn+Delete on a Mac keyboard). You aren't asked to confirm, because you can undo it. The message "Moved to Trash" (or "Moved N items to Trash") has **Undo**, which puts everything straight back.
 
 A large folder can take a moment: the message counts the files as they go ("Moving ... to Trash..."). If it stops partway, the folder shows **Moving to Trash** in Trash with a **Finish** button; press it to complete the move.
 
 ## How long items stay {#retention}
 
-"Files are permanently deleted after 30 days." The **Deleted in** column shows how long each item has left ("12 days", "Today"), and **Deleted** shows when it went to Trash and, in a shared drive, who deleted it.
+You have 30 days to change your mind. Trash says it too: "Files are permanently deleted after 30 days." The **Deleted in** column shows how long each item has left ("12 days", "Today"), and **Deleted** shows when it went to Trash and, in a shared drive, who deleted it.
 
-The other columns are **Name**, **Location** (the drive and folder it came from) and **Size**. Search Trash with the **Search Files** box. The drive filter (it reads **All drives** until you change it) picks one drive. **All drives** means every drive you own; shared drives you can edit are listed with "(shared)" after the name. The filter only shows when you can reach more than one drive.
+Each row also shows the **Name**, the **Location** (the drive and folder it came from) and the **Size**. To find an item, search with the **Search Files** box. The drive filter (it reads **All drives** until you change it) picks one drive. **All drives** means every drive you own; shared drives you can edit are listed with "(shared)" after the name. The filter only shows when you can reach more than one drive.
 
 <Screenshot src="/img/drive-web/trash/trash.png" alt="The Trash page on drive.hippius.com: an Empty Trash button, filters, and deleted files and a folder with their location, size, when they were deleted, the days left in Deleted in, and Delete forever and Restore buttons on each row" dark raw />
 
 ## Restore an item {#restore-an-item}
+
+Put an item back where it was.
 
 1. Open **Trash**.
 2. Press **Restore** on the item's row. To restore several, select them and press **Restore N items** in the selection bar.
@@ -44,7 +46,7 @@ When you restore a folder and some files inside it now clash with files already 
 
 ## Delete forever {#delete-forever}
 
-Deleting forever can't be undone. You can do it in three ways:
+Once you delete something forever, we can't get it back. You can do it in three ways:
 
 - In **Trash**, press **Delete forever** on a row, or select items and press **Delete forever** in the selection bar.
 - In **My Drive**, select items and press Shift+Delete (Shift+Fn+Delete on a Mac keyboard).
@@ -53,6 +55,8 @@ Deleting forever can't be undone. You can do it in three ways:
 Each one asks first: **Delete forever?** (or `Delete "name" forever?`), "This action cannot be undone. After you delete this file there is no way of recovering it." Press **Delete forever** to confirm. The message then says "Deleted forever".
 
 ## Empty Trash {#empty-trash}
+
+Clear out everything at once.
 
 1. Open **Trash**.
 2. Press **Empty Trash** at the top.
@@ -72,7 +76,7 @@ Each drive keeps its own Trash, and a shared drive's Trash is shared by its memb
 | Editor | See it and restore. Your deletes always go to Trash, even with **Skip Trash when deleting** on. |
 | Viewer | Nothing: viewers can't delete, and they don't see the drive's Trash |
 
-If you try to delete forever without the right role, Hippius Drive says "Only the drive's owner or a manager can delete forever". A folder that was shared with you on its own (not a whole drive) has no Trash of its own here.
+If you try to delete forever without the right role, the web app says "Only the drive's owner or a manager can delete forever". A folder that was shared with you on its own (not a whole drive) has no Trash of its own here.
 
 ## What Trash doesn't hold {#drives}
 
@@ -80,7 +84,7 @@ A whole drive never goes to Trash, so deleting one can't be undone. [Delete](/us
 
 ## Share links and storage {#links-and-storage}
 
-Deleting a file, even forever, doesn't turn off its share links, because each link is its own encrypted copy. To stop a link working, turn it off{/* link-todo: /use/drive/web/share-links#turn-off-a-link */}. The one exception is a screenshot or recording: its delete question offers **Also turn off its links**, ticked.
+Deleting a file, even forever, doesn't turn off its share links, because each link is its own encrypted copy. To stop a link working, turn it off{/* link-todo: /use/drive/web/share-links#turn-off-a-link */}. Screenshots and recordings are handled differently: see [Delete](/use/drive/web/files#delete).
 
 Items in Trash still count toward your plan until they are deleted forever. To free up space, delete what you don't need and empty Trash.
 
@@ -96,7 +100,7 @@ Turn the switch off again to go back to Trash.
 
 | What you see | What it means | What to do |
 |---|---|---|
-| "Couldn't move ... to Trash", with a reason | The item couldn't be moved, often because of the connection or your role in a shared drive. | Try again. In a shared drive, check you're an Editor or Manager. |
+| "Couldn't move ... to Trash", with a reason | We couldn't move the item, often because of the connection or your role in a shared drive. | Try again. In a shared drive, check you're an Editor or Manager. |
 | "Restored to ... N files stayed in Trash: the name is taken." | You restored a folder, and some files in it have the same name as files already there. The rest of the folder is back. | Rename or move the files that are in the way, then restore the remaining files from Trash. |
 | "Only the drive's owner or a manager can delete forever" | You're an Editor in that shared drive. | Ask the owner or a Manager, or leave it to be deleted after 30 days. |
 | **Trash couldn't be loaded**, "Check your connection and try again." | Trash didn't load. | Press **Try again**. |
