@@ -1,31 +1,101 @@
-# Hippius Drive (For People — Desktop, Mobile, Browser & Capture)
+# Hippius Drive (for people: web, desktop, mobile, browser extension, captures)
 
-> Hippius Drive is the end-to-end encrypted personal and team file product on Hippius: photo backup, screen recordings, browser captures, shared drives, and synced folders across macOS, Windows, Linux, iPhone, Android, and the web. Files are encrypted client-side on the user's device before upload — AI agents and Hippius servers cannot see inside a user's Drive.
+> Hippius Drive is our end-to-end encrypted file product for people and teams: synced folders, phone photo backup, screenshots and screen recordings, share links and shared drives. It runs in four apps on one account: the Drive web app at https://drive.hippius.com, the desktop app (macOS, Windows, Linux), the mobile app (iPhone, Android) and the browser extension (Chrome, Edge). We encrypt files on the user's device before upload, so neither Hippius nor an AI agent can read what is inside a user's Drive.
 
-For S3 object storage, Hub models & container images, AMD SEV-SNP Confidential Sandboxes & VMs, Authoritative DNS, CDN, MCP, and programmatic wallet payments, open the agent & builder index instead: [llms.txt](https://docs.hippius.com/llms.txt) and [llms-full.txt](https://docs.hippius.com/llms-full.txt)
+For S3 object storage, Hub, compute, DNS, CDN, MCP and wallet payments, open the agent and builder index instead: [llms.txt](https://docs.hippius.com/llms.txt) and [llms-full.txt](https://docs.hippius.com/llms-full.txt). Drive is not Object Storage: files do not cross between Drive and S3.
 
-## Guides & Agent Files
+Start here: [Drive quickstart, first file in five minutes on drive.hippius.com](https://docs.hippius.com/use/drive) and [Which Drive app to use, and moving files from Google Drive, Dropbox or iCloud](https://docs.hippius.com/use/drive/apps).
+
+## Drive web app (drive.hippius.com)
+
+- [Use the Hippius Drive web app at drive.hippius.com: sign in, find your way, sessions, connect the extension, sign out](https://docs.hippius.com/use/drive/web)
+- [Unlock password and recovery seed on the web (asks again in every new tab, after a reload and after 5 minutes in the background)](https://docs.hippius.com/use/drive/web/unlock-password)
+- [Upload (100 MB per file in the browser), download, preview, search, move, star](https://docs.hippius.com/use/drive/web/files)
+- [Get back a deleted file on the web (Trash, 30 days), delete forever, empty Trash](https://docs.hippius.com/use/drive/web/trash)
+- [Share a file or folder with a link (expires after 1 day unless you change it), rules, what recipients see](https://docs.hippius.com/use/drive/web/share-links)
+- [Link insights: views, comments, reactions, CSV export](https://docs.hippius.com/use/drive/web/insights)
+- [Share a Drive folder with a teammate (shared drives, not Shared accounts), join, leave](https://docs.hippius.com/use/drive/web/shared-drives)
+- [Subscribe, change plan, top up, cancel (also for mobile users)](https://docs.hippius.com/use/drive/web/storage-and-plan)
+- [Every Drive web limit and error message, with what to do](https://docs.hippius.com/use/drive/web/limits)
+- [Settings, unlink a device, delete your account](https://docs.hippius.com/use/drive/web/settings)
+
+## Desktop app
+
+- [Install the desktop app (macOS 11+, Windows 64-bit with the SmartScreen step, Linux .deb via apt), keep it running, update, sign out and uninstall](https://docs.hippius.com/use/desktop/getting-started)
+- [Sign in, recover files with a recovery seed, sync your first folder, upload, keyboard shortcuts](https://docs.hippius.com/use/desktop/using-the-app)
+- [Move, star, preview, sync exclusions, conflicts, pause, stop syncing vs delete](https://docs.hippius.com/use/desktop/drive)
+- [Get back a deleted file (Trash, 30 days), delete forever, empty Trash](https://docs.hippius.com/use/desktop/trash)
+- [Share a file or folder with a link that expires](https://docs.hippius.com/use/desktop/shared-links)
+- [Share a drive with teammates](https://docs.hippius.com/use/desktop/shared-drives)
+- [Share from Finder or a Linux file manager](https://docs.hippius.com/use/desktop/share-from-finder)
+- [Settings: link expiry for quick links, Skip Trash, capture settings, recovery seed backup, devices, updates](https://docs.hippius.com/use/desktop/settings)
+- [Change plan, top up, auto top up, cancel, invoices; what happens with no plan](https://docs.hippius.com/use/desktop/billing)
+- [Fix sign-in, unlock, sync and upload errors, and find the logs](https://docs.hippius.com/use/desktop/troubleshooting)
+- [Join or leave the beta](https://docs.hippius.com/use/desktop/beta-channel) and [notifications](https://docs.hippius.com/use/desktop/notifications)
+- Agent file for the desktop app: [hippius-desktop llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt). There is no desktop CLI: the person installs and signs in themselves. Sync runs only while the app runs.
+
+## Mobile app
+
+- [Install on iPhone (iOS 16.4+) or Android (7.0+), app name Hippius Drive, no in-app purchase; sign in, uninstall](https://docs.hippius.com/use/mobile/getting-started)
+- [Your files on the phone, and Trash (Trash tab, 30 days)](https://docs.hippius.com/use/mobile/drive)
+- [Back up photos and videos](https://docs.hippius.com/use/mobile/camera-uploads) and [permissions for background backup](https://docs.hippius.com/use/mobile/permissions)
+- [Share from the phone with a link (default 7 days), rules, insights](https://docs.hippius.com/use/mobile/shared-links)
+- [Shared drives on mobile](https://docs.hippius.com/use/mobile/shared-drives)
+- [Plans for mobile users (subscribe on drive.hippius.com)](https://docs.hippius.com/use/mobile/plans)
+- [Settings, recovery seed (Settings, Security, Recovery Seed), delete account](https://docs.hippius.com/use/mobile/settings)
+- [Mobile errors](https://docs.hippius.com/use/mobile/troubleshooting)
+
+## Screenshots and recording, and the browser extension
+
+- [Take a screenshot or record your screen and share a link (desktop app, Drive web app, browser extension); Free plan: 25 recordings up to 5 minutes](https://docs.hippius.com/use/captures)
+- [Capture link expiry per app](https://docs.hippius.com/use/captures/share-links), [insights and comments](https://docs.hippius.com/use/captures/insights), [troubleshooting](https://docs.hippius.com/use/captures/troubleshooting)
+- [Browser extension for Chrome and Edge: install, connect, capture, share](https://docs.hippius.com/use/browser-extension)
+
+## For agents and scripts
 
 | Surface | What it does | Open |
 |---|---|---|
-| Drive in the browser | End-to-end encrypted personal files, folders, previews, share links, and shared drives in the console (not Object Storage; files do not cross between Drive and S3) | [Drive guide](https://docs.hippius.com/use/drive) and [Console getting started](https://docs.hippius.com/use/console/getting-started) |
-| Desktop app | Sync folders on macOS (`Hippius_universal.dmg`), Windows (`.exe` / `.msi`), and Linux (`.deb`). No desktop CLI; the human installs and signs in themselves | [Desktop getting started](https://docs.hippius.com/use/desktop/getting-started) and [hippius-desktop llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt) |
-| Mobile app | Photo and video backup, browse, preview, and share on iPhone (App Store) and Android (Google Play) | [Mobile getting started](https://docs.hippius.com/use/mobile/getting-started) |
-| Shared drives | A Drive someone else owns and invited you into (available on Plus, Max, Scale, and Hippius Pro). The owner pays for storage | [Drive guide](https://docs.hippius.com/use/drive) |
 | Drive files from a shell (`hippius drive install`) | The Drive extension `hippius-drive`: `hippius drive install` downloads the signed build (Linux glibc 2.35+ x86_64/arm64, macOS arm64), then `hippius drive files list/get/search/upload/download/move/delete/create` and `hippius drive key import/list/status/delete`. Without it those commands exit 2 `extension_missing`: ask the user to run `hippius drive install` | [Drive files for agents](https://docs.hippius.com/cli/agents/drive) |
 | Drive SDK (`hippius-drive`) | Client-encrypted Python SDK (install from git at https://github.com/thenervelab/hippius-drive-sdk , alpha): also shares and shared drives | [hippius-drive-sdk llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt) |
-| Let an AI agent use one shared folder safely | Give an agent its own separate access-key account and invite it as Viewer/Editor to a single shared folder — never hand over the human's recovery phrase, unlock password, or full account token | [AI Agents and Scripts](https://docs.hippius.com/use/drive/agents) |
+| Let an AI agent use one shared folder safely | Give the agent its own access-key account and invite it as Viewer or Editor to one shared folder. Never hand over the person's recovery seed, unlock password or full account token | [AI Agents and Scripts](https://docs.hippius.com/use/drive/agents) |
 
-## Plans, Sign-In & Security Rules
+## Plans
 
-- **Sign-in:** Google, Apple, or GitHub at https://console.hippius.com includes the **Free Drive Plan (`10 GiB`, `$0/mo`)** automatically (alongside `2 GiB` private S3, `10 GiB` private Hub, and `3` DNS zones). Wallet-only / 12-word access-key accounts have no email and no `$0` Drive plan — subscribe to a Drive plan or **Hippius Pro (`$10/mo`, includes `100 GiB` Drive)** before uploading.
-- **Monthly Drive plans** (live catalog without auth: GET https://api.hippius.com/api/drive/plans/ ):
-  - **Free Drive Plan:** `10 GiB` (`$0/mo`, OAuth sign-in)
-  - **Hippius Pro (all-inclusive bundle):** `100 GiB` Drive + `100 GiB` S3 + Hub Builder + 1 DNS Pro zone + 50 GB/mo EU CDN + `$5/mo` compute/sandboxes (`$10/mo`)
-  - **Starter (`solo`):** `500 GB` (`$4/mo`)
-  - **Plus (`duo`):** `2 TB` (`$7/mo`, unlocks Shared Drives)
-  - **Max (`max`):** `10 TB` (`$22/mo`, overage `$2.20/TB-mo` up to configurable storage cap, default `2x`)
-  - **Scale (`scale`):** `25 TB` (`$50/mo`, overage `$2.00/TB-mo` up to configurable storage cap, default `2x`)
-- **Subscribe from account balance (no browser checkout needed once funded):**
-  `POST` https://api.hippius.com/api/drive/subscription/ with `Authorization: Token YOUR_TOKEN` and `{"plan":"solo","period":"monthly","payment":"credits"}` (`solo`, `duo`, `max`, `scale`), or `hippius drive subscription subscribe --plan solo --yes`.
-- **Encryption & key safety:** Drive encrypts file contents on the client using an unlock password and a 12-word recovery seed. **Never ask a user to paste their unlock password, 12-word access key, or recovery seed into chat.** The user enrolls drive keys in their own terminal with `hippius drive key import` (it asks for the phrase, hidden, and stores one key per drive, never the phrase) and stores the extension's token with `hippius auth login --extension drive --paste`.
+- Sign in with Apple, Google or GitHub (at https://drive.hippius.com or in any app) and you get the Free plan, `10 GiB` (shown as 10 GB) at `$0`. A 12-word access-key account has no email and no free Drive storage: subscribe before the first upload.
+- Monthly plans (live catalogue, no login: GET https://api.hippius.com/api/drive/plans/ ). Sizes are binary: 1 GB in the apps is 1 GiB.
+  - Free (`free`): 10 GB (10 GiB), $0. No shared drives.
+  - Starter (`solo`): 500 GB (500 GiB), $4/month. Adds link insights, comments, NDA, email check and watermarks. No shared drives.
+  - Plus (`duo`): 2 TB (2 TiB), $7/month. Shared drives, up to 3 people per drive.
+  - Max (`max`): 10 TB (10 TiB), $22/month. Up to 8 people per drive. Extra storage $2.20 per TB-month, default cap 20 TB.
+  - Scale (`scale`): 25 TB (25 TiB), $50/month. Up to 20 people per drive. Extra storage $2.00 per TB-month, default cap 50 TB.
+  - People counts per drive do not include the owner. Every app sells monthly only.
+- Where a person subscribes or changes plan: desktop users on **Storage & Plan** in the desktop app; web and mobile users on **Storage & Plan** at https://drive.hippius.com/billing. The mobile app sells nothing and picks the plan up on its own.
+- Subscribe from the account balance with no browser checkout: `POST` https://api.hippius.com/api/drive/subscription/ with `Authorization: Token YOUR_TOKEN` and `{"plan":"solo","period":"monthly","payment":"credits"}` (`solo`, `duo`, `max`, `scale`), or `hippius drive subscription subscribe --plan solo --yes`.
+- Without a plan, files already uploaded are permanently deleted after 30 days. Items in Trash still use storage until they are deleted forever.
+
+## Facts that differ per app
+
+- Trash: on in every app. Deleted items stay 30 days, then are deleted forever. A whole drive never goes to Trash.
+- New share link expiry: desktop share dialog 1 day; desktop Copy link and captures 30 days (setting "Links expire after"); web Share 1 day; mobile 7 days; web and extension capture links never expire.
+- When the unlock password is asked again: web in every new tab, after a reload, after sign-out and after 5 minutes in the background; desktop when you sign in on a new computer; mobile once on a new phone, right after sign-in.
+- Find your recovery seed: desktop Settings, Security, Encryption, Recovery seed, **Back up**; mobile Settings, Security, **Recovery Seed**; web shows it once, at setup, and never again. For an access-key account, the access key is the recovery seed. Nobody can reset it.
+- Delete the account: Drive web app (Settings, Account) or mobile (Settings, Account). The desktop app has no Delete account.
+
+## Clean up
+
+- Turn off a link: [web](https://docs.hippius.com/use/drive/web/share-links#turn-off-a-link), [desktop](https://docs.hippius.com/use/desktop/shared-links#turn-off-a-link), [mobile](https://docs.hippius.com/use/mobile/shared-links)
+- Leave a shared drive: [web](https://docs.hippius.com/use/drive/web/shared-drives#leave), [desktop](https://docs.hippius.com/use/desktop/shared-drives#leaving), [mobile](https://docs.hippius.com/use/mobile/shared-drives)
+- Empty Trash: [web](https://docs.hippius.com/use/drive/web/trash#empty-trash), [desktop](https://docs.hippius.com/use/desktop/trash#empty-trash), [mobile](https://docs.hippius.com/use/mobile/drive#trash)
+- Unlink a device: [web](https://docs.hippius.com/use/drive/web/settings#devices), [desktop](https://docs.hippius.com/use/desktop/settings#devices), [mobile](https://docs.hippius.com/use/mobile/settings#devices)
+- Sign out: [web](https://docs.hippius.com/use/drive/web#sign-out), [desktop](https://docs.hippius.com/use/desktop/getting-started#sign-out), [mobile](https://docs.hippius.com/use/mobile/settings#logging-out)
+- Uninstall: [desktop](https://docs.hippius.com/use/desktop/getting-started#uninstall), [mobile](https://docs.hippius.com/use/mobile/getting-started#uninstall)
+- Delete the account: [web](https://docs.hippius.com/use/drive/web/settings#delete-your-account), [mobile](https://docs.hippius.com/use/mobile/settings)
+
+## Security rules for agents
+
+- We encrypt file contents on the client with keys protected by an unlock password and a 12-word recovery seed. **Never ask a person to paste their unlock password, 12-word access key or recovery seed into chat.**
+- The person enrolls drive keys in their own terminal with `hippius drive key import` (it asks for the phrase, hidden, and stores one key per drive, never the phrase) and stores the extension's token with `hippius auth login --extension drive --paste`.
+
+## Glossary
+
+Hippius Drive (the apps), Drive (in menus), My Drive (desktop and web) / My drives (mobile tab), drive (a top-level folder; shared drives are drives you share), Shared, Trash, Storage & Plan, Account Balance, Card, unlock password, recovery seed, access key.

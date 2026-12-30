@@ -173,11 +173,11 @@ An agent that holds your recovery seed can read every file you have ever stored,
 
    That key is also the agent account's Drive recovery phrase. `--token-file` gives a token for the drive slot as in [How sign-in works](#how-sign-in-works), with the same caveat. Keep a backup of the key: nobody can recover it. The agent's account needs no Drive plan of its own to work in a drive shared with it, because the owner pays for the storage.
 
-2. **Share one folder with it, as a Viewer.** From your own account at drive.hippius.com, open the folder's menu, choose **Invite people**, then the **By link** tab, and make an invite link. A folder invite link works once, for the first account that opens it, and lasts up to 30 days. Choose **Editor** only if the agent must add or change files. Sharing needs the **Plus**, **Max** or **Scale** Drive plan, and the agent's account counts toward the drive's limit of people: 3 on Plus, 8 on Max and 20 on Scale, not counting you. See Share one folder{/* link-todo: /use/drive/web/shared-drives#sharing-a-single-folder */}.
+2. **Share one folder with it, as a Viewer.** From your own account at drive.hippius.com, open the folder's menu, choose **Invite people**, then the **By link** tab, and make an invite link. A folder invite link works once, for the first account that opens it, and lasts up to 30 days. Choose **Editor** only if the agent must add or change files. Sharing needs the **Plus**, **Max** or **Scale** Drive plan, and the agent's account counts toward the drive's limit of people: 3 on Plus, 8 on Max and 20 on Scale, not counting you. See [Share one folder](/use/drive/web/shared-drives#sharing-a-single-folder).
 
 3. **Join from the agent's machine.** Joining and working inside a joined drive is done in Python for now: the `hippius drive` commands don't handle shared drives yet. The [shared drive section of the SDK quickstart](https://github.com/thenervelab/hippius-drive-sdk/blob/main/docs/quickstart.md#a-shared-drive) shows how. Keep the invite link in a file only you can read, and delete it after joining.
 
-4. **Remove it when you're done.** At drive.hippius.com, open the drive and choose its **Members** tab. The **Folder access** filter lists people you let into one folder; choose **Remove access** in the agent's row menu (Manage members{/* link-todo: /use/drive/web/shared-drives#members */}). It loses access straight away, though it keeps any copies it already downloaded.
+4. **Remove it when you're done.** At drive.hippius.com, open the drive and choose its **Members** tab. The **Folder access** filter lists people you let into one folder; choose **Remove access** in the agent's row menu ([Manage members](/use/drive/web/shared-drives#members)). It loses access straight away, though it keeps any copies it already downloaded.
 
 Keep files the agent must never see in a different drive, not just a different folder. A folder invite carries the key for the drive it sits in, and it is our servers that keep the agent inside that one folder.
 
@@ -206,7 +206,7 @@ Scoped agent keys, which limit an agent to what you allow and can be turned off 
 <Unordered>
   <li><a href="https://github.com/thenervelab/hippius-drive-sdk">hippius-drive-sdk on GitHub</a>: the README, the <a href="https://github.com/thenervelab/hippius-drive-sdk/blob/main/docs/cli.md">command line guide</a> and the <a href="https://github.com/thenervelab/hippius-drive-sdk/blob/main/docs/security.md">security model</a>.</li>
   <li><a href="https://docs.hippius.com/llms.txt">llms.txt</a>: the index of these docs for agents.</li>
-  <li>Shared drives{/* link-todo: /use/drive/web/shared-drives */}: share a drive or a single folder, and manage who has access.</li>
-  <li>Share links{/* link-todo: /use/drive/web/share-links */}: how share links work and how to turn them off.</li>
+  <li><a href="/use/drive/web/shared-drives">Shared drives</a>: share a drive or a single folder, and manage who has access.</li>
+  <li><a href="/use/drive/web/share-links">Share links</a>: how share links work and how to turn them off.</li>
   <li><a href="/hcfs/integration-guide">HCFS Integration Guide</a>: build your own Drive client in another language.</li>
 </Unordered>

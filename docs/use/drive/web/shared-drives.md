@@ -14,7 +14,7 @@ To send someone a file or folder to look at, with no account needed, use a [shar
 
 ## Before you start {#before-you-start}
 
-- The owner is on Plus, Max or Scale. On Free or Starter, **New shared drive** shows "Shared drives need Plus or higher" with **See plans**. To change your plan, see Storage & Plan {/* link-todo: /use/drive/web/storage-and-plan */}.
+- The owner is on Plus, Max or Scale. On Free or Starter, **New shared drive** shows "Shared drives need Plus or higher" with **See plans**. To change your plan, see [Storage & Plan](/use/drive/web/storage-and-plan) .
 - There's room in the drive. Each plan allows a set number of people per drive, besides you, the owner:
 
   | Plan | People per shared drive |
@@ -24,7 +24,7 @@ To send someone a file or folder to look at, with no account needed, use a [shar
   | Scale | 20 |
 
   Free and Starter can't share a drive. If you move to a smaller plan, nobody already in a drive loses access, but you can't add anyone new until there's room.
-- Your Drive is unlocked with your unlock password {/* link-todo: /use/drive/web/unlock-password */}. Inviting someone hands them the drive's key, which only your unlocked browser holds.
+- Your Drive is unlocked with [your unlock password](/use/drive/web/unlock-password) . Inviting someone hands them the drive's key, which only your unlocked browser holds.
 - The person you invite needs a Hippius account and their own unlock password. They join on drive.hippius.com. An email invite must be opened with the address it was sent to.
 - Joining is free. The drive's owner pays for its storage, and files that members upload count toward the owner's plan.
 
@@ -37,7 +37,7 @@ To send someone a file or folder to look at, with no account needed, use a [shar
 | Manager | Everything an Editor can do, plus invite and remove people. |
 | Owner (you) | Everything, including deleting the drive. |
 
-When an Editor deletes something, it goes to that drive's Trash. Only the owner or a Manager can delete forever or empty the drive's Trash. See Trash {/* link-todo: /use/drive/web/trash */}.
+When an Editor deletes something, it goes to that drive's Trash. Only the owner or a Manager can delete forever or empty the drive's Trash. See [Trash](/use/drive/web/trash) .
 
 ## Make a shared drive {#new-shared-drive}
 
@@ -98,7 +98,7 @@ When someone invites you, you get an email or a link that opens on drive.hippius
 
 You're done when you see "You joined \{name\}" and the drive opens. It's in **Shared**, tab **Shared drives**.
 
-If you see "Waiting to join", the owner's browser needs to hand over the drive's key: you'll join as soon as they approve, so keep the page open or come back to the link later. The page shows your invite key fingerprint. If the owner asks before approving, read it out: they should see the same account and fingerprint. You can find it any time in Settings, Security, **Invite key** {/* link-todo: /use/drive/web/settings */}.
+If you see "Waiting to join", the owner's browser needs to hand over the drive's key: you'll join as soon as they approve, so keep the page open or come back to the link later. The page shows your invite key fingerprint. If the owner asks before approving, read it out: they should see the same account and fingerprint. You can find it any time in Settings, Security, [**Invite key**](/use/drive/web/settings) .
 
 <Screenshot src="/img/drive-web/shared-drives/invite-page.png" alt="The You're invited to a shared drive page: it says joining is free and the owner pays for storage, shows the drive's name and who invited you, and has a Join drive button" dark raw />
 

@@ -14,7 +14,7 @@ Open Trash from **Trash** in the sidebar, under **Files**, or at [drive.hippius.
 
 ## Before you start
 
-- You're signed in and the tab is unlocked{/* link-todo: /use/drive/web/unlock-password#when-it-asks-again */}.
+- You're signed in and [the tab is unlocked](/use/drive/web/unlock-password#when-it-asks-again).
 - You see the Trash of your own drives. You can see a shared drive's Trash too when you're its Editor or Manager: pick it in the drive filter, where it's listed as "name (shared)". Viewers don't see a shared drive's Trash.
 
 ## Move something to Trash, and undo it {#move-to-trash}
@@ -84,13 +84,13 @@ A whole drive never goes to Trash, so deleting one can't be undone. [Delete](/us
 
 ## Share links and storage {#links-and-storage}
 
-Deleting a file, even forever, doesn't turn off its share links, because each link is its own encrypted copy. To stop a link working, turn it off{/* link-todo: /use/drive/web/share-links#turn-off-a-link */}. Screenshots and recordings are handled differently: see [Delete](/use/drive/web/files#delete).
+Deleting a file, even forever, doesn't turn off its share links, because each link is its own encrypted copy. To stop a link working, [turn it off](/use/drive/web/share-links#turn-off-a-link). Screenshots and recordings are handled differently: see [Delete](/use/drive/web/files#delete).
 
 Items in Trash still count toward your plan until they are deleted forever. To free up space, delete what you don't need and empty Trash.
 
 ## Turn Trash off {#skip-trash}
 
-In **Settings**, **Account**{/* link-todo: /use/drive/web/settings#skip-trash */}, turn on **Skip Trash when deleting**: "Delete removes files for good instead of moving them to Trash." Every delete then asks **Delete forever?** first. It applies to your own drives and to shared drives where you're the owner or a Manager; deletes in drives where you're an Editor still go to Trash.
+[In **Settings**, **Account**](/use/drive/web/settings#skip-trash), turn on **Skip Trash when deleting**: "Delete removes files for good instead of moving them to Trash." Every delete then asks **Delete forever?** first. It applies to your own drives and to shared drives where you're the owner or a Manager; deletes in drives where you're an Editor still go to Trash.
 
 The switch is saved in this browser only. Other browsers, and the desktop and mobile apps, keep using Trash.
 
@@ -111,4 +111,4 @@ Turn the switch off again to go back to Trash.
 ## Where to next
 
 - [Your files](/use/drive/web/files#delete): deleting, and every other file task.
-- Settings{/* link-todo: /use/drive/web/settings */}: the **Skip Trash when deleting** switch.
+- [Settings](/use/drive/web/settings): the **Skip Trash when deleting** switch.

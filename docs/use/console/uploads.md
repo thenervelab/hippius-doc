@@ -19,7 +19,7 @@ Uploads to an **S3 bucket** in the Hippius Console go through one system: a shar
 This page explains the full upload flow from start to finish.
 
 :::info Uploading to Drive?
-Drive is now its own app: the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com), documented in the Drive Web App section{/* link-todo: /use/drive/web */}. The console's **My Drive** page still opens, with **Open the new Drive**. How to upload there, the 100 MB limit per file in the browser, and every upload message are in Upload files and folders{/* link-todo: /use/drive/web/files#upload */}.
+Drive is now its own app: the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com), documented in [the Drive Web App section](/use/drive/web). The console's **My Drive** page still opens, with **Open the new Drive**. How to upload there, the 100 MB limit per file in the browser, and every upload message are in [Upload files and folders](/use/drive/web/files#upload).
 :::
 
 ## File Size Limit
@@ -40,7 +40,7 @@ You can also drag files from your file manager (Finder, Explorer) directly insid
 
 ### The Drive upload dialog {#the-drive-upload-dialog}
 
-Upload Drive files in the Drive web app at drive.hippius.com. See Upload files and folders{/* link-todo: /use/drive/web/files#upload */}.
+Upload Drive files in the Drive web app at drive.hippius.com. See [Upload files and folders](/use/drive/web/files#upload).
 
 ### The Object Storage Upload Dialog {#the-s3-upload-dialog}
 
@@ -57,7 +57,7 @@ Upload Drive files in the Drive web app at drive.hippius.com. See Upload files a
 
 ### Drive {#drive}
 
-We encrypt your Drive files on your device before they upload, in the web, desktop and mobile apps. See Unlock password and recovery seed{/* link-todo: /use/drive/web/unlock-password */} for how the key is kept.
+We encrypt your Drive files on your device before they upload, in the web, desktop and mobile apps. See [Unlock password and recovery seed](/use/drive/web/unlock-password) for how the key is kept.
 
 ### Object Storage {#s3}
 
@@ -111,7 +111,7 @@ Common failure reasons:
 Uploads are limited by your plan, not by your balance.
 
 <Unordered>
-  <li><strong>Drive</strong>: uploads happen at drive.hippius.com, where a full plan shows <strong>You're out of storage</strong> with <BgStyledText>View plans</BgStyledText>. See Storage & Plan{/* link-todo: /use/drive/web/storage-and-plan */}.</li>
+  <li><strong>Drive</strong>: uploads happen at drive.hippius.com, where a full plan shows <strong>You're out of storage</strong> with <BgStyledText>View plans</BgStyledText>. See <a href="/use/drive/web/storage-and-plan">Storage & Plan</a>.</li>
   <li><strong>Object Storage on a plan</strong>: an upload that would go past your plan's cap is stopped before it starts, with an <BgStyledText>Upgrade</BgStyledText> button. On pay as you go there is no cap.</li>
 </Unordered>
 
@@ -126,7 +126,7 @@ After upgrading, start the upload again. See [Billing](/use/console/billing) for
 | **Concurrent uploads**        | 1 (queue runs one at a time) |
 | **Folder depth**              | Unlimited                    |
 
-For Drive limits in the browser, see Limits and errors{/* link-todo: /use/drive/web/limits */}.
+For Drive limits in the browser, see [Limits and errors](/use/drive/web/limits).
 
 ## Where to next
 

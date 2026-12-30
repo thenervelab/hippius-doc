@@ -12,7 +12,7 @@ You sent a proposal. Did they open it, did they read past page two, did they com
 
 ## Before you start {#before-you-start}
 
-- You're signed in at [drive.hippius.com](https://drive.hippius.com). We end-to-end encrypt names, emails and comments with the link's key, so unlock your Drive with your unlock password {/* link-todo: /use/drive/web/unlock-password */} to read them.
+- You're signed in at [drive.hippius.com](https://drive.hippius.com). We end-to-end encrypt names, emails and comments with the link's key, so unlock your Drive with [your unlock password](/use/drive/web/unlock-password)  to read them.
 - We count views and show who viewed on paid Drive plans (Starter and higher). On the Free plan the **Insights** switch starts off and can't be turned on. A link that still counts views shows you its totals, and the rest is a blurred sample.
 - A link counts views only while its **Insights** switch is on. On a paid plan it starts on for PDF, Word and PowerPoint files, screenshots, recordings and folder links. See [Count views, comments and reactions](/use/drive/web/share-links#views-comments-and-reactions).
 
@@ -76,7 +76,7 @@ See which files in a shared folder get opened, how often and by how many people.
 - The bell at the top of the page lists new activity on your links. Open an item to go to its insights.
 - **Email me when any link is first opened** in the share dialog sends one email the first time someone other than you opens each link.
 - For a link that counts views, **Emails about this link** in the share dialog, or in **Link settings** on its insights page, chooses **Every visit**, **First visit** or **None** for that link alone. **None** also stops emails about its comments.
-- More emails (New comments, Return visits, NDA accepted, Refused viewers, and a daily or weekly summary) are in Settings, under Notifications {/* link-todo: /use/drive/web/settings */}. We never put what a comment says in an email.
+- More emails (New comments, Return visits, NDA accepted, Refused viewers, and a daily or weekly summary) are in [Settings, under Notifications](/use/drive/web/settings) . We never put what a comment says in an email.
 
 Accounts that sign in with an access key have no email address, so they can't get link emails.
 

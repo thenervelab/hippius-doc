@@ -2,7 +2,7 @@
 
 > Hippius is a distributed cloud: encrypted file storage (Drive), S3-compatible object storage, a registry for AI models and containers (Hub), authoritative DNS, a CDN with WAF, and confidential compute on AMD SEV-SNP (sandboxes, VMs, App Engine, managed PostgreSQL and Kubernetes, GitHub Actions runners). One account and one balance pay for all of them, from a wallet ($1 min via x402 USDC on Base, Bittensor SN75 Gamma, TAO, or hAlpha) or card ($5 min). This file says how an agent works with Hippius and which page to open next.
 
-Open only the page for the product you need. The long reference, with the REST API and the full Object Storage manual, is [llms-full.txt](https://docs.hippius.com/llms-full.txt). For a person's own files (Drive, Desktop, Mobile, shared drives), open [llms-drive.txt](https://docs.hippius.com/llms-drive.txt)
+Open only the page for the product you need. The long reference, with the REST API and the full Object Storage manual, is [llms-full.txt](https://docs.hippius.com/llms-full.txt). For a person's own files (Drive web, desktop and mobile apps), open [llms-drive.txt](https://docs.hippius.com/llms-drive.txt)
 
 ## Instructions for agents
 
@@ -73,7 +73,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Deploy a `docker-compose.yaml` with attested RA-TLS (HTTP/1.1, HTTP/2 & gRPC via `x-hippius.tls.alpn`) that others can verify | [App Engine](https://docs.hippius.com/use/compute/app-engine), [deploy](https://docs.hippius.com/use/compute/app-engine/deploy), [verify](https://docs.hippius.com/use/compute/app-engine/verify), [compose rules](https://docs.hippius.com/use/compute/app-engine/compose-rules): `hippius compute app-engine` |
 | Host a DNS zone (`3` zones free, `50` at `$5+` paid, or DNS Pro `$5/mo`) | [Authoritative DNS](https://docs.hippius.com/use/dns), [quickstart](https://docs.hippius.com/use/dns/quickstart), [targets](https://docs.hippius.com/use/dns/proxy-and-targets), [CLI and API](https://docs.hippius.com/use/dns/cli-and-api): `hippius dns` |
 | Serve an S3 bucket through a CDN, or filter its requests (`50 GB/mo` Europe egress and the first custom domain free after `$1`; WAF Standard `$5/mo` or Advanced `$20/mo` per zone, both with the Managed AOF Shield against agentic offensive frameworks) | [CDN guide](https://docs.hippius.com/use/cdn), [WAF](https://docs.hippius.com/use/cdn/firewall): `hippius cdn`, `hippius cdn waf update <zone_id> --mode on --aof-shield block --aof-enum-rate-limit true --yes` |
-| Store encrypted files in the browser, or work in a drive someone shared with you | [Drive guide](https://docs.hippius.com/use/drive), [llms-drive.txt](https://docs.hippius.com/llms-drive.txt) |
+| Keep encrypted files in a browser (drive.hippius.com) or a shared drive | [Drive web app](https://docs.hippius.com/use/drive/web), [llms-drive.txt](https://docs.hippius.com/llms-drive.txt) |
 | Let an agent or a script use Drive, encrypted on the client | `hippius drive install`, then `hippius drive files`: [Drive files](https://docs.hippius.com/cli/agents/drive), [Drive for AI agents](https://docs.hippius.com/use/drive/agents), [hippius-drive-sdk llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt) |
 | Sync folders on a computer, or back up a phone's photos | [Desktop](https://docs.hippius.com/use/desktop/getting-started), [hippius-desktop llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt), [Mobile](https://docs.hippius.com/use/mobile/getting-started) (App Store and Google Play) |
 | Sign up, pay, or manage keys in the browser | [Console getting started](https://docs.hippius.com/use/console/getting-started), [Billing](https://docs.hippius.com/use/console/billing) |
@@ -87,7 +87,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 
 ## Account and keys
 
-- One account covers the console, the CLI, and the desktop and mobile apps. Sign-in is Google, GitHub, Apple, or a 12-word access key. There is no email and password sign-in.
+- One account covers the console, the CLI and every Drive app: web, desktop, mobile. Sign-in is Apple, Google, GitHub, or a 12-word access key. There is no email and password sign-in.
 - An agent that holds its own 12-word access key opens the account and signs in with POST /api/auth/mnemonic/ and POST /api/auth/verify/ on api.hippius.com. Steps: https://docs.hippius.com/use/wallet-login. Google, GitHub, and Apple sign-in stays in the user's browser.
 - A 12-word access key creates a wallet-only account. It has no email address and no free Drive plan: subscribe before the first Drive upload. Object Storage and Hub work as on any other account.
 - **API token** (`hipc_pat_...`, or the one on console [Settings](https://console.hippius.com/dashboard/settings)): for the CLI, the MCP server, and api.hippius.com. It is not an S3 or Hub key.

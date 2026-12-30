@@ -28,7 +28,7 @@ If an upload is refused, the reason is in this table.
 | Signed out | Uploads need a live session | "Session expired. Sign in again." | Sign in again. |
 | Connection | | "Network error. Try again." | Check your connection and try again. |
 
-Uploading, naming and moving files are explained on Your files {/* link-todo: /use/drive/web/files */}.
+Uploading, naming and moving files are explained on [Your files](/use/drive/web/files) .
 
 ## Storage and plans {#storage}
 
@@ -57,7 +57,7 @@ Deleted something by mistake? We keep it in Trash for 30 days.
 | How long Trash keeps items | 30 days, then we delete them forever | "Files are permanently deleted after 30 days." at the top of Trash | Restore what you need before then. |
 | Storage | Items in Trash still count toward your plan | None | Delete forever or empty Trash to get the space back. |
 
-How Trash works is on Trash {/* link-todo: /use/drive/web/trash */}.
+How Trash works is on [Trash](/use/drive/web/trash) .
 
 ## Previews and downloads {#previews-and-downloads}
 
@@ -77,7 +77,7 @@ A file that's too big to preview can still be downloaded.
 | Folder download in a browser that can't save one large file | Split into 500 MB parts | "Downloaded \{folder\} in N parts, because this browser can't save one download that large. The desktop app saves it in one go." | Nothing: every part is there. Unzip them all. |
 | A download that drops | Can resume | "The connection dropped. Resume carries on from where it stopped." | Press **Resume** in the transfers panel. |
 
-Previews and downloads are explained on Your files {/* link-todo: /use/drive/web/files */}.
+Previews and downloads are explained on [Your files](/use/drive/web/files) .
 
 ## Finding and organising files {#organising}
 
@@ -120,7 +120,7 @@ These apply to the links you send and the comments people leave on them.
 | NDA tries | Rate limited | "Too many tries. Wait a minute and try again." | Wait a minute. |
 | Folder link page | Lists up to 10,000 files | None | Search the folder, or press **Download all**. |
 
-How links work is on Share links {/* link-todo: /use/drive/web/share-links */}.
+How links work is on [Share links](/use/drive/web/share-links) .
 
 ## Shared drives and invites {#shared-drives}
 
@@ -133,7 +133,7 @@ Plus and up let you share a drive with other people.
 | Invite link expiry | 1 day, 7 days, 30 days or Never. Folder invites up to 30 days; Manager links 24 hours. | "This invite has expired" | Ask for a new invite. |
 | Email invites | Rate limited per address, per hour, per day and per drive | "This address was invited to this drive a few minutes ago.", "You've sent too many invites to this address today.", "You've sent too many invites in the last hour.", "You've sent too many invites today." or "This drive has sent too many invites today.", each followed by "Try again in \{wait\}." | Wait the time shown, or press **Create invite link** and send the link yourself. |
 
-How shared drives work is on Shared drives {/* link-todo: /use/drive/web/shared-drives */}.
+How shared drives work is on [Shared drives](/use/drive/web/shared-drives) .
 
 ## Account and security {#account}
 
@@ -150,4 +150,4 @@ We use these limits to protect your account. We can't reset your unlock password
 | Codes to confirm deleting an account that signs in with email | Up to 3 an hour | "Too many codes requested. Try again in an hour." | Try again in an hour. |
 | Attachment on a support ticket | 1 MB per file (PNG, JPEG, GIF, WebP, PDF or text). Large photos are made smaller. | "This file is over 1 MB. Attach a smaller file." or "This picture can't be made smaller than 1 MB. Attach a smaller one." | Attach a smaller file. |
 
-Your unlock password and recovery seed are explained on Unlock password {/* link-todo: /use/drive/web/unlock-password */}, and sign-in methods and account deletion on Settings {/* link-todo: /use/drive/web/settings */}.
+Your unlock password and recovery seed are explained on [Unlock password](/use/drive/web/unlock-password) , and sign-in methods and account deletion on [Settings](/use/drive/web/settings) .

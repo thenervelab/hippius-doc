@@ -34,7 +34,7 @@ We bill every paid plan monthly. Pick the size that fits your files.
 
 - Free includes encrypted storage and share links, and 25 screen recordings of up to 5 minutes each, with a small "Recorded with Hippius" mark.
 - Every paid plan adds link insights and comments; NDA, email check and watermarks on links; and recordings with no time limit.
-- Plus and up let you share drives with other people and set their roles. The people count doesn't include you, the owner. See Shared drives {/* link-todo: /use/drive/web/shared-drives */}.
+- Plus and up let you share drives with other people and set their roles. The people count doesn't include you, the owner. See [Shared drives](/use/drive/web/shared-drives) .
 
 :::note Sizes
 Plan sizes are binary: 1 GB here is 1 GiB (1,073,741,824 bytes), and 1 TB is 1 TiB.
@@ -120,7 +120,7 @@ If your plan lapses or your files outgrow it, the files page and Storage & Plan 
 | "You've used 80% of your storage cap" | On Max or Scale, you're close to your [storage cap](#storage-cap). | Raise the cap, or free up space. |
 | "Uploads are paused" with "Your Drive has reached its storage cap." | On Max or Scale, you reached your [storage cap](#storage-cap). | Raise the cap, upgrade, or free up space. |
 
-Items in Trash still use storage until they're deleted forever. Delete files you no longer need and empty Trash {/* link-todo: /use/drive/web/trash */} to free up space.
+Items in Trash still use storage until they're deleted forever. Delete files you no longer need and [empty Trash](/use/drive/web/trash)  to free up space.
 
 ## Set a storage cap on Max and Scale {#storage-cap}
 
