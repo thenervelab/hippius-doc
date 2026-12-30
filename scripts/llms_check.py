@@ -214,6 +214,12 @@ def page_in_checkout(url: str) -> bool:
             head = candidate.read_text(encoding="utf-8")[:1024]
             if re.search(rf"^slug:\s*/?{re.escape(path)}\s*$", head, MULTILINE := re.MULTILINE):
                 return True
+    # A page whose file name differs from its URL, such as docs/use/drive/web/get-started.md
+    # with `slug: /use/drive/web`.
+    slug_re = re.compile(rf"^slug:\s*/?{re.escape(path)}/?\s*$", re.MULTILINE)
+    for candidate in DOCS.rglob("*.md*"):
+        if slug_re.search(candidate.read_text(encoding="utf-8")[:1024]):
+            return True
     return False
 
 
