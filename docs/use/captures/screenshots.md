@@ -94,7 +94,7 @@ When the upload is done the card says **Public link copied**, and under it *Anyo
 
 The card's <BgStyledText>More</BgStyledText> menu has the rest: **Edit screenshot**, **Show in Finder** (**Show in Explorer** on Windows, **Show in file manager** on Linux), **Save to Desktop**, **Manage link**, **View insights** (see [Insights](/use/captures/insights)) and **Revoke link**. Items show only when they apply: there's no **Revoke link** on a capture without a link, for example. See [Share links for captures](/use/captures/share-links) for everything you can do with the link.
 
-{/* shot-todo: desktop capture card after a screenshot, More menu open on Edit screenshot, Show in Finder, Save to Desktop, Manage link, View insights, Revoke link, "Expires in 30 days" | user */}
+<Screenshot src="/img/desktop/captures/capture-card-more.png" alt="The capture card on a Mac after a screenshot has uploaded, with Show in folder, Copy link and its More menu open on Edit screenshot, Show in Finder, Save to Desktop, Manage link, View insights and Revoke link" dark raw />
 
 The card slides away on its own once the upload and the link are done. Hover over it to keep it open.
 

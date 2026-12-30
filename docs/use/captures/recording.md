@@ -76,8 +76,7 @@ In the desktop app, turn **Screen** off on the bar to record only your camera. T
 
 A small set of controls stays on screen, with a timer that also counts down your last minute on the Free plan. Fluffed a line? Pause, gather your thoughts and resume (we cut the paused time from the video), or Restart to start the take again. Stop saves it and makes the link, and Discard throws it away (the app checks with you before Restart or Discard). You can also mute your microphone, or hide your camera and change the bubble's size, without stopping. Hover over any button to see what it does.
 
-<Screenshot src="/img/desktop/captures/recording-controls.png" alt="The desktop app's recording controls with the timer, microphone, camera, pause, restart, stop and discard buttons" raw />
-{/* shot-todo: desktop recording controls pill | user */}
+<Screenshot src="/img/desktop/captures/recording-controls.png" alt="The desktop app's recording controls on a Mac: a red dot and the timer at 01:23, the microphone and camera buttons with their menus, then pause, restart, stop and discard" dark raw />
 
 Not every computer offers every control. In the desktop app, muting and switching the microphone during a recording work on a Mac, and switching the camera and resizing the bubble work on a Mac and Windows.
 

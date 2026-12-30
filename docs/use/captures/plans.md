@@ -52,7 +52,7 @@ When you've used all 25, the app tells you as soon as you press Record, before a
 </Unordered>
 
 <Screenshot src="/img/desktop/captures/recording-limit.png" alt="The You've used your 25 free recordings dialog in the desktop app, which says to upgrade or delete an older recording, with Not now, Open Captures and Upgrade buttons" dark raw />
-{/* shot-todo: the desktop capture bar's recording limit prompt with Not now and Upgrade | harness */}
+<Screenshot src="/img/desktop/captures/recording-limit-bar.png" alt="The desktop capture bar after pressing Record with no free recordings left: a You've used your 25 free recordings panel above the bar with Not now and Upgrade, and the note 25 of 25 free recordings used below the bar" dark raw />
 
 ## The watermark {#the-watermark}
 

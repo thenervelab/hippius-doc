@@ -181,7 +181,6 @@ Links made with **Copy link** expire after 30 days. To change that, use **Links 
 Right-click the Hippius icon for a short menu with **Open Drive** and **Quit Hippius Drive**. On Linux there is no small window: clicking the icon opens this menu, which starts with **Open Hippius Drive**.
 
 <Screenshot src="/img/desktop/menu-bar-window.png" alt="The menu bar window: your balance, the notifications bell and the More menu at the top, Record, Screenshot and Upload tiles, a Search your files field, Link activity, recent uploads under the Captures and All files tabs, and your account with an Open Hippius Drive button at the bottom" dark raw />
-{/* shot-todo: menu-bar | user */}
 
 ## Keyboard shortcuts {#keyboard-shortcuts}
 

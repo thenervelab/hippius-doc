@@ -22,11 +22,15 @@ In about five minutes you'll have your first link on your clipboard. You install
 
 Chrome and Edge both install it from the Chrome Web Store.
 
+<Screenshot src="/img/extension/store-add.png" alt="The Hippius listing on the Chrome Web Store, with the Hippius icon and name and the Add to Chrome button" raw />
+
 <Ordered>
   <li>Open <a href="https://chromewebstore.google.com/detail/hippius/ndpfdlfaechmhnffnmkbfgddhneehgld">Hippius on the Chrome Web Store</a> and click <BgStyledText>Add to Chrome</BgStyledText>. In Edge, the store first asks whether to allow extensions from other stores. Allow it, then click the button again.</li>
   <li>Your browser lists what the extension may do. Confirm with <BgStyledText>Add extension</BgStyledText>. Wondering why it asks for each one? <a href="/use/browser-extension/privacy#why-it-asks-for-each-permission">Privacy and permissions</a> explains.</li>
   <li>A <strong>Welcome to Hippius</strong> tab opens.</li>
 </Ordered>
+
+<Screenshot src="/img/extension/install-permissions.png" alt="Chrome's Add Hippius? dialog, which says it can read and change all your data on all websites, capture content of your screen and manage your downloads, with Cancel and Add extension buttons" dark raw />
 
 The welcome tab has four short steps: **Pin Hippius to your toolbar**, **Connect your Hippius account**, **Allow your camera and microphone** and **Take your first capture**. Each one ticks itself off when it's done, and you can skip any of them. The sections below follow the same order. To see the welcome tab again later, click the help button at the top of the popup and choose <BgStyledText>Getting started</BgStyledText>.
 
@@ -34,12 +38,14 @@ The welcome tab has four short steps: **Pin Hippius to your toolbar**, **Connect
 
 ## Pin it to your toolbar {#pin-it-to-your-toolbar}
 
-New extensions hide behind the puzzle piece at the top right of your browser. Pin Hippius so its button sits in your toolbar on every page. That button is where you start most captures, stop a recording and find your captures.
+Pin Hippius so its button sits in your toolbar on every page. That button is where you start most captures, stop a recording and find your captures. Chrome often pins a new extension for you: if the Hippius button is already next to the puzzle piece at the top right, the welcome tab ticks this step and you can skip it. Otherwise:
 
 <Ordered>
   <li>Click the puzzle piece (<strong>Extensions</strong>) at the top right of your browser.</li>
   <li>Click the pin next to <strong>Hippius</strong>.</li>
 </Ordered>
+
+<Screenshot src="/img/extension/pin-toolbar.png" alt="Chrome's Extensions menu open under the puzzle piece, with Hippius listed and the pin button next to it" dark raw />
 
 Once it's pinned, the button also tells you what's happening: it shows <strong>REC</strong> while you record, <strong>II</strong> while you're paused, and <strong>!</strong> when something couldn't run.
 
@@ -108,6 +114,8 @@ Removing the extension doesn't touch your Hippius account. Your saved captures s
   <li>Right-click the Hippius button in your toolbar and choose <strong>Remove from Chrome</strong> (<strong>Remove from Microsoft Edge</strong> in Edge). Or open <code>chrome://extensions</code> (<code>edge://extensions</code> in Edge), find <strong>Hippius</strong> and click <strong>Remove</strong>.</li>
   <li>Confirm with <strong>Remove</strong>.</li>
 </Ordered>
+
+<Screenshot src="/img/extension/remove-extension.png" alt="The menu Chrome shows when you right-click the pinned Hippius button, with Remove from Chrome, Unpin, Manage extension and View web permissions" dark raw />
 
 The extension's settings and its connection to your account go with it. To stop people opening links you shared, turn them off at drive.hippius.com ([Turn a link off](/use/browser-extension/sharing#turn-a-link-off)). To close your Hippius account itself, see [Delete your account](/use/drive/web/settings#delete-your-account) in the Hippius Drive guide.
 

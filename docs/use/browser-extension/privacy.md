@@ -7,6 +7,7 @@ description: How the Hippius extension protects your screenshots and recordings,
 ---
 
 import Unordered from '@site/src/components/Unordered';
+import Screenshot from '@site/src/components/Screenshot';
 
 A screen recorder sees a lot: your tabs, your screen, your camera. Here's what happens to all of it.
 
@@ -58,7 +59,11 @@ Only the connect pages of Hippius Drive (drive.hippius.com) and the Hippius cons
 
 ## Why it asks for each permission {#why-it-asks-for-each-permission}
 
-When you install the extension, your browser lists what it may do, in its own words. Here's what each permission is for:
+When you install the extension, your browser lists what it may do, in its own words. Chrome shows three lines. **Read and change all your data on all websites** is how Chrome words the permission to record a tab. Even so, the extension can only reach the three Hippius addresses below, and it sees a page only when you capture it.
+
+<Screenshot src="/img/extension/install-permissions.png" alt="Chrome's Add Hippius? dialog, which says it can read and change all your data on all websites, capture content of your screen and manage your downloads" dark raw />
+
+Here's what each permission is for:
 
 <Unordered>
   <li><strong>Your data on Hippius's sites</strong>: <code>api.hippius.com</code>, <code>arion.hippius.com</code> and <code>eu-central-1-arion.hippius.com</code>, the only sites it can reach. The first tells it your plan. The other two are the Hippius Drive server and its EU address, where your captures are saved and shared.</li>
