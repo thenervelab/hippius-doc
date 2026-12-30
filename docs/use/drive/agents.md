@@ -10,7 +10,7 @@ keywords: [hippius drive sdk, hippius-drive, hippius drive install, drive cli, d
 import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
 
-Drive works from code as well as from the apps. An AI agent, such as Claude Code, Cursor or Codex, or a script you write yourself, reaches the same encrypted Drive you see on the web at drive.hippius.com, in the desktop app and in the mobile app, in two ways:
+Drive works from code as well as from the apps. An AI agent, such as Claude Code, Cursor or Codex, or a script you write yourself, reaches the same encrypted Drive you see in the Drive web app (drive.hippius.com), the desktop app and the mobile app, in two ways:
 
 <Unordered>
   <li><strong>From a shell:</strong> the <a href="/cli">Hippius command line</a>, <code>hippius</code>, with its Drive extension, <code>hippius-drive</code>. <code>hippius drive files ...</code> and <code>hippius drive key ...</code> run the extension, so an agent that can run a terminal command uses Drive without writing any Python.</li>
@@ -71,8 +71,8 @@ Drive needs three things, and they have to belong to the same account:
 
 | What | What it does | Where it comes from |
 |---|---|---|
-| **API token** | Proves to our servers which account is calling | The console's **Settings**, under API tokens (Google, GitHub or Apple sign-in). In Hippius Drive on the web, Settings, Account, **Developer settings** has an **Open** link to it. For an access-key account, see step 1 below |
-| **Account address** | Names the account the token belongs to (starts with `5`) | In Hippius Drive on the web: Settings, Account, **Account address**, then **Copy** |
+| **API token** | Proves to our servers which account is calling | The console's **Settings**, under API tokens (Google, GitHub or Apple sign-in). In the Drive web app, Settings, Account, **Developer settings** has an **Open** link to it. For an access-key account, see step 1 below |
+| **Account address** | Names the account the token belongs to (starts with `5`) | In the Drive web app: Settings, Account, **Account address**, then **Copy** |
 | **Recovery phrase** | Encrypts and decrypts your files, on your machine | Your 12-word recovery seed, or your access key |
 
 The token and address say who you are. The recovery phrase is what opens your files, and it never leaves your machine. A token and an address from two different accounts fail the first request.

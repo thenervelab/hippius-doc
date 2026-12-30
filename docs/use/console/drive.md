@@ -3,20 +3,20 @@ id: drive
 title: Drive
 sidebar_label: Drive
 slug: /use/console/drive
-description: Drive has moved from the console to Hippius Drive on the web at drive.hippius.com. Where to find each Drive task now, from the unlock password to uploads, previews, moves and starred files.
+description: Drive is now its own app, the Drive web app at drive.hippius.com. Where to find each Drive task now, from the unlock password to uploads, previews, moves and starred files.
 ---
 
-Drive has moved to Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com). The console's **My Drive** page still opens, with **Open the new Drive**.
+Drive is now its own app: the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com), documented in the Drive Web App section{/* link-todo: /use/drive/web */}. The console's **My Drive** page still opens, with **Open the new Drive**.
 
-Sign in at drive.hippius.com with the same account you use for the console. Your files, shared drives and unlock password are already there. The console now covers Cloud products, such as virtual machines and Object Storage. Each section below says where a Drive topic from this page is covered now.
+Sign in at drive.hippius.com with the same account you use for the console. Your files, shared drives and unlock password are already there. We keep the console for Cloud products, such as virtual machines and Object Storage. Each section below says where to find a Drive topic now.
 
 ## Your unlock password {#unlock-password}
 
-The unlock password opens the key that encrypts your files, and it is the same in the web, desktop and mobile apps. On the web it is asked for again in every new tab, after a reload and after 5 minutes with the tab in the background. See Unlock password and recovery seed{/* link-todo: /use/drive/web/unlock-password */}.
+Your unlock password opens the key that encrypts your files, and it is the same in the web, desktop and mobile apps. The web app asks for it again in every new tab, after a reload and after 5 minutes with the tab in the background. See Unlock password and recovery seed{/* link-todo: /use/drive/web/unlock-password */}.
 
 ### Set up your unlock password {#setting-up-your-unlock-password}
 
-A new account sets it up on **My Drive** at drive.hippius.com, with the **Set an unlock password** card. See Set it up{/* link-todo: /use/drive/web/unlock-password#set-up */}.
+On a new account, set it up on **My Drive** at drive.hippius.com, with the **Set an unlock password** card. See Set it up{/* link-todo: /use/drive/web/unlock-password#set-up */}.
 
 ### Change your unlock password {#changing-your-unlock-password}
 
@@ -24,23 +24,23 @@ At drive.hippius.com, open **Settings**, **Security**, and press **Change** on t
 
 ### Restore access with your recovery seed {#restore-access}
 
-If you forget the unlock password, your 12-word recovery seed (or your access key) sets a new one. See If you forget it{/* link-todo: /use/drive/web/unlock-password#forgot */}.
+If you forget your unlock password, set a new one with your 12-word recovery seed (or your access key). See If you forget it{/* link-todo: /use/drive/web/unlock-password#forgot */}.
 
 ## Previewing files {#previewing-files}
 
-Click a file's name at drive.hippius.com to preview it in the browser. The size limit for each kind of file is in Preview files{/* link-todo: /use/drive/web/files#previews */}.
+Click a file's name at drive.hippius.com to preview it without downloading it. The size limit for each kind of file is in Preview files{/* link-todo: /use/drive/web/files#previews */}.
 
 ## File details {#file-details}
 
-**Details** in a file's menu at drive.hippius.com shows its type, size and dates, with **View on File Tracker** to look it up on the public file tracker. See File details{/* link-todo: /use/drive/web/files#details */}.
+Check a file's type, size and dates with **Details** in its menu at drive.hippius.com, with **View on File Tracker** to look it up on the public file tracker. See File details{/* link-todo: /use/drive/web/files#details */}.
 
 ## Moving files and folders {#moving-files-and-folders}
 
-Move with **Move to…** or by dragging, inside a drive or to another drive. The limits and what happens when a name is taken are in Move files and folders{/* link-todo: /use/drive/web/files#moving-files-and-folders */}.
+Move things inside a drive or to another drive with **Move to…** or by dragging. The limits and what happens when a name is taken are in Move files and folders{/* link-todo: /use/drive/web/files#moving-files-and-folders */}.
 
 ## Starred {#starred}
 
-Press **Star** in an item's menu to keep it one click away, and find it under **Starred** at drive.hippius.com. You can star up to 1,000 items. See Starred{/* link-todo: /use/drive/web/files#starred */}.
+Keep an item one click away: press **Star** in its menu and find it under **Starred** at drive.hippius.com. You can star up to 1,000 items. See Starred{/* link-todo: /use/drive/web/files#starred */}.
 
 ## Everything else {#everything-else}
 
@@ -56,4 +56,4 @@ Press **Star** in an item's menu to keep it one click away, and find it under **
 | Limits and error messages | Limits and errors{/* link-todo: /use/drive/web/limits */} |
 | Screenshots and recordings | [Screenshots and recording](/use/captures) |
 
-Using the desktop or mobile app instead? See [Your files and sync](/use/desktop/drive) for the desktop app and [Your files](/use/mobile/drive) for the mobile app, or [Choose your app](/use/drive/apps) to compare them.
+Using our desktop or mobile app instead? See [Your files and sync](/use/desktop/drive) for the desktop app and [Your files](/use/mobile/drive) for the mobile app, or [Choose your app](/use/drive/apps) to compare them.
