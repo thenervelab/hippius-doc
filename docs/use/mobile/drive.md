@@ -13,9 +13,9 @@ import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
-**Drive** is everything you have stored with us: the same files you see in the desktop app and in Hippius Drive on the web (drive.hippius.com), on your phone.
+**Drive** is everything you store with us, on your phone: the same files you see in the desktop app and in Hippius Drive on the web (drive.hippius.com).
 
-Files are encrypted on your phone before they are uploaded, and decrypted on your phone when you open them. What travels over the network and what sits on it is unreadable to everyone but you.
+We encrypt each file on your phone before it uploads, and decrypt it on your phone when you open it. Nobody but you can read what travels over the network or what we store, and that includes us.
 
 ## Before you start {#before-you-start}
 
@@ -38,7 +38,7 @@ Tap **Drive** in the bar at the bottom. Four tabs at the top split it up:
 
 On **My drives** you'll find **Search Files**, which searches all your drives (see [Finding a file](#finding-a-file)), and **All**, the list of your drives. The **Links** button above the list opens your [Shared Links](/use/mobile/shared-links#seeing-and-revoking-your-links), and the **···** button has options to select, create a folder, switch view and sort. Pull down to refresh.
 
-{/* shot-todo: Drive, My drives tab with the four tabs (mobile/drive) | user */}
+<Screenshot src="/img/mobile/drive.png" alt="The Drive screen on the My drives tab, with the My drives, Shared, Captures and Trash tabs, Search Files and the list of drives" dark raw phone />
 
 If you have nothing stored yet, it says **Your drive is empty**. Tap <BgStyledText>+ Add content</BgStyledText> to upload something.
 
@@ -66,8 +66,7 @@ In a drive someone else shares with you, you see fewer options, depending on you
 
 An empty folder says **This folder is empty**. <BgStyledText>+ Add content</BgStyledText> uploads straight into it.
 
-<Screenshot src="/img/mobile/drive/folder.png" alt="Inside a folder in Drive" dark raw phone />
-{/* shot-todo: Inside a folder, grid (mobile/drive/folder) | user */}
+<Screenshot src="/img/mobile/drive/folder.png" alt="Inside a folder in grid view, with its name, date and size in the header" dark raw phone />
 
 ## Finding a file
 
@@ -110,8 +109,7 @@ Tap <BgStyledText>+</BgStyledText> in the bottom bar and choose what to add:
 
 **On iPhone**, the camera opens straight away. Switch between photo and video in the camera itself.
 
-<Screenshot src="/img/mobile/drive/add-menu.png" alt="The + menu with the ways to add files" dark raw phone />
-{/* shot-todo: The + menu (mobile/drive/add-menu) | user */}
+<Screenshot src="/img/mobile/drive/add-menu.png" alt="The + menu with Upload Photos, Upload files, Create Folder and Take photo or video" dark raw phone />
 
 ### From other apps {#from-other-apps}
 
@@ -137,8 +135,7 @@ Files always go into a folder, so the button stays greyed out while **Drive** it
 
 The app then opens the folder, and the new files appear with their progress.
 
-<Screenshot src="/img/mobile/drive/choose-folder.png" alt="The Choose a folder sheet" dark raw phone />
-{/* shot-todo: Choose a folder sheet (mobile/drive/choose-folder) | user */}
+<Screenshot src="/img/mobile/drive/choose-folder.png" alt="The Choose a folder sheet with the files being uploaded, Recent Folder, All folders and the Upload button" dark raw phone />
 
 **Renaming before you upload.** When you upload a single file, tap **Rename** at the top of the sheet to change its name first. The extension stays as it is.
 
@@ -201,7 +198,7 @@ Tap any file to open it full screen. The app downloads and decrypts it on your p
   <li><strong>Swipe</strong> left or right to move between the files in the list you opened it from. A counter shows where you are, such as <strong>3 of 10</strong>.</li>
   <li><strong>Pinch</strong> to zoom into a photo. Tap once to hide or show the buttons.</li>
   <li>Presentations have buttons for the previous and next slide.</li>
-  <li>The <strong>…</strong> menu at the top has <strong>Get info</strong>, <strong>Rename</strong>, <strong>Download</strong>, <strong>Star</strong>, <strong>Available offline</strong>, <strong>Share via Link</strong> and <strong>Move to Trash</strong>, plus <strong>Copy link</strong> and <strong>View insights</strong> when the file already has a link. The three buttons at the bottom move the file to Trash, download it and share it.</li>
+  <li>The <strong>…</strong> menu at the top has <strong>Get info</strong>, <strong>Rename</strong>, <strong>Download</strong>, <strong>Star</strong>, <strong>Available offline</strong>, <strong>Share via Link</strong> and <strong>Move to Trash</strong>, plus <strong>Copy link</strong> when the file already has a link, and <strong>View insights</strong> on a paid plan. The three buttons at the bottom move the file to Trash, download it and share it.</li>
 </Unordered>
 
 These file types open in the app:
@@ -236,8 +233,7 @@ The app checks a file's size before it downloads anything. Above these sizes, it
 | Markdown | 1 MB |
 | Videos | 250 MB. The whole video downloads before it plays. Above that, the app says **This video is too large to play in the app. Download it to watch it.** |
 
-<Screenshot src="/img/mobile/drive/preview.png" alt="A photo open in the full-screen preview" dark raw phone />
-{/* shot-todo: Photo preview with the … menu open (mobile/drive/preview) | user */}
+<Screenshot src="/img/mobile/drive/preview.png" alt="A photo open full screen with its … menu: Get info, Rename, Download, Unstar, Available offline, Share via Link, View insights and Move to Trash" dark raw phone />
 
 ## Saving a file to your phone
 
@@ -280,8 +276,7 @@ Press and hold a file or folder and choose **Get info**. The **Info** sheet show
   <li><strong>On this phone</strong>: where the original is on this phone, such as <strong>DCIM / Camera / IMG_0001.jpg</strong>, for photos and videos uploaded from here that are still in your gallery. Tap it to open the original in your gallery.</li>
 </Unordered>
 
-<Screenshot src="/img/mobile/drive/info.png" alt="The Info sheet for a photo" dark raw phone />
-{/* shot-todo: Get info for a photo with Date Taken, Camera and On this phone (mobile/drive/info) | user */}
+<Screenshot src="/img/mobile/drive/info.png" alt="The Info sheet for a photo, with its file type, size, upload date and the folder it is saved in" dark raw phone />
 
 ## Starred {#starred}
 
@@ -307,7 +302,6 @@ A starred item shows a small star beside its name. Choose **Unstar** to take it 
 </Unordered>
 
 <Screenshot src="/img/mobile/drive/starred.png" alt="The Starred screen with starred folders and files" dark raw phone />
-{/* shot-todo: Starred (mobile/drive/starred) | user */}
 
 You can star up to 1,000 files and folders. At the limit the app says **You can star up to 1,000 files and folders. Unstar some to add more.** Deleting a starred item forever takes it off the list.
 
@@ -351,7 +345,6 @@ If a kept file is renamed or deleted somewhere else, it is taken off this phone.
 </Unordered>
 
 <Screenshot src="/img/mobile/drive/offline.png" alt="The Offline screen with the space used and the files kept on this phone" dark raw phone />
-{/* shot-todo: Offline screen (mobile/drive/offline) | user */}
 
 Before you keep anything, the section offers **Show me how**, a short animation of the steps.
 
@@ -383,11 +376,11 @@ Press and hold any file or folder for its options:
   <li><strong>Move to Trash</strong>. See <a href="#deleting">Move to Trash</a>.</li>
 </Unordered>
 
-On a drive itself there is no Rename, Move or Download, its delete row reads **Delete Folder** because a drive never goes to Trash, and **Share drive** lets people into the whole drive. A folder inside a drive offers **Share with people** for just that folder. See [Shared Drives](/use/mobile/shared-drives). Once an item has a link, the menu also has **Copy link** and, on a paid plan, **View insights**. In a drive someone else shares with you, you see fewer options, depending on your role there.
+On a drive itself there is no Rename, Move or Download, its delete row reads **Delete Folder** because a drive never goes to Trash, and **Share drive** lets people into the whole drive. A folder inside a drive offers **Share with people** for just that folder. See [Shared Drives](/use/mobile/shared-drives). Once an item has a link, the menu also has **Copy link**. On a paid plan, files also have **View insights**. In a drive someone else shares with you, you see fewer options, depending on your role there.
 
 Files that are still uploading have no options until they finish. Items with a share link show a small **link** badge, wherever you made the link. In list view, tap it to see or revoke that link.
 
-{/* shot-todo: Press-and-hold menu with Move to…, Star, Available offline and Move to Trash (mobile/drive/item-menu) | user */}
+<Screenshot src="/img/mobile/drive/item-menu.png" alt="The press-and-hold menu on a photo: Open, Get info, Rename, Move to…, Download, Unstar, Available offline, Share via Link, View insights and Move to Trash" dark raw phone />
 
 ### Renaming {#renaming}
 
@@ -413,7 +406,7 @@ A name can't:
 
 ### Moving files and folders {#moving}
 
-Tidying up, or putting finished work into another of your drives? You can move files and folders to another folder, or to another drive you own.
+Tidying up, or putting finished work into another of your drives? Move files and folders to another folder, or to another drive you own.
 
 <Ordered>
   <li>Press and hold the item and choose <strong>Move to…</strong>, or select several items and tap <strong>Move</strong> in the bar at the bottom.</li>
@@ -421,6 +414,8 @@ Tidying up, or putting finished work into another of your drives? You can move f
   <li>To move to another drive, tap it in the row of drives at the top.</li>
   <li>Tap the button that names where they're going, such as <BgStyledText>Move to Reports</BgStyledText>.</li>
 </Ordered>
+
+<Screenshot src="/img/mobile/drive/move.png" alt="The Move picker with a row of drives at the top, the folders inside the current one, New folder and the Move to button" dark raw phone />
 
 If something with the same name is already there, the app asks whether to <strong>Keep both</strong> (the moved item gets a name such as <em>Report (1).pdf</em>), <strong>Replace</strong> (a file over a file) or <strong>Skip</strong>, and <strong>Do this for all</strong> answers every clash at once. Within a drive, <strong>Undo move</strong> appears for a few seconds in case you picked the wrong folder.
 
@@ -468,6 +463,8 @@ Deleting a file or folder moves it to Trash, where it stays for 30 days in case 
   <li>Changed your mind? Tap <strong>Undo</strong> in that bar within a few seconds. Later, restore the items from <a href="#trash">Trash</a>.</li>
 </Ordered>
 
+<Screenshot src="/img/mobile/drive/trash-undo.png" alt="The bar after Move to Trash: Moved to Trash. Items in Trash are deleted forever after 30 days, with Undo" dark raw phone />
+
 A large delete shows its progress, such as **Moving 3 of 12 to Trash…**.
 
 <Unordered>
@@ -487,7 +484,7 @@ If you'd rather deletes were permanent, turn on [Skip Trash when deleting](/use/
 
 ## Trash {#trash}
 
-Trash keeps what you deleted for 30 days. Restore it any time before then, or delete it forever to free the space now.
+We keep what you delete in Trash for 30 days. Restore it any time before then, or delete it forever to free the space now.
 
 There are two ways in:
 
@@ -498,7 +495,7 @@ There are two ways in:
 
 The line at the top counts what is there, such as **128 items · 1.4 GB**. Each row says where the item was and how long it has left, such as **Legal · Deleted in 12 days**, **Deleted today** or **Deleting soon**. With nothing in it, Trash says **Trash is empty**.
 
-{/* shot-todo: Trash tab with items and "Deleted in N days" (mobile/drive/trash) | user */}
+<Screenshot src="/img/mobile/drive/trash.png" alt="The Trash tab with drive chips, the item count, Select and Empty trash, and rows such as Documents · Deleted in 29 days" dark raw phone />
 
 ### Restore an item {#restore-from-trash}
 

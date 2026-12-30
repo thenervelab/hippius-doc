@@ -13,7 +13,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
-Camera Uploads copies the photos and videos on your phone into your Hippius Drive, on its own, encrypted on the device before anything is sent.
+Camera Uploads copies the photos and videos on your phone into your Hippius Drive by itself. We encrypt each one on your phone before anything is sent.
 
 Turn it on once and you can stop thinking about it. It starts with the photos already on your phone, then picks up new ones as you take them.
 
@@ -56,8 +56,7 @@ The first time you open **Drive**, a **Get started** sheet slides up: **Keep you
 
 The sheet appears only once. Whichever you choose, it doesn't come back. Use the card or Settings to set up Camera Uploads later.
 
-<Screenshot src="/img/mobile/camera-uploads/get-started.png" alt="The one-time Get started sheet for Camera Uploads" dark raw phone />
-{/* shot-todo: Camera Uploads, Get started (mobile/camera-uploads/get-started) | user */}
+<Screenshot src="/img/mobile/camera-uploads/get-started.png" alt="The one-time Get started sheet: Keep your photos backed up, with Set up camera uploads, Manually select photos and Skip" dark raw phone />
 
 ### 3. Settings {#from-settings}
 
@@ -120,8 +119,7 @@ If **Background App Refresh** is off for Hippius, the app tells you once, with *
 
 Choosing a folder switches **All Photos** off, and you can pick as many folders as you like. Choosing **All Photos** again clears the folder picks. Tap <BgStyledText>Save selection</BgStyledText> when you are done. The row then reads, for example, **All Photos** or **3 Folders**.
 
-<Screenshot src="/img/mobile/camera-uploads/upload-from.png" alt="The Upload from sheet listing All Photos and your phone's folders" dark raw />
-{/* shot-todo: Upload from, Android folders (mobile/camera-uploads/upload-from) | user */}
+<Screenshot src="/img/mobile/camera-uploads/upload-from.png" alt="The Upload from sheet on Android: All Photos selected, then Folders with Camera, Screenshots, WhatsApp Images and Download, and Save selection" dark raw phone />
 
 #### Photo access {#photo-access}
 
@@ -163,7 +161,7 @@ To change it later, open the iPhone **Settings → Hippius Drive → Photos**. [
 
 ## Choosing where backups go {#back-up-to}
 
-Backups go into a folder in your Drive. By default it is a folder called **Camera Uploads** at the top level of your Drive. The app creates it the first time you back up if you don't have one.
+Backups go into a folder in your Drive. By default that's a folder called **Camera Uploads** at the top level of your Drive, which the app creates the first time you back up.
 
 To use a different folder:
 
@@ -179,8 +177,7 @@ While Camera Uploads is on, the app won't delete the backup folder, a folder tha
 
 If the backup folder is deleted somewhere else, such as on the web or in the desktop app, Camera Uploads goes back to the default **Camera Uploads** folder, makes it again if needed, and carries on there.
 
-<Screenshot src="/img/mobile/camera-uploads/settings.png" alt="The Camera Uploads screen with its options" dark raw phone />
-{/* shot-todo: Camera Uploads settings (mobile/camera-uploads/settings) | user */}
+<Screenshot src="/img/mobile/camera-uploads/settings.png" alt="The Camera Uploads screen with Upload from, Back up to, Include videos, Continuous camera uploads and Turn on Camera uploads" dark raw phone />
 
 ## Videos {#include-videos}
 
@@ -245,7 +242,6 @@ You can check on a backup from several places:
 When everything is done, Your Uploads shows **Backup Complete**, and later runs are listed under **Earlier**.
 
 <Screenshot src="/img/mobile/camera-uploads/your-uploads.png" alt="Your Uploads showing backup progress with the pause and cancel buttons" dark raw phone />
-{/* shot-todo: Your Uploads during a backup (mobile/camera-uploads/your-uploads) | user */}
 
 ### If an item fails {#if-an-item-fails}
 

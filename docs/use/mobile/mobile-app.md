@@ -13,11 +13,11 @@ import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
-Your Hippius Drive, on your phone. Browse everything you have stored, upload from your camera roll, share a file or folder with a link, work in drives you share with other people, and let your photos back themselves up while you get on with your day.
+Hippius Drive puts your files on your phone. You can browse everything you store with us, upload from your camera roll, share a file or folder with a link, work in drives you share with other people, and let your photos back themselves up while you get on with your day.
 
-It is the same account and the same files you see in the desktop app and in Hippius Drive on the web (drive.hippius.com). Anything you add on one shows up on the others.
+It's the same account and the same files you see in the desktop app and in Hippius Drive on the web (drive.hippius.com). Anything you add in one shows up in the others.
 
-Everything is encrypted on your phone before it leaves it, so what travels to the network and what sits on it is unreadable without your key.
+We encrypt everything on your phone before it leaves it. What travels over the network, and what we store, can't be read without your key.
 
 ## Before you start {#before-you-start}
 
@@ -58,9 +58,9 @@ You're done when the app opens on its introduction screen. Carry on with [Signin
 
 ## Signing in {#signing-in}
 
-You do not need an account before you start. Signing in with Apple, Google or GitHub creates one for you if you do not have one already.
+You don't need an account before you start. Signing in with Apple, Google or GitHub creates one for you if you don't have one yet.
 
-If you have used Hippius before, sign in with the same details you use everywhere else and your files are there waiting.
+If you've used Hippius before, sign in the same way you do everywhere else, and your files are waiting for you.
 
 <Ordered>
   <li>Open the app and go through the short introduction. Tap <BgStyledText>Continue</BgStyledText>, then <BgStyledText>Proceed to log in</BgStyledText>.</li>
@@ -69,21 +69,21 @@ If you have used Hippius before, sign in with the same details you use everywher
   <li>For an access key, type or paste the 12-word access key of an existing Hippius account under <strong>Access Key</strong> and tap <BgStyledText>Log In</BgStyledText>. Use this if you already have one.</li>
 </Ordered>
 
-{/* shot-todo: Log In to Hippius with Apple first (mobile/sign-in) | user */}
+<Screenshot src="/img/mobile/sign-in.png" alt="Log In to Hippius with Continue with Apple, Continue with Google, Continue with GitHub and Continue with Access Key" dark raw phone />
 
 You're done when the app opens on **Overview**. If your account already has an unlock password, the app first shows **Unlock Your Account**: enter that password to carry on. If sign-in fails, see [Signing in and unlocking](/use/mobile/troubleshooting#signing-in-and-unlocking).
 
 :::warning
-Your access key is the key to your files, not just a password. Anyone who has it can read everything you have stored. Keep it somewhere only you can reach, and never send it to anyone, including us.
+Your access key is the key to your files, not just a password. Anyone who has it can read everything you store. Keep it somewhere only you can reach, and never send it to anyone, including us. We will never ask for it.
 :::
 
 How you sign in also decides whether your account includes free storage. Apple, Google and GitHub accounts come with the 10 GB **Free** plan. Access key accounts need a plan before their first upload. See [Plans and Storage](/use/mobile/plans).
 
 ## Your unlock password
 
-An **unlock password** protects an encrypted copy of your recovery seed that we store for your account. It is the same password you use in the desktop app and in Hippius Drive on the web. It is not your Apple, Google or GitHub password.
+Your **unlock password** protects an encrypted copy of your recovery seed that we keep for your account. It is the same password you use in the desktop app and in Hippius Drive on the web. It is not your Apple, Google or GitHub password.
 
-When you are asked for it depends on the situation:
+When the app asks for it depends on the situation:
 
 <Unordered>
   <li><strong>New account, first upload or Camera Uploads.</strong> The app asks you to create an unlock password before anything is encrypted. It needs at least 10 characters and a <strong>Strong</strong> rating. For an Apple, Google or GitHub account, this is also when your recovery seed is created. Afterwards, a <strong>Save your recovery seed</strong> card appears on Overview. Tap <BgStyledText>View seed</BgStyledText> and <a href="/use/mobile/settings#backing-up-your-mnemonic-seed">write it down</a>.</li>
@@ -99,7 +99,7 @@ We cannot reset your unlock password or recover it for you. If you forget it, yo
 
 The app has two main screens, **Overview** and **Drive**. Switch between them with the bar at the bottom of the screen.
 
-{/* shot-todo: Overview with Recents, Storage card, Camera Uploads card, Starred and Offline (mobile/overview) | user */}
+<Screenshot src="/img/mobile/overview.png" alt="Overview with Recents, the Storage card, Starred and Offline, and the Overview and Drive bar at the bottom" dark raw phone />
 
 **At the top** of both screens:
 
@@ -229,7 +229,7 @@ Bigger updates come from the App Store. Tap <BgStyledText>Open App Store</BgStyl
 
 ## Coming back {#coming-back}
 
-After the first sign-in the app remembers you. Open it and you land on Overview, with no account password to type.
+After your first sign-in, the app remembers you. Open it and you land on Overview, with nothing to type.
 
 Now and then a session runs out. The app renews it by itself when it can. When it can't, it returns to **Log In to Hippius** with **Your session expired. Sign in again.** Sign in the same way as before. Your files are safe in your Drive, and the files you keep offline open again once you are signed in with the same account.
 
@@ -245,7 +245,7 @@ Once you subscribe there, the app picks the plan up on its own. There is nothing
 
 ## Uninstall the app {#uninstall}
 
-Uninstalling the app removes it from your phone, not your files. Everything you uploaded stays in your Drive.
+Uninstalling removes the app from your phone, not your files. Everything you uploaded stays in your Drive.
 
 <Unordered>
   <li><strong>What goes</strong> with the app: the files you kept offline on this phone and the app's cache.</li>

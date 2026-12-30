@@ -9,6 +9,7 @@ description: Share a drive or a single folder from the Hippius mobile app, invit
 import Ordered from '@site/src/components/Ordered';
 import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
+import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
@@ -16,7 +17,7 @@ A shared drive lets a group of people work in the same encrypted files, each sig
 
 Every drive belongs to one person, its owner, who decides who gets in and what each person can do. In the app, each drive under **Drive** → **My drives** is a drive you can share, as a whole or one folder at a time.
 
-Everything stays end-to-end encrypted. The people you invite get the key to the drive, and we never see it.
+Everything stays end-to-end encrypted. The people you invite get the key to the drive. We never see it.
 
 If you only want to send a file or folder to someone without a Hippius account, a [shared link](/use/mobile/shared-links) is the simpler choice.
 
@@ -86,7 +87,7 @@ The **People** screen lists everyone who can get in. Open it from **Manage** bes
   <li><strong>Links</strong>: invite links that still work.</li>
 </Unordered>
 
-{/* shot-todo: People screen for a drive (mobile/shared-drives/people) | user */}
+<Screenshot src="/img/mobile/shared-drives/people.png" alt="The People screen for a drive: you as Owner, then each person with their role, and the Invite button" dark raw phone />
 
 Tap a row to act on it. If you own the drive or are one of its Managers, you can:
 
@@ -117,7 +118,7 @@ Once you've joined, the drive appears on the **Shared** tab.
 
 **Shared** in Drive lists the drives other people share with you and the drives you share. The chips at the top switch between them and count each, such as **All 5**, **Shared with you 3** and **Shared by you 2**.
 
-{/* shot-todo: Shared tab with the chips (mobile/shared) | user */}
+<Screenshot src="/img/mobile/shared.png" alt="The Shared tab with Share a drive, the All, Shared with you and Shared by you chips, drives shared with you and drives you share with Manage, and Your share links" dark raw phone />
 
 <Unordered>
   <li>A drive shared with you shows its owner and your role. Tap it to open it.</li>
