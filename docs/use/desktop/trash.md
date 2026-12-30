@@ -82,7 +82,7 @@ Share links made from a file keep working while it is in Trash, and after you de
 
 ## Turn Trash off {#skip-trash}
 
-If you'd rather delete for good every time, open **Settings**, **General**, and under **Files and links** turn on **Skip Trash when deleting**{/* link-todo: /use/desktop/settings#files-and-links */}. The setting says "Items you delete from your own drives are removed for good." From then on, every delete in the app asks first and can't be undone. A file you delete from a synced folder in Finder or Explorer is removed for good too, with no question. Deletes in shared drives still go to Trash.
+If you'd rather delete for good every time, open **Settings**, **General**, and under **Files and links** turn on [**Skip Trash when deleting**](/use/desktop/settings#files-and-links). The setting says "Items you delete from your own drives are removed for good." From then on, every delete in the app asks first and can't be undone. A file you delete from a synced folder in Finder or Explorer is removed for good too, with no question. Deletes in shared drives still go to Trash.
 
 Turn it off again to go back to Trash. The setting is for your account on this computer, so your other computers, your phone and the web keep their own.
 

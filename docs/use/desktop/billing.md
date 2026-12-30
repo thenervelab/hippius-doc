@@ -150,7 +150,7 @@ Your account balance stays on your account either way, and you can subscribe aga
 
 Without a plan, files you have already uploaded are permanently deleted after 30 days, and you can't upload anything new until you subscribe.
 
-If you're over your storage, uploads pause and your files stay available. Free up space or choose a bigger plan. Items in Trash still use storage until they're deleted forever, so empty Trash when you free up space. {/* link-todo: /use/desktop/trash */}
+If you're over your storage, uploads pause and your files stay available. Free up space or choose a bigger plan. Items in Trash still use storage until they're deleted forever, so [empty Trash](/use/desktop/trash#empty-trash) when you free up space.
 
 The app tells you in a banner on Overview and My Drive, and in a dialog when an upload, a sync or a drop is refused:
 
@@ -180,7 +180,7 @@ Under your plans, the **Payments** card has three tabs:
 
 ## Change your plan somewhere else {#other-apps}
 
-Your plan belongs to your account, not to the desktop app. You can also choose, change or cancel it on Storage & Plan in Hippius Drive on the web, [drive.hippius.com/billing](https://drive.hippius.com/billing) {/* link-todo: /use/drive/web/storage-and-plan */}, signed in with the same account. The mobile app shows your plan but does not sell plans.
+Your plan belongs to your account, not to the desktop app. You can also choose, change or cancel it on Storage & Plan in Hippius Drive on the web, [drive.hippius.com/billing](https://drive.hippius.com/billing), signed in with the same account. The mobile app shows your plan but does not sell plans.
 
 We bill Cloud products such as virtual machines and Object Storage in the console. See [Console Billing](/use/console/billing).
 

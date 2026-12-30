@@ -15,7 +15,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 Your Drive plan sets how much encrypted storage your account has. One plan covers your whole account, on every device. Files you upload by hand, photos backed up by Camera Uploads, and anything you add from the desktop app or from Hippius Drive on the web all count toward it.
 
-The app talks about storage, not plans, on iPhone and Android alike. It shows how much storage your account has and how much you've used, but no plan name, and it doesn't sell plans: there are no in-app purchases. Your account still has a plan. To subscribe to one, change it or cancel it, use **Storage & Plan** in Hippius Drive on the web, at [drive.hippius.com/billing](https://drive.hippius.com/billing) {/* link-todo: /use/drive/web/storage-and-plan */}. The app picks up the change by itself.
+The app talks about storage, not plans, on iPhone and Android alike. It shows how much storage your account has and how much you've used, but no plan name, and it doesn't sell plans: there are no in-app purchases. Your account still has a plan. To subscribe to one, change it or cancel it, use **Storage & Plan** in Hippius Drive on the web, at [drive.hippius.com/billing](https://drive.hippius.com/billing). The app picks up the change by itself.
 
 ## Before you start {#before-you-start}
 
@@ -133,7 +133,7 @@ Then retry anything that failed from **Your Uploads**. See [Following the backup
 ## Where to next
 
 <Unordered>
-  <li>Storage &amp; Plan on the web {/* link-todo: /use/drive/web/storage-and-plan */}: plans, topping up your account balance, and your payment history.</li>
+  <li><a href="/use/drive/web/storage-and-plan">Storage &amp; Plan on the web</a>: plans, topping up your account balance, and your payment history.</li>
   <li><a href="/use/mobile/camera-uploads">Camera Uploads</a>: back up your photos automatically.</li>
   <li><a href="/use/mobile/settings">Settings</a>: your account, storage breakdown and preferences.</li>
 </Unordered>

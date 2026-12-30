@@ -115,7 +115,7 @@ The sharing dialog is your browser's own, and it's the only way a website can se
 
 In Chrome and Edge, a small floating window then says *Go to what you want to capture, then click Take screenshot*, so you can bring the right window to the front first. In browsers without that floating window you get a few seconds to switch before the picture is taken.
 
-If your Drive is locked (the web app forgets your unlock password when you reload the page, open a new tab, or leave the tab in the background for 5 minutes), you're asked for your unlock password {/* link-todo: /use/drive/web/unlock-password */} before the capture uploads, because we encrypt it with your Drive's keys.
+If your Drive is locked (the web app forgets your unlock password when you reload the page, open a new tab, or leave the tab in the background for 5 minutes), you're asked for [your unlock password](/use/drive/web/unlock-password) before the capture uploads, because we encrypt it with your Drive's keys.
 
 <BgStyledText>Options</BgStyledText> also has **Also download a copy of each screenshot**, off to begin with, which saves the same file to your browser's downloads folder as well.
 

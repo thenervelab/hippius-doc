@@ -166,7 +166,7 @@ The decryption key is the part of the link after the `#`. Browsers never send th
 - Common file types (images, videos, PDFs and many documents) preview on the page. Other files show a download card. A **Download** button is there unless you made the link [view only](#make-a-link-view-only).
 - A link that has expired or been revoked shows "This link is no longer available" and "Ask the person who shared it for a new link."
 
-The page is the same whichever app made the link. {/* link-todo: /use/drive/web/share-links#what-recipients-see */}
+The page is the same whichever app made the link. See [What recipients see](/use/drive/web/share-links#what-recipients-see).
 
 ## Views, comments and reactions {#views-comments-and-reactions}
 

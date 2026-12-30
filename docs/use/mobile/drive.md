@@ -242,7 +242,7 @@ Open a file and tap the **download** button at the bottom, or press and hold it 
 To save several files, [select them](#selecting-several-items) and choose **Download** under **⋯** in the bar at the bottom. They download one after another.
 
 <Unordered>
-  <li><strong>Folders can't be downloaded in the app.</strong> Download a folder from the desktop app or from Hippius Drive on the web {/* link-todo: /use/drive/web/files#download */}.</li>
+  <li><strong>Folders can't be downloaded in the app.</strong> Download a folder from the desktop app or from <a href="/use/drive/web/files#download">Hippius Drive on the web</a>.</li>
   <li><strong>Your phone needs free space</strong> for the encrypted download and the decrypted file side by side, while the file is being saved. If there isn't enough, the app says <strong>There isn't enough free space on this device to download this file.</strong> and how much to free. Free that much and try again.</li>
 </Unordered>
 
@@ -289,7 +289,7 @@ Star the files, folders and drives you come back to, and find them all in one pl
   <li>In the preview, it is in the same menu as Download.</li>
 </Unordered>
 
-A starred item shows a small star beside its name. Choose **Unstar** to take it off again. Your stars belong to your account, so they are the same in the mobile app, the [desktop app](/use/desktop/drive#starred) and Hippius Drive on the web {/* link-todo: /use/drive/web/files#starred */}. In a drive someone shared with you, your stars are your own: the other members don't see them.
+A starred item shows a small star beside its name. Choose **Unstar** to take it off again. Your stars belong to your account, so they are the same in the mobile app, the [desktop app](/use/desktop/drive#starred) and [Hippius Drive on the web](/use/drive/web/files#starred). In a drive someone shared with you, your stars are your own: the other members don't see them.
 
 **Starred** on [Overview](/use/mobile/getting-started#overview) shows the items you starred. Tap its arrow to open the **Starred** screen, which lists them all:
 
@@ -430,7 +430,7 @@ Every drive has its own encryption key, so a move to another drive isn't just a 
   <li><strong>It's all or nothing.</strong> Tap <BgStyledText>Cancel</BgStyledText> at any point, and both drives stay as they were. The same is true if anything fails, or if the app closes first. A move left open that way holds some room in the destination until the app next starts, when it's let go.</li>
   <li><strong>There's no Undo.</strong> To put things back, move them again.</li>
   <li><strong>Replace isn't offered</strong>, so nothing is deleted before the move is safely done. Keep both and Skip work as usual.</li>
-  <li><strong>The other drives listed are your own.</strong> To move into or out of a shared drive someone else owns, use Move to… in Hippius Drive on the web {/* link-todo: /use/drive/web/files#moving-files-and-folders */}.</li>
+  <li><strong>The other drives listed are your own.</strong> To move into or out of a shared drive someone else owns, use Move to… in <a href="/use/drive/web/files#moving-files-and-folders">Hippius Drive on the web</a>.</li>
 </Unordered>
 
 Links to files keep working wherever the file goes, because each one is its own encrypted copy. A folder keeps its links when it moves within its drive. Moved to another drive, a folder can't take its links or the people it's shared with along, because they belong to the old drive. Before you move a shared folder, the app asks <strong>Move shared folder?</strong> and says what will be turned off, for example <em>Moving turns off 2 share links and access for 1 person.</em>

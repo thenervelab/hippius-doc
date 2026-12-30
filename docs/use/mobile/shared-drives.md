@@ -137,7 +137,7 @@ A shared drive works much like your own. What you can do depends on your role:
   <li><strong>Editors and Managers</strong> can also upload, create folders, rename and delete, and select several items at once. You can send files to a shared drive from other apps too. See <a href="/use/mobile/drive#from-other-apps">From other apps</a>.</li>
 </Unordered>
 
-Some things only work in your own drives: moving files, keeping them [available offline](/use/mobile/drive#offline-files), and creating share links. To move files into or out of a shared drive, use Move to… in Hippius Drive on the web {/* link-todo: /use/drive/web/files#moving-files-and-folders */}.
+Some things only work in your own drives: moving files, keeping them [available offline](/use/mobile/drive#offline-files), and creating share links. To move files into or out of a shared drive, use Move to… in [Hippius Drive on the web](/use/drive/web/files#moving-files-and-folders).
 
 If an upload is refused, the app says why, for example because your role doesn't allow it. A drive can also become **Read-only** for a while because of its owner's account. Everything still opens, but nothing new can be added until the owner sorts it out.
 
@@ -164,6 +164,6 @@ The same menu has **Report**, to tell us about a drive that breaks the rules.
 <Unordered>
   <li><a href="/use/mobile/drive">Your Files</a>: browse, upload and organise.</li>
   <li><a href="/use/mobile/shared-links">Sharing Files</a>: send a file or folder to someone without a Hippius account.</li>
-  <li>Shared drives in Hippius Drive on the web {/* link-todo: /use/drive/web/shared-drives */}: the same drives in your browser.</li>
+  <li><a href="/use/drive/web/shared-drives">Shared drives in Hippius Drive on the web</a>: the same drives in your browser.</li>
   <li><a href="/use/desktop/shared-drives">Shared Drives in the desktop app</a>: share drives and sync the ones shared with you on your computer.</li>
 </Unordered>

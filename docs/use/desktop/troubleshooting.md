@@ -34,7 +34,7 @@ On a new computer, or after you sign in again, the app asks for your unlock pass
 | You've forgotten the unlock password | We never see your unlock password, so we can't reset it for you. Your recovery seed can. | Press **Forgot your password?**, then **Use your recovery seed**. In **Restore access**, enter your recovery seed and a new unlock password, then press **Restore and set password**. If you sign in with an access key, you'll see **Set a new password** and **Sign in with your access key** instead: choose either one. |
 | "Check your connection" | The app couldn't reach our recovery service. | Make sure you're online, then press **Try again**. |
 
-On a computer that is still signed in, you'll find your recovery seed in **Settings**, **Security**, **Recovery seed**, **Back up**{/* link-todo: /use/desktop/settings#recovery-seed */}. If you sign in with an access key, your access key is your recovery seed. Without either the unlock password or the recovery seed, nobody can open your encrypted files, and that includes us. For how the unlock password works, see [Your unlock password](/use/desktop/drive#unlock-password).
+On a computer that is still signed in, you'll find your recovery seed in **Settings**, **Security**, **Recovery seed**, [**Back up**](/use/desktop/settings#recovery-seed). If you sign in with an access key, your access key is your recovery seed. Without either the unlock password or the recovery seed, nobody can open your encrypted files, and that includes us. For how the unlock password works, see [Your unlock password](/use/desktop/drive#unlock-password).
 
 ## Sync problems {#sync-problems}
 
@@ -45,7 +45,7 @@ The sync panel at the bottom right of the window shows what is syncing. Press **
 | "You're offline", "Changes sync when the connection is back." | The app lost its connection. Your changes are safe. | Press **Reconnect**, or wait: sync carries on when you're back online. |
 | "Retrying sync" in the sync panel | A sync step failed and the app is trying again by itself. | Wait a moment. If it stays this way, check your connection. |
 | "N failed" in the sync panel, such as "2 failed" | Some files didn't sync. | Press **Show files** to see which ones, then choose **Retry sync** from a file's menu. If it fails again, [send us the logs](#logs). |
-| "N file conflicts found", "Syncing waits for your answer." | A file changed both on this computer and online, or was deleted in one place and changed in the other. That drive waits for you to choose, so nothing is overwritten. | Press **Review**, pick what to keep for each file, then press **Sync now**. See conflicts in the Drive guide{/* link-todo: /use/desktop/drive#conflicts */}. |
+| "N file conflicts found", "Syncing waits for your answer." | A file changed both on this computer and online, or was deleted in one place and changed in the other. That drive waits for you to choose, so nothing is overwritten. | Press **Review**, pick what to keep for each file, then press **Sync now**. See [conflicts in the Drive guide](/use/desktop/drive#conflicts). |
 | "This drive is already syncing" | The drive was mid-sync when you pressed **Sync now**. Your choices are kept. | Open **Review** and press **Sync now** again in a moment. |
 | "Couldn't apply your choices" | The app couldn't apply your conflict choices. | Open **Review** and try again. If it keeps failing, [send us the logs](#logs). |
 | **Sync a folder** is greyed out, with the tip "Storage full. Upgrade or subscribe to sync a folder." | Your account has no room for a new synced folder. | Open **Storage & Plan** to subscribe or upgrade. See [Storage & Plan](/use/desktop/billing). |
@@ -55,12 +55,12 @@ The sync panel at the bottom right of the window shows what is syncing. Press **
 | What you see | What it means | What to do |
 | --- | --- | --- |
 | "You don't have a subscription plan" | Your account has no storage plan, so you can't upload anything new. Files you have already uploaded are permanently deleted after 30 days without a plan. | Press **Subscribe**, or open **Storage & Plan**. Accounts that sign in with an access key always need a plan. |
-| "You're over your free storage" | You've used more than the Free plan's 10 GB. Uploads are paused, and your files stay available. | Press **Upgrade**, or free up space. See what happens over your storage{/* link-todo: /use/desktop/billing#without-a-plan */}. |
+| "You're over your free storage" | You've used more than the Free plan's 10 GB. Uploads are paused, and your files stay available. | Press **Upgrade**, or free up space. See [what happens over your storage](/use/desktop/billing#without-a-plan). |
 | "You're over your plan's storage" | You've used all of your plan's storage. Uploads are paused, and your files stay available. | Press **Upgrade** for a larger plan, or free up space. |
 | "Not enough storage" | You've used the storage you have. Uploads are paused, and your files stay available. | Press **Upgrade**, or press **Not now** and free up space. |
 | An upload fails and a file with the same name is already in that folder | The app can't upload a file under a name that's already taken in that folder. | Rename the file on your computer, then upload it again. |
 
-Files in Trash still use storage until they're deleted forever. To free up space, delete files you no longer need and empty Trash{/* link-todo: /use/desktop/trash#empty-trash */}.
+Files in Trash still use storage until they're deleted forever. To free up space, delete files you no longer need and [empty Trash](/use/desktop/trash#empty-trash).
 
 ## Finder badges or "Share with Hippius" missing {#finder-problems}
 

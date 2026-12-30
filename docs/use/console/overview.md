@@ -82,7 +82,7 @@ Banners are about your own account's products. For the network as a whole, inclu
 ## Where to next
 
 <Unordered>
-  <li><a href="/use/console/drive">Drive</a>: upload and manage your personal encrypted files.</li>
+  <li><a href="/use/drive/web">Drive web app</a>: your personal encrypted files now live at drive.hippius.com, in their own app.</li>
   <li><a href="/use/captures">Screenshots and Recording</a>: capture your screen and share it with a link.</li>
   <li><a href="/use/console/s3">Object Storage</a>: manage your S3 compatible buckets and access tokens.</li>
   <li><a href="/use/console/hub">Hub</a>: your container images and AI models.</li>

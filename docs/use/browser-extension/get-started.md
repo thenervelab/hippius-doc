@@ -66,7 +66,7 @@ A new account doesn't have one yet. You don't need to set it beforehand: the con
 Your recovery seed is the only way back into your files if you forget your unlock password. We don't keep a copy, and nobody can reset the password for you. Hippius Drive on the web shows the words only this once.
 :::
 
-Unlock password and recovery seed{/* link-todo: /use/drive/web/unlock-password */} in the Hippius Drive guide has more on both.
+[Unlock password and recovery seed](/use/drive/web/unlock-password) in the Hippius Drive guide has more on both.
 
 ## Connect the extension {#connect-the-extension}
 
@@ -85,7 +85,7 @@ Connecting lets the extension save to your Captures drive and make links for wha
 
 You're done when the popup shows your account at the bottom with a green **Connected**, followed by your plan, for example **Connected · Free plan**.
 
-The connection lasts until you close your browser, so you'll connect again after a restart. It takes a few seconds, and if you're still signed in to Hippius Drive you only press **Connect**. [Staying connected](/use/browser-extension/account#staying-connected) explains why. Connecting through the Drive connect page from a Hippius Drive tab is also covered in the Hippius Drive guide, under Connect the browser extension{/* link-todo: /use/drive/web#connect-the-extension */}.
+The connection lasts until you close your browser, so you'll connect again after a restart. It takes a few seconds, and if you're still signed in to Hippius Drive you only press **Connect**. [Staying connected](/use/browser-extension/account#staying-connected) explains why. Connecting through the Drive connect page from a Hippius Drive tab is also covered in the Hippius Drive guide, under [Connect the browser extension](/use/drive/web#connect-the-extension).
 
 If a step shows an error instead, [Connecting and your password](/use/browser-extension/troubleshooting#connecting-and-your-password) has each message and what to do.
 
@@ -109,7 +109,7 @@ Removing the extension doesn't touch your Hippius account. Your saved captures s
   <li>Confirm with <strong>Remove</strong>.</li>
 </Ordered>
 
-The extension's settings and its connection to your account go with it. To stop people opening links you shared, turn them off at drive.hippius.com ([Turn a link off](/use/browser-extension/sharing#turn-a-link-off)). To close your Hippius account itself, see Delete your account{/* link-todo: /use/drive/web/settings#delete-your-account */} in the Hippius Drive guide.
+The extension's settings and its connection to your account go with it. To stop people opening links you shared, turn them off at drive.hippius.com ([Turn a link off](/use/browser-extension/sharing#turn-a-link-off)). To close your Hippius account itself, see [Delete your account](/use/drive/web/settings#delete-your-account) in the Hippius Drive guide.
 
 ## What's next
 

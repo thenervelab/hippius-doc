@@ -46,12 +46,12 @@ You get to everything from the sidebar on the left. On a phone, open it with the
 | Where | What it's for |
 |---|---|
 | **+ New** | **New folder**, **Upload files** and **Upload folder**. On a computer it also has **Record screen** and **Take screenshot**. |
-| **My Drive** | Your drives and everything in them. The page also shows how much storage you use. See Your files{/* link-todo: /use/drive/web/files */}. |
-| **Shared** | Shared drives (folders you share with other people) and the share links you have made, on two tabs. See Share links{/* link-todo: /use/drive/web/share-links */} and Shared drives{/* link-todo: /use/drive/web/shared-drives */}. |
+| **My Drive** | Your drives and everything in them. The page also shows how much storage you use. See [Your files](/use/drive/web/files). |
+| **Shared** | Shared drives (folders you share with other people) and the share links you have made, on two tabs. See [Share links](/use/drive/web/share-links) and [Shared drives](/use/drive/web/shared-drives). |
 | **Captures** | Screenshots and screen recordings. See [Screenshots and recording](/use/captures). |
 | **Starred** | Files and folders you starred, from every drive. |
-| **Trash** | Things you deleted. We keep them for 30 days, so you can restore them. See Trash{/* link-todo: /use/drive/web/trash */}. |
-| **Storage & Plan** | Your plan, your account balance, top ups and invoices. This is where you subscribe or change plan. See Storage & Plan{/* link-todo: /use/drive/web/storage-and-plan */}. |
+| **Trash** | Things you deleted. We keep them for 30 days, so you can restore them. See [Trash](/use/drive/web/trash). |
+| **Storage & Plan** | Your plan, your account balance, top ups and invoices. This is where you subscribe or change plan. See [Storage & Plan](/use/drive/web/storage-and-plan). |
 | **Referrals** | Your referral links. See [Referrals](/use/console/referrals). |
 | **Settings** | Sign-in methods, emails, your unlock password, your team and your devices. See [Settings and your account](/use/drive/web/settings). |
 
@@ -105,7 +105,7 @@ Signing out of the browser doesn't sign out the desktop or mobile app, and it do
 | "That access key is not valid. Check for typos and extra words." | The words are not a valid access key. | Check the 12 words for typos, and paste them with nothing extra before or after. |
 | "Could not sign you in. Try again." | The access key sign-in failed without a reason. | Wait a moment and try again. |
 | "Session expired. Sign in again." or "Your session is missing its identity. Please sign in again." | Your 30 days ran out, or you signed out in another tab. | Sign in again, unlock, and try once more. |
-| "You need a plan to store files" | You signed in with an access key, which has no free storage. | Subscribe in **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}, then upload. |
+| "You need a plan to store files" | You signed in with an access key, which has no free storage. | Subscribe in [**Storage & Plan**](/use/drive/web/storage-and-plan), then upload. |
 | "This isn't the Hippius extension" | The connect page was opened by something other than the Hippius extension. Nothing was shared. | Press **Connect** in the Hippius extension to start again. |
 | "Your session has ended. Sign in again, then press Connect." | You were signed out while connecting the extension. | Sign in on drive.hippius.com, then press **Connect** in the extension again. |
 | "This browser can't work out the code, so the extension can't be connected here. Try another browser." | The browser can't show the matching code. | Connect from another browser, such as an up-to-date Chrome or Edge. |
@@ -117,7 +117,7 @@ Signing out of the browser doesn't sign out the desktop or mobile app, and it do
 
 ## Where to next
 
-- Your files{/* link-todo: /use/drive/web/files */}: make a drive and upload your first file.
+- [Your files](/use/drive/web/files): make a drive and upload your first file.
 - [Unlock password and recovery seed](/use/drive/web/unlock-password): set it up, and what to do if you forget it.
 - [Settings and your account](/use/drive/web/settings): sign-in methods, emails, devices and deleting your account.
 - [Choose your app](/use/drive/apps): what our desktop and mobile apps add.

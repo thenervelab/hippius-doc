@@ -58,7 +58,7 @@ Recording on each system has its own requirements. The messages are listed in [R
 |---|---|---|
 | Checking your plan... | The plan is being checked before the capture. | Wait a moment. |
 | We couldn't check your plan. Check your connection and try again. | The plan check failed. Nothing was captured. | Check your connection, then press **Retry**. |
-| Accounts signed in with an access key don't include free storage, so there's nowhere to save captures. Pick a plan to start capturing. | Your access-key account has no plan. | Choose a plan in Storage &amp; Plan on drive.hippius.com {/* link-todo: /use/drive/web/storage-and-plan */}. |
+| Accounts signed in with an access key don't include free storage, so there's nowhere to save captures. Pick a plan to start capturing. | Your access-key account has no plan. | Choose a plan in [Storage &amp; Plan on drive.hippius.com](/use/drive/web/storage-and-plan). |
 | We couldn't check how many free recordings you've used. Check your connection and try again. | The Free plan count couldn't be read. | Check your connection, then try again. |
 | You've used your 25 free recordings | All 25 Free plan recordings are used. Nothing was recorded. | **Upgrade**, or **Open Captures** and delete an older recording, then remove it from Trash. |
 | This recording is longer than the Free plan's 5 minutes, so it wasn't uploaded. Upgrade your plan to upload it. | The server refused a Free plan recording over 5 minutes. | Upgrade, then press **Retry**. |
@@ -130,7 +130,7 @@ Screen recording also needs macOS 13 or later, and recording your microphone nee
 
 Screen recording needs Windows 10 version 2004 or later, and on the N editions of Windows it needs the Media Feature Pack. The exact messages and fixes are in [On Windows](/use/captures/recording#on-windows).
 
-The Windows installer isn't code signed yet, so Windows may show "Windows protected your PC" when you install the app. The install steps for Windows {/* link-todo: /use/desktop/getting-started#install-windows */} show how to get past it.
+The Windows installer isn't code signed yet, so Windows may show "Windows protected your PC" when you install the app. The install steps for [Windows](/use/desktop/getting-started#install-windows) show how to get past it.
 
 ### I can't find my captures folder {#i-cant-find-my-captures-folder}
 

@@ -12,7 +12,7 @@ Your files are all in one place in the Hippius Drive web app at drive.hippius.co
 
 ## Before you start
 
-- You're signed in at drive.hippius.com{/* link-todo: /use/drive/web#sign-in */} and you've set an unlock password{/* link-todo: /use/drive/web/unlock-password#set-up */}.
+- [You're signed in at drive.hippius.com](/use/drive/web#sign-in) and you've set an [unlock password](/use/drive/web/unlock-password#set-up).
 - The tab is unlocked. Each new tab and each reload asks for your unlock password again; uploads, downloads, previews and moves all need it.
 - To upload, you need room on your plan. With an Apple, Google or GitHub account, we start you on the Free plan (10 GB). With an access-key account, you need a paid plan first.
 
@@ -80,10 +80,10 @@ Names that differ only in capital letters count as the same name, so `Report.pdf
 | "Session expired. Sign in again." | You were signed out. | Sign in, unlock and upload again. |
 | "Network error. Try again." or "Server error. Try again." | Your connection or our server failed. | Try again in a moment. |
 | "Your plan couldn't be checked just now. Try again in a moment." | We couldn't check your plan. Nothing is wrong with your file. | Try again. |
-| **Upload files** and **Upload folder** are greyed out in **+ New**; dropping files opens **You're over your free storage** or **You're over your plan's storage**, "Uploads are paused, your files stay available.", with **Upgrade** | You use more than your plan holds. Your files stay available. | Free up space (empty Trash too), or press **Upgrade** and choose a bigger plan on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
-| **You're out of storage**, with **View plans** | Your plan is full. | Free up space (empty Trash too), or choose a bigger plan on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
-| **You don't have a subscription plan**, with **Subscribe** | The account has no plan. We permanently delete files already uploaded after 30 days without one. | Press **Subscribe**, or subscribe on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
-| **You need a plan to store files** | We don't include free storage with access-key accounts. | Subscribe on **Storage & Plan**{/* link-todo: /use/drive/web/storage-and-plan */}. |
+| **Upload files** and **Upload folder** are greyed out in **+ New**; dropping files opens **You're over your free storage** or **You're over your plan's storage**, "Uploads are paused, your files stay available.", with **Upgrade** | You use more than your plan holds. Your files stay available. | Free up space (empty Trash too), or press **Upgrade** and choose a bigger plan on [**Storage & Plan**](/use/drive/web/storage-and-plan). |
+| **You're out of storage**, with **View plans** | Your plan is full. | Free up space (empty Trash too), or choose a bigger plan on [**Storage & Plan**](/use/drive/web/storage-and-plan). |
+| **You don't have a subscription plan**, with **Subscribe** | The account has no plan. We permanently delete files already uploaded after 30 days without one. | Press **Subscribe**, or subscribe on [**Storage & Plan**](/use/drive/web/storage-and-plan). |
+| **You need a plan to store files** | We don't include free storage with access-key accounts. | Subscribe on [**Storage & Plan**](/use/drive/web/storage-and-plan). |
 | "This drive's owner is out of storage. Ask them to free up space or move to a larger plan." | A shared drive uses its owner's storage, and it's full. | Ask the owner. Your own plan doesn't change this. |
 
 <Screenshot src="/img/drive-web/files/my-drive.png" alt="My Drive on drive.hippius.com: storage used with File types and Upload sources and an Upgrade button, Recent files, and an Overview list of three drives with their size and upload date, with + New at the top right" dark raw />
@@ -199,5 +199,5 @@ Press **Move to Trash** in a file's or folder's menu, or select items and press 
 ## Where to next
 
 - [Trash](/use/drive/web/trash): restore, delete forever and empty Trash.
-- Share links{/* link-todo: /use/drive/web/share-links */}: share a file or folder with a link.
-- Shared drives{/* link-todo: /use/drive/web/shared-drives */}: work on a drive with other people.
+- [Share links](/use/drive/web/share-links): share a file or folder with a link.
+- [Shared drives](/use/drive/web/shared-drives): work on a drive with other people.

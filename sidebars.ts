@@ -69,9 +69,10 @@ const sidebars: SidebarsConfig = {
           value: "<span style=\"font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;opacity:0.6\">Products</span>",
           defaultStyle: true,
         },
-        // Product-level entry point for Drive. The per-app Drive guides stay
-        // under Desktop App, Mobile App and Console and are linked from these
-        // pages, not listed here, so only one sidebar section is active at a time.
+        // Product-level entry point for Drive. The per-app Drive guides live
+        // under Drive Web App, Desktop App and Mobile App in the Apps group and
+        // are linked from these pages, not listed here, so only one sidebar
+        // section is active at a time.
         {
           type: "category",
           label: "Drive",
@@ -201,10 +202,10 @@ const sidebars: SidebarsConfig = {
           items: [
             "use/console/getting-started",
             "use/console/overview",
-            "use/console/drive",
-            "use/console/shared-drives",
-            "use/console/unlock-password",
-            "use/console/shared-links",
+            // Drive moved to the Drive web app (drive.hippius.com). The old
+            // console Drive pages (use/console/drive, shared-drives,
+            // unlock-password, shared-links) stay as short pointer pages so the
+            // links the apps open keep working, but they are not listed here.
             "use/console/uploads",
             "use/console/s3",
             "use/console/migrations",
@@ -224,28 +225,38 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "category",
+          label: "Drive Web App",
+          collapsed: true,
+          items: [
+            "use/drive/web/get-started",
+            "use/drive/web/unlock-password",
+            "use/drive/web/files",
+            "use/drive/web/trash",
+            "use/drive/web/share-links",
+            "use/drive/web/insights",
+            "use/drive/web/shared-drives",
+            "use/drive/web/storage-and-plan",
+            "use/drive/web/settings",
+            "use/drive/web/limits",
+          ],
+        },
+        {
+          type: "category",
           label: "Desktop App",
           collapsed: true,
           items: [
             "use/desktop/desktop-app",
             "use/desktop/using-the-app",
             "use/desktop/drive",
-            "use/desktop/shared-drives",
+            "use/desktop/trash",
             "use/desktop/shared-links",
+            "use/desktop/shared-drives",
             "use/desktop/share-from-finder",
-            "use/desktop/virtual-machines",
-            "use/desktop/settings",
-            "use/desktop/beta-channel",
             "use/desktop/billing",
-            // ⚠️ "Referral System" is coming soon — hidden from the sidebar and
-            // marked `draft: true` in referral-system.md to block direct access.
-            // Re-enable both together when the feature is live.
-            // "use/desktop/referral-system",
-            // ⚠️ "Wallet" page is hidden until the feature is live. The page
-            // is also marked `draft: true` in wallet.md to block direct access.
-            // Re-enable both together when ready to publish.
-            // "use/desktop/wallet",
+            "use/desktop/settings",
             "use/desktop/notifications",
+            "use/desktop/beta-channel",
+            "use/desktop/troubleshooting",
             "use/help-support",
           ],
         },

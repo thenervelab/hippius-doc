@@ -92,7 +92,7 @@ On KDE use `xdg-desktop-portal-kde`, and on wlroots desktops such as Sway use `x
 
 ## Sign in and sync your first folder {#sign-in-and-sync}
 
-When the app opens, sign in with Apple, Google, GitHub or your access key. [Sign in and find your way around](/use/desktop/using-the-app) walks you through each option{/* link-todo: /use/desktop/using-the-app#sign-in */}. Then [sync your first folder](/use/desktop/using-the-app#set-up-your-first-sync-folder).
+When the app opens, sign in with Apple, Google, GitHub or your access key. [Sign in and find your way around](/use/desktop/using-the-app) walks you through [each option](/use/desktop/using-the-app#sign-in). Then [sync your first folder](/use/desktop/using-the-app#set-up-your-first-sync-folder).
 
 You're all set when:
 
@@ -157,7 +157,7 @@ Screenshots and recordings that haven't finished uploading wait in this folder t
 
 ### Delete your account {#delete-your-account}
 
-You can't delete your account from the desktop app. Use Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com): open **Settings**, then **Account**, then **Delete your account**{/* link-todo: /use/drive/web/settings#delete-your-account */}.
+You can't delete your account from the desktop app. Use Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com): open **Settings**, then **Account**, then [**Delete your account**](/use/drive/web/settings#delete-your-account).
 
 ## Something not working? {#something-not-working}
 

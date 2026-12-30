@@ -2,7 +2,7 @@
 
 > Hippius is a distributed cloud: encrypted file storage (Drive), S3-compatible object storage, a registry for AI models and containers (Hub), authoritative DNS, a CDN with WAF, and confidential compute on AMD SEV-SNP (sandboxes, VMs, App Engine, managed PostgreSQL and Kubernetes, GitHub Actions runners). One account and one balance pay for all of them, from a wallet ($1 min via x402 USDC on Base, Bittensor SN75 Gamma, TAO, or hAlpha) or card ($5 min). This file says how an agent works with Hippius and which page to open next.
 
-Open only the page for the product you need. The long reference, with the REST API and the full Object Storage manual, is [llms-full.txt](https://docs.hippius.com/llms-full.txt). For a person's own files (Drive, Desktop, Mobile, shared drives), open [llms-drive.txt](https://docs.hippius.com/llms-drive.txt)
+Open only the page for the product you need. The long reference, with the REST API and the full Object Storage manual, is [llms-full.txt](https://docs.hippius.com/llms-full.txt). For a person's own files (Drive web, desktop, mobile apps), open [llms-drive.txt](https://docs.hippius.com/llms-drive.txt)
 
 ## Instructions for agents
 
@@ -73,9 +73,9 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Deploy a `docker-compose.yaml` with attested RA-TLS (HTTP/1.1, HTTP/2 & gRPC via `x-hippius.tls.alpn`) that others can verify | [App Engine](https://docs.hippius.com/use/compute/app-engine), [deploy](https://docs.hippius.com/use/compute/app-engine/deploy), [verify](https://docs.hippius.com/use/compute/app-engine/verify), [compose rules](https://docs.hippius.com/use/compute/app-engine/compose-rules): `hippius compute app-engine` |
 | Host a DNS zone (`3` zones free, `50` at `$5+` paid, or DNS Pro `$5/mo`) | [Authoritative DNS](https://docs.hippius.com/use/dns), [quickstart](https://docs.hippius.com/use/dns/quickstart), [targets](https://docs.hippius.com/use/dns/proxy-and-targets), [CLI and API](https://docs.hippius.com/use/dns/cli-and-api): `hippius dns` |
 | Serve an S3 bucket through a CDN, or filter its requests (`50 GB/mo` Europe egress and the first custom domain free after `$1`; WAF Standard `$5/mo` or Advanced `$20/mo` per zone, both with the Managed AOF Shield against agentic offensive frameworks) | [CDN guide](https://docs.hippius.com/use/cdn), [WAF](https://docs.hippius.com/use/cdn/firewall): `hippius cdn`, `hippius cdn waf update <zone_id> --mode on --aof-shield block --aof-enum-rate-limit true --yes` |
-| Store encrypted files in the browser, or work in a drive someone shared with you | [Drive guide](https://docs.hippius.com/use/drive), [llms-drive.txt](https://docs.hippius.com/llms-drive.txt) |
+| Personal files: web, shared drives, desktop sync, phone backup | [Drive web app](https://docs.hippius.com/use/drive/web), [Desktop](https://docs.hippius.com/use/desktop/getting-started), [Mobile](https://docs.hippius.com/use/mobile/getting-started), [llms-drive.txt](https://docs.hippius.com/llms-drive.txt) |
 | Let an agent or a script use Drive, encrypted on the client | `hippius drive install`, then `hippius drive files`: [Drive files](https://docs.hippius.com/cli/agents/drive), [Drive for AI agents](https://docs.hippius.com/use/drive/agents), [hippius-drive-sdk llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt) |
-| Sync folders on a computer, or back up a phone's photos | [Desktop](https://docs.hippius.com/use/desktop/getting-started), [hippius-desktop llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-desktop/staging/llms.txt), [Mobile](https://docs.hippius.com/use/mobile/getting-started) (App Store and Google Play) |
+| Screenshots, recording in Chrome or Edge (agents can't capture) | [Browser extension](https://docs.hippius.com/use/browser-extension): connects at drive.hippius.com/connect-extension until the browser closes |
 | Sign up, pay, or manage keys in the browser | [Console getting started](https://docs.hippius.com/use/console/getting-started), [Billing](https://docs.hippius.com/use/console/billing) |
 | Pay or call the API with a Bittensor subnet 75 hotkey, no browser | [Pay with Gamma](https://docs.hippius.com/use/pay-with-gamma) |
 | Turn subnet 75 Alpha into balance | [Fund with Alpha](https://docs.hippius.com/use/console/fund-with-alpha) |
@@ -87,7 +87,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 
 ## Account and keys
 
-- One account covers the console, the CLI, and the desktop and mobile apps. Sign-in is Google, GitHub, Apple, or a 12-word access key. There is no email and password sign-in.
+- One account covers the console, the CLI and every Drive app: web, desktop, mobile. Sign-in is Apple, Google, GitHub, or a 12-word access key. There is no email and password sign-in.
 - An agent that holds its own 12-word access key opens the account and signs in with POST /api/auth/mnemonic/ and POST /api/auth/verify/ on api.hippius.com. Steps: https://docs.hippius.com/use/wallet-login. Google, GitHub, and Apple sign-in stays in the user's browser.
 - A 12-word access key creates a wallet-only account. It has no email address and no free Drive plan: subscribe before the first Drive upload. Object Storage and Hub work as on any other account.
 - **API token** (`hipc_pat_...`, or the one on console [Settings](https://console.hippius.com/dashboard/settings)): for the CLI, the MCP server, and api.hippius.com. It is not an S3 or Hub key.
@@ -112,7 +112,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | After `$1` on any rail (real payment `>= $1` in the last 365 days or real balance `>= $1`; 1 allowance per payer) | `10 GiB` private | `10 GiB` private + `100 GiB` public | `10 h/month` `nano` (first sandbox `preemptible: false` for 30 min, later ones preemptible with a 12 s warning) | `3` zones (`50` at `>= $5` settled) | `1` custom domain + `50 GB/mo` Europe egress | `10 GiB` if OAuth, else a paid plan |
 | OAuth sign-in at `$0` (Google, GitHub, Apple) | `2 GiB` private | `10 GiB` private | `0` | `3` zones | `0` | `10 GiB` |
 | Wallet or hotkey at `$0` | `0` until `$1`: `403 active_account_required` returns `how_to_activate` | `0` | `0` | `0` | `0` | `0` |
-| Hippius Pro (`$10/mo` all-inclusive) | `100 GiB` | Hub Builder (`75/200 GiB`) | `$5/mo` compute and sandboxes envelope | `1` DNS Pro zone | `1` custom domain + `50 GB/mo` | `100 GiB` |
+| Hippius Pro (`$10/mo` all-inclusive) | `100 GiB` | Hub Builder (`75/200 GiB`) | `$5/mo` compute and sandboxes envelope | `1` DNS Pro zone | `1` custom domain + `50 GB/mo` | none |
 
 - One allowance per payer: keyed to the card fingerprint, the sending wallet, or the hotkey. Status: `hippius billing free-tier` or GET /api/billing/free-tier/ on api.hippius.com.
 - Public exposure gate (`public_exposure_locked`): public S3 buckets, public Hub repos, and custom CDN domains need `$5` in real payments, or 7 days after the first `$1` payment. Private presigned S3 URLs work at once.

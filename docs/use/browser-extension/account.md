@@ -31,7 +31,7 @@ It's the same unlock password the Hippius desktop and mobile apps ask for. A bra
 
 To hand the extension the key to your Captures drive, Hippius Drive first has to open your keys, and they're locked with your unlock password. So when you press **Connect** in a tab that's locked, the **Unlock Drive** dialog asks for it: "Enter your unlock password to connect the Hippius extension to your account." The password stays in that tab. The extension never sees it.
 
-If you've already unlocked Hippius Drive in this tab, it doesn't ask again. If you've forgotten the password, click <BgStyledText>Forgot your password?</BgStyledText> in the dialog and use your recovery seed or access key. If you forget it{/* link-todo: /use/drive/web/unlock-password#forgot */} in the Hippius Drive guide walks you through it.
+If you've already unlocked Hippius Drive in this tab, it doesn't ask again. If you've forgotten the password, click <BgStyledText>Forgot your password?</BgStyledText> in the dialog and use your recovery seed or access key. [If you forget it](/use/drive/web/unlock-password#forgot) in the Hippius Drive guide walks you through it.
 
 ## Staying connected {#staying-connected}
 

@@ -35,7 +35,7 @@ The link also opens in a new tab, after recordings and after screenshots, so you
 
 Links made in other Hippius apps start differently: the desktop app's capture links expire after 30 days unless you change it, for example. See [Share links for captures](/use/captures/share-links) for each app.
 
-Sending something sensitive, or only for this week? Find the capture under **Captures** at [drive.hippius.com](https://drive.hippius.com) and share it from there, where you can choose when the link expires and add a password. Share links{/* link-todo: /use/drive/web/share-links */} in the Hippius Drive guide explains every option.
+Sending something sensitive, or only for this week? Find the capture under **Captures** at [drive.hippius.com](https://drive.hippius.com) and share it from there, where you can choose when the link expires and add a password. [Share links](/use/drive/web/share-links) in the Hippius Drive guide explains every option.
 
 ## Copy a link again {#copy-a-link-again}
 

@@ -8,7 +8,7 @@ description: Use Hippius Drive in the Drive web app at drive.hippius.com, the de
 
 Hippius Drive is one account and one set of files in three apps. Sign in to any of them with the same account, enter your unlock password, and your files are there. Most people use more than one. Start with the section for the app you want:
 
-- Drive web app{/* link-todo: /use/drive/web */}: the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com).
+- [Drive web app](/use/drive/web): the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com).
 - [Desktop app](/use/desktop/getting-started): for macOS, Windows and Linux.
 - [Mobile app](/use/mobile/getting-started): for iPhone and Android.
 
@@ -40,15 +40,15 @@ Sharing a drive with other people needs the Plus, Max or Scale plan in every app
 
 Get to your files without installing anything, for example on a computer that isn't yours, or for a quick upload, preview or share. The web app is at [drive.hippius.com](https://drive.hippius.com).
 
-- Get started{/* link-todo: /use/drive/web */}: sign in, find your way around, sign out.
-- Unlock password{/* link-todo: /use/drive/web/unlock-password */}: set it up, and get back in if you forget it.
-- Your files{/* link-todo: /use/drive/web/files */}: upload, download, preview, search, move and star.
-- Trash{/* link-todo: /use/drive/web/trash */}: get back something you deleted.
-- Share links{/* link-todo: /use/drive/web/share-links */} and Link insights{/* link-todo: /use/drive/web/insights */}: share files and folders, and see who opened them.
-- Shared drives{/* link-todo: /use/drive/web/shared-drives */}: work in the same files with other people.
-- Storage & Plan{/* link-todo: /use/drive/web/storage-and-plan */}: subscribe, change or cancel your plan, and top up.
-- Limits and errors{/* link-todo: /use/drive/web/limits */}: every limit and message, with what to do.
-- Settings and your account{/* link-todo: /use/drive/web/settings */}: sign-in methods, devices, deleting your account.
+- [Get started](/use/drive/web): sign in, find your way around, sign out.
+- [Unlock password](/use/drive/web/unlock-password): set it up, and get back in if you forget it.
+- [Your files](/use/drive/web/files): upload, download, preview, search, move and star.
+- [Trash](/use/drive/web/trash): get back something you deleted.
+- [Share links](/use/drive/web/share-links) and [Link insights](/use/drive/web/insights): share files and folders, and see who opened them.
+- [Shared drives](/use/drive/web/shared-drives): work in the same files with other people.
+- [Storage & Plan](/use/drive/web/storage-and-plan): subscribe, change or cancel your plan, and top up.
+- [Limits and errors](/use/drive/web/limits): every limit and message, with what to do.
+- [Settings and your account](/use/drive/web/settings): sign-in methods, devices, deleting your account.
 
 ## Desktop app {#desktop}
 
@@ -59,11 +59,11 @@ Keep folders on your computer backed up and in sync across your computers. Our d
 - [Install the app](/use/desktop/getting-started): install, update, sign out and uninstall.
 - [Using the app](/use/desktop/using-the-app): sign in and sync your first folder.
 - [Your files and sync](/use/desktop/drive): sync progress, conflicts and pausing sync.
-- Trash{/* link-todo: /use/desktop/trash */}: get back something you deleted.
+- [Trash](/use/desktop/trash): get back something you deleted.
 - [Share links](/use/desktop/shared-links), [Share from Finder](/use/desktop/share-from-finder) and [Shared drives](/use/desktop/shared-drives): share files, folders and drives.
 - [Storage & Plan](/use/desktop/billing): subscribe, change or cancel your plan.
 - [Settings](/use/desktop/settings): your recovery seed, devices and updates.
-- Troubleshooting{/* link-todo: /use/desktop/troubleshooting */}: sign-in, sync and upload problems, and where the logs are.
+- [Troubleshooting](/use/desktop/troubleshooting): sign-in, sync and upload problems, and where the logs are.
 
 ## Mobile app {#mobile}
 
@@ -95,7 +95,7 @@ Set your unlock password once, and the same one opens your files in every app. E
 | **Desktop app** | Around your first sign-in, with **Protect your account** | When you sign in on a new computer |
 | **Mobile app** | Before your first upload or Camera Uploads on a new account | Once on a new phone, right after you sign in |
 
-If you forget it, your 12-word recovery seed sets a new one. Each app has its own steps: Drive web app{/* link-todo: /use/drive/web/unlock-password#forgot */}, desktop app{/* link-todo: /use/desktop/using-the-app#protect-your-account */} and [mobile app](/use/mobile/settings#restore-access).
+If you forget it, your 12-word recovery seed sets a new one. Each app has its own steps: [Drive web app](/use/drive/web/unlock-password#forgot), [desktop app](/use/desktop/using-the-app#protect-your-account) and [mobile app](/use/mobile/settings#restore-access).
 
 ## Find your recovery seed {#recovery-seed}
 
@@ -113,7 +113,7 @@ If you sign in with a 12-word access key, that access key is your recovery seed.
 
 One plan covers your whole account. Everything you upload from any app counts toward the same storage, and items in Trash count until they are deleted forever.
 
-- In the Drive web app, and if you use the mobile app: subscribe, change or cancel on **Storage & Plan** at drive.hippius.com{/* link-todo: /use/drive/web/storage-and-plan */}. Sign in with the same account you use on your phone, and the app picks up the new plan on its own. The mobile app shows your storage but doesn't sell plans.
+- In the Drive web app, and if you use the mobile app: subscribe, change or cancel on [**Storage & Plan** at drive.hippius.com](/use/drive/web/storage-and-plan). Sign in with the same account you use on your phone, and the app picks up the new plan on its own. The mobile app shows your storage but doesn't sell plans.
 - In the desktop app: [Storage & Plan](/use/desktop/billing) in the app's sidebar.
 
 Our plans and prices are the same everywhere: Free (10 GB), Starter (500 GB, $4 a month), Plus (2 TB, $7 a month), Max (10 TB, $22 a month) and Scale (25 TB, $50 a month).
@@ -134,7 +134,7 @@ You're done when the folder shows **On this computer** in **My Drive** and the u
 
 **Option 2: sync the other service's folder on your computer directly.**
 
-If the other service's own app keeps a folder on your computer (Google Drive for desktop, the Dropbox app, iCloud Drive on a Mac), you can choose that folder in **Sync a folder**. Make sure the files are really on your computer, not online-only placeholders, or each one has to download first. On a Mac, the desktop app warns that such a folder is inside iCloud Drive, Google Drive or Dropbox: Finder badges and **Share with Hippius** don't work there, and syncing waits for that service to download each file. Option 1 avoids both. More in the desktop troubleshooting page{/* link-todo: /use/desktop/troubleshooting#finder-problems */}.
+If the other service's own app keeps a folder on your computer (Google Drive for desktop, the Dropbox app, iCloud Drive on a Mac), you can choose that folder in **Sync a folder**. Make sure the files are really on your computer, not online-only placeholders, or each one has to download first. On a Mac, the desktop app warns that such a folder is inside iCloud Drive, Google Drive or Dropbox: Finder badges and **Share with Hippius** don't work there, and syncing waits for that service to download each file. Option 1 avoids both. More in [the desktop troubleshooting page](/use/desktop/troubleshooting#finder-problems).
 
 For photos and videos on your phone, [Camera Uploads](/use/mobile/camera-uploads) backs up the phone's photo library. On an iPhone that keeps photos in iCloud Photos, the app downloads each one from iCloud before it backs it up.
 

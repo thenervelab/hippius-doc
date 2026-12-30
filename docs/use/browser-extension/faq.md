@@ -27,7 +27,7 @@ Your Hippius unlock password, not your Apple, Google or GitHub password. It's a 
 
 ### I forgot my unlock password. What now? {#forgot-unlock-password}
 
-Use the 12-word recovery seed you saved when you set it, or your access key if you sign in with one. Click <strong>Forgot your password?</strong> in the **Unlock Drive** dialog, enter the 12 words, and choose a new password. Nobody else can reset it, us included. If you forget it{/* link-todo: /use/drive/web/unlock-password#forgot */} in the Hippius Drive guide has the steps.
+Use the 12-word recovery seed you saved when you set it, or your access key if you sign in with one. Click <strong>Forgot your password?</strong> in the **Unlock Drive** dialog, enter the 12 words, and choose a new password. Nobody else can reset it, us included. [If you forget it](/use/drive/web/unlock-password#forgot) in the Hippius Drive guide has the steps.
 
 ### Who can see my recordings? {#who-can-see-my-recordings}
 

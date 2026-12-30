@@ -123,7 +123,7 @@ If you've forgotten your unlock password and lost your recovery seed, your encry
 
 ## Where to next
 
-- Your files{/* link-todo: /use/drive/web/files */}: make a drive and upload your first file.
+- [Your files](/use/drive/web/files): make a drive and upload your first file.
 - [Use the Hippius Drive web app](/use/drive/web): sign in and find your way around.
 - [Settings and your account](/use/drive/web/settings): your sign-in methods, devices and account.
 - [How Drive encryption works](/hcfs/integration-guide): what the password protects, for developers.

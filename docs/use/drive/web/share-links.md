@@ -14,7 +14,7 @@ Want people to sign in and work on the same files with you? Share a drive instea
 
 ## Before you start {#before-you-start}
 
-- You're signed in at drive.hippius.com and your Drive is unlocked with your unlock password {/* link-todo: /use/drive/web/unlock-password */}. Sharing needs your encryption key, which only your unlocked browser holds. We never have it.
+- You're signed in at drive.hippius.com and your Drive is unlocked with [your unlock password](/use/drive/web/unlock-password) . Sharing needs your encryption key, which only your unlocked browser holds. We never have it.
 - The file is in your Drive. A file you share can be up to 5 GB.
 - You have room in your plan. A file link stores its own encrypted copy, and that copy counts toward your storage (see [Storage](#storage)).
 - We include links, expiry and passwords on every plan, Free too. The rules under [Control what people can do](#control-what-people-can-do) need a paid Drive plan (Starter or higher).
@@ -149,13 +149,13 @@ Choose what each link collects with the **Insights**, **Comments** and **Reactio
 | Links per person | No | Yes |
 | Insights, comments and reactions | No | Yes |
 
-To change your plan, see Storage & Plan {/* link-todo: /use/drive/web/storage-and-plan */}.
+To change your plan, see [Storage & Plan](/use/drive/web/storage-and-plan) .
 
 ## Get an email when a link is opened {#link-emails}
 
 We can email you the first time each link is opened. In the share dialog, turn on **Email me when any link is first opened**. This is one setting for all your links. For a link that counts views, **Emails about this link** chooses **Every visit**, **First visit** or **None** for that link alone.
 
-More emails (New comments, Return visits, NDA accepted, Refused viewers, and a summary) are in Settings, under Notifications {/* link-todo: /use/drive/web/settings */}. Accounts that sign in with an access key have no email address, so they can't get link emails.
+More emails (New comments, Return visits, NDA accepted, Refused viewers, and a summary) are in [Settings, under Notifications](/use/drive/web/settings) . Accounts that sign in with an access key have no email address, so they can't get link emails.
 
 ## Your links {#your-links}
 
@@ -186,7 +186,7 @@ Turn a link off when you're done sharing.
 - Remove a chat preview: if you turned on **Show a preview in chats**, choose **Remove chat preview** from the row's menu. The preview picture is deleted and the link keeps working. A chat that already showed the preview keeps its own copy.
 - Clear your history: press **Clear all history** above History, then **Clear History** in "Clear Share History". Or choose **Remove from history** on one entry. This only changes what this device shows.
 
-Deleting a file does not end its links: "Share links made from it keep working. Turn them off on the Shared page, under Shared links." A folder link pauses while its folder is in Trash and works again when you restore the folder to where it was. See Trash {/* link-todo: /use/drive/web/trash */}.
+Deleting a file does not end its links: "Share links made from it keep working. Turn them off on the Shared page, under Shared links." A folder link pauses while its folder is in Trash and works again when you restore the folder to where it was. See [Trash](/use/drive/web/trash) .
 
 ## What recipients see {#what-recipients-see}
 
@@ -234,7 +234,7 @@ A folder link opens a page where they can browse, **Search this folder**, previe
 | A message that mentions "Drive storage quota exceeded. Upgrade your plan or free space to upload." | The link's copy doesn't fit in your plan. | Free up space or change your plan, then press **Try again**. |
 | "Session expired. Sign in again." | Your sign-in ended. | Sign in again, then share the file again. |
 
-Every limit in the web app, with its message, is on Limits and errors {/* link-todo: /use/drive/web/limits */}.
+Every limit in the web app, with its message, is on [Limits and errors](/use/drive/web/limits) .
 
 ## Where to next {#where-to-next}
 
