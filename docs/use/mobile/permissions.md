@@ -39,7 +39,7 @@ When you set up Camera Uploads, Android asks whether Hippius may access your pho
   <li><strong>Don't allow</strong> gives no access. Camera Uploads can't be turned on.</li>
 </Unordered>
 
-On Android 13 and earlier, the choice is simply **Allow** or **Don't allow**.
+On Android 13 and earlier, the choice is **Allow** or **Don't allow**.
 
 To change it later:
 
@@ -206,8 +206,8 @@ The fastest way through a big backup on iPhone is [Fast backup](/use/mobile/came
 ## Things that need no permission {#no-permission-needed}
 
 <Unordered>
-  <li><strong>Sending files from other apps.</strong> Hippius Drive appears in your phone's share sheet. See <a href="/use/mobile/drive">Your Files</a>.</li>
-  <li><strong>Opening Hippius links.</strong> Share links and drive invites from console.hippius.com open in the app by themselves.</li>
+  <li><strong>Sending files from other apps.</strong> Hippius Drive appears in your phone's share sheet. See <a href="/use/mobile/drive#from-other-apps">From other apps</a>.</li>
+  <li><strong>Opening Hippius links.</strong> Share links and drive invites from drive.hippius.com open in the app by themselves, and so do older links from console.hippius.com.</li>
 </Unordered>
 
 ## Where to next

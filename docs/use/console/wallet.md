@@ -20,7 +20,7 @@ We want to be clear about one thing up front: every action on this page is signe
 
 Reach Wallet from the sidebar at <BgStyledIconWithText text="Wallet" icon="WalletMinimal" />. The page header reads **Your Balance**, with your active account on the right.
 
-<Screenshot src="/img/console/wallet/overview.png" alt="Wallet page overview" dark />
+<Screenshot src="/img/console/wallet/overview.png" alt="The Wallet page with the balance, bridge and staking panels and recent bridge transactions" dark raw />
 
 Staking and bridging live on this same page, but we have given them their own guides because there is more to explain than fits here:
 
@@ -51,12 +51,12 @@ If we cannot detect an extension, the button in the top right shows <BgStyledTex
 <Ordered>
   <li>Click the install link for the extension you want. The provider's website opens in a new tab.</li>
   <li>Install it, then create or import an account.</li>
-  <li>Come back to the console and click <BgStyledText>Refresh</BgStyledText> so we pick up the newly installed extension.</li>
+  <li>Come back to the console and click <BgStyledText>I've Installed an Extension</BgStyledText>. If it still isn't found, reload the page.</li>
   <li>Approve the connection request when the extension asks.</li>
   <li>Your accounts now appear in the wallet dropdown.</li>
 </Ordered>
 
-<Screenshot src="/img/console/wallet/install-extension.png" alt="Install extension panel" dark />
+<Screenshot src="/img/console/wallet/install-extension.png" alt="The Install Extension panel with the four wallets we support" dark raw />
 
 ### Adding the Hippius Network to Your Wallet
 
@@ -103,7 +103,7 @@ The selector in the top right shows your connected account. Click it to open the
 
 Hover a truncated address to see it in full. Click the copy icon to copy it, or the link icon to open it on [hipstats.com](https://hipstats.com). We remember your choice across sessions.
 
-<Screenshot src="/img/console/wallet/active-wallet.png" alt="Active wallet dropdown" dark />
+<Screenshot src="/img/console/wallet/active-wallet.png" alt="The wallet menu with the active wallet and one to switch to" dark raw />
 
 ### Disconnecting
 
@@ -127,15 +127,15 @@ Your spendable balance excludes anything staking is holding: staked, unstaking, 
 
 <Ordered>
   <li>Click <BgStyledText>Receive</BgStyledText> below the balance chart.</li>
-  <li>We show your Hippius address, labelled <strong>Deposit Address</strong>, as a QR code and as plain text.</li>
+  <li>We show your Hippius address, labelled <strong>Hippius address</strong>, as a QR code and as plain text.</li>
   <li>Share the QR code with the sender, or click the copy icon to grab the address.</li>
   <li>The new balance appears within a block or two of the transfer confirming.</li>
 </Ordered>
 
-<Screenshot src="/img/console/wallet/receive.png" alt="Receive dialog" dark />
+<Screenshot src="/img/console/wallet/receive.png" alt="The Receive dialog with the Hippius address as a QR code and as text" dark raw />
 
-:::warning This address is for hAlpha only
-Don't send TAO to it: TAO sent there is not added to your balance. To pay with TAO, use the TAO deposit address in [Billing](/use/console/billing#with-tao).
+:::warning Send hAlpha to this address, on the Hippius network only
+The same address also works on Bittensor. Alpha or TAO sent to it there stays on Bittensor and never reaches your balance. To move Alpha over, use the [bridge](/use/console/bridge). To pay with TAO, use the TAO deposit address in [Plans & Billing](/use/console/billing#with-tao).
 :::
 
 ### Sending hAlpha
@@ -144,12 +144,12 @@ Don't send TAO to it: TAO sent there is not added to your balance. To pay with T
   <li>Click <BgStyledText>Send</BgStyledText> below the balance chart.</li>
   <li>Enter the recipient address, or pick a saved contact from your address book.</li>
   <li>Enter the amount. We validate it against your available balance as you type.</li>
-  <li>Review the summary: amount, estimated fee, and recipient.</li>
-  <li>Click <BgStyledText>Send hALPHA</BgStyledText>. Your extension opens for approval.</li>
+  <li>Click <BgStyledText>Send</BgStyledText> and check the amount and the recipient. A transfer can't be undone.</li>
+  <li>Click <BgStyledText>Confirm Transfer</BgStyledText>. Your extension opens for approval.</li>
   <li>Approve it. We confirm with a toast once the transaction finalizes, including a link to the explorer.</li>
 </Ordered>
 
-<Screenshot src="/img/console/wallet/send.png" alt="Send dialog" dark />
+<Screenshot src="/img/console/wallet/send.png" alt="The Send dialog with a recipient and an amount" dark raw />
 
 We block a few things before they reach the chain, so you may see one of these:
 
@@ -157,6 +157,8 @@ We block a few things before they reach the chain, so you may see one of these:
   <li><em>"Invalid address format"</em>: the address is not a valid Substrate address.</li>
   <li><em>"Cannot send to your own address"</em>: pick a different recipient.</li>
   <li><em>"Amount exceeds your available balance"</em>: remember that staked and unstaking hAlpha is not spendable.</li>
+  <li><em>"Leave at least … hALPHA for transaction fees"</em>: send a little less. The network fee is paid from the same balance.</li>
+  <li><em>"No wallet available to sign transactions"</em>: connect a wallet extension first, as described <a href="#connecting-your-wallet">above</a>.</li>
 </Unordered>
 
 ## Transaction History
@@ -167,7 +169,7 @@ Each row gives you the block, amount, sender and recipient, type and date. **Sen
 
 Search by address to narrow it down, sort by any column, and page through with the controls at the bottom.
 
-<Screenshot src="/img/console/wallet/tx-history.png" alt="Transaction history tab" dark />
+<Screenshot src="/img/console/wallet/tx-history.png" alt="The Transaction History tab with sent and received transfers" dark raw />
 
 Bridge operations are not listed here. We keep those in their own **Bridge Transactions** tab, covered in the [Bridge guide](/use/console/bridge).
 
@@ -186,10 +188,10 @@ The table lists **NAME**, **WALLET ADDRESS** and **DATE ADDED**.
 <Ordered>
   <li>Click <BgStyledText>+ New Address</BgStyledText>.</li>
   <li>Enter a name (for example <em>"Alice's wallet"</em>) and the wallet address.</li>
-  <li>Click <BgStyledText>Save</BgStyledText>. We validate the address format before saving it.</li>
+  <li>Click <BgStyledText>Save Address</BgStyledText>. We validate the address format before saving it.</li>
 </Ordered>
 
-<Screenshot src="/img/console/wallet/add-address.png" alt="Add new address dialog" dark />
+<Screenshot src="/img/console/wallet/add-address.png" alt="The Add New Address dialog" dark raw />
 
 ### Editing or Removing
 
@@ -208,5 +210,5 @@ In the Send dialog, open the address book from the recipient field to see your s
 <Unordered>
   <li><a href="/use/console/staking">Staking</a>: put your hAlpha to work and earn rewards.</li>
   <li><a href="/use/console/bridge">Bridge</a>: move tokens between Hippius and Bittensor.</li>
-  <li><a href="/use/console/billing">Billing</a>: top up your balance and pay for plans.</li>
+  <li><a href="/use/console/billing">Plans & Billing</a>: top up your balance and pay for plans.</li>
 </Unordered>
