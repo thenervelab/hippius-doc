@@ -11,11 +11,11 @@ import Screenshot from '@site/src/components/Screenshot';
 
 Screenshots and screen recording come with every Hippius account that has Drive storage: the free 10 GB, or a paid plan. The Free plan has a few limits on recordings, and paid plans lift them.
 
-If you signed in with a 12-word access key instead of Google, GitHub or Apple, your account doesn't come with the free 10 GB, so you'll need a plan before you can capture.
+If you signed in with a 12-word access key instead of Apple, Google or GitHub, your account doesn't come with the free 10 GB, so you'll need a plan before you can capture. The capture bar says so and offers the plans.
 
 ## Free and paid, side by side
 
-| | Free plan | Paid plans (Starter, Plus, Max, Scale) |
+| | Free plan | Any paid Drive plan (Starter, Plus, Max or Scale) |
 |---|---|---|
 | **Screenshots** | Unlimited | Unlimited |
 | **Sharing** | Unlimited | Unlimited |
@@ -31,27 +31,34 @@ The only limit on a paid plan is your storage.
 
 On the Free plan, a recording stops on its own when it reaches 5 minutes, but you won't be caught out. In the last minute the timer counts down, and when time's up the recording is saved, uploaded and shared exactly like one you stopped yourself, so nothing is lost. Paused time doesn't count, so a pause to gather your thoughts doesn't eat into your 5 minutes.
 
-The card after the recording has an Upgrade button if you need longer.
+The card after the recording says *Free recordings stop at 5 minutes. Upgrade for longer recordings.*, with an **Upgrade** button.
 
 ## 25 recordings
 
-The Free plan includes 25 recordings in total. The Captures page shows how many you've used, for example **3 of 25 free recordings used**, and the capture bar shows it too, in the desktop app and in the console.
+The Free plan includes 25 recordings in total. The Captures page shows how many you've used, for example **3 of 25 free recordings used**, and the capture bar shows it too, in the desktop app and on drive.hippius.com. Screenshots never count.
 
-Delete a recording and you get the slot back straight away. Moving it out of your captures drive does the same. Screenshots never count.
+Recordings made with Hippius count, whichever app or computer you made them on. Renaming or moving a recording doesn't free its slot, and moving your captures folder to another place doesn't start the count again.
 
-Every video in your captures drive counts, whatever it's called and whichever folder it's in, and whether you recorded it in the desktop app, in the console or on another computer. That includes a captures folder you picked yourself, or one inside another drive, and moving your captures folder to another place doesn't start the count again.
+To free a slot, delete the recording and remove it from Trash: delete it forever, or delete it and then empty Trash. See [Remove a capture completely](/use/captures/share-links#remove-a-capture).
 
-<Screenshot src="/img/desktop/captures/captures-page.png" alt="The Captures page in the desktop app showing 3 of 25 free recordings used above the list of captures" dark raw />
+<Screenshot src="/img/desktop/captures/captures-page.png" alt="The Captures page in the desktop app on the Free plan, with 3 of 25 free recordings used above the list of captures and an Upgrade button in the top bar" dark raw />
 
-When you've used all 25, Hippius tells you as soon as you press Record, before anything is recorded, so you never lose a take. Upgrade your plan to record more, or delete an older recording to make room.
+When you've used all 25, Hippius tells you as soon as you press Record, before anything is recorded, so you never lose a take. The message says *You've used your 25 free recordings* and *Upgrade your plan to record more, or delete an older recording.*
 
-<Screenshot src="/img/console/captures/recording-limit.png" alt="The dialog shown after 25 free recordings, with Upgrade, Open Captures and Not now" dark raw />
+<Unordered>
+  <li><strong>Upgrade</strong> opens Storage &amp; Plan, to choose a paid plan.</li>
+  <li><strong>Not now</strong> closes it.</li>
+  <li><strong>Open Captures</strong> takes you to your captures, to delete an older recording. It's there on drive.hippius.com, and in the desktop app when you started from the menu bar or system tray, a menu or the recording shortcut. The prompt on the desktop capture bar has only <strong>Not now</strong> and <strong>Upgrade</strong>: open <strong>Captures</strong> in the sidebar yourself.</li>
+</Unordered>
+
+<Screenshot src="/img/desktop/captures/recording-limit.png" alt="The You've used your 25 free recordings dialog in the desktop app, which says to upgrade or delete an older recording, with Not now, Open Captures and Upgrade buttons" dark raw />
+{/* shot-todo: the desktop capture bar's recording limit prompt with Not now and Upgrade | harness */}
 
 ## The watermark
 
 Screenshots and recordings made on the Free plan carry a small Hippius watermark in the bottom-right corner: a dark, rounded label with the Hippius logo and the words "Recorded with Hippius" in white. The dark background keeps it readable on a white page as well as a dark one, and it's sized to the picture, so it stays small on a big screen. On a recording it sits a little higher, clear of a video player's controls. Your camera bubble sits in the opposite corner.
 
-The desktop app and the console draw the same label.
+The desktop app, Hippius Drive on the web and the browser extension draw the same label.
 
 The watermark is drawn into the picture on your computer, before the capture is encrypted. It isn't something the server adds or could remove, so it stays on the file when you share it or download it. Captures made on a paid plan have no watermark. Upgrading doesn't remove it from captures you've already taken.
 
@@ -59,18 +66,18 @@ The watermark is drawn into the picture on your computer, before the capture is 
 
 On a paid Drive plan, links to your screenshots and recordings come with full [Insights](/use/captures/insights): views, viewers, how much of a recording each person watched and where they stopped, plus comments and reactions, all switched on for you.
 
-Insights, comments and reactions only work on a paid plan. New links on the Free plan start with them off, in the desktop app and the console, and turning one on shows an upgrade prompt. If you move from a paid plan to Free, your links stop counting views and taking comments and reactions, and what they already collected stays in their Insights as totals: how many times a link was opened and by how many people. See [Where the switches start](/use/captures/insights#where-the-switches-start).
+Insights, comments and reactions only work on a paid plan. New links on the Free plan start with them off, in the desktop app and on drive.hippius.com, and turning one on shows an upgrade prompt. If you move from a paid plan to Free, your links stop counting views and taking comments and reactions, and what they already collected stays in their Insights as totals: how many times a link was opened and by how many people. See [Where the switches start](/use/captures/insights#where-the-switches-start).
 
 ## Storage
 
-A capture is a file, so it counts toward your storage like any other: 10 GB on the Free plan, or your paid plan's size. Its share link keeps a separate encrypted copy, and that copy counts too, so a shared capture uses about twice its size until you turn the link off (see [Share links for captures](/use/captures/share-links#storage)).
+A capture is a file, so it counts toward your storage like any other: 10 GB on the Free plan, or your paid plan's size. Its share link keeps a separate encrypted copy, and that copy counts too, so a shared capture uses about twice its size until you turn the link off or it expires (see [Share links for captures](/use/captures/share-links#storage)). A capture in Trash still uses storage until it's deleted forever.
 
-To see how much room you have, or to change plan, see [Billing in the console](/use/console/billing#drive-plans) or [in the desktop app](/use/desktop/billing).
+To see how much room you have, or to change plan, open **Storage &amp; Plan**: in the desktop app's sidebar (see [Storage & Plan in the desktop app](/use/desktop/billing)), or on drive.hippius.com, which is also where mobile app users subscribe (see Storage & Plan on the web {/* link-todo: /use/drive/web/storage-and-plan */}).
 
 ## Where to go next
 
 <Unordered>
   <li><a href="/use/captures/recording">Record your screen</a></li>
-  <li><a href="/use/console/billing">Billing and plans</a></li>
+  <li><a href="/use/desktop/billing">Storage &amp; Plan in the desktop app</a></li>
   <li><a href="/use/captures/troubleshooting">Troubleshooting &amp; FAQ</a></li>
 </Unordered>
