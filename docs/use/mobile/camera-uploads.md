@@ -143,7 +143,6 @@ To change it later, open your phone's **Settings → Apps → Hippius Drive → 
 Tap <BgStyledText>Save selection</BgStyledText> when you are done. The row then reads, for example, **Camera Roll** or **2 Smart Collections**.
 
 <Screenshot src="/img/mobile/camera-uploads.png" alt="The Upload from sheet on iPhone, with Camera Roll and Smart Albums" dark raw phone />
-{/* shot-todo: Upload from, iPhone Camera Roll and Smart Albums (mobile/camera-uploads) | user */}
 
 #### Photo access on iPhone {#photo-access-on-iphone}
 

@@ -37,23 +37,19 @@ Download the file for your computer from the [latest release](https://github.com
 
 ### macOS {#install-macos}
 
-1. Open `Hippius_universal.dmg`.
-2. Drag **Hippius** into the **Applications** folder.
+1. Open `Hippius_universal.dmg`. A window opens with the **Hippius** app on the left and a shortcut to your **Applications** folder on the right.
+2. Drag **Hippius** onto **Applications**.
 3. Open **Hippius** from Applications.
 
 We sign the app and Apple notarizes it, so macOS opens it without any workaround. The first time, macOS asks whether you want to open an app downloaded from the internet. Choose **Open**, and the sign-in screen appears.
 
-{/* shot-todo: dmg-window | user */}
-
 ### Windows {#install-windows}
 
 1. Run `Hippius_<version>_x64-setup.exe`.
-2. If Windows shows **Windows protected your PC**, press **More info**, then **Run anyway**.
+2. If Windows shows **Windows protected your PC**, press the **More info** link under the message, then the **Run anyway** button that appears.
 3. Follow the installer, then open **Hippius** from the Start menu.
 
 Windows shows that warning because our Windows installer isn't code signed yet, so Microsoft Defender SmartScreen doesn't recognize it. We'll remove this step once signed builds ship. The `.msi` installs the same app, for organizations that deploy software as MSI packages.
-
-{/* shot-todo: smartscreen | user */}
 
 :::note Check the download (optional)
 Each release lists a SHA256 checksum for every file in `SHA256SUMS`. Compare it with the checksum of the file you downloaded. If they differ, delete the file and download it again.

@@ -276,7 +276,7 @@ Press and hold a file or folder and choose **Get info**. The **Info** sheet show
   <li><strong>On this phone</strong>: where the original is on this phone, such as <strong>DCIM / Camera / IMG_0001.jpg</strong>, for photos and videos uploaded from here that are still in your gallery. Tap it to open the original in your gallery.</li>
 </Unordered>
 
-<Screenshot src="/img/mobile/drive/info.png" alt="The Info sheet for a photo, with its file type, size, upload date and the folder it is saved in" dark raw phone />
+<Screenshot src="/img/mobile/drive/info.png" alt="The Info sheet for a photo, with its file type, size, the date it was uploaded, the date it was taken, the camera that took it and the folder it is saved in" dark raw phone />
 
 ## Starred {#starred}
 
@@ -314,7 +314,7 @@ Keep files and folders on this phone so they open without a connection, such as 
   <li>Switch on <strong>Available offline</strong>.</li>
 </Ordered>
 
-{/* shot-todo: Press-and-hold menu with Available offline on (mobile/drive/offline-menu) | user */}
+<Screenshot src="/img/mobile/drive/offline-menu.png" alt="The press-and-hold menu on a photo with Available offline switched on, while the photo behind it shows its download progress" dark raw phone />
 
 The switch is also in the preview's menu. For several items at once, choose **Select** in the **…** menu, tap the items, then choose **Available offline** under **⋯** in the bar at the bottom.
 

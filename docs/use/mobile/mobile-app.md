@@ -181,7 +181,6 @@ This widget shows your upload activity on your home screen, so you can follow a 
 It keeps updating while Camera Uploads runs in the background. Tap it to open **Your Uploads**, where you can pause, resume, retry or skip. See [Following the backup](/use/mobile/camera-uploads#following-the-backup).
 
 <Screenshot src="/img/mobile/widgets/android.png" dark="/img/mobile/widgets/android.png" alt="The Upload & Backup, Storage and Quick Actions widgets on an Android home screen" raw phone />
-{/* shot-todo: Android widgets on a home screen, light only (mobile/widgets/android) | user */}
 
 ### On iPhone {#iphone-widgets}
 

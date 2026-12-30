@@ -31,7 +31,7 @@ You're done when the dialog shows the link with **Copy link**. The link is alrea
 
 The dialog and its options are the same as inside the app. See [Share files with a link](/use/desktop/shared-links) for passwords, rules and what recipients see.
 
-{/* shot-todo: share-from-finder-dialog | user */}
+<Screenshot src="/img/desktop/share-from-finder-dialog.png" alt="The Share link dialog the app opens after Share with Hippius, for Q4 Investor Update.pdf, with Expires set to 1 day, Require a password off, the Insights, Comments and Reactions switches, and Cancel and Create share link buttons" dark raw />
 
 ### Sharing a folder
 
@@ -70,8 +70,6 @@ nautilus -q
 ```
 
 In Caja, the item is under **Scripts** in the right-click menu. In Thunar, it's a custom action. If the script says it couldn't add the Thunar action, add it in Thunar under **Edit**, **Configure custom actions**, using the file the script names.
-
-{/* shot-todo: gnome-files-share | user */}
 
 ### Turn the item off on Linux
 

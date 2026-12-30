@@ -37,7 +37,7 @@ Your browser, not us, decides which keys an extension gets. It hands them out wh
   <li>Press the keys you want. They need Ctrl or Alt (Command or Option on a Mac).</li>
 </Ordered>
 
-<Screenshot src="/img/extension/chrome-shortcuts.png" alt="The browser's Keyboard shortcuts page with Hippius's four shortcuts and their keys" dark raw />
+<Screenshot src="/img/extension/chrome-shortcuts.png" alt="Chrome's Keyboard shortcuts page with Hippius's four shortcuts and their keys, Alt + Shift + K, M, S and D, and Activate the extension not set" dark raw />
 
 You're done when the new keys show next to the shortcut, both on that page and in the popup's Settings.
 
