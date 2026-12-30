@@ -3,14 +3,16 @@ id: limits
 title: Limits and errors
 sidebar_label: Limits and errors
 slug: /use/drive/web/limits
-description: Every limit in Hippius Drive on the web (drive.hippius.com) in one place, with the exact message you see when you reach it and what to do next. Upload size, names and paths, Trash, previews, folder downloads, search, starred, moves, share links, comments, invites, unlock password, sign-in, rate limits and storage.
+description: Every limit in the Hippius Drive web app (drive.hippius.com) in one place, with the exact message you see when you reach it and what to do next. Upload size, names and paths, storage, Trash, previews, downloads, search, moves, recordings, share links, shared drives, unlock password, sign-in and rate limits.
 ---
 
-This page lists the limits in Hippius Drive on the web at [drive.hippius.com](https://drive.hippius.com), the message you see when you reach each one, and what to do. It's written so a person or an agent can look up a message and find the next step.
+Here is every limit in the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com), the message you see when you reach it, and what to do next. Search this page for the message on your screen, whether you're reading it yourself or an agent is working for you.
 
 Messages are quoted exactly as the app shows them. Parts in braces, like `{name}`, are filled in for you.
 
 ## Uploads, names and folders {#uploads}
+
+If an upload is refused, the reason is in this table.
 
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
@@ -30,11 +32,13 @@ Uploading, naming and moving files are explained on Your files {/* link-todo: /u
 
 ## Storage and plans {#storage}
 
+What happens when you run out of room or have no plan.
+
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
 | Your plan's storage | Free 10 GB, Starter 500 GB, Plus 2 TB, Max 10 TB, Scale 25 TB | "You're out of storage" with **View plans**, or "You're over your plan's storage" with "Uploads are paused, your files stay available." | Upgrade, or free up space. Items in Trash still count until you delete them forever. |
 | Uploads while you're over your storage | Uploads pause; your files stay available | In **+ New**, **Upload files** and **Upload folder** are greyed out. Dropping files opens "You're over your free storage" or "You're over your plan's storage" with **Upgrade**. | Press **Upgrade**, or free up space. |
-| No plan | No storage at all | "You don't have a subscription plan". Files already uploaded are permanently deleted after 30 days without a plan. | Choose a plan in Storage & Plan. |
+| No plan | No storage at all | "You don't have a subscription plan". We permanently delete files already uploaded after 30 days without a plan. | Choose a plan in Storage & Plan. |
 | Access key account | No free storage | "You need a plan to store files" | Choose a plan before your first upload. |
 | Over the Free plan | 10 GB | "You're over the 10 GB free tier" | Choose a plan, top up so the automatic move can be paid, or delete files. |
 | Someone else's shared drive is full | The owner's plan | "This drive's owner is out of storage. Ask them to free up space or move to a larger plan." | Ask the drive's owner. |
@@ -46,20 +50,24 @@ Plans, payments and what happens without a plan are explained on [Storage & Plan
 
 ## Trash {#trash}
 
+Deleted something by mistake? We keep it in Trash for 30 days.
+
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
-| How long Trash keeps items | 30 days, then they're deleted forever | "Files are permanently deleted after 30 days." at the top of Trash | Restore what you need before then. |
+| How long Trash keeps items | 30 days, then we delete them forever | "Files are permanently deleted after 30 days." at the top of Trash | Restore what you need before then. |
 | Storage | Items in Trash still count toward your plan | None | Delete forever or empty Trash to get the space back. |
 
 How Trash works is on Trash {/* link-todo: /use/drive/web/trash */}.
 
 ## Previews and downloads {#previews-and-downloads}
 
+A file that's too big to preview can still be downloaded.
+
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
 | Videos that stream in your browser | No size limit | None | None |
 | Images, and videos that can't stream (some private windows, after a hard reload) | 200 MB | "File is too large to preview, use download instead." | Download the file. |
-| SVG images | 5 MB | Same message | Download the file. |
+| SVG images | 5 MB | "This SVG is too large to preview" | Download the file. |
 | PDF | 100 MB, first 1,000 pages shown | Same message | Download the file. |
 | PowerPoint (PPTX) | 40 MB, first 300 slides shown | Same message | Download the file. |
 | Word (DOCX) and HTML | 25 MB | Same message | Download the file. |
@@ -73,6 +81,8 @@ Previews and downloads are explained on Your files {/* link-todo: /use/drive/web
 
 ## Finding and organising files {#organising}
 
+Searching, starring and moving have these limits.
+
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
 | Search | At least 3 characters | "Type at least 3 characters to search" | Type more of the name. |
@@ -81,11 +91,23 @@ Previews and downloads are explained on Your files {/* link-todo: /use/drive/web
 | Large files moving to another drive | Each file up to 500 MB in the browser | "Files over 500 MB can't be moved to another drive in the browser" | Move it with the desktop app. |
 | Drives | A drive itself can't move | "Drives can't be moved" | Move the folders inside it instead. |
 
+## Screen recordings {#recordings}
+
+The Free plan includes a set number of recordings. Paid plans record with no time limit.
+
+| Limit | Value | What you see | What to do |
+|---|---|---|---|
+| Recordings on the Free plan | 25 | "You've used your 25 free recordings" with "Upgrade your plan to record more, or delete an older recording." | Press **Upgrade**, or **Open Captures** and delete an older recording. |
+| Length of a recording on the Free plan | 5 minutes, with a small Hippius mark | "Free recordings carry a small Hippius mark and stop at 5 minutes." | Move to a paid plan to record longer. |
+
 ## Share links and comments {#share-links}
+
+These apply to the links you send and the comments people leave on them.
 
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
 | File size for a link | 5 GB | "File too large to share (max 5.0 GB)." | Share a folder that holds it instead. |
+| Storage a file link uses | Another full copy of the file, for each link, while it's live | None | Revoke links you no longer need. |
 | Link password | At least 8 characters | "Use at least 8 characters." | Use a longer password. |
 | Links per file | Up to 100 live links, the first one included | "A file can have up to 100 links. Revoke one to add another." | Revoke links you no longer need. |
 | Allow and block lists | Up to 500 entries each | "Each list takes up to 500 entries." | Use a domain instead of single addresses. |
@@ -102,6 +124,8 @@ How links work is on Share links {/* link-todo: /use/drive/web/share-links */}.
 
 ## Shared drives and invites {#shared-drives}
 
+Plus and up let you share a drive with other people.
+
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
 | People per shared drive | Plus 3, Max 8, Scale 20, not counting the owner. Free and Starter can't share a drive. | "This drive is full" or "Shared drives need Plus or higher" | Remove someone, or move to a bigger plan. |
@@ -113,6 +137,8 @@ How shared drives work is on Shared drives {/* link-todo: /use/drive/web/shared-
 
 ## Account and security {#account}
 
+We use these limits to protect your account. We can't reset your unlock password, so keep your recovery seed safe.
+
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
 | Unlock password | At least 10 characters, and the meter must read **Strong** | The meter reads **Too short**, **Weak** or **Almost there**, and the button stays off. | Make it longer and add another unrelated word until the meter reads **Strong**. |
@@ -122,5 +148,6 @@ How shared drives work is on Shared drives {/* link-todo: /use/drive/web/shared-
 | Recovery with your recovery seed or access key | Rate limited | "You've hit the rate limit for recovery operations. Please wait a few minutes and try again." | Wait a few minutes. |
 | Changes to sign-in methods | Rate limited | "Too many attempts. Try again in an hour." | Try again in an hour. |
 | Codes to confirm deleting an account that signs in with email | Up to 3 an hour | "Too many codes requested. Try again in an hour." | Try again in an hour. |
+| Attachment on a support ticket | 1 MB per file (PNG, JPEG, GIF, WebP, PDF or text). Large photos are made smaller. | "This file is over 1 MB. Attach a smaller file." or "This picture can't be made smaller than 1 MB. Attach a smaller one." | Attach a smaller file. |
 
 Your unlock password and recovery seed are explained on Unlock password {/* link-todo: /use/drive/web/unlock-password */}, and sign-in methods and account deletion on Settings {/* link-todo: /use/drive/web/settings */}.
