@@ -3,12 +3,12 @@ id: settings
 title: Settings and your account
 sidebar_label: Settings
 slug: /use/drive/web/settings
-description: Manage your Hippius Drive account at drive.hippius.com. Add or remove sign-in methods, choose your emails, change your unlock password, see your devices and unlink one, and delete your account.
+description: Manage your account in the Hippius Drive web app. Add or remove sign-in methods, choose your emails, change your unlock password, unlink a device and delete your account.
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
 
-Settings is where you manage your Hippius account from the browser: how you sign in, which emails we send, your unlock password, your team and the computers and phones linked to your account.
+Settings in the Hippius Drive web app at drive.hippius.com is where you manage your account: how you sign in, which emails we send you, your unlock password, your team and the computers and phones linked to your account.
 
 Open it from **Settings** in the sidebar, or from the account menu (your name or picture, top right). The address is [drive.hippius.com/settings](https://drive.hippius.com/settings). It has five tabs: **Account**, **Notifications**, **Security**, **Team** and **Devices**. Switches and choices save as soon as you change them.
 
@@ -48,7 +48,7 @@ Hippius Drive has no API tokens of its own. **Developer settings**, **API tokens
 
 ### Account emails {#account-emails}
 
-**Email me when** turns account emails on or off. With it on, choose which ones you get:
+We email you about your account when **Email me when** is on. Choose which emails you get:
 
 - My files finish processing or fail
 - My balance is running low
@@ -57,7 +57,7 @@ Hippius Drive has no API tokens of its own. **Developer settings**, **API tokens
 
 ### Share link emails {#share-link-emails}
 
-**Share link emails** are about the links you share:
+We can tell you what happens with the links you share. **Share link emails** covers these:
 
 | Email | When it's sent | Plan |
 |---|---|---|
@@ -68,9 +68,9 @@ Hippius Drive has no API tokens of its own. **Developer settings**, **API tokens
 | **Refused viewers** | When a link's email list turns an address away, with a link to allow it. | Paid |
 | **Summary email** | **Off**, **Daily** or **Weekly**: views and comments across all your links. | Any |
 
-On the Free plan the paid rows show a **Paid** label and can't be turned on. Emails never include what a comment says: comments are encrypted, so we can't read them either.
+On the Free plan the paid rows show a **Paid** label and can't be turned on. We never put a comment's text in an email: comments are encrypted, so we can't read them.
 
-Share link emails go to the address your sign-in provider gave us. An account that signs in only with an access key has no address, so it sees "To get an email when your links are opened, sign in with Google or Apple." instead. To get them, link Google, Apple or GitHub in [Sign-in methods](#sign-in-methods), then sign in with it.
+We send share link emails to the address your sign-in provider gave us. An account that signs in only with an access key has no address, so it sees "To get an email when your links are opened, sign in with Google or Apple." instead. To get them, link Google, Apple or GitHub in [Sign-in methods](#sign-in-methods), then sign in with it.
 
 You can also choose emails for one link from that link's Insights page{/* link-todo: /use/drive/web/insights */}.
 
@@ -108,7 +108,7 @@ You're done when the device is gone from **Your devices**.
 
 ## Delete your account {#delete-your-account}
 
-Deleting your account erases your files, settings and any remaining balance. It can't be undone once the waiting period ends.
+When you delete your account, we erase your files, settings and any remaining balance. You can't undo it once the waiting period ends.
 
 Before you start:
 
@@ -157,6 +157,7 @@ If the dialog said "This cannot be cancelled once confirmed.", the deletion can'
 | "This is your only way to sign in. Connect another login first." | You tried to remove the last sign-in method. | Link another email or login first, then remove this one. |
 | "This address can't be linked. If it belongs to another Hippius account, sign in with that account instead." | The email belongs to another Hippius account. | Use another address, or sign in to the other account. |
 | "Couldn't load your devices." | The list didn't load. | Press **Try again**. |
+| "Devices aren't available on this account yet." | This account doesn't have the Devices list yet. | There is nothing to retry. To sign out a computer or phone, do it on the device itself. |
 | "Decommission every VM and managed database before deleting the account." | A virtual machine or database is still running. | Stop them in the console, then delete the account. |
 | "Too many codes requested. Try again in an hour." | You asked for more than 3 deletion codes in an hour. | Wait an hour, then ask for one code. |
 | "That code is wrong or has expired. Request a new one." | The deletion code doesn't match or has expired. | Press **Send a new code**. |
@@ -164,5 +165,5 @@ If the dialog said "This cannot be cancelled once confirmed.", the deletion can'
 
 ## Where to next
 
-- [Use Hippius Drive in your browser](/use/drive/web): sign in, find your way and sign out.
+- [Use the Hippius Drive web app](/use/drive/web): sign in, find your way around and sign out.
 - [Unlock password and recovery seed](/use/drive/web/unlock-password): set, change or restore your password.

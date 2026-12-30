@@ -1,14 +1,14 @@
 ---
 id: get-started
-title: Use Hippius Drive in your browser
+title: Use the Hippius Drive web app
 sidebar_label: Get started
 slug: /use/drive/web
-description: Sign in to Hippius Drive at drive.hippius.com, create a free account, find your way around, stay signed in, connect the browser extension and sign out.
+description: Get started with the Hippius Drive web app at drive.hippius.com. Sign in or create a free account, find your way around, connect the browser extension and sign out.
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
 
-Hippius Drive works in any up-to-date browser at [drive.hippius.com](https://drive.hippius.com), with nothing to install. Your files are encrypted in the browser before they upload, and the same account and files open in the [desktop app](/use/desktop/getting-started) and the [mobile app](/use/mobile/getting-started).
+The Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com) gives you your files in any up-to-date browser, with nothing to install. It opens the same account and files as our [desktop app](/use/desktop/getting-started) and [mobile app](/use/mobile/getting-started). We encrypt your files in your browser before they upload.
 
 ## Before you start
 
@@ -19,7 +19,7 @@ Hippius Drive works in any up-to-date browser at [drive.hippius.com](https://dri
 
 ## Create an account or sign in {#sign-in}
 
-There is one sign-in page for new and returning people. Signing in with Apple, Google or GitHub creates your account the first time, so you never need a separate sign-up step.
+New or returning, you start on the same sign-in page. The first time you sign in with Apple, Google or GitHub, we create your account, so there is no separate sign-up step.
 
 1. Go to [drive.hippius.com](https://drive.hippius.com). If you're signed out, it opens the **Sign in to Hippius Drive** card.
 2. Press **Continue with Apple**, **Continue with Google** or **Continue with GitHub**, and finish signing in on that provider's page.
@@ -37,11 +37,11 @@ If you came from a plan on the pricing page, the card reads **Sign in to continu
 
 ## Set up encryption the first time
 
-A new account opens on a card that says **Set an unlock password**. Before you can upload, open or share anything, you choose an unlock password and, for an Apple, Google or GitHub account, save a 12-word recovery seed. It takes about a minute. [Unlock password and recovery seed](/use/drive/web/unlock-password#set-up) walks you through it.
+Your files are locked with a key only you hold, so the first step in a new account is to protect it. The card says **Set an unlock password**. Before you can upload, open or share anything, you choose an unlock password and, for an Apple, Google or GitHub account, save a 12-word recovery seed. It takes about a minute. [Unlock password and recovery seed](/use/drive/web/unlock-password#set-up) walks you through it.
 
 ## Find your way around {#find-your-way}
 
-The sidebar on the left holds everything. On a phone, open it with the menu button in the top bar.
+You get to everything from the sidebar on the left. On a phone, open it with the menu button in the top bar.
 
 | Where | What it's for |
 |---|---|
@@ -50,12 +50,12 @@ The sidebar on the left holds everything. On a phone, open it with the menu butt
 | **Shared** | Shared drives (folders you share with other people) and the share links you have made, on two tabs. See Share links{/* link-todo: /use/drive/web/share-links */} and Shared drives{/* link-todo: /use/drive/web/shared-drives */}. |
 | **Captures** | Screenshots and screen recordings. See [Screenshots and recording](/use/captures). |
 | **Starred** | Files and folders you starred, from every drive. |
-| **Trash** | Things you deleted. You can restore them for 30 days. See Trash{/* link-todo: /use/drive/web/trash */}. |
+| **Trash** | Things you deleted. We keep them for 30 days, so you can restore them. See Trash{/* link-todo: /use/drive/web/trash */}. |
 | **Storage & Plan** | Your plan, your account balance, top ups and invoices. This is where you subscribe or change plan. See Storage & Plan{/* link-todo: /use/drive/web/storage-and-plan */}. |
 | **Referrals** | Your referral links. See [Referrals](/use/console/referrals). |
 | **Settings** | Sign-in methods, emails, your unlock password, your team and your devices. See [Settings and your account](/use/drive/web/settings). |
 
-The bar at the top has three more things:
+The top bar holds help, notifications and your account:
 
 - **?** opens **Support** (your support tickets) and **Docs** (these pages).
 - The bell shows notifications: new views and comments on your links, your plan, and uploads in this tab.
@@ -65,7 +65,7 @@ The app switcher at the top of the sidebar moves between **Hippius Drive** and *
 
 ## How long you stay signed in {#sessions}
 
-A sign-in lasts 30 days in that browser. After that, the next page you open sends you back to the sign-in card.
+We keep you signed in for 30 days in that browser. After that, the next page you open sends you back to the sign-in card.
 
 - Finish a sign-in in the same tab you started it in. If the provider's page comes back in another tab, sign-in stops with "No sign-in was started in this tab. Please sign in again."
 - Signing out in one tab signs you out in every tab of drive.hippius.com in that browser.
@@ -75,7 +75,7 @@ If you started signing in from the desktop or mobile app, the browser finishes t
 
 ## Connect the browser extension {#connect-the-extension}
 
-The [Hippius browser extension](/use/browser-extension) saves screenshots and recordings to your Captures drive. Connecting it to your account happens on drive.hippius.com.
+Our [browser extension](/use/browser-extension) saves screenshots and recordings to your Captures drive. You connect it to your account on drive.hippius.com.
 
 Before you start: install the extension, and have an unlock password (the page offers to set one if you don't).
 
@@ -93,7 +93,7 @@ The extension gets your session, the key to your Captures drive and the key to y
 
 Open the account menu (your name or picture, top right) and press **Log Out**. You're back on the sign-in card, and every drive.hippius.com tab in that browser is signed out and locked.
 
-Signing out of the browser doesn't sign out the desktop or mobile app, and it doesn't disconnect the browser extension (closing the browser does). To sign out a computer or phone you no longer have, unlink it in [Settings, Devices](/use/drive/web/settings#devices). To close the account for good, see [Delete your account](/use/drive/web/settings#delete-your-account).
+Signing out of the browser doesn't sign out the desktop or mobile app, and it doesn't disconnect the browser extension (closing the browser does). To sign out a computer or phone you no longer have, unlink it in [Settings, Devices](/use/drive/web/settings#devices). To close your account for good, see [Delete your account](/use/drive/web/settings#delete-your-account).
 
 ## If something goes wrong {#errors}
 
@@ -120,4 +120,4 @@ Signing out of the browser doesn't sign out the desktop or mobile app, and it do
 - Your files{/* link-todo: /use/drive/web/files */}: make a drive and upload your first file.
 - [Unlock password and recovery seed](/use/drive/web/unlock-password): set it up, and what to do if you forget it.
 - [Settings and your account](/use/drive/web/settings): sign-in methods, emails, devices and deleting your account.
-- [Choose your app](/use/drive/apps): what the desktop and mobile apps add.
+- [Choose your app](/use/drive/apps): what our desktop and mobile apps add.
