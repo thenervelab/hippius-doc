@@ -9,10 +9,11 @@ description: Turn Bittensor subnet 75 Alpha into Hippius balance. Which network 
 import Ordered from '@site/src/components/Ordered';
 import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
+import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
-If you hold Alpha on Bittensor subnet 75 and want to pay for Hippius with it, this page is the whole route. You bridge the Alpha to **hAlpha** on the Hippius network, then convert the hAlpha into balance on the [Billing](/use/console/billing) page.
+If you hold Alpha on Bittensor subnet 75 and want to pay for Hippius with it, this page is the whole route. You bridge the Alpha to **hAlpha** on the Hippius network, then convert the hAlpha into balance on the [Plans & Billing](/use/console/billing) page.
 
 There is one mistake on this route that costs you the funds you sent, and it is easy to make: sending to the right address on the wrong network. Read the next section before you move anything.
 
@@ -30,7 +31,7 @@ Your balance only ever sees **hAlpha on the Hippius network**. So:
 :::danger Do not send Alpha or TAO to your Hippius address on Bittensor
 Alpha sent to your Hippius address on Bittensor stays on Bittensor. It arrives as stake held against whatever hotkey the sender chose, and the account usually has no TAO to pay the fees to move it. It never reaches your Hippius balance.
 
-TAO sent there stays on Bittensor too. To pay with TAO, use the TAO deposit address on the Top up dialog's **$TAO** tab instead. See [Billing](/use/console/billing).
+TAO sent there stays on Bittensor too. To pay with TAO, use the TAO deposit address on the Top up dialog's **$TAO** tab instead. See [Plans & Billing](/use/console/billing#with-tao).
 :::
 
 ## The route at a glance
@@ -40,7 +41,7 @@ TAO sent there stays on Bittensor too. To pay with TAO, use the TAO deposit addr
 | **1. Hold Alpha as stake on subnet 75** | Bittensor | The Alpha sits in a Bittensor wallet (a coldkey) that you can sign with. |
 | **2. Bridge Alpha to hAlpha** | Bittensor | You sign 3 transactions, or 4 if your Alpha has to be moved onto the Hippius validator first. You pay the fees in TAO. |
 | **3. Guardians mint hAlpha** | Hippius | Three Hippius guardians confirm the deposit and mint the same amount of hAlpha, to the **same address** that signed on Bittensor. |
-| **4. Convert hAlpha to balance** | Hippius | On the Top up dialog's **Hippius** tab, the hAlpha buys balance at the chain's hAlpha price. |
+| **4. Convert hAlpha to balance** | Hippius | On the Top up dialog's **hAlpha** tab, the hAlpha buys balance at the chain's hAlpha price. |
 
 ## Before you bridge
 
@@ -54,18 +55,20 @@ TAO sent there stays on Bittensor too. To pay with TAO, use the TAO deposit addr
 
 That depends on how you sign in to the console.
 
-**With an access key or a wallet.** Your Hippius address is the address of your own key. Bridge from that same key and the hAlpha lands straight on your account. Then open **Billing**, click <BgStyledText>+ Top up</BgStyledText>, choose the **Hippius** tab and click <BgStyledText>Sign and buy</BgStyledText>.
+**With an access key or a wallet.** Your Hippius address is the address of your own key. Bridge from that same key and the hAlpha lands straight on your account. Then open **Plans & Billing**, click <BgStyledText>+ Top up</BgStyledText>, choose the **hAlpha** tab and click <BgStyledText>Sign and buy</BgStyledText>.
 
 **With Google, GitHub or Apple.** Hippius manages your Hippius address for you, so you cannot sign on Bittensor with it. Bridge from a Bittensor wallet of your own, then move the hAlpha to your Hippius address and convert it:
 
 <Ordered>
   <li>Bridge the Alpha from your own wallet. The hAlpha arrives at your wallet's address on the Hippius network.</li>
-  <li>Open <strong>Billing</strong>, click <BgStyledText>+ Top up</BgStyledText> and choose the <strong>Hippius</strong> tab.</li>
+  <li>Open <strong>Plans & Billing</strong>, click <BgStyledText>+ Top up</BgStyledText> and choose the <strong>hAlpha</strong> tab.</li>
   <li>On <strong>Send from my wallet</strong>, pick that wallet and send the hAlpha to your Hippius account. This is a transfer on the Hippius network.</li>
-  <li>On <strong>Convert balance</strong>, click <BgStyledText>Convert to credits</BgStyledText>. About 0.01 hAlpha stays on the address to pay the conversion's fee.</li>
+  <li>On <strong>Convert balance</strong>, click <BgStyledText>Convert to balance</BgStyledText>. About 0.01 hAlpha stays on the address to pay the conversion's fee.</li>
 </Ordered>
 
 You can also send hAlpha on the Hippius network from anywhere else to the address shown under **Convert balance**.
+
+<Screenshot src="/img/console/billing/halpha.png" alt="The hAlpha tab of the Top up dialog, with the address and the Convert balance form" dark raw />
 
 ## Minimums
 
@@ -73,7 +76,7 @@ You can also send hAlpha on the Hippius network from anywhere else to the addres
 |---|---|---|
 | **Bridge Alpha to hAlpha** | 15 Alpha | Smaller deposits can fail, so the console does not accept less |
 | **Bridge hAlpha back to Alpha** | 15 hAlpha | The bridge pallet on Hippius (`AlphaBridge.MinWithdrawalAmount`) |
-| **Convert hAlpha to balance** | Shown as **Min** on the Hippius tab | Our API sets it. The chain itself refuses anything under 0.01 hAlpha (`Marketplace.MinBuyAlpha`) |
+| **Convert hAlpha to balance** | Shown as **Min** on the hAlpha tab | Our API sets it. The chain itself refuses anything under 0.01 hAlpha (`Marketplace.MinBuyAlpha`) |
 
 Each form shows its minimum as **Min**. If you script the bridge yourself, keep deposits at 15 Alpha or more.
 
@@ -188,6 +191,6 @@ Who signs depends on the account. An access-key or wallet account signs `buy_cre
 
 <Unordered>
   <li><a href="/use/console/bridge">Bridge</a>: the bridge dialog, step by step.</li>
-  <li><a href="/use/console/billing">Billing</a>: every way to add money to your balance.</li>
+  <li><a href="/use/console/billing">Plans & Billing</a>: every way to add money to your balance.</li>
   <li><a href="/use/console/wallet">Wallet</a>: your hAlpha balance and transaction history.</li>
 </Unordered>

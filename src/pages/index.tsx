@@ -29,7 +29,7 @@ export const CATEGORIES: (SmallCardInfo & {
   },
   {
     title: "Use",
-    description: "Drive, Object Storage, CDN, Hub and Confidential Compute, from the console, desktop and mobile apps.",
+    description: "Drive, Object Storage, CDN, Hub and Confidential Compute, from the console, the Drive web app and the desktop and mobile apps.",
     icon: <Icons.Cursor className="text-primary-50 relative size-6" />,
     cta: {
       label: "Use",
