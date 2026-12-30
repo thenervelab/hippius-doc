@@ -30,7 +30,7 @@ If you rely on Hippius for work you can't afford to interrupt, stay on Stable. Y
 
 1. Open **Settings**, then **Updates**.
 2. Under **Release channel**, choose **Beta**.
-3. The dialog **Explore the beta channel** says: "You get the newest features first. They are not fully stabilized, so expect rough edges. You can go back to the stable version at any time in Settings." It ends with the version it will install: "Hippius Drive will download <version> and restart." Press **Switch to Beta**.
+3. The dialog **Explore the beta channel** says: "You get the newest features first. They are not fully stabilized, so expect rough edges. You can go back to the stable version at any time in Settings." It ends with the version it will install: "Hippius Drive will download `<version>` and restart." Press **Switch to Beta**.
 
 On macOS and Windows, the app downloads the beta build ("Downloading… N%"), shows "Installed" and "Hippius Drive will restart now.", and restarts. You don't need to uninstall anything or download a file yourself.
 
