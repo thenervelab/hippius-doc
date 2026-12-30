@@ -75,11 +75,11 @@ Use the mobile app for your files on the go, and to back up your phone's photos 
 - [Your files](/use/mobile/drive): browse, upload, open and organise, and the Trash tab.
 - [Camera Uploads](/use/mobile/camera-uploads): back up your photos and videos automatically.
 - [Sharing files](/use/mobile/shared-links): send a file or folder with a link.
-- [Shared drives](/use/mobile/shared-drives): work in drives other people share with you.
+- [Shared drives](/use/mobile/shared-drives): share a drive or a folder with people, and work in drives they share with you.
 - [Plans and storage](/use/mobile/plans): how much space you have, and how to get more.
 - [Settings](/use/mobile/settings): your recovery seed, devices, logging out and deleting your account.
 - [Permissions](/use/mobile/permissions): photo access, notifications and background backup.
-- [Troubleshooting](/use/mobile/troubleshooting): when a backup stops or doesn't start.
+- [Troubleshooting](/use/mobile/troubleshooting): backups that stop, full storage, sign-in messages and files deleted by mistake.
 
 ## Scripts and AI agents {#scripts-and-ai-agents}
 
