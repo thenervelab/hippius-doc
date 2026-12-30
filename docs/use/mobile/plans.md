@@ -15,7 +15,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 Your Drive plan sets how much encrypted storage your account has. One plan covers your whole account, on every device. Files you upload by hand, photos backed up by Camera Uploads, and anything you add from the desktop app or from Hippius Drive on the web all count toward it.
 
-The app talks about storage, not plans, on iPhone and Android alike. It shows how much storage your account has and how much of it is used, but no plan name, and it doesn't sell plans: there are no in-app purchases. Your account still has a plan. To subscribe to one, change it or cancel it, use **Storage & Plan** in Hippius Drive on the web, at [drive.hippius.com/billing](https://drive.hippius.com/billing) {/* link-todo: /use/drive/web/storage-and-plan */}. The app picks up the change by itself.
+The app talks about storage, not plans, on iPhone and Android alike. It shows how much storage your account has and how much you've used, but no plan name, and it doesn't sell plans: there are no in-app purchases. Your account still has a plan. To subscribe to one, change it or cancel it, use **Storage & Plan** in Hippius Drive on the web, at [drive.hippius.com/billing](https://drive.hippius.com/billing) {/* link-todo: /use/drive/web/storage-and-plan */}. The app picks up the change by itself.
 
 ## Before you start {#before-you-start}
 
@@ -79,7 +79,7 @@ Tap the card to open the **Storage** screen, which shows what is using your spac
 
 It is the quickest way to see whether photos or videos are filling your Drive.
 
-{/* shot-todo: Storage screen with the Web upload source (mobile/plans/storage) | user */}
+<Screenshot src="/img/mobile/plans/storage.png" alt="The Storage screen with a ring chart of space used, the Videos, Images, Others and Files rows, and Upload sources: Desktop, Web, Mobile and Other" dark raw phone />
 
 ## Subscribing to a plan {#subscribing-to-a-plan}
 
@@ -119,7 +119,7 @@ The app picks up either change the next time you open it.
 
 ## When your storage is full {#when-your-storage-is-full}
 
-The app warns you before you run out. The **Storage** bar turns amber at 80% and red at 95%, and the Storage screen shows how much space is left.
+We warn you before you run out. The **Storage** bar turns amber at 80% and red at 95%, and the Storage screen shows how much space is left.
 
 When your Drive is full, new uploads and Camera Uploads stop, and the app shows **Storage Full**. Your files stay available. The app only suggests deleting files, because you can't get more storage in it. To carry on, either:
 

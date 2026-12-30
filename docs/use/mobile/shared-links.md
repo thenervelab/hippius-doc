@@ -13,7 +13,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
-A shared link lets you send a **file or a folder** to someone who does not have a Hippius account. They open the link in a browser and download what you shared. Nothing else in your Drive is reachable from it.
+A shared link lets you send a **file or a folder** to someone who doesn't have a Hippius account. They open the link in a browser and download what you shared. Nothing else in your Drive can be reached from it.
 
 <Unordered>
   <li><strong>A file link</strong> shares that one file. The app makes a separately encrypted copy of it for the link, so your own copy and your key are never exposed.</li>
@@ -40,8 +40,7 @@ A shared link lets you send a **file or a folder** to someone who does not have 
   <li>Tap <BgStyledText>Copy link</BgStyledText>, or <BgStyledText>Share</BgStyledText> to send it straight from your phone's share sheet.</li>
 </Ordered>
 
-<Screenshot src="/img/mobile/share-link.png" alt="Share link options: expiry and optional password" dark raw phone />
-{/* shot-todo: Share link sheet with Secure link, Expires, Pick a date and password (mobile/share-link) | user */}
+<Screenshot src="/img/mobile/share-link.png" alt="The Share link sheet: Expires with 24 hours, 7 days, 30 days, Never and Pick a date, Require a password, Show a preview in chats, and Create link" dark raw phone />
 
 You're done when the sheet shows your link with **Copy link** and **Share**. If it fails, try again with a connection, and check that your storage isn't full.
 
@@ -79,14 +78,13 @@ An older folder link that carries its drive's key says so in its details, with <
 
 File links that have expired or been revoked move to **History** at the bottom of the screen. **Clear all** empties it. That only clears the list on this phone.
 
-<Screenshot src="/img/mobile/shared-links.png" alt="The Shared Links screen" dark raw phone />
-{/* shot-todo: Shared Links screen with views, comments and History (mobile/shared-links) | user */}
+<Screenshot src="/img/mobile/shared-links.png" alt="The Shared Links screen listing active links, each with its size, views and comments, and the insights and copy buttons" dark raw phone />
 
 ## Set what people can do {#link-rules}
 
 Sending something sensitive? A link can do more than hand over the file. Its rules are listed in the link's details, and in its Insights under **Link settings**, in this order: **Ask for email**, **Allow list**, **NDA**, **Watermark**, **Download**, **Expiry** and **Password**. Each card says whether the rule is on and what it does. Tap one to change it. Changes apply straight away and the link stays the same, so there's nothing to send again.
 
-{/* shot-todo: Link details with the rule cards, paid account (mobile/link-rules) | user */}
+<Screenshot src="/img/mobile/link-rules.png" alt="A file link's details on a paid plan, with the rule cards Ask for email, Allow list, NDA, Watermark, Download, Expiry and Password, and Revoke link" dark raw phone />
 
 | Rule | What it does | Files | Folders |
 |---|---|---|---|
