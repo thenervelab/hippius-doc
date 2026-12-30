@@ -26,6 +26,14 @@ This page covers setting it up and using it. Two more pages help it run smoothly
 
 Backed-up photos count toward your storage like any other upload. See [Plans and Storage](/use/mobile/plans).
 
+## Before you start {#before-you-start}
+
+<Unordered>
+  <li><strong>Storage on your plan.</strong> Apple, Google and GitHub sign-ins come with the 10 GB Free plan. An access key account needs a plan first. See <a href="/use/mobile/plans">Plans and Storage</a>.</li>
+  <li><strong>An unlock password.</strong> Photos are encrypted on your phone, so the app asks you to create one, or enter the one you have, while you set up. See <a href="/use/mobile/settings#setting-your-unlock-password">Setting Your Unlock Password</a>.</li>
+  <li><strong>Photo access.</strong> Your phone asks during setup. Allow all photos so the whole library can be backed up.</li>
+</Unordered>
+
 ## Three ways to set it up {#three-ways-to-set-it-up}
 
 Until Camera Uploads is on, the app offers it in three places. They all lead to the same setup.
@@ -49,6 +57,7 @@ The first time you open **Drive**, a **Get started** sheet slides up: **Keep you
 The sheet appears only once. Whichever you choose, it doesn't come back. Use the card or Settings to set up Camera Uploads later.
 
 <Screenshot src="/img/mobile/camera-uploads/get-started.png" alt="The one-time Get started sheet for Camera Uploads" dark raw phone />
+{/* shot-todo: Camera Uploads, Get started (mobile/camera-uploads/get-started) | user */}
 
 ### 3. Settings {#from-settings}
 
@@ -60,7 +69,7 @@ When you start from Settings, the app backs up everything on your phone unless y
 
 Setting up takes a minute, and your phone asks for photo access along the way.
 
-You need storage available to turn Camera Uploads on. Every account that signs in with Google, GitHub or Apple has the 10 GB Free Drive Plan. See [Plans and Storage](/use/mobile/plans).
+You need storage available to turn Camera Uploads on. Every account that signs in with Apple, Google or GitHub has the 10 GB Free plan. See [Plans and Storage](/use/mobile/plans).
 
 Your photos are encrypted on your phone before they upload, so the app needs your encryption set up first. On a new account, turning Camera Uploads on asks you to create your [unlock password](/use/mobile/settings#setting-your-unlock-password), the same step as your first manual upload. If your account already has one, enter it to unlock this phone. Close that step and Camera Uploads stays off, with **Camera Uploads needs your account protected first.**
 
@@ -112,6 +121,7 @@ If **Background App Refresh** is off for Hippius, the app tells you once, with *
 Choosing a folder switches **All Photos** off, and you can pick as many folders as you like. Choosing **All Photos** again clears the folder picks. Tap <BgStyledText>Save selection</BgStyledText> when you are done. The row then reads, for example, **All Photos** or **3 Folders**.
 
 <Screenshot src="/img/mobile/camera-uploads/upload-from.png" alt="The Upload from sheet listing All Photos and your phone's folders" dark raw />
+{/* shot-todo: Upload from, Android folders (mobile/camera-uploads/upload-from) | user */}
 
 #### Photo access {#photo-access}
 
@@ -135,6 +145,7 @@ To change it later, open your phone's **Settings → Apps → Hippius Drive → 
 Tap <BgStyledText>Save selection</BgStyledText> when you are done. The row then reads, for example, **Camera Roll** or **2 Smart Collections**.
 
 <Screenshot src="/img/mobile/camera-uploads.png" alt="The Upload from sheet on iPhone, with Camera Roll and Smart Albums" dark raw phone />
+{/* shot-todo: Upload from, iPhone Camera Roll and Smart Albums (mobile/camera-uploads) | user */}
 
 #### Photo access on iPhone {#photo-access-on-iphone}
 
@@ -164,9 +175,12 @@ To use a different folder:
 
 The **Back up to** row shows the folder's name. New photos and videos back up to the new folder from then on, including the rest of a backup that is running now. Anything already backed up stays where it is.
 
-If the backup folder is deleted, in the app or anywhere else, Camera Uploads goes back to the default **Camera Uploads** folder, makes it again if needed, and carries on there.
+While Camera Uploads is on, the app won't delete the backup folder, a folder that holds it, or its drive, to Trash or for good. It says **Camera Uploads saves here** and **Turn off Camera Uploads or choose another folder first.** Tap **Camera Uploads** to pick another folder, or turn Camera Uploads off, then delete it.
+
+If the backup folder is deleted somewhere else, such as on the web or in the desktop app, Camera Uploads goes back to the default **Camera Uploads** folder, makes it again if needed, and carries on there.
 
 <Screenshot src="/img/mobile/camera-uploads/settings.png" alt="The Camera Uploads screen with its options" dark raw phone />
+{/* shot-todo: Camera Uploads settings (mobile/camera-uploads/settings) | user */}
 
 ## Videos {#include-videos}
 
@@ -231,6 +245,7 @@ You can check on a backup from several places:
 When everything is done, Your Uploads shows **Backup Complete**, and later runs are listed under **Earlier**.
 
 <Screenshot src="/img/mobile/camera-uploads/your-uploads.png" alt="Your Uploads showing backup progress with the pause and cancel buttons" dark raw phone />
+{/* shot-todo: Your Uploads during a backup (mobile/camera-uploads/your-uploads) | user */}
 
 ### If an item fails {#if-an-item-fails}
 
@@ -293,7 +308,7 @@ New photos and videos are not backed up until you turn it back on. Everything al
 
 ## What happens to the photos
 
-They land in the Drive folder you chose, like anything else you upload. Browse them on your phone, in the console, or in the desktop app, and download them anywhere you are signed in.
+They land in the Drive folder you chose, like anything else you upload. Browse them on your phone, in the desktop app, or in Hippius Drive on the web, and download them anywhere you are signed in.
 
 <Unordered>
   <li><strong>Names.</strong> Each file keeps the name your phone gave it, with a short code added so names never clash, for example <strong>IMG_1234-3fa9c0b1d2.jpg</strong>.</li>
@@ -308,7 +323,7 @@ They land in the Drive folder you chose, like anything else you upload. Browse t
 
 <Unordered>
   <li><strong>Backing up never removes anything from your phone.</strong> Deleting a photo from your phone afterwards leaves the copy in Hippius alone.</li>
-  <li><strong>Deleting a backed-up photo from Drive</strong> doesn't bring it back. It isn't backed up again.</li>
+  <li><strong>Moving a backed-up photo to Trash, or deleting it forever,</strong> doesn't make Camera Uploads send it again. A photo in Trash still counts as backed up. Restore it from <a href="/use/mobile/drive#trash">Trash</a> within 30 days to put the copy back in the folder.</li>
   <li><strong>Edits aren't backed up again.</strong> If you edit a photo after it was backed up, Hippius keeps the version it already has. If your editing app saves the edit as a new photo, that new photo is backed up.</li>
   <li><strong>Logging out and back in</strong> on the same phone picks up where it left off, with the same settings. Photos already backed up are skipped.</li>
   <li><strong>Reinstalling the app</strong> on the same phone continues its backup. Photos already backed up are skipped. See <a href="#reinstalling-the-app">Reinstalling the app</a>.</li>
