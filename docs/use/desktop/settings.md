@@ -196,7 +196,7 @@ If you unlink this computer from somewhere else, the app signs out the next time
 See which version you run, and choose which builds this computer gets.
 
 - Under **App updates**, the first row shows the version you run, for example "Version 0.7.0", with **Check for updates** to look for a newer one now.
-- **Release channel**: **Stable** (the default) or **Beta**. "The beta channel gets new features first, before they are fully stabilized." When a beta is out, the line ends with its version: "Currently publishing <version>." Choosing the other one opens a dialog to confirm. See [Beta channel](/use/desktop/beta-channel).
+- **Release channel**: **Stable** (the default) or **Beta**. "The beta channel gets new features first, before they are fully stabilized." When a beta is out, the line ends with its version: "Currently publishing `<version>`." Choosing the other one opens a dialog to confirm. See [Beta channel](/use/desktop/beta-channel).
 
 On macOS and Windows, the app downloads the update and restarts. On Linux it can't install a new version by itself, so download the new `.deb` from the [releases page](https://github.com/thenervelab/hippius-desktop/releases) and install it the same way you installed the app.
 
