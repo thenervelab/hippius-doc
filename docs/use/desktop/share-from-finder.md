@@ -10,7 +10,7 @@ import Screenshot from '@site/src/components/Screenshot';
 
 You can make a share link straight from your computer's file manager. Right-click a file or folder, choose **Share with Hippius**, and the desktop app opens the same **Share link** dialog you get inside the app. The file doesn't have to be in one of your drives.
 
-This works in Finder on macOS and in the common Linux file managers. It's not available on Windows yet; on Windows, share from inside the app (see [Share files with a link](/use/desktop/shared-links#creating-a-share)).
+This works in Finder on macOS and in the common Linux file managers. We haven't brought it to Windows yet, so on Windows, share from inside the app (see [Share files with a link](/use/desktop/shared-links#creating-a-share)).
 
 ## Before you start {#before-you-start}
 
@@ -25,7 +25,7 @@ This works in Finder on macOS and in the common Linux file managers. It's not av
 3. The app comes to the front with the **Share link** dialog (**Share folder link** for a folder). Choose when the link expires under **Expires** (**Never**, **1 day**, **7 days** or **30 days**; it starts on **1 day**). Turn on **Require a password** if you want one.
 4. Press **Create share link**.
 
-You're done when the dialog shows the link with **Copy link**. The link is already on your clipboard. If you turned on a password, copy it with **Copy password** now and send it separately: it's shown only once.
+You're done when the dialog shows the link with **Copy link**. The link is already on your clipboard. If you turned on a password, copy it with **Copy password** now and send it separately. We show it only once.
 
 <Screenshot src="/img/desktop/share-from-finder-menu.png" alt="Share with Hippius in the Finder right-click menu" dark />
 
@@ -35,7 +35,7 @@ The dialog and its options are the same as inside the app. See [Share files with
 
 ### Sharing a folder
 
-A folder that is in one of your drives is shared as a live link: people see the folder as it is now, including files you add later. A folder from anywhere else is uploaded as a copy, so the link shows the folder as it was when you shared it. The copy is removed when the link expires or you revoke it.
+A folder that is in one of your drives gets a live link: people see the folder as it is now, including files you add later. A folder from anywhere else is uploaded as a copy, so the link shows the folder as it was when you shared it. We remove the copy when the link expires or you revoke it.
 
 ## macOS: Finder {#macos}
 
@@ -47,7 +47,7 @@ A folder that is in one of your drives is shared as a live link: people see the 
 
 ### Turn the Finder item on or off
 
-Open **Settings**, **General**, and under **This computer** use **Show "Share with Hippius" in Finder**. If the item is missing from Finder's menu, check this switch first.
+Open **Settings**, **General**, and under **This computer** turn **Show "Share with Hippius" in Finder** on or off. If the item is missing from Finder's menu, check this switch first.
 
 ## Linux: your file manager {#linux}
 
@@ -57,7 +57,7 @@ The `.deb` package adds **Share with Hippius** for every user in:
 - **Dolphin** (KDE)
 - **Nemo** (Cinnamon)
 
-After you install or update the app, restart your file manager so it picks up the item. Log out and back in, or for GNOME Files run:
+After you install or update the app, restart your file manager so it shows the item. Log out and back in, or for GNOME Files run:
 
 ```bash
 nautilus -q
@@ -75,7 +75,7 @@ In Caja, the item is under **Scripts** in the right-click menu. In Thunar, it's 
 
 ### Turn the item off on Linux
 
-There is no switch for this in the app on Linux yet. Uninstalling the app removes the item it added for GNOME Files, Dolphin and Nemo.
+The app has no switch for this on Linux yet. Uninstalling the app removes the item it added for GNOME Files, Dolphin and Nemo.
 
 :::note Items added by the install script
 The install script copies the item into your own folders, and uninstalling the app does not remove those copies. Delete the ones you don't want:

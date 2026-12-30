@@ -8,9 +8,9 @@ description: Share a drive or a single folder from the Hippius Drive desktop app
 
 import Screenshot from '@site/src/components/Screenshot';
 
-A shared drive lets a group of people work in the same encrypted files, each signed in to their own Hippius account. You can share a drive, or a single folder inside it, from the desktop app. Drives other people share with you can be opened from the network or synced to your computer.
+A shared drive lets a group of people work in the same encrypted files, each signed in to their own Hippius account. You can share a drive, or a single folder inside it, from the desktop app. You can open drives other people share with you from the network, or sync them to your computer.
 
-Every drive belongs to one person, its owner. The owner pays for its storage and decides who gets in and what each person can do. You can manage the same shared drives on drive.hippius.com and in the mobile app.
+Every drive belongs to one person, its owner. The owner pays for its storage and decides who gets in and what each person can do. You can manage the same shared drives in Hippius Drive on the web (drive.hippius.com) and in the mobile app.
 
 :::tip A shared drive or a link?
 A shared drive is for people who sign in and keep working in the same files with you. To send one file or folder to anyone, with no account needed, use a share link instead. See [Share files with a link](/use/desktop/shared-links).
@@ -18,10 +18,10 @@ A shared drive is for people who sign in and keep working in the same files with
 
 ## Before you start {#before-you-start}
 
-- **To share a drive you own**, you need the **Plus**, **Max** or **Scale** plan. On Free and Starter, the app shows "Sharing is available on Plus, Max and Scale plans." See [Storage & Plan](/use/desktop/billing).
-- **The app must be unlocked** to send email invites and to show invite links. If it's locked, it asks for your unlock password.
-- **The person you invite needs a Hippius account.** An email invite needs an account with that email address (Apple, Google or GitHub); they open it on drive.hippius.com and sign in with the address you invited. Someone who signs in with an access key has no email address, so they join with an invite link instead.
-- **Joining is free on every plan.** "Joining is free. The drive's owner pays for its storage."
+- To share a drive you own, you need the **Plus**, **Max** or **Scale** plan. On Free and Starter, the app shows "Sharing is available on Plus, Max and Scale plans." See [Storage & Plan](/use/desktop/billing).
+- The app must be unlocked to send email invites and to show invite links. If it's locked, it asks for your unlock password.
+- The person you invite needs a Hippius account. An email invite needs an account with that email address (Apple, Google or GitHub): they open it on drive.hippius.com and sign in with the address you invited. Someone who signs in with an access key has no email address, so they join with an invite link instead.
+- Joining is free on every plan. The invite page tells people so: "Joining is free. The drive's owner pays for its storage."
 
 ## Who can do what {#roles}
 
@@ -33,13 +33,13 @@ When you let someone into a drive, you give them one of three roles:
 | **Editor** | Open, download, upload and delete files. |
 | **Manager** | Everything an Editor can do, plus invite people, change other people's roles, remove people, revoke links and approve email invites. |
 
-A Manager helps you run the drive, but it stays yours. Nobody can change their own role (a member leaves instead), and nobody can change or remove the owner.
+A Manager helps you run the drive, but the drive stays yours. Nobody can change their own role (a member leaves instead), and nobody can change or remove the owner.
 
 A single folder can be shared as **Viewer** or **Editor**. The drive's owner and its Managers look after who has it.
 
 ## How many people a drive holds {#people-limits}
 
-Each shared drive holds a set number of people, on the owner's plan. The owner is not counted.
+How many people a shared drive holds depends on the owner's plan. The owner isn't counted.
 
 | Owner's plan | People per shared drive |
 |---|---|
@@ -48,14 +48,14 @@ Each shared drive holds a set number of people, on the owner's plan. The owner i
 | Max | 8 |
 | Scale | 20 |
 
-When a drive is full, the Share dialog says "This drive is full" with the count, for example "3 of 3 people, plus you. Upgrade your plan to add more." A Manager sees "Remove someone, or ask the owner to upgrade their plan." Links you've already shared won't let anyone new in until there's room. On a drive you manage for someone else, the owner's plan is the one that counts.
+When a drive is full, the Share dialog says "This drive is full" with the count, for example "3 of 3 people, plus you. Upgrade your plan to add more." A Manager sees "Remove someone, or ask the owner to upgrade their plan." Links you've already shared let nobody new in until there's room. On a drive you manage for someone else, the owner's plan is the one that counts.
 
 ## Share a drive {#sharing-a-drive}
 
 1. Open **My Drive** in the sidebar and find the drive under **Your folders**.
 2. Open its menu (⋮) and choose **Share drive**.
 3. In the Share dialog, choose **By email** to invite someone by their address, or **By link** to create an invite link and send it yourself.
-4. Press **Done** when you're finished. Everything you did has already taken effect.
+4. Press **Done** when you're finished. Everything you did has already taken effect, so there's nothing to save.
 
 <Screenshot src="/img/desktop/shared-drives/share-drive-menu.png" alt="My Drive in the desktop app with the menu of the Work drive open. The menu lists Open, Star, Pause syncing, Open in Finder, Share drive, Sync exclusions, Stop syncing on this device and Delete from Hippius" dark raw />
 
@@ -69,7 +69,7 @@ You can also start from the **Shared** page: open **Shared** in the sidebar, sta
 
 ### Invite people by email {#invite-by-email}
 
-On **By email**, type an address, pick **Viewer** or **Editor**, and press **Send invite**. The invite is for that one person, works once and lasts 7 days. The email carries no key, so a forwarded invite is useless to anyone else.
+On **By email**, type an address, pick **Viewer** or **Editor**, and press **Send invite**. The invite is for that one person, works once and lasts 7 days. We put no key in the email, so a forwarded invite is useless to anyone else.
 
 To add a Manager, invite them as an Editor, then change their role once they join. Or send them a Manager invite link (below).
 
@@ -98,9 +98,9 @@ Older invite links carry the drive's key in the part after the `#`, so anyone wh
 
 ## Keys are delivered for you {#keys-are-delivered-for-you}
 
-When you send an email invite to someone who already uses Hippius, the drive's key goes into the invite, and they join as soon as they open it.
+When you send an email invite to someone who already uses Hippius, we seal the drive's key into the invite, and they join as soon as they open it.
 
-Someone new to Hippius needs the key delivered after they create their account. While you're signed in to the desktop app and it's unlocked, it does this in the background, and the person joins shortly after. If the key couldn't go into the invite when you sent it, the app says "They may need approving when they open it." Your Managers' apps do the same, and so does drive.hippius.com while it's open and unlocked.
+Someone new to Hippius needs the key delivered after they create their account. While you're signed in to the desktop app and it's unlocked, the app does this in the background, and the person joins shortly after. If the key couldn't go into the invite when you sent it, the app says "They may need approving when they open it." Your Managers' apps do the same, and so does drive.hippius.com while it's open and unlocked.
 
 If nobody on your side is online, the invite waits and shows as **Opened**. To let them in yourself, find the invite in **Manage access** and press **Approve**.
 
@@ -116,9 +116,9 @@ You can share one folder inside a drive you own or manage, such as the files for
 
 A Viewer can open and download what's in the folder. An Editor can also upload, rename and delete files inside it, but nothing outside it.
 
-- **Each folder invite is for one person.** A folder link works once, for the first person who opens it, and lasts up to 30 days. Make one link per person.
-- **People who have the whole drive can open the folder too.** They appear in the folder's list as "Has the whole drive", but you manage their access on the drive.
-- **You can't change someone's role on a folder they already have.** Remove them and invite them again.
+- Each folder invite is for one person. A folder link works once, for the first person who opens it, and lasts up to 30 days. Make one link per person.
+- People who have the whole drive can open the folder too. They appear in the folder's list as "Has the whole drive", but you manage their access on the drive.
+- You can't change someone's role on a folder they already have. Remove them and invite them again.
 
 ## Manage who has access {#manage-access}
 
@@ -157,7 +157,7 @@ You're done when the page says "You joined" with the drive's name. The drive the
 
 <Screenshot src="/img/desktop/shared-drives/shared-with-me.png" alt="The Shared page on the Shared drives tab: a drive you own and share, drives and a folder other people shared with you with their role, Total size at the top, a filter menu and a Share a drive button" dark raw />
 
-Until anything is shared, the page says "A place for teamwork" and offers **Share a drive**. If the list can't load, it says so with **Try again** instead of claiming nothing is shared, and loads again by itself once you're back online.
+Until anything is shared, the page says "A place for teamwork" and offers **Share a drive**. If the list can't load, the page says so and offers **Try again**, and it loads again by itself once you're back online.
 
 A drive someone shared with you shows its name, your role, who shared it, how many people are in it and its size. From its row you can:
 
@@ -166,7 +166,7 @@ A drive someone shared with you shows its name, your role, who shared it, how ma
 
 What you can change depends on your role. Anything you upload counts toward the owner's storage, not yours. Editors and Managers can move files into or out of a shared drive with **Move to…**. Moving a shared folder to another drive turns off its links and members, and only the owner or a Manager can do it. See [Moving files and folders](/use/desktop/drive#moving-files-and-folders).
 
-In a shared drive, the **Added by** column shows who put each file there. Files added before we recorded this show as **Owner**; the **Added by** filter lists them as **Not recorded (shown as Owner)**.
+In a shared drive, the **Added by** column shows who put each file there. Files added before we started recording this show as **Owner**; the **Added by** filter lists them as **Not recorded (shown as Owner)**.
 
 If the owner's account runs into a billing limit, the drive is marked **Frozen** ("This drive is frozen. Files can be opened but not changed."). You can still open and download files, but nobody can change anything until the owner sorts out their plan.
 
@@ -200,7 +200,7 @@ If you cancel or move down to a plan without sharing, shared drives you own keep
 | "This person already has access to the whole drive." | They're already a member. | Nothing to do, or change their role in **Manage access**. |
 | "This person already has access to this folder, a folder inside it, or a folder around it." | They already have this folder through another share. | Change their folders in **Manage access** instead. |
 | "Links are locked. Enter your unlock password to show and copy them." | The app is locked. | Enter your unlock password. |
-| "Shared drives aren't available on your server yet." | Sharing is switched off on the server you use. | Contact [support](/use/help-support). |
+| "Shared drives aren't available on your server yet." | Sharing is switched off on the server you use. | [Contact us](/use/help-support). |
 | "This invite has expired" (on drive.hippius.com) | The invite ran out, was used up or was cancelled. | Ask whoever sent it for a new one. |
 | "This invite link is not valid" (on drive.hippius.com) | The link was copied incompletely. | Ask for the link again and copy all of it. |
 
