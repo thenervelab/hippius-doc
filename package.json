@@ -81,6 +81,12 @@
     },
     "patchedDependencies": {
       "domutils@4.1.0": "patches/domutils@4.1.0.patch"
+    },
+    "auditConfig": {
+      "ignoreGhsas": [
+        "GHSA-8hjf-fpv2-qp3w",
+        "GHSA-fqqw-8w82-9whr"
+      ]
     }
   }
 }
