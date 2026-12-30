@@ -1,7 +1,7 @@
 ---
 id: recording
-title: Record Your Screen
-sidebar_label: Record Your Screen
+title: Record your screen
+sidebar_label: Record your screen
 slug: /use/captures/recording
 description: Record an area, a window or your entire screen in the Hippius desktop app or in Hippius Drive on the web (drive.hippius.com), with your microphone, your camera and your computer's sound, stop with a keyboard shortcut, then share it with a link that is copied for you. Includes what each Mac, Windows, Linux and browser setup needs.
 ---
@@ -11,26 +11,26 @@ import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
 import Screenshot from '@site/src/components/Screenshot';
 
-Some things need a voice: why a bug happens, how to fill in a form, what changed in a design. Record your screen, talk it through, and send a link. Add your camera if you'd like them to see your face. When you stop, the video is saved to your [captures drive](/use/captures#where-your-captures-go) and its link is copied.
+Some things need a voice: why a bug happens, how to fill in a form, what changed in a design. Record your screen, talk it through, and send a link. Add your camera if you'd like people to see your face. When you stop, we save the video to your [captures drive](/use/captures#where-your-captures-go) and copy its link.
 
-You can record in the desktop app on Mac, Windows and Linux, and in Hippius Drive on the web in Chrome, Edge, Safari and Firefox on a computer. You can also record with the Hippius browser extension for Chrome and Edge (see [Pick your app](/use/captures#where-you-can-use-it)).
+You can record in the desktop app on Mac, Windows and Linux, and in Hippius Drive on the web (drive.hippius.com) in Chrome, Edge, Safari and Firefox on a computer. You can also record with the Hippius browser extension for Chrome and Edge (see [Pick your app](/use/captures#where-you-can-use-it)).
 
 :::info Before you start
 - You're signed in, and your account has Drive storage (the free 10 GB or a paid plan). On the Free plan you get 25 recordings of up to 5 minutes each ([Free plan recordings](#free-plan-recordings)).
-- On a Mac, recording needs macOS 13 or later, and recording your microphone needs macOS 15 or later. The first time, macOS asks you to allow Hippius to record your screen, and you reopen Hippius once you have ([On a Mac](#on-a-mac)).
+- On a Mac, recording needs macOS 13 or later, and recording your microphone needs macOS 15 or later. The first time, you allow the app to record your screen and then reopen it ([On a Mac](#on-a-mac)).
 - On Windows, recording needs Windows 10 version 2004 or later ([On Windows](#on-windows)).
 - On Linux, the recording controls show up in your video, because Linux doesn't let an app hide a window from a recording ([On Linux](#on-linux)).
 - On drive.hippius.com, recording the entire screen also films the floating controls. Record a window instead to keep them out ([Keep the controls out of the video](#keep-the-controls-out-of-the-video)).
 - You're done when the card in the corner says the link is ready and copied.
 :::
 
-## Get ready
+## Get ready {#get-ready}
 
 In the desktop app, open the capture bar on Record from any of these:
 
 <Unordered>
-  <li>The shortcut: <BgStyledText>Option Shift Command 2</BgStyledText> on a Mac, or <BgStyledText>Ctrl Alt Shift 2</BgStyledText> on Windows and Linux, from any app.</li>
-  <li>The Hippius icon in your menu bar (the system tray on Windows and Linux): the <strong>Record</strong> tile.</li>
+  <li>The shortcut: <BgStyledText>⌥⇧⌘2</BgStyledText> (<BgStyledText>Ctrl+Alt+Shift+2</BgStyledText> on Windows and Linux), from any app.</li>
+  <li>The Hippius icon in your menu bar (the system tray on Windows): click it, then the <strong>Record</strong> tile. Linux has no menu bar window, so use the shortcut, <strong>New</strong> or the Captures page there.</li>
   <li>The <strong>New</strong> button at the top of the sidebar: under <strong>Capture</strong>, choose <strong>Record screen</strong>.</li>
   <li>The <strong>Captures</strong> page: the <strong>Record</strong> button at the top.</li>
 </Unordered>
@@ -59,11 +59,11 @@ On the bar, choose what to record: an area, a window or the entire screen. Turn 
 
 The bar remembers your choices for next time.
 
-### Record just your camera
+### Record just your camera {#record-just-your-camera}
 
 In the desktop app, turn **Screen** off on the bar to record only your camera. The bar then says *Recording the camera only*, and your camera fills a large window that is itself the recording. If the **Screen** switch isn't on the bar, this computer can't record the camera on its own.
 
-## Record
+## Record {#record}
 
 <Ordered>
   <li>Press <BgStyledText>Record</BgStyledText> (or <BgStyledText>Enter</BgStyledText>, <BgStyledText>Return</BgStyledText> on a Mac).</li>
@@ -72,35 +72,35 @@ In the desktop app, turn **Screen** off on the bar to record only your camera. T
   <li>Record what you need to.</li>
 </Ordered>
 
-### While you record
+### While you record {#while-you-record}
 
-A small set of controls stays on screen, with a timer that also counts down your last minute on the Free plan. Fluffed a line? Pause, gather your thoughts and resume (paused time is cut from the video), or Restart to start the take again. Stop saves it and makes the link, and Discard throws it away (Hippius checks with you before Restart or Discard). You can also mute your microphone, or hide your camera and change the bubble's size, without stopping. Hover over any button to see what it does.
+A small set of controls stays on screen, with a timer that also counts down your last minute on the Free plan. Fluffed a line? Pause, gather your thoughts and resume (we cut the paused time from the video), or Restart to start the take again. Stop saves it and makes the link, and Discard throws it away (the app checks with you before Restart or Discard). You can also mute your microphone, or hide your camera and change the bubble's size, without stopping. Hover over any button to see what it does.
 
 <Screenshot src="/img/desktop/captures/recording-controls.png" alt="The desktop app's recording controls with the timer, microphone, camera, pause, restart, stop and discard buttons" raw />
 {/* shot-todo: desktop recording controls pill | user */}
 
 Not every computer offers every control. In the desktop app, muting and switching the microphone during a recording work on a Mac, and switching the camera and resizing the bubble work on a Mac and Windows.
 
-### Stop with the keyboard
+### Stop with the keyboard {#stop-with-the-keyboard}
 
 You don't have to find the controls to finish.
 
 <Unordered>
-  <li>In the desktop app, press the recording shortcut again (<BgStyledText>Option Shift Command 2</BgStyledText> on a Mac, <BgStyledText>Ctrl Alt Shift 2</BgStyledText> on Windows and Linux), or the screenshot shortcut. Either one stops the recording from any app.</li>
-  <li>On drive.hippius.com, press <BgStyledText>Option Shift X</BgStyledText> on a Mac, or <BgStyledText>Alt Shift X</BgStyledText> on Windows and Linux. It works while the Hippius Drive tab or its floating controls window is in front, not from other apps. <strong>Stop recording</strong> at the top of the page, and your browser's own Stop sharing button, work too.</li>
+  <li>In the desktop app, press the recording shortcut again (<BgStyledText>⌥⇧⌘2</BgStyledText>, or <BgStyledText>Ctrl+Alt+Shift+2</BgStyledText> on Windows and Linux), or the screenshot shortcut. Either one stops the recording from any app.</li>
+  <li>On drive.hippius.com, press <BgStyledText>⌥⇧X</BgStyledText> (<BgStyledText>Alt+Shift+X</BgStyledText> on Windows and Linux). It works while the Hippius Drive tab or its floating controls window is in front, not from other apps. <strong>Stop recording</strong> at the top of the page, and your browser's own Stop sharing button, work too.</li>
 </Unordered>
 
-Hover over Stop and it shows the keys.
+Hover over Stop to see the keys.
 
 <Screenshot src="/img/drive-web/captures/recording-controls.png" alt="The recording controls on drive.hippius.com at the bottom of the page, with the timer, pause, restart, stop and discard buttons, and the tooltip Stop and save, Alt+Shift+X, over the stop button" dark raw />
 
-### When you stop
+### When you stop {#when-you-stop}
 
-The recording is saved and uploaded, and its link is copied. In the desktop app the link can be copied while the video is still uploading: the card then says **Link copied, uploading…** and *Keep Hippius open until the upload finishes*, because quitting Hippius before the upload ends leaves a link that won't open. When the upload is done it says **Public link copied**. On drive.hippius.com the card says **Link ready**; keep the tab open until it does.
+We save and upload the recording and copy its link. In the desktop app the link may be copied while the video is still uploading: the card then says **Link copied, uploading…** and *Keep Hippius open until the upload finishes*, because quitting the app before the upload ends leaves a link that won't open. When the upload is done, the card says **Public link copied**. On drive.hippius.com the card says **Link ready**; keep the tab open until it does.
 
 From the card you can copy the link again, open it and see its [Insights](/use/captures/insights). In the desktop app, the card's <BgStyledText>More</BgStyledText> menu also has **Show in Finder** (**Show in Explorer** on Windows, **Show in file manager** on Linux) and **Manage link**. On drive.hippius.com, the card has <BgStyledText>Open</BgStyledText>, <BgStyledText>Download</BgStyledText>, <BgStyledText>Show in folder</BgStyledText> and <BgStyledText>View insights</BgStyledText>. In most browsers, recordings start playing straight away for the people you send them to, without downloading the whole video first.
 
-## The camera bubble
+## The camera bubble {#the-camera-bubble}
 
 With the camera on, your face appears in a round bubble on top of what you're recording. In the desktop app, the bubble floats above your other windows, so drag it out of the way of what you're showing. It's filmed wherever you put it, with one exception: in a window recording on Linux with Wayland, the bubble isn't in the video, and the bar says *Camera is only recorded with the entire screen or an area.*
 
@@ -108,7 +108,7 @@ On a Mac and Windows, hover over the bubble while you record to change its size 
 
 On drive.hippius.com, in Chrome and Edge, it depends on what you record. With the entire screen, the bubble is a small floating window of its own, with the recording controls folded into it. With a window or an area, the camera is drawn into the bottom-left corner of the video, and the floating window shows you a small preview of it.
 
-## Keep the controls out of the video
+## Keep the controls out of the video {#keep-the-controls-out-of-the-video}
 
 In the desktop app on a Mac and Windows, the recording controls are never filmed, whatever you record. On Linux they always are (see [On Linux](#on-linux)).
 
@@ -116,7 +116,7 @@ On drive.hippius.com, it depends on what you record. With a window or an area, t
 
 ## Browser differences {#browser-differences}
 
-Recording on drive.hippius.com works in every major browser on a computer, but browsers don't all give websites the same tools. Here's what changes:
+Recording on drive.hippius.com works in every major browser on a computer, but browsers don't all give websites the same tools. Here's what's different:
 
 | | Chrome and Edge | Safari and Firefox |
 |---|---|---|
@@ -126,31 +126,31 @@ Recording on drive.hippius.com works in every major browser on a computer, but b
 | **Camera in window and area recordings** | Yes, drawn into the video | No, the camera is only recorded with entire screen |
 | **Where the controls are** | In a small floating window above all your apps | In the Hippius Drive tab |
 
-In Chrome and Edge, the floating controls window shows the website's name at the top. That's the browser's doing, and a website can't hide it.
+In Chrome and Edge, the floating controls window shows the website's name at the top. The browser adds it, and no website can hide it.
 
 The Hippius browser extension for Chrome and Edge doesn't have these limits. See [Pick your app](/use/captures#where-you-can-use-it).
 
 ## On a Mac {#on-a-mac}
 
-Screen recording needs macOS 13 or later, and recording your microphone needs macOS 15 or later. On an older Mac, Record is greyed out with the reason. The first time, macOS asks you to allow Hippius to record your screen. In the **Allow screen recording** dialog, switch Hippius on in System Settings, then press **Relaunch Hippius**: macOS only applies the change after a restart. The steps are in [The first time on a Mac](/use/captures/screenshots#the-first-time-on-a-mac), and the fix for a Mac that still won't record is in [Nothing gets captured on a Mac](/use/captures/troubleshooting#nothing-gets-captured-on-a-mac).
+Screen recording needs macOS 13 or later, and recording your microphone needs macOS 15 or later. On an older Mac, Record is greyed out with the reason. The first time, the app shows the **Allow screen recording** dialog: switch Hippius on in System Settings, then press **Relaunch Hippius**, because macOS only applies the change after a restart. The steps are in [The first time on a Mac](/use/captures/screenshots#the-first-time-on-a-mac), and the fix for a Mac that still won't record is in [Nothing gets captured on a Mac](/use/captures/troubleshooting#nothing-gets-captured-on-a-mac).
 
 ## On Windows {#on-windows}
 
 Recording works the same way as on a Mac, with the camera bubble and its sizes, camera switching and your computer's sound, and the controls stay out of the video. Muting or switching the microphone during a recording isn't available on Windows yet.
 
-What Windows needs, and what Hippius says if it's missing:
+What Windows needs, and what the app says if it's missing:
 
 | What you see | What to do |
 |---|---|
 | Screen recording needs Windows 10 version 2004 or later. | Update Windows in Settings, Windows Update. |
-| Screen recording needs the Windows Media Feature Pack. Add it in Settings, Apps, Optional features, then restart Hippius. | This happens on the N editions of Windows. Add the Media Feature Pack as the message says, then quit and reopen Hippius. |
+| Screen recording needs the Windows Media Feature Pack. Add it in Settings, Apps, Optional features, then restart Hippius. | This happens on the N editions of Windows. Add the Media Feature Pack as the message says, then quit and reopen the app. |
 | Windows is blocking the microphone. Turn on microphone access for desktop apps in Settings, Privacy & security, Microphone. | Turn on **Let desktop apps access your microphone** in that Settings page, then try again. |
 
 ## On Linux {#on-linux}
 
-Hippius records on Linux too. Linux doesn't let an app hide a window from a recording, so the controls are kept small, without labels until you hover over them, and they will show in your video. The first time, Hippius reminds you. Muting or switching the microphone, switching the camera and resizing the bubble aren't available on Linux yet.
+You can record on Linux too. Linux doesn't let an app hide a window from a recording, so we keep the controls small, without labels until you hover over them, and they will show in your video. The app reminds you the first time. Muting or switching the microphone, switching the camera and resizing the bubble aren't available on Linux yet.
 
-On Wayland (most recent GNOME and KDE desktops, including recent Ubuntu and Fedora), your desktop's own sharing dialog asks which screen or window to record, and the countdown starts once you've answered it. Keyboard shortcuts on Wayland are added in your desktop's own keyboard settings. Settings shows the exact command for each, with a **Copy command** button. The recording shortcut always needs adding by hand (on GNOME, **Add for me** covers only the screenshot shortcut). The shortcuts then work even when Hippius is closed: Hippius starts and opens the recording once you're signed in, as long as you sign in within 2 minutes.
+On Wayland (most recent GNOME and KDE desktops, including recent Ubuntu and Fedora), your desktop's own sharing dialog asks which screen or window to record, and the countdown starts once you've answered it. Keyboard shortcuts on Wayland are added in your desktop's own keyboard settings. Settings shows the exact command for each, with a **Copy command** button. The recording shortcut always needs adding by hand (on GNOME, **Add for me** covers only the screenshot shortcut). The shortcuts then work even when the app is closed: it starts and opens the recording once you're signed in, as long as you sign in within 2 minutes.
 
 <details>
 <summary>What the Linux package installs for recording</summary>
@@ -165,7 +165,7 @@ xdg-desktop-portal
 xdg-desktop-portal-gnome | xdg-desktop-portal-kde | xdg-desktop-portal-wlr
 ```
 
-If you installed with `--no-install-recommends`, recording fails with *Screen recording needs video codecs your system doesn't have. Install ..., then restart Hippius.*, naming the packages that are missing. Install them, then quit and reopen Hippius:
+If you installed with `--no-install-recommends`, recording fails with *Screen recording needs video codecs your system doesn't have. Install ..., then restart Hippius.*, naming the packages that are missing. Install them, then quit and reopen the app:
 
 ```bash
 sudo apt install gstreamer1.0-pipewire gstreamer1.0-plugins-ugly gstreamer1.0-libav
@@ -177,7 +177,7 @@ If it says *Screen recording needs your desktop's screen sharing service (xdg-de
 
 ## Free plan recordings {#free-plan-recordings}
 
-On the Free plan, a recording stops on its own at 5 minutes. In the last minute the timer shows how long you have left, and when it stops the recording is saved, uploaded and shared like any other, with an Upgrade button on the card if you need longer. The Free plan includes 25 recordings, and free recordings carry a small Hippius watermark in the bottom-right corner. Paid plans have none of these limits. See [Free and paid plans](/use/captures/plans).
+On the Free plan, a recording stops on its own at 5 minutes. In the last minute the timer shows how long you have left. When it stops, we save, upload and share the recording like any other, with an **Upgrade** button on the card if you need longer. The Free plan includes 25 recordings, and free recordings carry a small Hippius watermark in the bottom-right corner. Paid plans have none of these limits. See [Free and paid plans](/use/captures/plans).
 
 ## Where to go next
 

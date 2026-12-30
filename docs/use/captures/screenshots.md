@@ -1,7 +1,7 @@
 ---
 id: screenshots
-title: Take a Screenshot
-sidebar_label: Take a Screenshot
+title: Take a screenshot
+sidebar_label: Take a screenshot
 slug: /use/captures/screenshots
 description: Take a screenshot of an area, a window or your entire screen in the Hippius desktop app or in Hippius Drive on the web (drive.hippius.com), with a keyboard shortcut or a timer, and get a share link copied as soon as it is saved.
 ---
@@ -11,40 +11,40 @@ import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
 import Screenshot from '@site/src/components/Screenshot';
 
-Grab your whole screen, one window, or the part you drag over. The screenshot is saved to your [captures drive](/use/captures#where-your-captures-go) and its link is copied for you, ready to paste. Screenshots are unlimited on every plan.
+Grab your whole screen, one window, or the part you drag over. We save the screenshot to your [captures drive](/use/captures#where-your-captures-go) and copy its link for you, ready to paste. Screenshots are unlimited on every plan.
 
-You can take them in the desktop app, in Hippius Drive on the web, or with the Hippius browser extension. Not sure which? See [Pick your app](/use/captures#where-you-can-use-it).
+You can take them in the desktop app, in Hippius Drive on the web (drive.hippius.com), or with the Hippius browser extension. Not sure which? See [Pick your app](/use/captures#where-you-can-use-it).
 
 :::info Before you start
 - You're signed in, and your account has Drive storage (the free 10 GB or a paid plan). An access-key account needs a plan first.
-- On a Mac, Hippius needs permission to record your screen. It asks before your first capture ([The first time on a Mac](#the-first-time-on-a-mac)).
+- On a Mac, the app needs your permission to record your screen. It asks before your first capture ([The first time on a Mac](#the-first-time-on-a-mac)).
 - You're done when the card in the corner says the link is ready and copied.
 :::
 
 ## In the desktop app {#in-the-desktop-app}
 
-### The quickest way: the shortcut
+### The quickest way: the shortcut {#the-quickest-way-the-shortcut}
 
-Press <BgStyledText>Command Shift 2</BgStyledText> on a Mac, or <BgStyledText>Ctrl Shift 2</BgStyledText> on Windows and Linux, from any app. The pointer turns into a crosshair.
+Press <BgStyledText>⌘⇧2</BgStyledText> (<BgStyledText>Ctrl+Shift+2</BgStyledText> on Windows and Linux) from any app. The pointer turns into a crosshair.
 
 <Ordered>
   <li>Drag over the part of the screen you want.</li>
-  <li>Let go. The screenshot is saved and its link is on your clipboard.</li>
+  <li>Let go. We save the screenshot and put its link on your clipboard. You see the card in the corner of the screen.</li>
 </Ordered>
 
 While you drag, hold <BgStyledText>Space</BgStyledText> to move the whole area, or press <BgStyledText>Esc</BgStyledText> to cancel. You can change the shortcut, or turn it off, in [Settings, Screenshots &amp; Recording](/use/desktop/settings#screenshots--recording).
 
-### With the capture bar
+### With the capture bar {#with-the-capture-bar}
 
-For a window or the whole screen, or when you want a timer, use the capture bar. You can open it from:
+For a window or the whole screen, or when you want a timer, use the capture bar. Open it from any of these:
 
 <Unordered>
-  <li>The Hippius icon in your menu bar (the system tray on Windows and Linux): the <strong>Screenshot</strong> tile. The small arrow on the tile goes straight to an area, a window or the entire screen.</li>
+  <li>The Hippius icon in your menu bar (the system tray on Windows): click it, then the <strong>Screenshot</strong> tile. The small arrow on the tile goes straight to an area, a window or the entire screen. Linux has no menu bar window, so use <strong>New</strong> or the Captures page there.</li>
   <li>The <strong>New</strong> button at the top of the sidebar: under <strong>Capture</strong>, choose <strong>Take screenshot</strong>.</li>
   <li>The <strong>Captures</strong> page: the <strong>Screenshot</strong> button at the top.</li>
 </Unordered>
 
-The bar sits at the bottom of the screen your pointer is on. Its icons are **Capture entire screen**, **Capture a window** and **Capture an area** (hover over one to see its name). Pick one, then:
+The bar sits at the bottom of the screen your pointer is on. Its icons are **Capture entire screen**, **Capture a window** and **Capture an area** (hover over one to see its name). Pick one, then do this:
 
 <Unordered>
   <li><strong>Capture an area</strong>: drag out the area, adjust it by dragging or with the arrow keys, then double-click or press <BgStyledText>Enter</BgStyledText> (<BgStyledText>Return</BgStyledText> on a Mac).</li>
@@ -52,37 +52,37 @@ The bar sits at the bottom of the screen your pointer is on. Its icons are **Cap
   <li><strong>Capture entire screen</strong>: click the screen you want, or press <BgStyledText>Enter</BgStyledText>.</li>
 </Unordered>
 
-Under <BgStyledText>Options</BgStyledText>, **Save to** shows your captures drive, and **Timer** offers **None**, **5 seconds** or **10 seconds**, handy when you need to open a menu or hover over something first. Under **After capture** are three switches, all on to begin with: **Copy a share link after capture**, **Open the link in your browser** (shown only while the first is on) and **Show a preview in chats** (a [preview picture for chats](/use/captures/share-links#a-preview-when-you-paste-the-link-in-a-chat)). You can change them here or in [Settings, Screenshots &amp; Recording](/use/desktop/settings#screenshots--recording).
+Under <BgStyledText>Options</BgStyledText>, **Save to** shows your captures drive, and **Timer** offers **None**, **5 seconds** or **10 seconds**, which helps when you need to open a menu or hover over something first. Under **After capture** are three switches, all on to begin with: **Copy a share link after capture**, **Open the link in your browser** (shown only while the first is on) and **Show a preview in chats** (a [preview picture for chats](/use/captures/share-links#a-preview-when-you-paste-the-link-in-a-chat)). You can change them here or in [Settings, Screenshots &amp; Recording](/use/desktop/settings#screenshots--recording).
 
 To keep a copy on your computer as well, turn on **Also save a copy to the Desktop** in the same Settings section. It's off to begin with, and recordings are only copied if you also turn on **Include recordings**.
 
 ### The first time on a Mac {#the-first-time-on-a-mac}
 
-macOS asks you to allow Hippius to record your screen before the first capture. Hippius shows a dialog called **Allow screen recording**:
+macOS needs your permission before any app can see your screen, so before your first capture the app shows a dialog called **Allow screen recording**:
 
 <Ordered>
   <li>Press <BgStyledText>Allow</BgStyledText>, then choose <strong>Open System Settings</strong> in the message macOS shows. If macOS has asked before, the dialog's button is <BgStyledText>Open System Settings</BgStyledText> instead.</li>
   <li>In System Settings, Privacy &amp; Security, <strong>Screen &amp; System Audio Recording</strong> (<strong>Screen Recording</strong> on macOS 13), switch <strong>Hippius</strong> on.</li>
-  <li>Press <BgStyledText>Relaunch Hippius</BgStyledText> in the dialog. macOS only applies the change after a restart.</li>
+  <li>Press <BgStyledText>Relaunch Hippius</BgStyledText> in the dialog. macOS only applies the change after the app restarts. You're done when the next capture works.</li>
 </Ordered>
 
-If Hippius still can't record after the relaunch, see [Nothing gets captured on a Mac](/use/captures/troubleshooting#nothing-gets-captured-on-a-mac).
+If the app still can't capture after the relaunch, see [Nothing gets captured on a Mac](/use/captures/troubleshooting#nothing-gets-captured-on-a-mac).
 
-### On Linux with Wayland
+### On Linux with Wayland {#on-linux-with-wayland}
 
-On most recent Linux desktops (GNOME and KDE on Wayland), apps aren't allowed to look at the screen on their own. If you're on a recent Ubuntu or Fedora, you're probably on Wayland. Hippius hands over to your desktop's own screenshot tool, where you choose an area, a window or a whole screen, and takes it from there. The screenshot is saved to your captures drive and its link is copied, as on any other computer.
+On most recent Linux desktops (GNOME and KDE on Wayland), apps aren't allowed to look at the screen on their own. If you're on a recent Ubuntu or Fedora, you're probably on Wayland. There, the app hands over to your desktop's own screenshot tool, where you choose an area, a window or a whole screen. Once you've taken it, we save the screenshot to your captures drive and copy its link, as on any other computer.
 
 There is no timer on Wayland: use your desktop tool's own delay if it has one.
 
-The keyboard shortcut works there too, once you add it to your desktop. In Settings, Screenshots &amp; Recording, the shortcut shows a short command. Press <BgStyledText>Copy command</BgStyledText> and add it as a custom shortcut in your desktop's own keyboard settings. On GNOME, <BgStyledText>Add for me</BgStyledText> does that for you, then says *Added to your desktop's keyboard shortcuts. Change the keys there.* The shortcut then works even when Hippius is closed: Hippius starts and takes the screenshot once you're signed in, as long as you sign in within 2 minutes.
+The keyboard shortcut works there too, once you add it to your desktop: In Settings, Screenshots &amp; Recording, the shortcut shows a short command. Press <BgStyledText>Copy command</BgStyledText> and add it as a custom shortcut in your desktop's own keyboard settings. On GNOME, <BgStyledText>Add for me</BgStyledText> does that for you, then says *Added to your desktop's keyboard shortcuts. Change the keys there.* The shortcut then works even when the app is closed: it starts and takes the screenshot once you're signed in, as long as you sign in within 2 minutes.
 
 :::tip On the beta channel
-On the [beta channel](/use/desktop/beta-channel), Hippius can ask desktops that support it to set up the screenshot shortcut for you.
+On the [beta channel](/use/desktop/beta-channel), the app can ask desktops that support it to set up the screenshot shortcut for you.
 :::
 
-### When it's done
+### When it's done {#when-its-done}
 
-A small card in the corner shows the link and who can open it. The link can be copied before the upload has finished. When it is, the card says **Link copied, uploading…** and *Keep Hippius open until the upload finishes*. If you quit Hippius before that, the link won't open.
+A small card in the corner shows the link and who can open it. We may copy the link before the upload has finished. When that happens, the card says **Link copied, uploading…** and *Keep Hippius open until the upload finishes*. If you quit the app before then, the link won't open.
 
 When the upload is done the card says **Public link copied**, and under it *Anyone with the link can view. Expires in 30 days.* The last part follows what you chose in Settings, General, **Links expire after**: for example *Expires in 24 hours.* for 1 day, or *Never expires.* for Never. From the card you can:
 
@@ -96,7 +96,7 @@ The card's <BgStyledText>More</BgStyledText> menu has the rest: **Edit screensho
 
 {/* shot-todo: desktop capture card after a screenshot, More menu open on Edit screenshot, Show in Finder, Save to Desktop, Manage link, View insights, Revoke link, "Expires in 30 days" | user */}
 
-The card slides away on its own once the upload and link are done. Hover over it to keep it open.
+The card slides away on its own once the upload and the link are done. Hover over it to keep it open.
 
 ## On drive.hippius.com {#in-the-console}
 
@@ -111,17 +111,17 @@ Hippius Drive on the web works in Chrome, Edge, Safari and Firefox on a computer
 
 <Screenshot src="/img/drive-web/captures/capture-bar-screenshot-options.png" alt="The capture bar on drive.hippius.com set to take a screenshot, with Options open: Also download a copy of each screenshot, Timer with None, 5 seconds and 10 seconds, and Show a preview in chats" dark raw />
 
-The browser's sharing dialog is the browser's own, and it is the only way a website can see your screen. Hippius uses it for that one picture and stops sharing straight after.
+The sharing dialog is your browser's own, and it's the only way a website can see your screen. We use it for that one picture and stop sharing straight after.
 
 In Chrome and Edge, a small floating window then says *Go to what you want to capture, then click Take screenshot*, so you can bring the right window to the front first. In browsers without that floating window you get a few seconds to switch before the picture is taken.
 
-If your Drive is locked (the web app forgets your unlock password when you reload the page, open a new tab, or leave the tab in the background for 5 minutes), the capture asks for your unlock password {/* link-todo: /use/drive/web/unlock-password */} before it uploads, because it is encrypted with your Drive's keys.
+If your Drive is locked (the web app forgets your unlock password when you reload the page, open a new tab, or leave the tab in the background for 5 minutes), you're asked for your unlock password {/* link-todo: /use/drive/web/unlock-password */} before the capture uploads, because we encrypt it with your Drive's keys.
 
 <BgStyledText>Options</BgStyledText> also has **Also download a copy of each screenshot**, off to begin with, which saves the same file to your browser's downloads folder as well.
 
-### When it's done on the web
+### When it's done on the web {#when-its-done-on-the-web}
 
-A card in the corner shows the upload, then **Link ready**, with *Anyone with the link can view. Never expires.* The link is copied. The card's buttons are <BgStyledText>Copy link</BgStyledText>, <BgStyledText>Copy image</BgStyledText>, <BgStyledText>Open</BgStyledText>, <BgStyledText>Download</BgStyledText>, <BgStyledText>Show in folder</BgStyledText> (the capture in your Captures folder) and <BgStyledText>View insights</BgStyledText>. Most are icons: hover over one to see its name.
+A card in the corner shows the upload, then **Link ready**, with *Anyone with the link can view. Never expires.* The link is on your clipboard. The card's buttons are <BgStyledText>Copy link</BgStyledText>, <BgStyledText>Copy image</BgStyledText>, <BgStyledText>Open</BgStyledText>, <BgStyledText>Download</BgStyledText>, <BgStyledText>Show in folder</BgStyledText> (the capture in your Captures folder) and <BgStyledText>View insights</BgStyledText>. Most are icons: hover over one to see its name.
 
 :::note Pop-ups and the new tab
 Once the link is ready, Hippius Drive also opens it in a new tab so you can see what others will see. If your browser blocks that tab, the card says *Your browser blocked the new tab. Allow pop-ups for Hippius to open links automatically.* Allow pop-ups for drive.hippius.com, or use <BgStyledText>Open</BgStyledText> on the card.

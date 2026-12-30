@@ -1,7 +1,7 @@
 ---
 id: plans
-title: Free and Paid Plans
-sidebar_label: Free and Paid Plans
+title: Free and paid plans
+sidebar_label: Free and paid plans
 slug: /use/captures/plans
 description: What screenshots and screen recording include on the Hippius Free plan (5-minute recordings, 25 recordings, a small watermark) and on paid plans, and how captures count toward your storage.
 ---
@@ -9,11 +9,11 @@ description: What screenshots and screen recording include on the Hippius Free p
 import Unordered from '@site/src/components/Unordered';
 import Screenshot from '@site/src/components/Screenshot';
 
-Screenshots and screen recording come with every Hippius account that has Drive storage: the free 10 GB, or a paid plan. The Free plan has a few limits on recordings, and paid plans lift them.
+Screenshots and screen recording come with every Hippius account that has Drive storage: the free 10 GB, or a paid plan. The Free plan has a few limits on recordings, and paid plans remove them.
 
-If you signed in with a 12-word access key instead of Apple, Google or GitHub, your account doesn't come with the free 10 GB, so you'll need a plan before you can capture. The capture bar says so and offers the plans.
+If you signed in with a 12-word access key instead of Apple, Google or GitHub, your account doesn't come with the free 10 GB, so you need a plan before you can capture. The capture bar says so and offers the plans.
 
-## Free and paid, side by side
+## Free and paid, side by side {#free-and-paid-side-by-side}
 
 | | Free plan | Any paid Drive plan (Starter, Plus, Max or Scale) |
 |---|---|---|
@@ -27,13 +27,13 @@ If you signed in with a 12-word access key instead of Apple, Google or GitHub, y
 
 The only limit on a paid plan is your storage.
 
-## Recordings stop at 5 minutes
+## Recordings stop at 5 minutes {#recordings-stop-at-5-minutes}
 
-On the Free plan, a recording stops on its own when it reaches 5 minutes, but you won't be caught out. In the last minute the timer counts down, and when time's up the recording is saved, uploaded and shared exactly like one you stopped yourself, so nothing is lost. Paused time doesn't count, so a pause to gather your thoughts doesn't eat into your 5 minutes.
+On the Free plan, a recording stops on its own when it reaches 5 minutes, and we warn you first: in the last minute the timer counts down. When time's up, we save, upload and share the recording exactly like one you stopped yourself, so nothing is lost. Paused time doesn't count, so a pause to gather your thoughts doesn't eat into your 5 minutes.
 
 The card after the recording says *Free recordings stop at 5 minutes. Upgrade for longer recordings.*, with an **Upgrade** button.
 
-## 25 recordings
+## 25 recordings {#25-recordings}
 
 The Free plan includes 25 recordings in total. The Captures page shows how many you've used, for example **3 of 25 free recordings used**, and the capture bar shows it too, in the desktop app and on drive.hippius.com. Screenshots never count.
 
@@ -43,32 +43,32 @@ To free a slot, delete the recording and remove it from Trash: delete it forever
 
 <Screenshot src="/img/desktop/captures/captures-page.png" alt="The Captures page in the desktop app on the Free plan, with 3 of 25 free recordings used above the list of captures and an Upgrade button in the top bar" dark raw />
 
-When you've used all 25, Hippius tells you as soon as you press Record, before anything is recorded, so you never lose a take. The message says *You've used your 25 free recordings* and *Upgrade your plan to record more, or delete an older recording.*
+When you've used all 25, the app tells you as soon as you press Record, before anything is recorded, so you never lose a take. The message says *You've used your 25 free recordings* and *Upgrade your plan to record more, or delete an older recording.*
 
 <Unordered>
   <li><strong>Upgrade</strong> opens Storage &amp; Plan, to choose a paid plan.</li>
   <li><strong>Not now</strong> closes it.</li>
-  <li><strong>Open Captures</strong> takes you to your captures, to delete an older recording. It's there on drive.hippius.com, and in the desktop app when you started from the menu bar or system tray, a menu or the recording shortcut. The prompt on the desktop capture bar has only <strong>Not now</strong> and <strong>Upgrade</strong>: open <strong>Captures</strong> in the sidebar yourself.</li>
+  <li><strong>Open Captures</strong> takes you to your captures, to delete an older recording. It's there on drive.hippius.com, and in the desktop app when you started from the menu bar or system tray window, a menu or the recording shortcut. The prompt on the desktop capture bar has only <strong>Not now</strong> and <strong>Upgrade</strong>: open <strong>Captures</strong> in the sidebar yourself.</li>
 </Unordered>
 
 <Screenshot src="/img/desktop/captures/recording-limit.png" alt="The You've used your 25 free recordings dialog in the desktop app, which says to upgrade or delete an older recording, with Not now, Open Captures and Upgrade buttons" dark raw />
 {/* shot-todo: the desktop capture bar's recording limit prompt with Not now and Upgrade | harness */}
 
-## The watermark
+## The watermark {#the-watermark}
 
 Screenshots and recordings made on the Free plan carry a small Hippius watermark in the bottom-right corner: a dark, rounded label with the Hippius logo and the words "Recorded with Hippius" in white. The dark background keeps it readable on a white page as well as a dark one, and it's sized to the picture, so it stays small on a big screen. On a recording it sits a little higher, clear of a video player's controls. Your camera bubble sits in the opposite corner.
 
 The desktop app, Hippius Drive on the web and the browser extension draw the same label.
 
-The watermark is drawn into the picture on your computer, before the capture is encrypted. It isn't something the server adds or could remove, so it stays on the file when you share it or download it. Captures made on a paid plan have no watermark. Upgrading doesn't remove it from captures you've already taken.
+The app draws the watermark into the picture on your computer, before we encrypt the capture. Our servers don't add it and can't remove it, so it stays on the file when you share it or download it. Captures made on a paid plan have no watermark. Upgrading doesn't remove it from captures you've already taken.
 
-## Insights, comments and reactions
+## Insights, comments and reactions {#insights-comments-and-reactions}
 
-On a paid Drive plan, links to your screenshots and recordings come with full [Insights](/use/captures/insights): views, viewers, how much of a recording each person watched and where they stopped, plus comments and reactions, all switched on for you.
+On a paid Drive plan, links to your screenshots and recordings come with full [Insights](/use/captures/insights): views, viewers, how much of a recording each person watched and where they stopped, plus comments and reactions. We switch them all on for you.
 
 Insights, comments and reactions only work on a paid plan. New links on the Free plan start with them off, in the desktop app and on drive.hippius.com, and turning one on shows an upgrade prompt. If you move from a paid plan to Free, your links stop counting views and taking comments and reactions, and what they already collected stays in their Insights as totals: how many times a link was opened and by how many people. See [Where the switches start](/use/captures/insights#where-the-switches-start).
 
-## Storage
+## Storage {#storage}
 
 A capture is a file, so it counts toward your storage like any other: 10 GB on the Free plan, or your paid plan's size. Its share link keeps a separate encrypted copy, and that copy counts too, so a shared capture uses about twice its size until you turn the link off or it expires (see [Share links for captures](/use/captures/share-links#storage)). A capture in Trash still uses storage until it's deleted forever.
 
