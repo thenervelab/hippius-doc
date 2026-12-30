@@ -3,18 +3,18 @@ id: insights
 title: Link insights
 sidebar_label: Link insights
 slug: /use/drive/web/insights
-description: See who opened a share link from Hippius Drive on the web (drive.hippius.com), how long they spent and how far they read or watched, export the numbers as CSV, check NDA acceptances, change the link's settings and get emails when links are opened.
+description: Find out who opened a link you shared from the Hippius Drive web app (drive.hippius.com) and how far they read or watched. Export the numbers as CSV, check NDA acceptances, change the link's settings and get emails when links are opened.
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
 
-You sent a proposal. Did they open it, did they read past page two, did they come back? A link's insights page answers that. It shows views, who viewed, how far people got, comments and reactions, and it's where you change the link's settings.
+You sent a proposal. Did they open it, did they read past page two, did they come back? A link's insights page in the Hippius Drive web app at drive.hippius.com tells you who viewed it and how far they got, and it's where you change the link's settings.
 
 ## Before you start {#before-you-start}
 
-- You're signed in at [drive.hippius.com](https://drive.hippius.com). Names, emails and comments are end-to-end encrypted with the link's key, so unlock your Drive with your unlock password {/* link-todo: /use/drive/web/unlock-password */} to read them.
-- Insights need a paid Drive plan (Starter or higher) to count views and show who viewed. On the Free plan the **Insights** switch starts off and can't be turned on. A link that still counts views shows its totals, and the rest is a blurred sample.
-- The link counts views only while its **Insights** switch is on. On a paid plan it starts on for PDF, Word and PowerPoint files, screenshots, recordings and folder links. See [Count views, comments and reactions](/use/drive/web/share-links#views-comments-and-reactions).
+- You're signed in at [drive.hippius.com](https://drive.hippius.com). We end-to-end encrypt names, emails and comments with the link's key, so unlock your Drive with your unlock password {/* link-todo: /use/drive/web/unlock-password */} to read them.
+- We count views and show who viewed on paid Drive plans (Starter and higher). On the Free plan the **Insights** switch starts off and can't be turned on. A link that still counts views shows you its totals, and the rest is a blurred sample.
+- A link counts views only while its **Insights** switch is on. On a paid plan it starts on for PDF, Word and PowerPoint files, screenshots, recordings and folder links. See [Count views, comments and reactions](/use/drive/web/share-links#views-comments-and-reactions).
 
 ## Open a link's insights {#open-insights}
 
@@ -34,7 +34,7 @@ The top of the page shows **Views**, **Unique viewers**, **Watch time** (for a v
 
 Below that:
 
-- **How far people got.** For a video, where people stopped watching. For a PDF, Word document or PowerPoint presentation that people read in the browser, **Where people stopped** (how many viewers reached each page) and **Time per page**, so you can tell whether they reached the pricing on page 9. Pages are counted while people read on the share page, not in a copy they download.
+- **How far people got.** For a video, where people stopped watching. For a PDF, Word document or PowerPoint presentation that people read in the browser, **Where people stopped** (how many viewers reached each page) and **Time per page**, so you can tell whether they reached the pricing on page 9. We count pages while people read on the share page, not in a copy they download.
 - **Viewers.** Everyone who opened the link, with their last visit, number of visits, time spent and how much they saw. Sort by **Last visit**, **Visits**, **Time spent**, **Seen** or **Engaged first**. A viewer is marked Engaged when they saw at least 80% of the pages (or of the video), or came back for a second visit. A check mark means the viewer confirmed their email with a code; an **NDA** mark means they accepted the link's NDA. Open a viewer to see each visit and their time on each page.
 - **People.** On a file with [links per person](/use/drive/web/share-links#links-per-person), who opened their own link. You can revoke one person's link here.
 - **Comments** and reaction totals. See [Comments](#comments).
@@ -65,18 +65,18 @@ If the link asks people to accept an NDA, press **NDA** at the top of the page. 
 
 ## Export to a spreadsheet {#export}
 
-Press **Export CSV** at the top of the page. You get one row per viewer with their visits, last view, how much of a video they watched and the pages they saw. The file is made in your browser, so names never pass through our servers in the clear, and it opens in Excel, Numbers or Google Sheets.
+Press **Export CSV** at the top of the page. You get one row per viewer with their visits, last view, how much of a video they watched and the pages they saw. Your browser makes the file, so we never see the names in it, and it opens in Excel, Numbers or Google Sheets.
 
 ## Insights for folder links {#folder-links}
 
-A folder link counts which files in the folder were opened, how often and by how many people. Its panel shows **Views**, **Viewers** and **Files**, with tabs **Files** and **People** (who opened what), plus **NDA** when the link asks for one. The panel has its own **Export CSV**. The panel's **Insights** switch turns counting on or off for that link. People who open a folder link that counts views see a short note saying so. Folder links don't take comments or reactions.
+See which files in a shared folder get opened, how often and by how many people. Its panel shows **Views**, **Viewers** and **Files**, with tabs **Files** and **People** (who opened what), plus **NDA** when the link asks for one. The panel has its own **Export CSV**. The panel's **Insights** switch turns counting on or off for that link. People who open a folder link that counts views see a short note saying so. Folder links don't take comments or reactions.
 
 ## Know when someone opens a link {#link-activity}
 
 - The bell at the top of the page lists new activity on your links. Open an item to go to its insights.
 - **Email me when any link is first opened** in the share dialog sends one email the first time someone other than you opens each link.
 - For a link that counts views, **Emails about this link** in the share dialog, or in **Link settings** on its insights page, chooses **Every visit**, **First visit** or **None** for that link alone. **None** also stops emails about its comments.
-- More emails (New comments, Return visits, NDA accepted, Refused viewers, and a daily or weekly summary) are in Settings, under Notifications {/* link-todo: /use/drive/web/settings */}. Emails never include what a comment says.
+- More emails (New comments, Return visits, NDA accepted, Refused viewers, and a daily or weekly summary) are in Settings, under Notifications {/* link-todo: /use/drive/web/settings */}. We never put what a comment says in an email.
 
 Accounts that sign in with an access key have no email address, so they can't get link emails.
 
