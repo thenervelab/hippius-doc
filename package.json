@@ -24,7 +24,7 @@
     "@radix-ui/react-accordion": "^1.2.11",
     "autoprefixer": "^10.4.21",
     "clsx": "^2.0.0",
-    "cva": "^1.0.0-beta.3",
+    "cva": "^1.0.0-beta.8",
     "docusaurus-theme-github-codeblock": "^2.0.2",
     "plugin-content-docs": "link:@docusaurus/plugin-content-docs",
     "postcss": "^8.5.23",
