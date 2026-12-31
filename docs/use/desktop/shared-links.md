@@ -1,371 +1,228 @@
 ---
 id: shared-links
-title: Shared Links
-sidebar_label: Shared Links
+title: Share files with a link
+sidebar_label: Share links
 slug: /use/desktop/shared-links
-description: Share any file as a public or password-protected link from the Hippius desktop app, including straight from macOS Finder, set its rules (end date, view only, PDF watermark, NDA), see who opened it, get notified of new views, and manage your links from the Shared Links page.
+description: Share a file or folder from the Hippius Drive desktop app with a link that anyone can open, choose when it expires, add a password or rules, see who opened it, and turn links off again.
 ---
 
-import Ordered from '@site/src/components/Ordered';
-import Unordered from '@site/src/components/Unordered';
-import BgStyledText from '@site/src/components/BgStyledText';
-import BgStyledIconWithText from '@site/src/components/BgStyledIconWithText';
 import Screenshot from '@site/src/components/Screenshot';
 
-## Introduction
+A share link lets anyone open a file or folder in their browser, no Hippius account needed. You choose when the link expires and whether it needs a password. On a paid plan you can also add rules, such as view only or an NDA, and see who opened it.
 
-With Hippius you can share a file as a link that anyone can open in a browser, with no Hippius account needed. Depending on the file, they can preview it right on the page or download it to their device. Your links can be **public** (anyone with the link) or **password-protected**.
+Links open in Hippius Drive on the web (drive.hippius.com). Every link you make is listed on the **Shared** page, on the **Shared links** tab, where you can copy it again, change when it expires, or turn it off.
 
-To share a file, right click it in the desktop app and choose **Share via link**. We create a secure encrypted copy and generate a shareable URL, then copy it to your clipboard for you. On macOS you can also share straight from Finder: just right click any file or folder and choose **Share with Hippius**.
+Screenshots and recordings get a link of their own. See [Share links for captures](/use/captures/share-links).
 
-After sharing, all your active links are tracked on the **Shared Links** page. Open it with the <BgStyledText>Shared Links</BgStyledText> button in the top right of the <BgStyledIconWithText text="Drive" icon="Category" /> view header. From there you can copy a link again, change when it expires, see who opened it, revoke it, and see a history of ended shares.
+<Screenshot src="/img/desktop/shared-links-overview.png" alt="The Shared links tab: a Your links table with each link's name, address, an Insights button, views, comments, when it was created and when it expires, and a History list below" dark raw />
 
-Screenshots and recordings get a link automatically, and those links show up here too. See [Share links for captures](/use/captures/share-links).
-
-:::tip Two ways to share
-You can share from the **Drive view** inside the app, or, on macOS, right from **Finder**. Just right click any file or folder and choose **Share with Hippius**. See [Share from Finder](/use/desktop/share-from-finder).
+:::tip A link or a shared drive?
+A share link gives anyone who has it a view of one file or folder, no account needed. To work in the same files with other people, each signed in with a role (Viewer, Editor or Manager), share a drive instead. See [Shared drives](/use/desktop/shared-drives).
 :::
 
-<Screenshot src="/img/desktop/shared-links-overview.png" alt="Shared Links page overview" dark />
+## Before you start {#before-you-start}
 
-:::tip Links or a shared drive?
-A share link is a read only copy for anyone, no account needed. If you want people to sign in and keep working in the same files with you, with Viewer, Editor or Manager access, that is a Hippius shared drive. See [Shared Drives](/use/desktop/shared-drives).
+- You're signed in to the desktop app.
+- You have room in your storage. A file link uploads a new encrypted copy of the file, and that copy counts toward your storage. If you're full, the app tells you so instead of making the link. See [Storage & Plan](/use/desktop/billing).
+- Making a link, setting a password and choosing an expiry work on every plan, Free included. Rules (view only, watermark, NDA, ask for email, allow list, links per person), insights, comments and reactions need a paid Drive plan (Starter or higher).
+- Some actions need your Drive unlocked, such as copying a link the app has to unlock first, or turning on **Ask for email**. The app asks for your unlock password when it needs it.
+
+## Share a file or folder with a link {#creating-a-share}
+
+1. In **My Drive** (or any drive), find the file or folder.
+2. Right-click it, or open the menu (⋮) on its row. Choose **Share**, then **Share via link**. (When **Share via link** is the only share item, it's in the menu directly.)
+3. The **Share link** dialog opens (**Share folder link** for a folder). Under **Expires**, choose **Never**, **1 day**, **7 days** or **30 days**. A new link starts on **1 day**.
+4. To lock the link, turn on **Require a password** (see [Add a password](#requiring-a-password)).
+5. Choose the switches you want, if the dialog offers them: **Insights**, **Comments**, **Reactions**, and **Show a preview in chats** for pictures and videos.
+6. Press **Create share link**. The dialog shows "Encrypting…", "Uploading…" and "Finishing up…" while it works.
+
+You're done when the dialog shows the link in a field with **Open in browser** and **Copy link**. The link is already copied to your clipboard, and it works straight away. Press **Done** to close the dialog.
+
+<Screenshot src="/img/desktop/shared-links/share-link-made.png" alt="The Share link dialog after a link is made: the link in a field with open and copy buttons, Expires choices Never, 1 day, 7 days and 30 days, switches for Insights, Comments and Reactions, More settings, Revoke share and Done" dark raw />
+
+After the link is made, the same dialog also shows the expiry and switches, **More settings** (the link's rules, links per person and emails), and **Revoke share**.
+
+If the file or folder already has a live link, **Share via link** first shows "This file already has a link" (or "This folder already has a link"), with the link, **View insights**, **Create a new link** and **Manage in Shared Links**. **Create a new link** makes a separate link; the one you already have keeps working.
+
+**Copy link** in a file's menu copies a link the file already has. It never makes a new one.
+
+### Links the app makes for you
+
+Some links are made in one press, without the dialog: **Copy link** on a recent upload in the menu bar (tray) panel, **Create link** in a capture's Insights on the Captures page, and links made after a screenshot or recording. These are public and last as long as **Links expire after** says, in **Settings**, **General**, **Files and links**: **1 day**, **7 days**, **30 days** (the default) or **Never**. This setting does not change the **Share link** dialog, which starts on **1 day**.
+
+### Add a password {#requiring-a-password}
+
+Turn on **Require a password** before you press **Create share link**. The app fills in a strong password for you, and you can change it. It needs at least 8 characters. Press **Copy password** to copy it.
+
+:::warning Copy the password now
+We show the password once, in this dialog. We don't keep it, so nobody can recover or change it later. Send it to the person separately from the link, for example in a different app. If you lose it, revoke the link and make a new one.
 :::
 
-## How Sharing Works
+The **Show a preview in chats** switch is only in the dialog where you make the link, before and right after you press **Create share link**. Once you close that dialog, the only way to remove the preview is to revoke the link.
 
-### Every file on Hippius is encrypted
+A password link never gets a chat preview, can't have comments (they could only be read on the link's page), and can't have an NDA.
 
-All your files are encrypted end to end on your device before they are uploaded to the Hippius network. Nobody else can read what's in them, because nobody else has your key. A share link does keep a few details in plain text so its page can show them: the file's name, type and size, plus a small preview picture when [chat previews](/use/captures/share-links#a-preview-when-you-paste-the-link-in-a-chat) are on.
+### Share a folder {#sharing-a-folder}
 
-### How the desktop creates a share
+Choose **Share via link** on a folder to share everything in it. Expiry and password work the same way as for a file.
 
-The desktop app has a key advantage over the console when it comes to sharing: your synced files are already stored as plaintext on your local device. The sync engine encrypts them on the way up to Hippius, but on disk you have the originals. This means the desktop can create a share without needing to download and decrypt anything first.
-
-When you right click a file and choose **Share via link**, the desktop:
-
-<Ordered>
-  <li><strong>Reads the local plaintext file</strong> from your sync folder directly. No download or decryption step needed.</li>
-  <li><strong>Generates a fresh share key</strong>, a random 32-byte key unique to this one share. This key is completely independent from your folder key.</li>
-  <li><strong>Encrypts the file with the share key</strong> using XChaCha20-Poly1305, then uploads the newly encrypted copy to Hippius as a separate object. This is independent of your regular sync copy.</li>
-  <li><strong>Builds the recipient URL</strong>: <code>https://console.hippius.com/share/&lt;token&gt;#k=&lt;share_key&gt;</code>. The key is in the <code>#</code> fragment, and browsers never transmit fragments to servers, so we never see the key.</li>
-  <li><strong>Shows the link in a modal</strong> and copies it to your clipboard automatically. The modal also shows when the link expires (for example, <em>Expires in 1d</em>). The link is live immediately.</li>
-</Ordered>
-
-The server stores the encrypted copy and returns a share token. It never learns the decryption key, so it can't read the file, though it does see the file's name, type and size.
-
-A file that isn't on this computer, such as one in a drive you haven't synced here, can be shared too. The app downloads and decrypts it first, then follows the same steps.
-
-<Screenshot src="/img/desktop/shared-links-create.png" alt="Share creation dialog" dark />
-
-:::info Why is sharing fast on desktop?
-The desktop reads your local file directly with no download required. For most files this means the entire share process is as fast as your upload connection allows, with no extra round trip to fetch the file first.
+:::info A folder link shows the folder as it is now
+"Recipients can browse the folder and download files. The link always shows the current contents." Anything you add later is visible to everyone who has the link. If you want a fixed set, share single files instead.
 :::
 
-### What this means in practice
+A link to a folder in your drives uploads nothing, so it uses no extra storage. A folder from outside your drives (shared from Finder or your file manager) is uploaded as a copy: later changes don't reach the link, and we remove the copy when the link expires or you revoke it.
 
-<Unordered>
-  <li>Your original folder key stays private. Only the share key is used for the share upload.</li>
-  <li>Revoking a share deletes the encrypted copy, and its storage comes back within a few minutes.</li>
-  <li>Sharing the same file twice creates two independent copies, each with its own key.</li>
-  <li>Deleting a file does not end the links made from it. Each link is its own encrypted copy, so it keeps working until you revoke it or it expires. The delete confirmation reminds you of this.</li>
-  <li>The server can never read the file's contents, even while serving it to recipients. Only the name, type and size are stored in plain text.</li>
-</Unordered>
-
-## Before You Share
-
-<Unordered>
-  <li><strong>The file doesn't have to be synced here.</strong> You can share any file in your drives, including one that only lives on Hippius. For files outside your drives, use <a href="/use/desktop/share-from-finder">Share from Finder</a> on macOS.</li>
-  <li><strong>You need room in your storage.</strong> Sharing a file uploads a new encrypted copy of it, and that copy counts toward your storage. The app checks before the upload starts, and if you're at your plan's limit it tells you instead of creating the link. Free up some space or upgrade, then try again.</li>
-</Unordered>
-
-## Creating a Share
-
-<Ordered>
-  <li>In the <BgStyledIconWithText text="Drive" icon="Category" /> view, find the file you want to share.</li>
-  <li>Right click the file (or click the <BgStyledText>⋮</BgStyledText> menu on its row) and choose <BgStyledText>Share via link</BgStyledText>.</li>
-  <li>Choose who can open it (<strong>Anyone with the link</strong> or <strong>Password protected</strong>) and when the link should expire. Both are described below.</li>
-  <li>The share dialog runs the encrypt and upload steps automatically, showing <em>Encrypting and uploading…</em> while it works. You can press <BgStyledText>Cancel</BgStyledText> to stop before it finishes.</li>
-  <li>When complete, the share URL is shown in the modal and copied to your clipboard automatically. Below it are the link's rules, where you decide what people can do with it (see <a href="#control-what-people-can-do">Control What People Can Do</a>).</li>
-  <li>Use the copy icon next to the URL to copy it again, <BgStyledText>Open in browser</BgStyledText> to preview the recipient page, or <BgStyledText>Revoke share</BgStyledText> to cancel the link right away. Click <BgStyledText>Done</BgStyledText> to close the dialog.</li>
-</Ordered>
-
-The link is live immediately. Anyone you send it to can download the file right away.
-
-When the link will count views, the dialog also offers **Email me when any link is first opened** under **Secure link**. It is one switch for your whole account, not just this link, and it is the same as First views in [Settings, Notifications](/use/desktop/settings#emails-about-your-links). See [Get emails about your links](#link-emails). Next to it, **Emails about this link** lets you choose the emails for just this link.
-
-### Choosing an expiry
-
-A link you create yourself gets an expiry, chosen before you create it:
-
-| Option | The link stops working |
-|---|---|
-| **24 hours** | One day after you create it. |
-| **7 days** | One week after you create it. |
-| **30 days** | One month after you create it. |
-| **Until I revoke it** | Never on its own. It stays live until you revoke it. |
-
-Once a file link exists, you can also end it on a day you choose (see [Choose the day a link ends](#choose-the-day-a-link-ends)).
-
-:::info Links made for screenshots and recordings
-A [screenshot or screen recording](/use/captures) gets its share link automatically, the moment it is saved. That link is public and keeps working until you turn it off, so it is ready to paste straight away. It is listed in Shared Links with your other links, and you revoke it the same way. You can stop these links being made by turning off **Copy a share link after capture** in [Settings](/use/desktop/settings#screenshots--recording). See [Share links for captures](/use/captures/share-links).
-:::
-
-### Requiring a password
-
-Pick <BgStyledText>Password protected</BgStyledText> instead of **Anyone with the link** to lock the link. The app fills in a strong password for you, which you can change. Recipients are asked for it before they see anything, and it must be at least 8 characters. A password link never gets a chat preview, since the preview would show what the password protects.
-
-:::warning Send the password separately
-Send it through a different channel to the link itself. It cannot be recovered or changed later. If you lose it, revoke the share and create a new one.
-:::
-
-The same choices appear when you [share from Finder](/use/desktop/share-from-finder) on macOS.
-
-### Sharing a folder
-
-Right click a **folder** instead of a file and choose <BgStyledText>Share via link</BgStyledText> to share the whole thing. Expiry and password work the same way. Once the link exists you can also ask viewers for their email or have them accept an NDA (see [Control What People Can Do](#control-what-people-can-do)).
-
-:::info A folder link is live, not a snapshot
-Recipients always see the folder's **current** contents, so anything you add later becomes visible to everyone holding the link. Share files individually if you want a fixed set.
-:::
+Recipients can browse subfolders, preview files, download one file, or download the whole folder as a zip.
 
 :::warning Replace old folder links
-Folder links made now open only the folder you shared. Older ones carry your drive's key, and anyone who has the link holds that key, even after it stops working. On the Shared Links page they have an **Old link** badge. Choose <BgStyledText>Reshare with a safer link</BgStyledText> from the row's menu: the app makes a new link to the same folder and turns the old one off. Send the new link instead.
+Older folder links carry your drive's key, so anyone who ever had one keeps that key, even after the link stops working. A new folder link opens only that folder's files. On the **Shared links** tab they have an **Old link** badge. Choose **Reshare with a safer link** in the row's menu: the app makes a new link to the same folder and turns the old one off. Send the new link instead.
 :::
 
-Recipients can browse subfolders, search by name, preview files, download any single file, or download the whole folder as a zip. They do not need a Hippius account.
+## Control what people can do {#control-what-people-can-do}
 
-To share a file that isn't in a synced folder, use [Share from Finder](/use/desktop/share-from-finder) on macOS.
+A file link can do more than hand over the file. You can let people look without taking a copy, put their email on every page of a PDF, ask them to accept your terms first, and pick the day the link stops working. These are the link's rules.
 
-## Control What People Can Do {#control-what-people-can-do}
+To find them, press **More settings** in the **Share link** dialog once the link is made (the back arrow returns you). Later, open the link's Insights and press the gear at the top (**Link settings**). Each rule says whether it's on. Click one to change it. Changes apply straight away and the link stays the same, so there's nothing to send again.
 
-Sending a contract, a pitch deck or a draft that isn't final? A file link can do more than hand over the file. You can let people look without taking a copy, put their email on every page of a PDF, ask them to agree to your terms first, and pick the day the link stops working. These are the link's rules.
+Most rules are for file links. A folder link has an expiry, a password if you set one when you made it, and the rules for asking for an email, the allow list and an NDA, behind the gear in its Insights.
 
-You'll find them in the **Share via link** dialog once the link is made, and later in the link's Insights, behind the gear at the top of the panel (**Link settings**). Each rule says whether it's on and what it does for this link. Click one to change it, and the back arrow takes you to the list again. Changes apply straight away and the link stays the same, so there's nothing to send again.
-
-Most rules are for file links. A folder link has an expiry you can change from its menu (see [Change the expiry](#change-the-expiry)), a password if you set one when you made it, and the rules for asking for an email, the allow list and an NDA, which you'll find behind the gear in its Insights. View only, the watermark and links per person are for file links. The rules work the same way as in the console, which has [more about each one](/use/console/shared-links).
+The rules need a paid Drive plan. On the Free plan a rule shows an upgrade prompt instead. You can turn a rule off on any plan.
 
 ### Choose the day a link ends {#choose-the-day-a-link-ends}
 
-A file link's **Expiry** rule offers **24 hours**, **7 days**, **30 days** and **Until I revoke it**, and also **On a date**. Pick a day and the link works until the end of that day, on this computer's clock. The day can be from 2 hours to a year away. For anything longer, choose **Until I revoke it**.
+A file link's **Expiry** rule offers **24 hours**, **7 days**, **30 days**, **Until I revoke it** and **On a date**. Pick a day and the link works until the end of that day, on this computer's clock. The day can be from 2 hours to a year away. For anything longer, choose **Until I revoke it**.
 
-A new link starts with one of the four choices, so to end it on a set date, make the link, then open its **Expiry** rule in the same dialog and choose **On a date**.
+### Make a link view only {#make-a-link-view-only}
 
-### Make a link view only
-
-Open the **Download** rule and turn off **Allow download**. People can still open the file in their browser, but the Download buttons are gone. View only discourages copying but can't prevent it: the viewer's browser holds the whole file to show it, and anyone can take a screenshot. Unless you've set the watermark yourself, a PDF on a view only link also gets the watermark.
+Open the **Download** rule and turn off **Allow download**. People can still open the file in their browser, but the download buttons are gone. View only discourages copying but can't prevent it: the viewer's browser holds the file to show it, and anyone can take a screenshot. Unless you've set the watermark yourself, a PDF on a view only link also gets the watermark.
 
 ### Put a watermark on a PDF
 
-The **Watermark** rule writes each viewer's email and the date across every page of a shared PDF, on the share page, so a screenshot carries it too. When the viewer isn't signed in to Hippius in that browser, it reads *Viewed* and the date. It has its own switch, so a PDF can carry a watermark and still be downloadable, or be view only without one. Watermarks are for PDFs only. The [console's Shared Links page](/use/console/shared-links) has more about what viewers see.
+The **Watermark** rule writes each viewer's email and the date across every page of a shared PDF, so a screenshot carries it too. When the viewer isn't known, it reads *Viewed* and the date. Watermarks are for PDFs only.
 
-### Ask people to accept an NDA
+### Ask people to accept an NDA {#ask-people-to-accept-an-nda}
 
-Open the **NDA** rule, turn on **Ask to accept an NDA**, write or paste your terms and click <BgStyledText>Save</BgStyledText>. Anyone who opens the link then reads your text first, ticks that they agree, and can type their name as a signature before the file opens. You can change the text or turn the NDA off at any time.
+Open the **NDA** rule, turn on **Ask to accept an NDA**, write or paste your terms and press **Save**. Anyone who opens the link reads your text first, ticks that they agree, and can type their name before the file opens.
 
-Wrote an NDA you'll use again? Under the text box, <BgStyledText>Save to my NDAs</BgStyledText> keeps it in your account, so every device you use can pick it. To fill the box from one, choose <BgStyledText>Choose a saved NDA</BgStyledText>. The same menu has <BgStyledText>Manage saved NDAs</BgStyledText>, where you can rename or delete them. Picking a saved NDA only fills in the box. The link keeps its own copy of the text, so changing or deleting a saved NDA later never changes a link that already uses it. NDA templates are in the console, so to use one, copy its text from there and paste it here.
+**Save to my NDAs** keeps the text in your account for next time; **Choose a saved NDA** fills the box from one, and **Manage saved NDAs** renames or deletes them. The link keeps its own copy of the text, so changing a saved NDA later never changes a link that already uses it.
 
-To see who accepted, open the link's Insights and choose the **NDA** tab. It lists each acceptance with the name the person typed (or the name they commented under) and when they accepted. An acceptance of text you've since changed says **Earlier text**.
+To see who accepted, open the link's Insights and choose the **NDA** tab. An acceptance of text you've since changed says **Earlier text**. **Export** saves every acceptance as a CSV file, and **Record** on a row saves one acceptance as a text file with the full text and its SHA-256 fingerprint. Export before the link expires: after that, acceptances can't be listed.
 
-<Unordered>
-  <li><BgStyledText>Export</BgStyledText> saves every acceptance as a CSV file.</li>
-  <li><BgStyledText>Record</BgStyledText> on a row saves that acceptance as a text file: the file name, the signer's name, when they accepted (in UTC), and the full text they agreed to with its SHA-256 fingerprint.</li>
-</Unordered>
-
-The app asks where to save both, and makes them on this computer, so names and your text never reach our servers in the clear. Export before the link expires: after that, acceptances can't be listed.
-
-Your text is end-to-end encrypted with the link's key, so Hippius can't read it. Agreeing needs no account, and a typed name isn't checked, so an acceptance shows that someone with the link agreed, not who they are. A link with a password can't have an NDA. The [console's Shared Links page](/use/console/shared-links) has more, including the templates and what viewers see.
+Your text is encrypted with the link's key, so we can't read it. A typed name isn't checked, so an acceptance shows that someone with the link agreed, not who they are.
 
 ### Ask for an email {#ask-for-an-email}
 
-Turn on **Ask for email** and people must confirm an email address before the link opens. They type it, we mail them a code, and they enter it. That way you know who opened your link, and a PDF watermark shows their email. It works on file links and folder links. You need your Drive unlocked to turn it on.
+Turn on **Ask for email** and people must confirm an email address before the link opens: they type it, we email them a code, and they enter it. A PDF watermark then shows their email. It works on file and folder links, and needs your Drive unlocked to turn on.
 
 ### Choose who can get in {#allow-list}
 
-The **Allow list** rule decides which email addresses may open the link. Add emails or whole domains to **Only allow**, and anyone else is turned away. Add some to **Block** to keep specific people out. A domain such as `company.com` covers everyone at that company. With nobody in **Only allow**, anyone who confirms an email can open the link. Saving the lists turns on Ask for email for you.
+The **Allow list** rule decides which email addresses may open the link. Add emails or whole domains (such as `company.com`) to **Only allow**, and anyone else is turned away. Add some to **Block** to keep specific people out. Saving the lists turns on **Ask for email** for you.
 
 ### Give each person their own link {#links-per-person}
 
-Under a file's link, **Links per person** lets you type one or more names or emails, and each person gets a link of their own to the same file. You can copy one, copy them all, open one in your mail app, or revoke a single person's link while the others keep working. Hippius never sends these links, so you choose how to share them. Links already made stay listed on every plan, but making new ones needs a paid Drive plan.
+Under **More settings**, **Links per person** lets you type names or emails, and each person gets their own link to the same file. You can copy one, copy them all, or revoke one person's link while the others keep working. We never send these links; you choose how to share them.
 
-### Plans
+## Manage your links {#manage-your-links}
 
-Making links, setting a password and changing the expiry work on every plan. View only, the watermark, the NDA, asking for an email, the allow list and links per person need a paid Drive plan. On the Free plan the rule shows an upgrade prompt instead, and you can always turn a rule off on any plan.
+Open **Shared** in the sidebar, then the **Shared links** tab. **Your links** lists every live link on your account, including links made on another computer or in the browser. Press the refresh button to read the list again.
 
-## Active Shares
+Open a row's menu for these actions:
 
-The Active Shares table shows every share currently live on your account, refreshed from the server every few seconds. It includes shares created from any device or the console, not just this desktop install.
+- **Copy link** copies the full link. A link made on another device may not be copyable here ("The link can only be copied from the device that created it."). A password link still needs the password you set.
+- **Change expiry**: **Never**, **1 day**, **7 days** or **30 days**. The new expiry applies straight away ("Link expiry updated", or "Link will stay active until you revoke it" for **Never**), and the link stays the same. To end a file link on a set day, use its [Expiry rule](#choose-the-day-a-link-ends).
+- **Revoke** turns the link off (see [Turn off a link](#turn-off-a-link)).
 
-Every row shows the file's real name, wherever the link was made. A folder link shows the folder's name, with the part of the drive it opens underneath.
+A folder link whose folder is in Trash shows **Paused**: it's off while the folder is in Trash.
 
-### Copy link
+### History
 
-Click <BgStyledText>Copy link</BgStyledText> from the row's action menu to copy the full recipient URL to your clipboard.
+**History** lists links that ended on this computer, marked **Expired**, **Revoked** or **Revoked elsewhere** (revoked from another device or the browser). To tidy it, choose **Remove from history** in a row's menu, or press **Clear all**, then **Clear history** in "Clear all share history?". This only removes the entries from this computer; the links have already ended.
 
-The share URL includes the encryption key. The app keeps the keys of links made on this computer, and fetches the keys of file links you made elsewhere (another computer or the console) from your account, so you can usually copy any file link from here. A link it can't rebuild, such as some older links, or a folder link made on another device, has Copy link greyed out with a note saying so. For a password link, the copied link still needs the password you set when you made it.
+<Screenshot src="/img/desktop/shared-links-history.png" alt="The History list on the Shared links tab: ended links marked Expired, Revoked or Revoked elsewhere, with a Clear all button" dark raw />
 
-### Change the expiry {#change-the-expiry}
+## Turn off a link {#turn-off-a-link}
 
-A live link's menu offers <BgStyledText>Expire in 24 hours</BgStyledText>, <BgStyledText>Expire in 7 days</BgStyledText>, <BgStyledText>Expire in 30 days</BgStyledText> and <BgStyledText>Never expire</BgStyledText>. Pick one and the new expiry applies straight away. The link itself stays the same, so there's nothing to send again. To end a file link on a particular day instead, use its **Expiry** rule (see [Choose the day a link ends](#choose-the-day-a-link-ends)). A password can't be changed: to use a different one, revoke the link and create a new one.
+1. On **Shared**, **Shared links**, open the link's menu and choose **Revoke**. (Or press **Revoke share** in the link's dialog.)
+2. In "Revoke this link?", press **Revoke link**.
 
-### Revoke
+You're done when you see "Share link revoked" and the link moves to **History** as **Revoked**. Anyone with the link loses access at once, and you can't undo it. We delete the encrypted copy, and the storage comes back within a few minutes.
 
-Click <BgStyledText>Revoke</BgStyledText> from the row's action menu to permanently invalidate a share. Revoke works from any device, even if the share was created elsewhere.
+You can revoke links made on any device. To stop a single person's link from [Links per person](#links-per-person), revoke just that one.
 
-A confirmation dialog appears first. When you confirm:
+To remove a link's chat preview, turn off **Show a preview in chats** before you close the dialog you made the link in. After that, revoke the link and make a new one with the switch off.
 
-<Unordered>
-  <li>The link stops working immediately for anyone who has it.</li>
-  <li>The encrypted copy on Hippius is deleted, and the space comes back within a few minutes.</li>
-  <li>The row moves to History as "Revoked."</li>
-  <li>This cannot be undone.</li>
-</Unordered>
+### Deleting a file does not turn off its links
 
-:::warning Revoking is immediate and permanent
-There is no grace period. Anyone with the link loses access the moment you confirm the revoke.
-:::
+Each file link is its own encrypted copy, so it keeps working after you delete or replace the original, until you revoke it or it expires. Moving a file to Trash asks nothing. When you delete forever, the confirmation reminds you: "Share links made from it keep working. Turn them off in Shared Links." When you delete a screenshot or recording forever, the confirmation has **Also turn off its links**, ticked, to revoke them at the same time. See [Captures](/use/captures/share-links).
 
-### Shares from other devices
+## What recipients see {#what-recipients-see}
 
-Links you made on another computer or in the console are listed here too, by name. You can revoke them and change their expiry from this computer, and copy most file links (see [Copy link](#copy-link)).
+The link opens a page in Hippius Drive on the web, in the recipient's browser, for example `https://drive.hippius.com/share/...` for a file or `https://drive.hippius.com/share/folder/...` for a folder. No Hippius account is needed.
 
-## Share History
+The decryption key is the part of the link after the `#`. Browsers never send that part to a server, so we never see the key. Send the whole link.
 
-The History section records shares that have ended, whether expired or revoked.
+- A password link shows "This link is password protected" and asks for the password.
+- A link with an NDA shows "Review and accept to continue"; the person accepts and presses **Accept and Open**.
+- Common file types (images, videos, PDFs and many documents) preview on the page. Other files show a download card. A **Download** button is there unless you made the link [view only](#make-a-link-view-only).
+- A link that has expired or been revoked shows "This link is no longer available" and "Ask the person who shared it for a new link."
 
-<Screenshot src="/img/desktop/shared-links-history.png" alt="Share history section" dark />
+The page is the same whichever app made the link. See [What recipients see](/use/drive/web/share-links#what-recipients-see).
 
-### How history is captured
+## Views, comments and reactions {#views-comments-and-reactions}
 
-Every time the active shares list is fetched, the app compares it against the previous snapshot. Any share token that was present before but is now gone is classified and saved to history:
+With **Insights** on, you can see how many people opened a link and how much they saw. **Comments** and **Reactions** let people respond under it. These switches are in the **Share link** dialog for each file you share, and need a paid Drive plan. On the Free plan, turning one on shows an upgrade prompt.
 
-| What happened                      | Recorded as                                                      |
-| ---------------------------------- | ---------------------------------------------------------------- |
-| Its expiry time had passed         | **Expired**                                                      |
-| It disappeared while still in date | **Revoked elsewhere** (another device or the console revoked it) |
-| You clicked Revoke on this device  | **Revoked**, recorded immediately at the moment you confirm      |
+Open a link's Insights from its row on the **Shared links** tab, or from Captures. They open in a panel with **Comments**, **Viewers** and **Reactions** tabs (plus **People**, **Pages** and **NDA** when they apply), and the link's rules behind the gear. A comment that tags you with `@` says **Mentioned you**. See [Insights, comments and reactions](/use/captures/insights).
 
-### Status badges
-
-| Badge                 | Meaning                                                   |
-| --------------------- | --------------------------------------------------------- |
-| **Revoked**           | You pressed Revoke on this device.                        |
-| **Revoked elsewhere** | The share was revoked from another device or the console. |
-| **Expired**           | The server's TTL elapsed.                                 |
-
-### Removing entries
-
-Click the three dot menu on any history row and choose <BgStyledText>Remove from history</BgStyledText> to delete that entry from local history. No confirmation is shown, the share is already ended and this only affects what you see here.
-
-### Clear all history
-
-Click <BgStyledText>Clear all history</BgStyledText> at the top of the History section to remove all local history entries at once. A confirmation dialog appears first. This does not affect any active shares.
-
-## What Recipients See
-
-When someone opens your share link, they land on a simple page in their browser. No Hippius account is needed. What they see depends on the link type and the file.
-
-**Password-protected links** ask for the password first. The recipient types in the password you sent them and the page unlocks. Without it, the file can't be opened, and we can't recover it for them either.
-
-**Preview.** For common file types, the file is shown right on the page so the recipient can view it without downloading:
-
-<Unordered>
-  <li><strong>Images, videos, and PDFs</strong> up to 100 MB preview inline, full-page.</li>
-  <li><strong>Documents</strong> preview inline too: Word documents (DOCX), presentations (PPTX), spreadsheets (XLSX, CSV), HTML, plain text, JSON, and Markdown.</li>
-  <li>Everything else, and any file too large to preview, shows a download card with the filename, size, and a <strong>Download</strong> button. Shared folders arrive as a <code>.zip</code>, so they always download rather than preview.</li>
-</Unordered>
-
-{/* TODO screenshot: the recipient share page previewing a file inline (an image or PDF) with the Download button.
-    Add static/img/desktop/shared-links-preview.png AND shared-links-preview-dark.png, then uncomment:
-    <Screenshot src="/img/desktop/shared-links-preview.png" alt="Recipient preview page with Download button" dark /> */}
-
-A **Download** option is there too, unless you've [made the link view only](#make-a-link-view-only). If you've [asked for an NDA](#ask-people-to-accept-an-nda), people accept it before the file opens. The file is decrypted directly in the recipient's browser: on modern browsers (Chrome, Edge, Firefox) the download streams straight to disk with no size limit; on older browsers it's buffered in memory up to 500 MB. The decryption key never reaches our servers.
-
-If the link has expired or been revoked, recipients see: _"This link has expired or been revoked."_ We don't say which, so no one can guess whether a token was ever valid.
-
-## Views, Comments and Reactions
-
-You can see how many people opened a link, and let people comment and react under it. The **Share via link** dialog has **Insights**, **Comments** and **Reactions** switches for each file you share, next to **Show a preview in chats** for pictures and videos. On a paid Drive plan they start on for screenshots and recordings, PDF, Word and PowerPoint files start with Insights on, and other files start with all three off. On the Free plan they start off and turning one on shows an upgrade prompt.
-
-<Screenshot src="/img/desktop/captures/share-dialog.png" alt="The desktop Share via link dialog with Show a preview in chats, Insights, Comments and Reactions switches" dark raw />
-
-Open a link's **Insights** from its row in Shared Links, or from Captures, to see how many people watched and read what they said. They open in a panel on the right, with Comments, Viewers and Reactions tabs, and the link's rules and switches behind the gear at the top. In Captures every screenshot and recording offers Insights, and one without a link yet can get one there with **Create link**. A comment that tags you with `@` says **Mentioned you**, and the **Mentions you** filter shows only those. See [Insights, comments and reactions](/use/captures/insights).
-
-**Viewers.** The **Viewers** tab lists everyone who opened the link, with how many visits they made, when they last came and how much they saw. On a paid plan, click a viewer to open their visits: their total time, a bar for each page of a document showing how long they spent there (pages they skipped are greyed out), and each visit, newest first, with its time and pages.
-
-**Documents.** For a PDF, Word document or PowerPoint presentation read in the browser, the **Pages** tab shows where people stopped reading and how long they spent on each page, and each viewer's row shows how many pages they saw.
-
-**Folder links.** Click <BgStyledText>Insights</BgStyledText> on a folder link's row to see which files in the folder were opened, how often and by how many people, how far people read each document and how long they spent on it. Folder links start with Insights off: turn them on behind the gear in the panel. This needs a paid Drive plan.
-
-**Export CSV.** Once a link has viewers listed, the <BgStyledText>Export CSV</BgStyledText> button at the top of its Insights saves who viewed, how often, when they last looked and how many pages they read. The app asks where to save the file, and it opens in Excel, Numbers or Google Sheets.
+- **Viewers** lists everyone who opened the link, with their visits and how much they saw. On a paid plan, click a viewer to see each visit.
+- **Pages** shows, for a PDF, Word document or PowerPoint, where people stopped reading and how long they spent on each page.
+- **Folder links** show which files in the folder were opened and how often. Folder links start with Insights off: turn them on behind the gear.
+- **Export CSV** saves who viewed, how often, when they last looked and how many pages they read.
 
 ### Get notified about new views {#link-activity}
 
-You don't have to keep checking. While the app is running, it looks at your file links every couple of minutes, and when one has new views you get a notification such as *3 new views on Series A deck.pdf*. It's one notification per link, never one per view, and when several links have news at once they're grouped, for example *7 new views on 5 links*. Click the notification to open that link's Insights.
+While the app is running, it checks your file links every couple of minutes and notifies you of new views, one notification per link, for example *3 new views on Series A deck.pdf*. When more than three links have new views at once, you get one notification for all of them. Click it to open that link's Insights. New views also appear under **Link activity** in the menu bar (tray) panel, with **See all** to open your links.
 
-New views also appear under **Link activity** in the menu bar (tray) panel, the latest three of them, with **See all** to open Shared Links, and in the app's notifications.
-
-Link notifications are on unless you turn them off: untick **Link activity** in [Settings, Notifications](/use/desktop/settings#notifications). When the app starts, it only notes where your counts stand, so you're not told again about views you've already had.
+To stop these, untick **Link activity** in [Settings, Notifications](/use/desktop/settings#notifications).
 
 ### Get emails about your links {#link-emails}
 
-Notifications only reach you while the app is open. Emails reach you anywhere. You choose them in [Settings, Notifications](/use/desktop/settings#emails-about-your-links), under **Emails about your links**. They are the same emails as in the console, so a change in one place applies in the other.
+Notifications only reach you while the app is open. Emails reach you anywhere. Choose them in **Settings**, **Notifications**, under **Emails about your links**: First views, Return visits, New comments, NDA accepted, Refused viewers and a Summary. What each one sends is in [Settings, Emails about your links](/use/desktop/settings#emails-about-your-links). They are the same emails as on drive.hippius.com, so a change in one place applies in the other.
 
-<Unordered>
-  <li><strong>First views</strong> sends an email when one of your links is opened for the first time.</li>
-  <li><strong>Return visits</strong> sends an email when people come back to a link a day or more later.</li>
-  <li><strong>New comments</strong> sends an email when people comment. Comments are encrypted, so it says how many, not what they say.</li>
-  <li><strong>NDA accepted</strong> sends an email when someone accepts the NDA on one of your links.</li>
-  <li><strong>Refused viewers</strong> sends an email when your allow list turns someone away, with a link to let them in.</li>
-  <li><strong>Summary</strong> is a round-up of views and comments across all your links: <strong>Weekly</strong>, <strong>Daily</strong> or <strong>Off</strong>.</li>
-</Unordered>
+The **Share link** dialog also has **Email me when any of my links is first opened**, shown while **Insights** is on. It's the same switch as **First views**, for your whole account.
 
-These switches are for your whole account. To change the emails for one file link, use **Emails about this link** in the share dialog, or in the link's **Link settings** behind the gear in its Insights. Choose **Every visit**, **First visit** or **None**. **None** also stops that link's comment, return visit, NDA and refused viewer emails. Every visit and First visit need Insights on for the link and First views on in Settings.
+To change the emails for one file link, use **Emails about this link** under **More settings**, or in the link's **Link settings**: **Every visit**, **First visit** or **None**. **None** also stops that link's comment, return visit, NDA and refused viewer emails. **Every visit** and **First visit** need Insights on for the link ("Turn on Insights to get these") and **First views** on in Settings ("Turn on First views in Settings to get these").
 
-If you signed in with an access key, your account has no email address, so there is nowhere to send these. The app tells you to sign in with Google or Apple instead.
+If you signed in with an access key, your account has no email address, so the app says "To get an email when your links are opened, sign in with Google or Apple."
 
-## Storage Usage
+## Storage used by links {#storage-usage}
 
-Every file link stores a separate encrypted copy of your file on Hippius. That copy:
+Every file link stores a separate encrypted copy of the file:
 
-<Unordered>
-  <li><strong>Counts toward your storage</strong>, on top of the file in your Drive. It's new data, encrypted with its own key, so it's never treated as a duplicate of the original. Sharing a 1 GB file uses another 1 GB while the link is live.</li>
-  <li><strong>Is independent of your sync copy</strong>, using a different key and living in a different location on the network. Deleting or replacing the original leaves the link showing the file as it was when you shared it.</li>
-  <li><strong>Is deleted when you revoke the link or it expires</strong>, and the space comes back within a few minutes. A link set to never expire keeps using space until you revoke it.</li>
-</Unordered>
+- It counts toward your storage, on top of the file in your drive. Sharing a 1 GB file uses another 1 GB while the link is live, and sharing it twice uses 2 GB.
+- We delete it when you revoke the link or it expires, and the space comes back within a few minutes. A link that never expires uses space until you revoke it.
+- The chat preview picture doesn't count toward your storage.
 
-The chat preview picture doesn't count toward your storage. Before a link's copy is uploaded, the app checks that you have room. If you're at your plan's limit (10 GB on the Free plan), it tells you instead of creating the link: free up some space or upgrade, then try again.
+A link to a folder in your drives uploads nothing and uses no extra storage. Revoke links you no longer need.
 
-Sharing the same file several times creates several separate copies, and each one counts.
+## If something goes wrong {#errors}
 
-**Folder links are different.** A link to a folder in your Drive doesn't upload anything: the people you send it to open the folder's own encrypted files, so it uses no extra storage. A folder shared from outside your drives (from Finder in the desktop app) is uploaded as a copy, and that copy counts like a file link's.
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| "Not enough storage", or "You're over your plan's storage" | The link's copy doesn't fit in your storage. | Free up space or choose a bigger plan on [Storage & Plan](/use/desktop/billing), then try again. |
+| "Use at least 8 characters." | The password is too short. | Make it 8 characters or longer. |
+| "Couldn't create share link" | The app couldn't make the link. | Press **Try again**. Check your connection if it keeps failing. |
+| "Modified moments ago. If it is still downloading, wait for it to finish before sharing." | The file changed seconds ago and may not be complete. | Wait until it has finished downloading or saving, then share it. |
+| **Unlock to copy link** in a file's menu | The link's key is locked. | Choose it and enter your unlock password. |
+| "This link was made on another device or in the browser, so its key isn't on this computer." | This computer can't rebuild the link. | Copy it on the device that made it, or use **Share via link** to make a new one. |
+| "Your account has as many links asking for an email as it can have. Remove one to add another." | You reached the limit of links with **Ask for email** on. | Turn off **Ask for email** on a link you no longer need, or revoke it. |
+| "Couldn't load shared links" | The app couldn't load the list. Your links still work ("Links you sent still work."). | Press the refresh button, or try again in a moment. |
+| "Could not revoke share link: ..." | The revoke did not go through. | Check your connection and try again. |
+| An upgrade prompt on a rule or switch | That feature needs a paid Drive plan. | Choose a plan on [Storage & Plan](/use/desktop/billing), or leave it off. |
 
-:::tip Revoke links you no longer need
-Every live file link uses storage. Revoke temporary links when you're done with them.
-:::
+## Where to next {#where-to-next}
 
-## Desktop vs Console
-
-| Feature                      | Desktop App                                          | Console                                                      |
-| ---------------------------- | ---------------------------------------------------- | ------------------------------------------------------------ |
-| **Create a share**           | ✅ Yes                                               | ✅ Yes                                                       |
-| **Share a folder**           | ✅ Yes                                               | ✅ Yes                                                       |
-| **Share from Finder**        | ✅ macOS only                                        | ❌ Not available                                            |
-| **Choose an expiry**         | ✅ 24h, 7d, 30d, until revoked, or a date for a file link | ✅ Same options                                         |
-| **Password-protected link**  | ✅ In the app and from Finder                        | ✅ Yes                                                       |
-| **How it reads the file**    | The file on this computer, or downloads it if needed | Downloads and decrypts the Drive copy                        |
-| **Copy link (same session)** | ✅ Yes                                               | ✅ Yes                                                       |
-| **Copy link later**          | ✅ Yes, the app keeps or fetches the key             | ✅ Yes, after you unlock (some older links: no)              |
-| **Change expiry**            | ✅ File and folder links, link stays the same        | ✅ File and folder links, link stays the same                |
-| **Revoke**                   | ✅ Any device                                        | ✅ Any device                                                |
-| **Save and reuse NDAs**      | ✅ Saved NDAs; templates are in the console          | ✅ Templates and saved NDAs                                  |
-| **History**                  | ✅ Yes                                               | ✅ Yes                                                       |
-
-## Where to next
-
-<Unordered>
-  <li><a href="/use/desktop/drive">Drive</a>: manage your sync folders and uploads.</li>
-  <li><a href="/use/desktop/shared-drives">Shared Drives</a>: invite people with a Hippius account into a drive or a folder, with a role.</li>
-  <li><a href="/use/console/shared-links">Console Shared Links</a>: the console version, where you can create shares from the web interface.</li>
-  <li><a href="/use/desktop/billing">Billing</a>: check your Drive plan has room before sharing large files.</li>
-</Unordered>
+- [Share from Finder or your file manager](/use/desktop/share-from-finder): make a link with a right-click, outside the app.
+- [Shared drives](/use/desktop/shared-drives): work in the same files with people who have a Hippius account.
+- [Choose your app](/use/drive/apps): what you can do in each Hippius Drive app.
+- [Storage & Plan](/use/desktop/billing): check you have room before sharing large files.

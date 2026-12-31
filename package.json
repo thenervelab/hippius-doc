@@ -72,7 +72,11 @@
       "sockjs>uuid": "^11.1.1",
       "mermaid": "^12.4.1",
       "semver@6": "6.3.2",
-      "semver@7": "7.8.6"
+      "semver@7": "7.8.6",
+      "http-cache-semantics@<4.3.0": "4.3.0",
+      "hast-util-raw@<9.2.2": "9.2.2",
+      "parse5@7": "8.1.1",
+      "parse5-htmlparser2-tree-adapter@7": "8.0.2"
     }
   }
 }

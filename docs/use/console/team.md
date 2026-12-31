@@ -3,23 +3,26 @@ id: team
 title: Shared Accounts
 sidebar_label: Shared Accounts
 slug: /use/console/team
-description: Share your Hippius account's compute, Object Storage, CDN and private network with team members. Invite people by email, give each one Viewer, Operator or Admin access per product, switch between accounts, read the audit trail, and use the X-Hippius-Account header from the API.
+description: Share your Hippius account's compute, Object Storage, CDN, DNS and private network with team members. Invite people by email, give each one Viewer, Operator or Admin access per product, switch between accounts, read the audit trail, and use the X-Hippius-Account header from the API.
 ---
 
 import Ordered from '@site/src/components/Ordered';
 import Unordered from '@site/src/components/Unordered';
 import BgStyledText from '@site/src/components/BgStyledText';
+import Screenshot from '@site/src/components/Screenshot';
 
 ## Introduction
 
-A shared account lets other people work in your Hippius account, each signed in with their own login. You invite them by email and choose, product by product, what each one may do: your virtual machines, databases, Kubernetes clusters, GitHub Actions runners, Object Storage and CDN.
+A shared account lets other people work in your Hippius account, each signed in with their own login. You invite them by email and choose, product by product, what each one may do: your virtual machines, databases, Kubernetes clusters, GitHub Actions runners, Object Storage, CDN and DNS.
 
 The account stays yours. Everything a member creates belongs to your account and is paid from your balance, and the compute they launch counts against your [compute quotas](/use/compute/billing#quotas). Members keep their own account next to yours, and switch between the two from the profile menu.
 
 Open it from the sidebar: **Team** → **Members**.
 
+<Screenshot src="/img/console/team/overview.png" alt="The Members page with members, pending invitations and the audit trail" dark raw />
+
 :::info Drive isn't part of a shared account
-A shared account covers compute, Object Storage and CDN, and through the API your private network. To work on files together, use [Shared Drives](/use/console/shared-drives): they have their own invitations and roles. In another account, Drive, Hub, Wallet and Referrals are hidden.
+A shared account covers compute, Object Storage, CDN and DNS, and through the API your private network. To work on files together, use [Shared Drives](/use/console/shared-drives): they have their own invitations and roles. In another account, Drive, Hub, Wallet and Referrals are hidden.
 :::
 
 ## What a member can do
@@ -32,14 +35,14 @@ Each member gets a level per product. A higher level includes the lower ones.
 | **Operator** | Act on what exists: start, stop and reboot VMs, open the browser terminal, turn VM backups on or off, restart a database, cancel or resume a Kubernetes operation, upload and delete S3 objects. |
 | **Admin** | Create, delete and resize, restore from a backup, firewall rules, public IPv4 and published ports, Kubernetes worker pools and nodes, S3 buckets, bucket access and access keys, runner settings and the GitHub link. |
 
-The products you can grant are **Virtual Machines**, **Databases**, **Kubernetes**, **Runners**, **Object Storage** and **CDN**. Two groups set several at once:
+The products you can grant are **Virtual Machines**, **Databases**, **Kubernetes**, **Runners**, **Object Storage**, **CDN** and **DNS**. Two groups set several at once:
 
 <Unordered>
   <li><strong>All compute</strong>: Virtual Machines, Databases, Kubernetes and Runners.</li>
   <li><strong>All storage</strong>: Object Storage.</li>
 </Unordered>
 
-The CDN is in neither group: grant it on its own. A CDN operator can purge the cache and re-check a domain's DNS. A CDN admin can create, edit and delete zones, custom domains, rules and spend caps. A zone in front of a private bucket also needs Object Storage admin, because it creates a read key on the bucket.
+The CDN and DNS are in neither group: grant each on its own. A CDN operator can purge the cache and re-check a domain's DNS. A CDN admin can create, edit and delete zones, custom domains, rules and spend caps. A zone in front of a private bucket also needs Object Storage admin, because it creates a read key on the bucket. For DNS, a viewer reads zones, records and statistics, an operator manages records and checks nameservers, and an admin also creates and deletes zones, changes plans and turns DNSSEC on or off.
 
 ### The private network (API only for now)
 
@@ -83,9 +86,13 @@ A database's password, certificates and backup key are shown once, to whoever cr
 <Ordered>
   <li>Go to <strong>Team</strong> → <strong>Members</strong> and click <BgStyledText>Invite member</BgStyledText>.</li>
   <li>Enter the person's email.</li>
-  <li>Pick a level for each product or group, and tick <strong>Manage the team</strong> or <strong>Billing</strong> if they need it. The line at the bottom of the dialog sums up the access.</li>
-  <li>Click <BgStyledText>Send invitation</BgStyledText>.</li>
+  <li>Pick a level for each product or group. Everything starts at <strong>No access</strong>.</li>
+  <li>To give access in one project only, click <BgStyledText>Add project access</BgStyledText> and set the levels there instead. Under <strong>Billing accounts</strong>, choose who can see or pay for which one. See <a href="/use/console/projects#access-for-team-members">Projects and billing accounts</a>.</li>
+  <li>Tick <strong>Manage the team</strong> or <strong>Billing</strong> if they need it. The line at the bottom of the dialog sums up the access.</li>
+  <li>Click <BgStyledText>Send invitation</BgStyledText>. The button stays grey until you've given some access.</li>
 </Ordered>
+
+<Screenshot src="/img/console/team/invite.png" alt="The Invite a member dialog with a level for each product" dark raw />
 
 The person gets an email with a link. The invitation:
 
@@ -125,7 +132,7 @@ While you work in another account:
 <Unordered>
   <li>the profile card says <strong>In</strong> followed by the account's name;</li>
   <li>the Overview page lists what you may do in that account, with <strong>Back to your account</strong>;</li>
-  <li>the sidebar only shows the products you have access to, and <strong>Billing</strong> and <strong>Compute Usage</strong> only with the Billing permission;</li>
+  <li>the sidebar only shows the products you have access to, and <strong>Plans & Billing</strong> and <strong>Usage</strong> only with the Billing permission;</li>
   <li>everything you open, create and change is the account's, and each change is recorded in its audit trail.</li>
 </Unordered>
 

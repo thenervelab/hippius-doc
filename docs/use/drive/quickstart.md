@@ -1,117 +1,129 @@
 ---
 id: quickstart
-title: "Quickstart: Store Your First File in Drive"
+title: Hippius Drive quickstart
 sidebar_label: Quickstart
 slug: /use/drive
-description: Get your first file into Hippius Drive in about five minutes. Sign in to the console, set your unlock password, create a folder, upload, open and share a file, then add your computer and phone.
+description: Store your first file in Hippius Drive in about five minutes with the Drive web app at drive.hippius.com. Sign in, set your unlock password, make a drive, upload, open and share a file, then add your computer and phone.
 ---
 
-import Ordered from '@site/src/components/Ordered';
-import Unordered from '@site/src/components/Unordered';
-import BgStyledText from '@site/src/components/BgStyledText';
-import BgStyledIconWithText from '@site/src/components/BgStyledIconWithText';
 import Screenshot from '@site/src/components/Screenshot';
 
-Drive is your private, end-to-end encrypted file storage. This guide gets your first file into it using the [Hippius Console](https://console.hippius.com) in your browser, with nothing to install. It takes about five minutes.
+Hippius Drive is your private file storage. We encrypt your files on your device before they leave it, so only you and the people you share with can open them. In about five minutes, you'll have your first file in it and your computer and phone ready to show the same files.
+
+The steps use the Hippius Drive web app at [drive.hippius.com](https://drive.hippius.com), so there is nothing to install to begin. Everything the web app can do is in [Drive web app](/use/drive/web).
 
 :::tip Looking for Object Storage?
 Drive is for your own files. To connect apps, scripts or backup tools over the S3 API, follow the [Object Storage Quickstart](/use/quickstart) instead.
 :::
 
 :::tip Using Drive from code or an AI agent?
-The Hippius command line, with its Drive extension (`hippius drive install`), uploads, downloads and lists Drive files from a script or an agent, with the same encryption as the apps. The `hippius-drive` Python SDK also creates share links. See [AI Agents and Scripts](/use/drive/agents).
+Our command line, with its Drive extension (`hippius drive install`), uploads, downloads and lists Drive files from a script or an agent, with the same encryption as the apps. The `hippius-drive` Python SDK also creates share links. See [AI Agents and Scripts](/use/drive/agents).
 :::
 
-## 1. Sign in
+## Before you start
 
-<Ordered>
-  <li>Go to <a href="https://console.hippius.com">console.hippius.com</a>.</li>
-  <li>Click <BgStyledText>Continue with Google</BgStyledText>, <BgStyledText>Continue with GitHub</BgStyledText> or <BgStyledText>Continue with Apple</BgStyledText>, and approve the sign-in. If you already have a 12-word access key, click <BgStyledText>Continue with Access Key</BgStyledText> and type it instead.</li>
-  <li>On a new account the console shows <strong>Choose your mode</strong>. Pick <BgStyledText>I just want the basics.</BgStyledText> or <BgStyledText>I'm a pro.</BgStyledText>. You can switch later in Settings.</li>
-</Ordered>
+- An up-to-date browser. A computer is easiest; on a phone, the mobile app in step 8 works better.
+- A way to sign in: an Apple, Google or GitHub account, or a 12-word access key.
+- With an Apple, Google or GitHub sign-in, we give you the Free plan: 10 GB of storage, with no payment details needed.
+- An access-key account has no free storage. Subscribe on [**Storage & Plan**](/use/drive/web/storage-and-plan) before step 4, or the upload stops with **You need a plan to store files**.
 
-<Screenshot src="/img/console/getting-started/login.png" alt="The console login screen" dark />
+## 1. Sign in {#sign-in}
 
-Your account is created the first time you sign in, and it comes with the **Free Drive Plan**: 10 GB of encrypted storage, with no payment details needed.
+1. Go to [drive.hippius.com](https://drive.hippius.com). It opens the **Sign in to Hippius Drive** card.
+2. Press **Continue with Apple**, **Continue with Google** or **Continue with GitHub**, and finish signing in on that provider's page. To use an access key instead, press **Continue with access key**, paste your 12 words into **Access key** and press **Sign in**.
 
-:::info Signing in with an access key?
-Access key accounts don't include free storage. [Pick a Drive plan](/use/console/billing#drive-plans) before step 3. In step 3 you won't get a new recovery seed, because your access key already is one. The console may ask you to confirm it instead.
-:::
+You're done when **My Drive** opens. We create your account the first time you sign in, so there is no separate sign-up step. More on signing in, sessions and signing out: [Drive web app](/use/drive/web#sign-in).
 
-## 2. Open Drive
+<Screenshot src="/img/drive-web/get-started/sign-in.png" alt="The Sign in to Hippius Drive card on drive.hippius.com, with Continue with Apple, Continue with Google, Continue with GitHub and Continue with access key, and a Create an account link below" dark raw />
 
-In the sidebar, click <BgStyledText>Drive</BgStyledText> → <BgStyledIconWithText text="My Drives" icon="FolderOpen" />. On a new account, Drive is empty.
+## 2. Set your unlock password and save your recovery seed {#unlock-password}
 
-<Screenshot src="/img/console/drive/overview.png" alt="The Drive page in the console" dark />
+A new account shows a card that says **Set an unlock password**. Your unlock password opens the key that encrypts your files. It is not your Apple, Google or GitHub password, and the same one works in the desktop and mobile apps.
 
-## 3. Create a folder and set your unlock password
+1. Press **Set password**. Type a password in **Password** and again in **Confirm password**. It needs at least 10 characters, and the meter must read **Strong**. Press **Continue**.
+2. On **Save your recovery seed**, press **Reveal** and write the 12 words down on paper, in order. Tick **I saved my recovery seed safely** and press **Continue to Drive**.
 
-Files in Drive live in folders, so start with one. The first time, the console also sets up your encryption.
+You're done when "Your Drive is encrypted and ready" appears.
 
-<Ordered>
-  <li>Click <BgStyledText>+ New Folder</BgStyledText>.</li>
-  <li>In <strong>Protect Your Account</strong>, choose an <strong>unlock password</strong> and type it again to confirm. It needs at least 10 characters, and <BgStyledText>Save Password</BgStyledText> only turns on once the meter reads <strong>Strong</strong>.</li>
-  <li>In <strong>Save Your Recovery Seed</strong>, write the 12 words down on paper, in order. Tick <strong>I saved my recovery seed safely</strong> and click <BgStyledText>Continue to Drive</BgStyledText>.</li>
-  <li>In <strong>Create New Folder</strong>, type a name such as <em>Documents</em> and click <BgStyledText>Create Folder</BgStyledText>.</li>
-</Ordered>
+If you signed in with an access key, there is no seed to save: your access key already is your recovery seed. Already set an unlock password in the desktop or mobile app? Then the web app asks for that password instead of setting a new one.
 
-<Screenshot src="/img/console/unlock-password/setup.png" alt="Setting an unlock password in Protect Your Account" dark />
-
-Your unlock password is not your Google, GitHub or Apple password. It opens the key that encrypts your files, and the same password works in the desktop and mobile apps.
+If your account already has files from the desktop app but no unlock password yet, step 2 is **Recover existing files** instead: enter your existing 12-word recovery seed and press **Verify and continue**. If the page shows **Finish setup on desktop**, nothing was changed: set the unlock password in the desktop app instead. See [If your account already has files](/use/drive/web/unlock-password#existing-files).
 
 :::danger The recovery seed is shown once
-Those 12 words are the only way back into your files if you forget your unlock password. We don't keep a copy and can't recover either one for you.
+Those 12 words are the only way back into your files if you forget your unlock password. We don't keep a copy, and we can't reset either one for you. The web app can't show the words again later.
 :::
 
-Already set an unlock password in the desktop or mobile app? The console skips the setup. Enter that password when it asks for it.
+The full flow, and what to do if you forget the password: [Unlock password and recovery seed](/use/drive/web/unlock-password#set-up).
 
-## 4. Upload a file
+<Screenshot src="/img/drive-web/unlock/unlock-step-1.png" alt="Step 1 of 2, the Set an unlock password dialog, with a password typed in Password and Confirm password, the strength meter reading Strong, and a Continue button" dark raw />
 
-<Ordered>
-  <li>Click your new folder to open it.</li>
-  <li>Click <BgStyledText>Upload File</BgStyledText> (shown as **File**, with an upload arrow), or drag files from your computer onto the page.</li>
-  <li>In <strong>Upload Files</strong>, drop your files or click to pick them. <strong>Upload to folder</strong> shows where they will go.</li>
-  <li>Click <BgStyledText>Upload File</BgStyledText>.</li>
-</Ordered>
+## 3. Make your first drive {#new-folder}
 
-<Screenshot src="/img/console/drive/upload.png" alt="The Upload Files dialog" dark />
+Your files live in drives, which are the top-level folders of **My Drive**.
 
-Each file is encrypted in your browser before it is sent. A progress widget follows the upload in the corner of the screen, whichever page you are on. The console takes files of up to 100 MB each. For bigger files, use the [desktop app](/use/desktop/getting-started).
+1. On **My Drive**, press **+ New**, then **New folder**.
+2. Type a name such as *Documents* and press **Create**.
 
-## 5. Open your file
+You're done when the new drive shows on **My Drive**. Inside a drive, **New folder** makes an ordinary folder. If you skip this step, your first upload makes a drive called **My Files** for you.
 
-Click the file's name. It opens in a preview, decrypted in your browser. Click the download icon in the preview's toolbar to save a copy.
+<Screenshot src="/img/drive-web/files/new-menu.png" alt="The + New menu open, with New folder under Create, Upload files and Upload folder under Upload, and Record screen and Take screenshot under Capture" dark raw />
 
-<Screenshot src="/img/console/drive/preview-image.png" alt="Previewing an image in Drive" dark />
+## 4. Upload a file {#upload}
 
-Photos, videos, PDFs, Word, Excel and PowerPoint files, and text files all open this way. See [Previewing Files](/use/console/drive#previewing-files) for the full list.
+1. Open your new drive.
+2. Press **+ New**, then **Upload files**, and pick one or more files. You can also drag files onto the page.
+3. The dialog shows where they go ("Upload to" and the drive's name). Press **Upload file** (or **Upload files** for several).
 
-## 6. Share it
+You're done when the file shows in the drive. We encrypt each file in your browser before it is sent, and progress shows in the transfers panel at the bottom right. Keep the tab open until uploads finish.
 
-<Ordered>
-  <li>Click the three dots on the file's row and choose <BgStyledText>Share via link</BgStyledText>.</li>
-  <li>Under <strong>Link expires</strong>, choose how long the link should work. To lock it, tick <strong>Require a password</strong> and set one.</li>
-  <li>Click <BgStyledText>Create share link</BgStyledText>. When it's ready, the link is copied to your clipboard.</li>
-</Ordered>
+The web app takes files of up to 100 MB each. For bigger files, use the [desktop app](/use/desktop/getting-started), which has no browser size limit. An upload never replaces a file: a name already in the folder fails with `"<name>" already exists in this folder.`, so rename your copy and upload it again. Every upload rule and message is in [Your files](/use/drive/web/files#upload).
 
-<Screenshot src="/img/console/drive/shared-links-dialog.png" alt="The share dialog with a link ready" dark />
+<Screenshot src="/img/drive-web/files/my-drive.png" alt="My Drive on drive.hippius.com: storage used with an Upgrade button, Recent files, and a list of three drives with their size and upload date, with + New at the top right" dark raw />
 
-The person you send it to doesn't need a Hippius account. You can see and revoke your links later on the [Shared Links](/use/console/shared-links) page.
+## 5. Open your file {#preview}
 
-## 7. Add your computer and phone
+Read your file without downloading it first. Click the file's name and it opens in a preview, decrypted in your browser. Press **Download** at the top of the preview to save a copy.
 
-Sign in to the apps with the **same** Google, GitHub or Apple account, or the same access key, enter your unlock password when asked, and your files are already there.
+Photos, videos, PDFs, Word, Excel and PowerPoint files, text and Markdown all open this way. The size limits for each kind are in [Preview files](/use/drive/web/files#previews).
 
-<Unordered>
-  <li><strong>Desktop App</strong> for Windows, macOS and Linux: <a href="/use/desktop/getting-started#installing-the-desktop-app">install it</a> and sign in. Then click <BgStyledText>Add Folder</BgStyledText> to keep a folder on your computer in sync with Drive. See <a href="/use/desktop/using-the-app#set-up-your-first-sync-folder">Set Up Your First Sync Folder</a>.</li>
-  <li><strong>Mobile App</strong> for iPhone and Android: install Hippius from the <a href="/use/mobile/getting-started#install-iphone">App Store</a> or <a href="/use/mobile/getting-started#install-android">Google Play</a> and sign in. Turn on <a href="/use/mobile/camera-uploads">Camera Uploads</a> to back up your photos and videos automatically.</li>
-</Unordered>
+<Screenshot src="/img/drive-web/files/preview-pdf.png" alt="A PDF open in the preview: page thumbnails on the left, the first page in the middle, and Share, Download and Details buttons at the top" dark raw />
+
+## 6. Share it {#share}
+
+Send anyone a link to your file. They don't need a Hippius account.
+
+1. Open the menu on the file's row (the three dots, or right-click) and choose **Share**.
+2. Under **Expires**, choose **Never**, **1 day**, **7 days** or **30 days**. It starts on **1 day**, so pick a longer time if the link should last. To lock it, turn on **Require a password**.
+3. Press **Create share link**.
+
+You're done when the dialog shows the link. It's already on your clipboard and works straight away.
+
+You can see your links and turn them off later under **Shared**, on the **Shared links** tab. See [Share links](/use/drive/web/share-links).
+
+<Screenshot src="/img/drive-web/sharing/share-new-link.png" alt="The Share link dialog: Expires with Never, 1 day, 7 days and 30 days, the Require a password and Email me when any link is first opened switches, and Cancel and Create share link buttons" dark raw />
+
+## 7. Add your computer {#desktop}
+
+Keep a folder on your computer in sync with Drive using our desktop app for macOS, Windows and Linux.
+
+1. [Install the desktop app](/use/desktop/getting-started#installing-the-desktop-app) and sign in with the **same** Apple, Google or GitHub account, or the same access key.
+2. Enter your unlock password when it asks.
+3. Press **New** at the top of the sidebar and choose **Sync a folder**. Press **Choose a folder, or drop one here**, pick a folder on your computer, then press **Sync a folder**.
+
+You're done when **My Drive** in the app shows the folder with **On this computer** under its name. The drive you made in the web app is listed too, as **Not synced here**: choose **Sync to this computer** from its menu to keep a copy of it on this computer as well. See [Sync your first folder](/use/desktop/using-the-app#set-up-your-first-sync-folder).
+
+## 8. Add your phone {#phone}
+
+See the same files on your iPhone or Android phone.
+
+1. Install **Hippius Drive** from the [App Store](/use/mobile/getting-started#install-iphone) (iPhone, iOS 16.4 or later) or [Google Play](/use/mobile/getting-started#install-android) (Android 7.0 or later).
+2. Sign in with the same account, and enter your unlock password when it asks.
+
+You're done when your drive and its files show in the app. To back up your photos and videos, turn on [Camera Uploads](/use/mobile/camera-uploads).
 
 ## Where to next
 
-<Unordered>
-  <li><a href="/use/drive/apps">Choose Your App</a>: what the console, desktop app and mobile app are each best at, with links to their guides.</li>
-  <li><a href="/use/console/drive">Drive in the Console</a>: everything you can do with your files in the browser.</li>
-  <li><a href="/use/console/billing#drive-plans">Drive plans</a>: when you need more than 10 GB.</li>
-  <li><a href="/use/drive/agents">AI Agents and Scripts</a>: use Drive from Python, the command line or an AI agent.</li>
-</Unordered>
+- [Choose your app](/use/drive/apps): what the Drive web app, desktop app and mobile app are each best at, with links to their guides.
+- [Drive web app](/use/drive/web): everything you can do at drive.hippius.com.
+- [Storage & Plan](/use/drive/web/storage-and-plan): plans, prices, and how to subscribe when you need more than 10 GB.
+- [AI Agents and Scripts](/use/drive/agents): use Drive from Python, the command line or an AI agent.

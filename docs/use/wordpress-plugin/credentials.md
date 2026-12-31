@@ -25,7 +25,7 @@ The plugin's settings page also has a <BgStyledText>Create Account</BgStyledText
 No wallet, no seed phrase, no browser extension.
 :::
 
-<Screenshot src="/img/console/getting-started/login.png" alt="Hippius console sign-in page" dark />
+<Screenshot src="/img/console/getting-started/login.png" alt="Hippius console sign-in page" dark raw />
 
 ## Step 2: Add funds to your account balance
 
@@ -58,7 +58,7 @@ Your website uses these keys every time it uploads, so a short expiry means uplo
 Copy it into a password manager right away. There's no way to recover it later, so if you lose it you'll have to generate a new key pair.
 :::
 
-<Screenshot src="/img/console/s3/create-master-token.png" alt="Create master token dialog in the Hippius console" dark />
+<Screenshot src="/img/console/s3/create-master-token.png" alt="Create master token dialog in the Hippius console" dark raw />
 
 If you want a fuller walkthrough of tokens and scopes, see [S3 Token Management](/use/s3-token-management).
 
@@ -74,7 +74,7 @@ Bucket names on Hippius are **globally unique**, like on AWS: once anyone has ta
   <li>Click <BgStyledText>Create Bucket</BgStyledText>, and note the exact name for the plugin settings.</li>
 </Ordered>
 
-<Screenshot src="/img/console/s3/create-bucket.png" alt="Create bucket dialog in the Hippius console" dark />
+<Screenshot src="/img/console/s3/create-bucket.png" alt="Create bucket dialog in the Hippius console" dark raw />
 
 ## Step 5: Make your bucket public
 

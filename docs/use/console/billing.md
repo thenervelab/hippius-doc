@@ -1,7 +1,7 @@
 ---
 id: billing
-title: Billing
-sidebar_label: Billing
+title: Plans & Billing
+sidebar_label: Plans & Billing
 slug: /use/console/billing
 description: How paying for Hippius works. Add money to your balance by card, Bitcoin, USDC, TAO, Hippius tokens (hAlpha) or gamma, choose a plan for Drive, Object Storage and Hub, and keep track of what you are charged.
 ---
@@ -24,56 +24,100 @@ There are three ways usage is covered:
   <li><strong>Pay-as-you-go balance:</strong> usage past your free allowance or plan draws from your dollar balance by the hour (Object Storage at $6/TiB-mo, CDN, DNS Pro, and <a href="/use/compute/billing">Confidential Compute</a>).</li>
 </Unordered>
 
-You'll find all of this under <BgStyledIconWithText text="Billing" icon="Billing" /> in the sidebar (or from the terminal with `hippius billing`).
+You'll find all of this under <BgStyledIconWithText text="Plans & Billing" icon="Billing" /> in the sidebar, at `console.hippius.com/dashboard/billing` (or from the terminal with `hippius billing`).
 
-<Screenshot src="/img/console/billing/overview.png" alt="Billing page with balance, services and plans" dark raw />
+<Screenshot src="/img/console/billing/overview.png" alt="The Plans and Billing page with the balance, the billing account, Top up and auto-reload" dark raw />
+
+From top to bottom, the page has:
+
+<Unordered>
+  <li><strong>My balance</strong>: what you have now, and how it changed over time. <BgStyledText>Compute usage</BgStyledText> opens the hourly costs of your VMs, databases and other compute.</li>
+  <li><strong>Billing account</strong>: which balance you're looking at. Yours is called <strong>Main</strong>. Click it to switch, or to make another one. See <a href="/use/console/projects">Projects and billing accounts</a>.</li>
+  <li><BgStyledText>+ Top up</BgStyledText> and <strong>Auto-reload</strong>.</li>
+  <li><strong>You are on …</strong>: your allowance, with <a href="#starter-and-pro">Starter and Hippius Pro</a>.</li>
+  <li><strong>Need more of one product?</strong>: a card each for Drive, Object Storage, Hub and Confidential Compute, with its <a href="#choose-a-plan">own plans</a>.</li>
+  <li><strong>History</strong>, <strong>Invoices</strong> and <strong>Costs</strong>: <a href="#keep-track-of-what-you-pay">what you've paid</a>.</li>
+</Unordered>
+
+## Turn on Starter or Hippius Pro {#starter-and-pro}
+
+Under **You are on**, the page says what you have now and offers the next step. The table [below](#free-starter-allowance) lists exactly what each one includes.
+
+<Screenshot src="/img/console/billing/your-plan.png" alt="An account on Free, with the Starter and Hippius Pro cards" dark raw />
+
+**Starter** costs one payment a year: **$1** in crypto, or **$5** by card. The money isn't a fee. It stays on your balance and pays for what you use beyond the allowance.
+
+<Ordered>
+  <li>Click <BgStyledText>Turn on Starter for $1</BgStyledText>. The Top up dialog opens on USDC with $1 filled in; the other ways to pay are one tab away. To use a card, click <BgStyledText>Pay $5 by card instead</BgStyledText>.</li>
+  <li>Pay. The page then says <strong>You are on Starter</strong>, and it stays on as long as you pay at least $1 once a year or keep $1 on your balance.</li>
+</Ordered>
+
+**Hippius Pro** is **$10** for 30 days. Click <BgStyledText>Pay $10 from balance for 30 days</BgStyledText> or <BgStyledText>Pay $10 by card for 30 days</BgStyledText>. It doesn't renew by itself: the card shows **Current period ends** with the date, and you buy the next 30 days from then. <BgStyledText>Mark as cancelled</BgStyledText> records that you're not continuing. You keep Pro until that date, and nothing more is charged.
+
+If something stops you:
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| `active_account_required` (`403`) | This account has no allowance yet, usually because it signs in with a wallet and hasn't paid. | Pay $1 on any rail. |
+| `public_exposure_locked` (`403`) | Public buckets, public Hub storage and custom CDN domains aren't open yet. | See the public exposure gate [below](#free-starter-allowance). |
+| **This account is paid, but the card or wallet used already gives the Starter allowance to another account** | One card or wallet gives one allowance. | Pay from a different card or wallet, or use pay as you go. |
+| **Only the account owner or a billing admin can …** | You're in an account [shared with you](/use/console/team). | Ask the owner. |
 
 ## Free Starter Allowance, Welcome Match & Hippius Pro {#free-starter-allowance}
 
 | Account state | Object Storage (S3) | Hub (models & images) | Confidential Sandboxes | Authoritative DNS | Global CDN | Drive |
 |---|---|---|---|---|---|---|
-| **After `$1` on any rail** *(real payment `>= $1` in last 365d or real credit balance `>= $1`; 1 allowance per payer)* | **10 GiB** private *(public once exposure gate passes; then $6/TiB-mo)* | **10 GiB** private + **100 GiB** public *(public once exposure gate passes)* | **10 h / month** `nano` *(1 vCPU / 2 GiB / 4 GiB; then $0.020/hr per sec)* | **3 zones** *(50 zones at `>= $5` settled)* | **1 custom domain + 50 GB/mo Europe egress** *(then $0.010/GB FR)* | 10 GiB if OAuth, else paid plan |
+| **After `$1` on any rail** *(real payment `>= $1` in last 365d or real balance `>= $1`; 1 allowance per payer)* | **10 GiB** private *(public once exposure gate passes; then $6/TiB-mo)* | **10 GiB** private + **100 GiB** public *(public once exposure gate passes)* | **10 h / month** `nano` *(1 vCPU / 2 GiB / 4 GiB; then $0.020/hr per sec)* | **3 zones** *(50 zones at `>= $5` settled)* | **1 custom domain + 50 GB/mo Europe egress** *(then $0.010/GB FR)* | 10 GiB if OAuth, else paid plan |
 | **OAuth sign-in at `$0`** *(Google, GitHub, Apple)* | **2 GiB** private | **10 GiB** private (`0` public) | — | **3 zones** | — | **10 GiB** |
 | **Wallet or hotkey at `$0`** | `0` until first `$1` (`403 active_account_required`) | `0` until `$1` | `0` until `$1` | `0` until `$1` | `0` until `$1` | — |
 | **Hippius Pro (`$10 / month` all-inclusive)** | **100 GiB** | **Builder** (75 GiB private / 200 GiB public) | **$5 / month compute & sandboxes envelope** | **1 DNS Pro zone** (+ free zones) | **1 custom domain + 50 GB/mo Europe egress** | **100 GiB** |
 
-- **One allowance per payer:** the monthly Free Starter Allowance and welcome match are keyed to your funding source (card fingerprint, sending wallet `from` address for USDC / TAO / hAlpha, or Bittensor hotkey for gamma). A second account funded from the same payer receives paid service without a second free allowance. Check your live allowance status anytime on Billing, with `hippius billing free-tier`, or via `GET /api/billing/free-tier/`.
-- **`$5 -> $10` 30-day welcome match (every rail):** on your first real deposit of **`$5` or more on any rail** (USDC, gamma, TAO, hAlpha, card, or Bitcoin), Hippius adds an extra **`$5` promotional match** (`$10` total spendable for 30 days, once per account and per payer). Promotional match credits are spent after real credits and clawed back if the underlying payment is disputed.
+- **One allowance per payer:** the monthly Free Starter Allowance and welcome match are keyed to your funding source (card fingerprint, sending wallet `from` address for USDC / TAO / hAlpha, or Bittensor hotkey for gamma). A second account funded from the same payer receives paid service without a second free allowance. Check your live allowance status anytime on Plans & Billing, with `hippius billing free-tier`, or via `GET /api/billing/free-tier/`.
+- **`$5 -> $10` 30-day welcome match (every rail):** on your first real deposit of **`$5` or more on any rail** (USDC, gamma, TAO, hAlpha, card, or Bitcoin), Hippius adds an extra **`$5` promotional match** (`$10` total spendable for 30 days, once per account and per payer). The match is spent after the balance you paid for, and taken back if the payment is disputed.
 - **Public exposure gate (`public_exposure_locked`):** public S3 buckets, public Hub repositories (`100 GiB`), and custom CDN domains unlock once your account reaches **`$5` in total real payments** OR **`7 days` after your first `$1` payment**.
 - **Hippius Pro (`$10 / month` all-inclusive):** paid for 30 days at a time, from your balance or by card, and it does not renew by itself: Billing shows **Current period ends** with the date, and you buy the next 30 days from then. Subscribe on Billing, with `hippius billing pro subscribe --yes`, or via `POST /api/billing/pro/` to get `100 GiB` S3, `100 GiB` Drive, Hub **Builder** (`75/200 GiB`), `1` **DNS Pro** zone, `50 GB/mo` Europe CDN + custom domain, and a **`$5 / month` compute & Confidential Sandboxes usage envelope** in one subscription.
 - **Lapse policy:** if your 365-day qualifying payment window expires with less than `$1` in real balance (or a `$0` OAuth account is idle for 12 months): on **Day 0** we send a notice and allowance data turns read-only (downloads still work); on **Day 30** we send a second notice; and on **Day 60** data above your then-current allowance is deleted. Paying `$1` at any point restores full access immediately.
 
-## Add money to your balance
+## Add money to your balance {#top-up}
 
-You can top up with USDC on Base (`$1` min), gamma from Bittensor subnet 75 (`$1` min), TAO (`$1` min from wallet), Hippius tokens hAlpha (`$1` min), by card (`$5` min), or with Bitcoin (`$20` min). Whichever you pick, the money lands in the same dollar balance, and your first `$5+` deposit on any rail earns the **`$5 -> $10` 30-day welcome match**.
+You can top up with USDC on Base (`$1` min), gamma from Bittensor subnet 75 (`$1` min), TAO (`$1` min from wallet), Hippius tokens hAlpha (the dialog shows the minimum), by card (`$5` min), or with Bitcoin (`$20` min). Whichever you pick, the money lands in the same dollar balance, and your first `$5+` deposit on any rail earns the **`$5 -> $10` 30-day welcome match**.
 
 ### By card {#by-card}
 
-Open Billing and click <BgStyledText>+ Top up</BgStyledText>. You can add money once, anywhere from **$5 to $10,000**, or choose **Monthly reload** to add a fixed amount every month. Payment goes through Stripe, so we never see your card details. If you close the Stripe page without paying, nothing is charged.
+Open Plans & Billing and click <BgStyledText>+ Top up</BgStyledText>. On the **Card** tab, enter an amount from **$5 to $10,000** and click <BgStyledText>Pay with card</BgStyledText>. Payment goes through Stripe, so we never see your card details. If you close the Stripe page without paying, nothing is charged.
 
-Monthly reload is a simple way to keep money coming in. You can change or stop it at any time from the same dialog, through Stripe. Anything it has already added stays on your balance.
+<Screenshot src="/img/console/billing/card.png" alt="The Top up dialog on the Card tab" dark raw />
+
+To add money automatically, use [auto-reload](#auto-reload).
 
 ### Auto-reload {#auto-reload}
 
-**Monthly reload**: a fixed amount every month. **Auto-reload**: tops up when your balance drops below a threshold.
+Auto-reload keeps your balance from running out. We check it every few minutes. When it falls below the amount you set, we charge your saved card and fill it back up. For example, **when my balance drops below $10, add $40** brings you back to $50: with $8.40 left, we charge $41.60. The money shows up a few minutes later. Every reload gets an invoice and an email.
 
-With auto-reload on, we check your balance every few minutes. When it falls below the threshold you set, we charge your saved card to bring it back to about your target. For example, below $10, back to $50: with $8.40 left, we charge $41.60. The credits show up a few minutes later. Every reload gets an invoice and an email.
+To set it up, open Plans & Billing and click <BgStyledText>Set up</BgStyledText> in the **Auto-reload** card:
 
-Set it up on Billing, in the **Auto-reload** card:
+<Ordered>
+  <li>Under <strong>When</strong>, fill in <strong>When my balance drops below</strong> (at least $1) and the amount to <strong>add</strong> (at least $5). Together they can be at most $10,000.</li>
+  <li>Under <strong>Card</strong>, click <BgStyledText>Add card</BgStyledText>, or <BgStyledText>Change</BgStyledText> if one is saved. This is the same card your plans paid by card are charged to, so a card you change here is used for those too.</li>
+  <li>If you like, set a <strong>Monthly limit</strong>: the most auto-reload may charge in a calendar month (UTC). Once it is reached, auto-reload pauses until the 1st of the next month and we email you.</li>
+  <li>Click <BgStyledText>Turn on</BgStyledText>. If your balance is already below the amount, the first reload happens right away.</li>
+</Ordered>
 
-1. Add a card with <BgStyledText>Add a card</BgStyledText> if you don't have one saved. This is the same card your plans paid by card are charged to, so a card you add or change here is used for those too.
-2. Choose the threshold (at least $1) and the target (at least $5 above the threshold).
-3. Optionally, set a monthly limit: the most auto-reload may charge in a calendar month (UTC). Once it is reached, auto-reload pauses until the 1st of next month and we email you.
-4. Turn it on and save. If your balance is already below the threshold, the first reload happens right away.
+<Screenshot src="/img/console/billing/auto-reload.png" alt="The Auto-reload panel: when the balance drops below $10, add $40" dark raw />
 
-Safety limits:
+To change it, click <BgStyledText>Edit</BgStyledText> in the card. To stop it, use the switch. The card always shows its state:
 
-- At most 3 reloads in 24 hours.
-- If your card is declined or your bank asks you to confirm the payment (3-D Secure), we email you and wait 24 hours before trying again. To fix it, use <BgStyledText>Change card</BgStyledText> to save the card again, then save your auto-reload settings.
-- After 3 failures in a row, auto-reload turns itself off and we email you. Turn it back on once your card works.
-- If a reload is disputed with your bank, auto-reload turns off.
+| State | What it means | What to do |
+| --- | --- | --- |
+| **On** | It's watching your balance. | Nothing. |
+| **Card failed, next try …** | Your card was declined, or your bank wants you to confirm the payment (3-D Secure). We wait 24 hours before trying again. | Click <BgStyledText>Edit</BgStyledText>, then <BgStyledText>Change</BgStyledText>, and save the card again. |
+| **Daily limit reached** | It has reloaded 3 times in 24 hours, the most it does. | Wait, or top up yourself. |
+| **Monthly limit reached** | It has charged your monthly limit. | Raise the limit, or wait for the 1st. |
+| **Turned off after 3 card failures** | Three tries in a row failed. | Fix your card and turn it back on. |
 
-On a [billing account](/use/console/projects), auto-reload is set per billing account, by its billing admins. Team members who can only view billing see the settings but can't change them. Every reload attempt is listed under the settings.
+If a reload is disputed with your bank, auto-reload turns off.
+
+On a [billing account](/use/console/projects), auto-reload is set per billing account, by its billing admins. Team members who can only view billing see the settings but can't change them. Every reload attempt is listed under **Recent reloads**.
 
 While auto-reload is on and working, we don't send the 3-day and 1-day low balance warnings. You still get an email if your balance reaches zero.
 
@@ -100,7 +144,7 @@ If you hold TAO, you can pay with it in two ways:
 
 Either way, your balance usually updates within a few minutes.
 
-<Screenshot src="/img/console/billing/tao-wallet.png" alt="Top up with a Bittensor wallet" dark />
+<Screenshot src="/img/console/billing/tao-wallet.png" alt="Top up with TAO from a Bittensor wallet" dark raw />
 
 :::warning Send TAO only to your TAO deposit address
 Copy the address from the **Manually** tab. It is not your Hippius account address, the one shown under **Convert balance** and in your Wallet: TAO sent there is not added to your balance, and you would have to [contact support](/use/console/support) to recover it. From a connected browser wallet you can top up from **$1** up; for manual transfers to your deposit address, send at least **$20** of TAO in a single transaction.
@@ -110,9 +154,11 @@ TAO transfers are final. TAO sent to anyone else's address can't be recovered.
 
 ### With Hippius tokens (hAlpha)
 
-If you hold hAlpha, the Hippius network's token, choose the <BgStyledText>Hippius</BgStyledText> tab to convert it into balance. The conversion happens on the Hippius chain, at the chain's hAlpha price: you get the amount of hAlpha times that price, in dollars.
+If you hold hAlpha, the Hippius network's token, choose the <BgStyledText>hAlpha</BgStyledText> tab to convert it into balance. The conversion happens on the Hippius chain, at the chain's hAlpha price: you get the amount of hAlpha times that price, in dollars.
 
 The tab shows the live price (**Price**, in dollars per hAlpha), how long ago that price was set on chain (**Price set on chain**), what you receive (**You receive**), and the smallest amount you can convert (**Min**). The price is read again every few seconds while the tab is open. You can get hAlpha from Alpha on Bittensor with the [bridge](/use/console/bridge).
+
+<Screenshot src="/img/console/billing/halpha.png" alt="The hAlpha tab, converting tokens into balance" dark raw />
 
 :::danger Send hAlpha on the Hippius network only
 Your Hippius account address also works on Bittensor, because both networks use the same address format. Alpha or TAO sent to it on Bittensor stays on Bittensor and never reaches your balance. Bridge Alpha to hAlpha first. [Fund Your Account with Alpha](/use/console/fund-with-alpha) covers the whole route.
@@ -124,7 +170,7 @@ How you convert depends on how you sign in.
 
 <Ordered>
   <li><strong>Send from my wallet.</strong> Pick an account from a Polkadot wallet extension (Talisman, polkadot.js, SubWallet or the Taostats Wallet), enter an amount and click <BgStyledText>Send to my Hippius account</BgStyledText>. This only moves hAlpha to your Hippius address: nothing is bought yet. You can also send hAlpha from anywhere else to the address shown under <strong>Convert balance</strong>, with <strong>Copy Hippius address</strong> or the QR code.</li>
-  <li><strong>Convert balance.</strong> Enter the amount, or click <strong>Max</strong>, and click <BgStyledText>Convert to credits</BgStyledText>. We sign the purchase from your Hippius address, and the network fee is paid in hAlpha. About 0.01 hAlpha stays on the address for fees.</li>
+  <li><strong>Convert balance.</strong> Enter the amount, or click <strong>Max</strong>, and click <BgStyledText>Convert to balance</BgStyledText>. We sign the purchase from your Hippius address, and the network fee is paid in hAlpha. About 0.01 hAlpha stays on the address for fees.</li>
 </Ordered>
 
 **With an access key or a wallet.** You hold your own key, so you sign the purchase yourself. Under **Sign with**, pick this session (your 12-word access key) or the wallet extension account that is your Hippius account, enter the amount and click <BgStyledText>Sign and buy</BgStyledText>. With a wallet extension, your wallet asks you to confirm one transaction.
@@ -133,13 +179,13 @@ Once you enter an amount, **Transaction details** (collapsed) lists the exact am
 
 Either way, the conversion is protected against price moves. **Slippage tolerance** is 1% by default; you can choose 0.5%, 1% or 3%. **At least** is the smallest amount you accept. If the price moves past it before the purchase lands, the conversion is refused and your hAlpha isn't converted. If the chain refused it, the network fee is still charged.
 
-Your balance updates once the purchase is final on chain, usually within a minute or two. The conversion shows in **Payments and top-ups** as **Hippius tokens**. No invoice is issued for it.
+Your balance updates once the purchase is final on chain, usually within a minute or two. The conversion shows in **History**. No invoice is issued for it.
 
 :::warning Conversions are final
 A conversion is an on-chain transaction. Once it is final it can't be reversed, and the hAlpha can't be refunded.
 :::
 
-If the Top up dialog has no **Hippius** tab, buying with hAlpha is paused for now. The other ways to pay still work.
+If the Top up dialog has no **hAlpha** tab, buying with hAlpha is paused for now. The other ways to pay still work.
 
 ### With gamma {#with-gamma}
 
@@ -164,18 +210,20 @@ hippius billing top-up --amount 50 --method bitcoin --yes    # $20 to $100,000, 
 hippius billing auto-reload get
 ```
 
-It can also convert hAlpha into credits, when the API signs the account's buys (`custodial` is true in `hippius billing native-quote`):
+It can also convert hAlpha into balance, when the API signs the account's buys (`custodial` is true in `hippius billing native-quote`):
 
 ```bash
 hippius billing native-quote                                 # price, min_alpha, native_balance, custodial
 hippius billing top-up --method halpha --alpha 1.5 --yes      # at least 0.01 hAlpha
 ```
 
-The question names the credits the quote gives and the minimum it accepts, 1% less; a price that falls further makes the chain refuse the buy. 0.01 hAlpha is kept for the fee. A conversion is final and can't be undone. An account that signs its own buys (`custodial` false, such as an access-key account) still converts in the console, as above. USDC and TAO top-ups have no `hippius` command. USDC also works over HTTP without a browser: see `x402` in the [agent reference](https://docs.hippius.com/llms-full.txt).
+The question names the balance the quote gives, in US dollars, and the minimum it accepts, 1% less; a price that falls further makes the chain refuse the buy. 0.01 hAlpha is kept for the fee. A conversion is final and can't be undone. An account that signs its own buys (`custodial` false, such as an access-key account) still converts in the console, as above. USDC and TAO top-ups have no `hippius` command. USDC also works over HTTP without a browser: see `x402` in the [agent reference](https://docs.hippius.com/llms-full.txt).
 
 ## Choose a plan
 
-Each product has its own plans page. You can get there from the product's card on Billing, or from the Upgrade and Subscribe buttons around the console.
+Starter and Hippius Pro cover a bit of everything. If you need more of one product, it has plans of its own. Open them from the product's card under **Need more of one product?**, or from the Upgrade and Subscribe buttons around the console.
+
+<Screenshot src="/img/console/billing/services.png" alt="The cards for Drive, Object Storage, Hub and Confidential Compute, each with its plan, price and renewal date" dark raw />
 
 When you subscribe, you choose how to pay:
 
@@ -204,7 +252,7 @@ A Drive plan sets how much encrypted storage your Drive has. These are the plans
 
 **Subscribing** takes a minute. Pick a plan and confirm. On an account with no plan at all, such as an access key account, you choose how to pay: **Card** (Stripe checkout, and the card is kept for renewals) or **Account balance**. After a card payment the console shows the plan activating. That usually finishes in under a minute, and you can leave the page while it does. In the rare case a card payment goes through but the plan does not activate, the money stays on your balance and you can subscribe from there.
 
-Plans are sold monthly. Moving from the Free Drive Plan to a paid plan, and every later change, is paid from your balance, so [top up](#add-money-to-your-balance) first if you need to.
+Plans are sold monthly. Moving from the Free Drive Plan to a paid plan, and every later change, is paid from your balance, so [top up](#top-up) first if you need to.
 
 **Moving to a bigger plan** (<BgStyledText>Upgrade</BgStyledText>) charges the difference for the rest of the current period now, prorated, and the bigger plan applies straight away. It then renews at its own price. You can't upgrade in the last 25 hours of a period: wait for the renewal, then upgrade.
 
@@ -281,20 +329,23 @@ Hub plans set how much you can store in your Hub namespace. Everyone starts on t
 
 ## Keep track of what you pay
 
-Billing shows every product side by side, with the plan you're on, what it costs and when it renews. Four tabs underneath give you the detail:
+The product cards show the plan you're on, what it costs and when it renews. Anything past due or about to end is flagged there. The tabs at the bottom of the page have the detail:
 
 <Unordered>
-  <li><strong>Active subscriptions</strong> lists every paid plan with its next charge. Anything past due or about to end is flagged.</li>
-  <li><strong>Payments and top-ups</strong> lists every top up, plan charge and renewal, and how each one was paid.</li>
-  <li><strong>Invoices</strong> lists your invoices, to download as PDF.</li>
-  <li><strong>Billing details</strong> holds the company name and tax ID printed on your invoices. A change applies to invoices issued after you save it.</li>
+  <li><strong>History</strong> lists every top-up, reload, plan charge and renewal, how each one was paid, and whether it went through. Hourly compute charges aren't listed here: see <strong>Compute usage</strong>.</li>
+  <li><strong>Invoices</strong> lists your invoices, to download as PDF. <BgStyledText>Invoice details</BgStyledText> sets the company name, address, tax ID and billing email printed on them. A change applies to invoices issued after you save it.</li>
+  <li><strong>Costs</strong> shows what each <a href="/use/console/projects">project</a> spent.</li>
 </Unordered>
 
-<Screenshot src="/img/console/billing/tx-history.png" alt="Billing transaction history" dark raw />
+<Screenshot src="/img/console/billing/tx-history.png" alt="The History tab with top-ups and plan payments" dark raw />
 
 ### Invoices
 
-An invoice is issued for each payment, a few minutes after the money comes in: card top-ups, Monthly reload and auto-reload, plans paid or renewed by card, Bitcoin, USDC, TAO and gamma. We email you when it is ready, and you download the PDF from the **Invoices** tab. There is no monthly invoice. Conversions from hAlpha aren't invoiced. Plans paid from your balance aren't either: the payment that added the money was.
+An invoice is issued for each payment, a few minutes after the money comes in: card top-ups, Monthly reload and auto-reload, plans paid or renewed by card, Bitcoin, USDC, TAO and gamma. We email you when it is ready, and you download the PDF from the **Invoices** tab. A **Credit note** corrects an earlier invoice, for example after a refund. There is no monthly invoice.
+
+<Screenshot src="/img/console/billing/invoices.png" alt="The Invoices tab with a PDF button on each row" dark raw />
+
+Conversions from hAlpha aren't invoiced. Plans paid from your balance aren't either: the payment that added the money was.
 
 ## If your balance runs out
 
@@ -309,7 +360,7 @@ Topping up puts everything back. To avoid it altogether, turn on **Low balance a
 
 ## Older subscriptions
 
-Before plans existed, the monthly top-up now called [Monthly reload](#by-card) was sold as subscriptions named Personal, Professional, Business and Enterprise. If you still have one, it keeps adding to your balance every month and shows on Billing as **Your top-up subscription**. You can cancel it through Stripe, and doing so doesn't affect any of your plans.
+Before plans existed, the monthly top-up now called **Monthly reload** was sold as subscriptions named Personal, Professional, Business and Enterprise. If you still have one, it keeps adding to your balance every month and shows on Plans & Billing as **Your top-up subscription**. You can change or cancel it through Stripe, and doing so doesn't affect any of your plans. New accounts use [auto-reload](#auto-reload) instead.
 
 ## Where to next
 

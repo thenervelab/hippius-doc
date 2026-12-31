@@ -3,7 +3,7 @@ id: troubleshooting
 title: Troubleshooting
 sidebar_label: Troubleshooting
 slug: /use/mobile/troubleshooting
-description: Fixes for the most common problems in the Hippius mobile app, above all Camera Uploads backups that stop, stall or never start.
+description: Fix common problems in the Hippius Drive mobile app, such as Camera Uploads that stop, full storage, getting more space, sign-in errors and files deleted by mistake, with the exact message you see and what to do.
 ---
 
 import Ordered from '@site/src/components/Ordered';
@@ -12,7 +12,19 @@ import BgStyledText from '@site/src/components/BgStyledText';
 
 ## Introduction
 
-Most problems in the app come down to one of a few things: a permission your phone has not granted, your phone pausing the app in the background, a Wi-Fi setting, or storage running out. Start with the problem that matches what you see.
+Most problems in the app come down to one of a few things: a permission your phone has not granted, your phone pausing the app in the background, a Wi-Fi setting, storage running out, or signing in with a different account. Start with the problem that matches what you see.
+
+## I deleted something by mistake {#deleted-by-mistake}
+
+Deleted files and folders go to Trash and stay there for 30 days.
+
+<Ordered>
+  <li>Right after the delete, tap <strong>Undo</strong> in the bar at the bottom of the screen.</li>
+  <li>Later, open <strong>Drive</strong>, then the <strong>Trash</strong> tab. For a drive someone shares with you, open that drive and choose <strong>Trash</strong> in its <strong>…</strong> menu.</li>
+  <li>Tap the item and tap <BgStyledText>Restore</BgStyledText>. It goes back to the folder it came from.</li>
+</Ordered>
+
+Items deleted forever, items deleted with **Skip Trash when deleting** on, items older than 30 days, and whole drives can't be restored. See [Move to Trash](/use/mobile/drive#deleting).
 
 ## Backups {#backups}
 
@@ -150,23 +162,22 @@ Camera Uploads backs each photo up once, and doesn't upload it again when you ed
 
 ### My storage is full {#storage-full}
 
-When your Drive is full, uploads and backups stop. Delete files you no longer need, or [get more storage in the console](#get-more-storage), then retry what failed. See [When your storage is full](/use/mobile/plans#when-your-storage-is-full).
+When your Drive is full, uploads and backups stop. Delete files you no longer need and empty Trash, since items in Trash still use your storage, or [get more storage](#get-more-storage). Then retry what failed. See [When your storage is full](/use/mobile/plans#when-your-storage-is-full).
 
 ## Plans and storage {#plans-and-storage}
 
 ### How do I subscribe or get more storage? {#get-more-storage}
 
-You can't subscribe or buy storage in the app, on iPhone or Android, and the app won't show you a way to. You do it in the Hippius Console, in a web browser. The browser on your phone works too.
+You can't subscribe or buy storage in the app, on iPhone or Android, and the app won't show you a way to. You do it on **Storage & Plan** in Hippius Drive on the web, in any web browser. The browser on your phone works too.
 
 <Ordered>
-  <li>Open <a href="https://console.hippius.com">console.hippius.com</a> and sign in <strong>the same way you sign in to the app</strong>: the same Google, GitHub or Apple account, or the same access key.</li>
-  <li>Open <strong>Billing</strong> from the sidebar.</li>
-  <li>On the <strong>Drive</strong> card, click <BgStyledText>Subscribe</BgStyledText> or <BgStyledText>Upgrade</BgStyledText>. On a paid plan it reads <BgStyledText>Manage plan</BgStyledText>.</li>
-  <li>Pick a plan, then pay by card or from your account balance.</li>
+  <li>Open <a href="https://drive.hippius.com/billing">drive.hippius.com/billing</a> and sign in <strong>the same way you sign in to the app</strong>: the same Apple, Google or GitHub account, or the same access key.</li>
+  <li>Click <BgStyledText>Choose</BgStyledText> on the plan you want.</li>
+  <li>Pay with <strong>Card</strong> or <strong>Account Balance</strong>, then click <BgStyledText>Make payment</BgStyledText>.</li>
   <li>Go back to the app. Your new storage shows within a few seconds.</li>
 </Ordered>
 
-[Subscribing to a plan](/use/mobile/plans#subscribing-to-a-plan) has every step, and [Changing or cancelling your plan](/use/mobile/plans#changing-or-cancelling-your-plan) covers moving between plans.
+[Subscribing to a plan](/use/mobile/plans#subscribing-to-a-plan) has every step and the plans and prices, and [Changing or cancelling your plan](/use/mobile/plans#changing-or-cancelling-your-plan) covers moving between plans.
 
 ### The app says No Storage or Storage Full {#no-storage-message}
 
@@ -174,24 +185,35 @@ The app tells you what is wrong with your storage, but not how to get more. Here
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| **No Storage**, or **0 GB left** on the Storage card | The account has no storage. This only happens on an access key account without a plan. | [Subscribe in the console](#get-more-storage). |
-| **Storage Full**, or **over limit** on the Storage card | The account has used all of its storage. New files can't be uploaded, and your files stay available. | Delete files you no longer need, or [get more storage](#get-more-storage). |
+| **No Storage**, or **0 GB left** on the Storage card | The account has no storage. This only happens on an access key account without a plan. | [Subscribe on the web](#get-more-storage). |
+| **Storage Full**, or **over limit** on the Storage card | The account has used all of its storage. New files can't be uploaded, and your files stay available. | Delete files you no longer need and empty Trash, or [get more storage](#get-more-storage). |
 | **There's no storage left on this account, so this file wasn't uploaded.** | A file was refused because the account is out of storage. | The same as **Storage Full**, then retry it from **Your Uploads**. |
 
-### I subscribed in the console but the app still shows my old plan or storage {#old-plan-showing}
+### I subscribed but the app still shows my old storage {#old-plan-showing}
 
 <Unordered>
   <li>Switch away from the app and back again. It checks your plan whenever it comes back to the screen.</li>
   <li>Check the total on the <strong>Storage</strong> card, because the app doesn't show a plan name.</li>
-  <li>Make sure you subscribed on the <strong>same account</strong> you use in the app: the same Google, GitHub or Apple account, or the same access key. A different one is a different Hippius account.</li>
-  <li>After a card payment the plan can take up to a minute to activate. Check that it shows as active on <strong>Billing</strong> in the console.</li>
+  <li>Make sure you subscribed on the <strong>same account</strong> you use in the app: the same Apple, Google or GitHub account, or the same access key. A different one is a different Hippius account.</li>
+  <li>After a card payment the plan can take up to a minute to activate. Check that it shows as your current plan on <strong>Storage &amp; Plan</strong> at drive.hippius.com.</li>
 </Unordered>
 
 ### Uploads fail on an access key account {#access-key-no-plan}
 
-Accounts that sign in with an access key don't include the free 10 GB, so their uploads and backups are refused until the account has a plan, and the app shows **No Storage**. Subscribe to one in the console. See [Subscribing to a plan](/use/mobile/plans#subscribing-to-a-plan).
+Accounts that sign in with an access key don't include the free 10 GB, so their uploads and backups are refused until the account has a plan, and the app shows **No Storage**. Subscribe to one on the web. See [Subscribing to a plan](/use/mobile/plans#subscribing-to-a-plan). Without a plan, files the account already uploaded are permanently deleted after 30 days.
 
 ## Signing in and unlocking {#signing-in-and-unlocking}
+
+### Sign-in messages {#sign-in-messages}
+
+| What you see | What it means | What to do |
+|---|---|---|
+| **Invalid access key. Please ensure you've entered a valid recovery phrase.** | The words you typed aren't a valid 12-word access key. | Check each word and its order, then try again. |
+| **Couldn't reach Hippius. Check your connection and try again.** | The phone couldn't reach us. | Connect to Wi-Fi or mobile data and try again. |
+| **Couldn't sign in right now. Please try again.** | Something went wrong on our side. | Wait a moment and try again. If it keeps happening, [contact support](#still-stuck). |
+| **Apple sign-in failed**, **Google sign-in failed** or **GitHub sign-in failed** | The sign-in in the browser sheet didn't finish. The message under it says why. | Try again. If you closed the browser sheet, nothing happened, so tap the button again. |
+| **Your session expired. Sign in again.** | Your sign-in ran out and the app couldn't renew it. | Sign in the same way as before. Your files are safe. |
+| **This phone was removed** | This phone was unlinked from your account on another device. You were signed out, and the files kept offline here were deleted. | Sign in again to use the app on this phone. Your files are still in your Drive. |
 
 ### I forgot my unlock password {#forgot-unlock-password}
 
@@ -199,7 +221,9 @@ Your recovery seed can set a new one. See [Restore Access](/use/mobile/settings#
 
 ### My files are gone after signing in {#files-gone}
 
-You are probably signed in to a different account. Signing in with a different Google, GitHub or Apple account, or with a different access key, opens a different Hippius account. Log out and sign in exactly the way you did before.
+You are probably signed in to a different account. Signing in with a different Apple, Google or GitHub account, or with a different access key, opens a different Hippius account. Log out and sign in exactly the way you did before.
+
+If you deleted the files, see [I deleted something by mistake](#deleted-by-mistake).
 
 ## Still stuck? {#still-stuck}
 

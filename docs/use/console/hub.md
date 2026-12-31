@@ -32,9 +32,7 @@ registry.hippius.com/<your-namespace>/my-app:v1
 
 The first time you open Hub, the console asks you to choose one. Type a name, and as you type it tells you whether the name is free. Then click <BgStyledText>Create namespace</BgStyledText>. We set it up, which usually takes a few seconds.
 
-{/* The screenshot below shows the setup steps before the Hugging Face client replaced hippius-hub (step 3). Replace it with a current capture. */}
-
-<Screenshot src="/img/console/hub/setup.png" alt="Setting up a Hub namespace" dark raw />
+<Screenshot src="/img/console/hub/setup.png" alt="The first Hub page, where you choose a namespace" dark raw />
 
 A name can use lowercase letters, numbers and dashes, up to 63 characters, and can't start or end with a dash. Names are unique across Hippius, so someone else may already have the one you want.
 
@@ -96,13 +94,13 @@ The [Hub Quickstart](/registry), [Push](/registry/push) and [Pull](/registry/pul
 
 ## See what you've pushed
 
-Everything in your namespace shows up on the Hub page. Repositories appear on their own the first time you upload or push to them, so there's nothing to create in the console first. The table shows each repository's type (model, dataset or image), whether it's public or private, its size, how many revisions it has, its downloads and when it last changed. Above it, two cards show how much of your private and your public storage you've used.
+Everything in your namespace shows up on the Hub page. Repositories appear on their own the first time you upload or push to them, so there's nothing to create in the console first. The table shows each repository's type (model, dataset or image), whether it's public or private, its size, how many revisions it has, its downloads and when it last changed. Above it, two cards show how much of your private and your public storage you've used, and a chart shows your storage over the last 7 days.
+
+If you have more than one namespace, click the page title to choose which one you're looking at. <BgStyledText>Browse Models</BgStyledText> opens [hub.hippius.com](https://hub.hippius.com), where everyone's public models are.
 
 Open a repository to read its README and see its files, its branches and tags, and its history. Open a revision for the files and the branches and tags at that point.
 
-{/* The screenshot below shows the older Hub page (Artifacts and Pulls columns, one quota card). Replace it with a capture of the current Hub page. */}
-
-<Screenshot src="/img/console/hub/overview.png" alt="The Hub page in the Hippius Console" dark raw />
+<Screenshot src="/img/console/hub/overview.png" alt="The Hub page with private and public storage and a table of repositories" dark raw />
 
 The console doesn't delete repositories. Delete one from your terminal with a full Hub key, as in [Delete a repo](/registry/push#delete-a-repo):
 
@@ -136,9 +134,7 @@ hf repos settings <your-namespace>/my-model --public
 
 To change every repository at once, use <BgStyledText>Make all private</BgStyledText> or <BgStyledText>Make all public</BgStyledText> under <BgStyledText>Manage</BgStyledText>. The console asks you to confirm, then tells you how many repositories changed. Pushing always needs a key, whichever you choose. [Public and private](/registry/push#public-and-private) shows the same for image repos and from a script.
 
-{/* The screenshot below shows the older Manage Hub page (an Access level switch and Docker credentials, no Hub keys). Replace it with a capture of the current Manage page. */}
-
-<Screenshot src="/img/console/hub/manage.png" alt="Manage Hub" dark raw />
+<Screenshot src="/img/console/hub/manage.png" alt="The Manage Hub page with the plan, the visibility buttons and the Hub keys" dark raw />
 
 :::info Switching changes how much you can store
 Each Hub plan has one storage allowance for private repositories and a larger one for public ones. When you switch, the repositories move to the other allowance, and the whole change is refused if they would not fit. If you're close to full, check both figures on your plan before making everything private.
@@ -169,9 +165,7 @@ The console shows the key once, as `hip_<id>:<secret>`, with an `HF_TOKEN` line 
   <li><strong>Revoke</strong> disables the key for good. Anything using it loses access, within about a minute.</li>
 </Unordered>
 
-:::note Don't see Hub keys yet?
-Hub keys are rolling out in the console. Until you have them, an S3 master token from [Object Storage → Master Tokens](/use/console/s3#master-tokens) works as a full key, written `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
-:::
+An S3 master token from [Object Storage → Master Tokens](/use/console/s3#master-tokens) also works as a full Hub key, written `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). A Hub key is still the better choice, because you can limit it to one namespace. See [CLI and keys](/registry/cli#keys).
 
 The API token from <BgStyledText>Settings</BgStyledText> is not a Hub key, and Hub refuses it. It opens your whole account, so keep it off dev machines and CI, and use a Hub key you can limit and revoke instead.
 
@@ -213,5 +207,5 @@ When the grace period ends, your namespace and everything in it, images and mode
   <li><a href="/registry/push">Push</a>: images and models from the CLI.</li>
   <li><a href="/registry/pull">Pull</a>: from Python, the CLI or Docker.</li>
   <li><a href="/registry/mirror">Mirror from Hugging Face</a>: copy a huggingface.co model into your namespace.</li>
-  <li><a href="/use/console/billing">Billing</a>: top up your balance and see everything you pay for.</li>
+  <li><a href="/use/console/billing">Plans & Billing</a>: top up your balance and see everything you pay for.</li>
 </Unordered>

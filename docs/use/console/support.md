@@ -18,9 +18,20 @@ The **Help & Support** page is your direct line to our team. If you hit a bug, h
 
 An agent with the account API token can open a ticket directly: `POST https://api.hippius.com/api/support/tickets/` with `subject`, `priority`, `category`, and `description`.
 
-Reach Help & Support from the sidebar at <BgStyledIconWithText text="Help & Support" icon="HelpCircle" /> (in the Support section).
+To get there, click the **?** in the top bar, then **Support**. The address is `console.hippius.com/dashboard/support`.
 
-<Screenshot src="/img/console/support/overview.png" alt="Support page" dark />
+Is something down for everyone? Check the [status page](/use/status) before you write.
+
+<Screenshot src="/img/console/support/overview.png" alt="The My Tickets page with a list of support tickets" dark raw />
+
+## If you sign in with an access key {#access-key}
+
+Tickets aren't available while you're signed in with a 12-word access key. The page says **Support tickets are not available with Access Key login** and shows the Apple, Google and GitHub buttons. Don't click them yet: a login that isn't linked to your account opens a different, empty account. Instead:
+
+<Ordered>
+  <li>Open <a href="/use/console/settings#sign-in-methods">Settings → Sign-in methods</a> and connect Google, GitHub or Apple. Sign out, sign in again with that login, and the Support page works. It's still the same account, with the same files and balance.</li>
+  <li>Or ask on <a href="https://discord.hippius.com">Discord</a>. Never post your 12 words or a token there.</li>
+</Ordered>
 
 ## Opening a Ticket
 
@@ -31,11 +42,11 @@ Click <BgStyledText>+ New Ticket</BgStyledText> in the top right corner to open 
   <li>Pick a <strong>Ticket Category</strong> from the dropdown (see the categories below).</li>
   <li>Pick a <strong>Ticket Severity</strong>: <strong>Low</strong> (minor issue, question, or feature request), <strong>Normal</strong> (affects you but you have a workaround), <strong>High</strong> (blocking: you can't use the platform), or <strong>Urgent</strong> (data loss or a security concern).</li>
   <li>Describe the problem in the <strong>Ticket Description</strong> field. Include what you were doing, what you expected to happen, what actually happened, any error text, and your browser, OS, and the approximate time.</li>
-  <li>(Optional) Click the attachment icon to add a screenshot. Only images can be attached when you create a ticket.</li>
+  <li>(Optional) Click <BgStyledText>Attach an Image</BgStyledText> to add a screenshot: PNG, JPEG, GIF or WebP, up to 1 MB. Larger photos are made smaller for you. Only images can be attached when you create a ticket.</li>
   <li>Click <BgStyledText>Submit Ticket</BgStyledText>.</li>
 </Ordered>
 
-<Screenshot src="/img/console/support/create-ticket.png" alt="Create ticket modal" dark />
+<Screenshot src="/img/console/support/create-ticket.png" alt="The Create a Ticket dialog" dark raw />
 
 ### Ticket Categories
 
@@ -43,7 +54,7 @@ Click <BgStyledText>+ New Ticket</BgStyledText> in the top right corner to open 
   <li><strong>Drive</strong> and <strong>Shared drives</strong>: uploads, downloads, encryption, sync and sharing problems.</li>
   <li><strong>Object Storage</strong>: buckets, tokens and S3 client errors.</li>
   <li><strong>Hub</strong>: namespaces, pushes and pulls.</li>
-  <li><strong>Credits & payments</strong> and <strong>Subscription</strong>: top ups, charges and plans.</li>
+  <li><strong>Balance & payments</strong> and <strong>Subscription</strong>: top ups, charges and plans.</li>
   <li><strong>Account & sign in</strong>: access to your account.</li>
   <li><strong>Feedback</strong> and <strong>Other</strong>: feature questions and anything else.</li>
 </Unordered>
@@ -78,7 +89,7 @@ To reply:
 
 <Ordered>
   <li>Type your message in the <strong>Start typing</strong> field at the bottom.</li>
-  <li>(Optional) Click the attachment icon to add files. They appear as chips above the input with an X to remove them.</li>
+  <li>(Optional) Click the attachment icon to add files. They appear as chips above the input with an X to remove them. If one fails to upload, click <BgStyledText>Try again</BgStyledText> on it.</li>
   <li>Click the <BgStyledText>Send</BgStyledText> arrow.</li>
 </Ordered>
 
@@ -86,7 +97,7 @@ Your reply is added to the thread and our team is notified.
 
 You cannot reply on a closed ticket. The input field is disabled with a notice explaining this.
 
-<Screenshot src="/img/console/support/messages.png" alt="Ticket messages dialog" dark />
+<Screenshot src="/img/console/support/messages.png" alt="A ticket's conversation with our team" dark raw />
 
 ## Closing a Ticket
 
