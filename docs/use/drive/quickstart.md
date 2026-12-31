@@ -93,7 +93,7 @@ Photos, videos, PDFs, Word, Excel and PowerPoint files, text and Markdown all op
 Send anyone a link to your file. They don't need a Hippius account.
 
 1. Open the menu on the file's row (the three dots, or right-click) and choose **Share**.
-2. Under **Expires**, choose **Never**, **1 day**, **7 days** or **30 days**. It starts on **1 day**, so pick a longer time if the link should last. To lock it, turn on **Require a password**.
+2. Under **Expires**, choose **Never**, **1 day**, **7 days** or **30 days**. It starts on **7 days**, so choose **30 days** or **Never** if the link should last longer. To lock it, turn on **Require a password**.
 3. Press **Create share link**.
 
 You're done when the dialog shows the link. It's already on your clipboard and works straight away.

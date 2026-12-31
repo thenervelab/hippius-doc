@@ -16,7 +16,7 @@ If an upload is refused, the reason is in this table.
 
 | Limit | Value | What you see | What to do |
 |---|---|---|---|
-| File size in the browser | 100 MB per file. Screen recordings made in the browser aren't limited. | "N files exceed the 100 MB limit" in the upload dialog, or "File too large: 100 MB max." | Upload large files with the desktop app. |
+| File size in the browser | 100 MB per file. Screen recordings made in the browser aren't limited. | "1 file is over the 100 MB limit" or "N files are over the 100 MB limit" in the upload dialog, or "File too large: 100 MB max." | Upload large files with the desktop app. |
 | Files per upload | No limit. Files go up one at a time. | None | None |
 | Folder depth | 64 levels | An error that starts "Invalid filename:" and mentions the depth. | Move the files into a shallower folder, then upload. |
 | Name of an uploaded file or folder | 255 bytes per name (fewer characters for accented letters, emoji or non-Latin scripts) | An error that starts "Invalid filename:". | Shorten the name. |

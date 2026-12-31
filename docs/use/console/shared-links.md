@@ -12,7 +12,7 @@ Sign in at drive.hippius.com with the same account you use for the console. Link
 
 ## Share a file or folder {#creating-a-share}
 
-Choose **Share** on a file's or folder's menu, pick when the link expires (it starts on **1 day**), and press **Create share link**. See [Share a file or folder](/use/drive/web/share-links#share).
+Choose **Share** on a file's or folder's menu, pick when the link expires (it starts on **7 days**), and press **Create share link**. See [Share a file or folder](/use/drive/web/share-links#share).
 
 ## Sharing a folder {#sharing-a-folder}
 

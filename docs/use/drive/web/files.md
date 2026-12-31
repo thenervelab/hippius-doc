@@ -69,7 +69,7 @@ Names that differ only in capital letters count as the same name, so `Report.pdf
 
 | What you see | What it means | What to do |
 |---|---|---|
-| "N files exceed the 100 MB limit", and the upload button is off | One or more files are over 100 MB. | Remove them from the list (**Remove file** or **Remove folder** on the row), or upload them with the desktop app. |
+| "1 file is over the 100 MB limit" or "N files are over the 100 MB limit", and the upload button is off | One or more files are over 100 MB. | Remove them from the list (**Remove file** or **Remove folder** on the row), or upload them with the desktop app. |
 | "File too large: 100 MB max." | The file is over 100 MB. | Use the desktop app for that file. |
 | "File is empty." | The file has 0 bytes. | Empty files can't be uploaded. |
 | `"<name>" already exists in this folder.` | A file with that name is already there. | Rename your copy, or delete the old file, then upload again. |
