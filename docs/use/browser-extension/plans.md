@@ -33,7 +33,7 @@ Your Hippius account counts your recordings, the same count the desktop app and 
 Once you've used all 25, the popup says "All 25 free recordings are saved. Delete one or upgrade to record again.", and Record tells you before anything is recorded, so you never lose a take. To record again:
 
 <Unordered>
-  <li>Delete a recording from the popup with <BgStyledText>Delete from Drive</BgStyledText>. That deletes it for good and frees its slot (<a href="/use/browser-extension/captures#delete-a-capture">how</a>). If you delete it in another app, also remove it from Trash there (<a href="/use/captures/plans">how each app counts</a>).</li>
+  <li>Delete an older recording: move it to Trash from the popup with <BgStyledText>Move to Trash</BgStyledText> (<a href="/use/browser-extension/captures#delete-a-capture">how</a>), then delete it forever in <a href="/use/drive/web/trash#delete-forever">Trash</a>. Its slot is free only once it has left Trash (<a href="/use/captures/plans">how each app counts</a>).</li>
   <li>Or upgrade with <BgStyledText>Upgrade</BgStyledText>, which opens Storage &amp; Plan at drive.hippius.com.</li>
 </Unordered>
 

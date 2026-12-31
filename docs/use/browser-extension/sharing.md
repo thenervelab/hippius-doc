@@ -29,7 +29,7 @@ The link also opens in a new tab, after recordings and after screenshots, so you
 
 <Unordered>
   <li><strong>Treat the link like the capture itself.</strong> Anyone with the link can view the capture in their browser, without a Hippius account or anything to install. Send it only to people you'd show the capture to.</li>
-  <li><strong>It never expires on its own.</strong> The card says so: "Anyone with the link can view. Never expires." It keeps working until you turn it off (<a href="#turn-a-link-off">how</a>) or delete the capture from the popup.</li>
+  <li><strong>It never expires on its own.</strong> The card says so: "Anyone with the link can view. Never expires." It keeps working until you turn it off (<a href="#turn-a-link-off">how</a>) or move the capture to Trash from the popup.</li>
   <li><strong>It carries its own key.</strong> The part after the <code>#</code> is what unlocks the capture, and it never reaches us. Someone with only the part before the <code>#</code> can't open the capture. <a href="/use/browser-extension/privacy#how-your-captures-are-protected">How your captures are protected</a> explains why.</li>
 </Unordered>
 
@@ -70,8 +70,8 @@ If a link reaches someone it shouldn't, turn it off. Anyone with it loses access
   <li>Confirm with <strong>Revoke</strong>.</li>
 </Ordered>
 
-This can't be undone; to share again, make a new link. Deleting a capture from the popup also turns off all its links, wherever they were made ([Delete a capture](/use/browser-extension/captures#delete-a-capture)).
+This can't be undone; to share again, make a new link. Moving a capture to Trash from the popup also turns off all its links, wherever they were made ([Move a capture to Trash](/use/browser-extension/captures#delete-a-capture)).
 
 ## Next
 
-All your links live alongside your captures. [Find and manage captures](/use/browser-extension/captures) shows how to find one again, download it, or delete it.
+All your links live alongside your captures. [Find and manage captures](/use/browser-extension/captures) shows how to find one again, download it, or move it to Trash.

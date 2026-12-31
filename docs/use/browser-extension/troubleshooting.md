@@ -92,7 +92,7 @@ It couldn't be uploaded straight away, for example because you were offline, you
 
 ### The capture card says Your storage is full {#storage-full}
 
-Your Drive has no room left. Delete files you no longer need, or click <BgStyledText>Upgrade</BgStyledText> to choose a bigger plan at drive.hippius.com, then click <BgStyledText>Retry</BgStyledText> on the card.
+Your Drive has no room left. Delete files you no longer need and [empty Trash](/use/drive/web/trash#empty-trash), or click <BgStyledText>Upgrade</BgStyledText> to choose a bigger plan at drive.hippius.com, then click <BgStyledText>Retry</BgStyledText> on the card.
 
 ### The popup says No storage plan yet {#the-popup-says-no-storage-plan-yet}
 
