@@ -91,11 +91,11 @@ On drive.hippius.com there's nothing to choose: we make your captures drive on y
 
 ## How long capture links last {#how-long-capture-links-last}
 
-We make a capture's link for you, so how long it lasts depends on the app that made it:
+We make a capture's link for you, and in every app it lasts until you turn it off, unless you choose otherwise:
 
 | Made in | The link lasts | To change it |
 |---|---|---|
-| Desktop app | 30 days, unless you changed it. The card after a capture says "Anyone with the link can view. Expires in 30 days." | Settings, General, **Files and links**, **Links expire after**: 1 day, 7 days, 30 days or Never. It applies to new capture links and to **Copy link**. |
+| Desktop app | Until you turn it off, unless you changed it. The card after a capture says "Anyone with the link can view. Never expires." | Settings, General, **Files and links**, **Links expire after**: 1 day, 7 days, 30 days or Never. It applies to new capture links and to **Copy link**. |
 | Hippius Drive on the web | Until you turn it off. The card says "Anyone with the link can view. Never expires." | Change one link's expiry in **Shared**, **Shared links**. |
 | Browser extension | Until you turn it off. | See [the extension's sharing guide](/use/browser-extension/sharing#who-can-open-a-link-and-for-how-long). |
 

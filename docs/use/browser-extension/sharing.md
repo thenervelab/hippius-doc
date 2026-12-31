@@ -33,7 +33,7 @@ The link also opens in a new tab, after recordings and after screenshots, so you
   <li><strong>It carries its own key.</strong> The part after the <code>#</code> is what unlocks the capture, and it never reaches us. Someone with only the part before the <code>#</code> can't open the capture. <a href="/use/browser-extension/privacy#how-your-captures-are-protected">How your captures are protected</a> explains why.</li>
 </Unordered>
 
-Links made in other Hippius apps start differently: the desktop app's capture links expire after 30 days unless you change it, for example. See [Share links for captures](/use/captures/share-links) for each app.
+Links made in other Hippius apps can start differently: a link from the desktop app's share dialog lasts 7 days unless you change it, for example. See [Share links for captures](/use/captures/share-links) for each app.
 
 Sending something sensitive, or only for this week? Find the capture under **Captures** at [drive.hippius.com](https://drive.hippius.com) and share it from there, where you can choose when the link expires and add a password. [Share links](/use/drive/web/share-links) in the Hippius Drive guide explains every option.
 

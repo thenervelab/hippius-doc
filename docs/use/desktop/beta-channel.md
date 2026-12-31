@@ -38,14 +38,12 @@ You're done when **Settings**, **Updates** shows **Beta** selected and a version
 
 <Screenshot src="/img/desktop/beta-channel/join-beta-dialog.png" alt="The Explore the beta channel dialog, which says you get the newest features first, you can go back to the stable version in Settings, and the app will download the beta and restart, with Cancel and Switch to Beta buttons" dark raw />
 
-The account menu at the bottom of the sidebar has a shortcut to the same dialog, **Explore beta**. It may move in a later version, so Settings is the place to look.
-
-<Screenshot src="/img/desktop/beta-channel/explore-beta-menu.png" alt="The account menu open at the bottom of the sidebar, listing Theme, Settings, Open Drive on the web, Check for updates, Explore beta and Log Out" dark raw />
+The release channel and **Check for updates** live only in **Settings**, **Updates**. The account menu at the bottom of the sidebar doesn't have them.
 
 ## Go back to Stable {#leave}
 
 1. Open **Settings**, then **Updates**.
-2. Under **Release channel**, choose **Stable**. (On the beta, the account menu shows **Leave beta** for the same thing.)
+2. Under **Release channel**, choose **Stable**.
 3. The dialog **Leave the beta channel** says you will move back to the stable version, which changes less often and is more thoroughly tested. Press **Leave beta**.
 
 The app downloads the stable build and restarts, the same way joining did.

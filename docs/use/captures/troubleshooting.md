@@ -40,6 +40,7 @@ The card in the corner after a capture, and the capture bar before one, say what
 | Free recordings stop at 5 minutes. Upgrade for longer recordings. | A Free plan recording reached 5 minutes and stopped. It's saved and shared as usual. | Nothing, or **Upgrade** for longer recordings. |
 | Link copied, uploading… with *Keep Hippius open until the upload finishes.* | The link is on your clipboard, but the file is still uploading. | Keep Hippius open until the card says **Public link copied**. If you quit first, the link won't open. |
 | Link failed, with *The link you copied won't open because its upload failed. Retry to make a new link.* | You were given the link before the upload finished, and the upload then failed, so that link never opens. | Press **Retry**. It makes a new link: send the new one instead. |
+| A notification, **Link won't open**: *The link you copied for* (the file's name) *won't open because its upload couldn't be finished. Share it again to make a new link.* | The whole file was uploaded, but we couldn't finish its link, even after the app kept trying in the background. That link is turned off. | In **Captures**, open the capture's menu and choose **Share**, then **Share via link**, and send the new link. |
 | Storage is full. Upgrade your plan to upload this capture. | You're at your plan's storage limit. The capture is kept on your computer. | Delete files you no longer need and empty Trash, or upgrade, then press **Retry**. |
 | You're offline. Retry when you're back online. | The upload couldn't start or finish. The capture is kept on your computer. | Reconnect, then press **Retry**. The card also comes back with Retry the next time you capture, and when you open Hippius again, even after a restart. |
 | The capture couldn't be uploaded. Retry in a moment. | Something else stopped the upload. The capture is kept on your computer. | Press **Retry** after a moment. |
@@ -86,7 +87,7 @@ Sometimes the system or the browser doesn't let the app use the clipboard, for e
 
 ### Someone says my link no longer works {#someone-says-my-link-no-longer-works}
 
-A link stops working when you revoke it, when it expires, or when you delete the capture forever with **Also turn off its links** ticked. Desktop capture links expire after 30 days unless you changed **Links expire after** in Settings, General. Make a new link for the capture: in **Captures**, open its menu and choose **Share**, then **Share via link** (desktop) or **Share** (web). See [Share links for captures](/use/captures/share-links#who-can-open-a-capture-link).
+A link stops working when you revoke it, when it expires, or when you delete the capture forever with **Also turn off its links** ticked. Desktop capture links never expire unless you changed **Links expire after** in Settings, General. Make a new link for the capture: in **Captures**, open its menu and choose **Share**, then **Share via link** (desktop) or **Share** (web). See [Share links for captures](/use/captures/share-links#who-can-open-a-capture-link).
 
 <a id="theres-no-screenshot-or-record-button-in-the-console"></a>
 
@@ -121,6 +122,8 @@ That depends on where you recorded. In the desktop app on a Mac and Windows they
 macOS needs your permission before any app can see the screen. In the **Allow screen recording** dialog, follow the steps to switch Hippius on in System Settings, then press **Relaunch Hippius**. macOS only applies the change after the app restarts. The steps are in [The first time on a Mac](/use/captures/screenshots#the-first-time-on-a-mac).
 
 If the app still can't record after you relaunch it, macOS is holding an old entry for it. The dialog says so and its button changes to **Allow again**. In System Settings, Privacy &amp; Security, **Screen &amp; System Audio Recording** (**Screen Recording** on macOS 13), select Hippius and remove it with the minus button, then press **Allow again** in Hippius. **Allow again** can also remove the old entry for you; if it can't, the dialog says so.
+
+On macOS 15 and later, macOS asks about once a month whether Hippius can keep recording your screen. Allow it, and capturing carries on as before.
 
 Screen recording also needs macOS 13 or later, and recording your microphone needs macOS 15 or later. On an older Mac, Record is shown greyed out with the reason.
 
@@ -178,7 +181,7 @@ Only you, until you share them. Every capture gets a link that anyone holding it
 
 **How long does a capture's link last?**
 
-In the desktop app, 30 days unless you changed **Links expire after** in Settings, General. Links made on drive.hippius.com or with the browser extension last until you turn them off. See [How long capture links last](/use/captures#how-long-capture-links-last).
+Until you turn it off, in every app. In the desktop app you can give new capture links an end date instead: 1 day, 7 days or 30 days, under **Links expire after** in Settings, General. See [How long capture links last](/use/captures#how-long-capture-links-last).
 
 **Can I stop links being made automatically?**
 

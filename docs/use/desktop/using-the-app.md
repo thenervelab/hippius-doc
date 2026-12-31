@@ -36,7 +36,8 @@ You're signed in when **Overview** opens.
 | What you see | What to do |
 | --- | --- |
 | "Couldn't open the Google sign-in page. Check that this computer has a default browser, then try again." (or Apple, or GitHub) | Set a default web browser in your system settings, then press the button again. |
-| "Invalid access key. Please ensure you've entered a valid 12-word mnemonic phrase." | Check each word's spelling and order, with one space between words. |
+| "That access key didn't work. Check the 12 words and try again." | Check each word's spelling and order, with one space between words. |
+| "You're offline. Connect to the internet to sign in." | Connect to the internet. The Apple, Google and GitHub buttons wait for the connection and work again once you're online. |
 
 For other sign-in messages, such as being offline or "This computer was unlinked", see sign-in problems in [the desktop troubleshooting page](/use/desktop/troubleshooting#sign-in-problems).
 
@@ -65,6 +66,18 @@ After your first sign-in, we show you up to five short screens about what the ap
 
 <Screenshot src="/img/desktop/onboarding-welcome.png" alt="The first screen of the first-run tour, Step 1 of 5, titled A drive that can't read your files, with a Skip link at the top right and a Get started button" dark raw />
 
+### Your Hippius Drive folder {#hippius-drive-folder}
+
+On a new account with no drive yet, the **Sync** screen of the tour offers a **Hippius Drive** folder in your home folder (`~/Hippius Drive` on macOS and Linux, `C:\Users\<name>\Hippius Drive` on Windows). It becomes your first synced folder once your unlock password is set, so uploads, the tray and files you drop on the window have somewhere to go from the start.
+
+- Keep it as it is, and press **Next**.
+- Press **Change** to put it somewhere else.
+- Press **Not now** to skip it. You can [sync a folder](#set-up-your-first-sync-folder) of your own later.
+
+If a folder with that name is already there and has files in it, we never take it over: we offer `Hippius Drive 2` instead. You're done when the app says the folder was added to sync and **My Drive** lists **Hippius Drive**. If your account already has a drive, the tour doesn't offer this.
+
+<Screenshot src="/img/desktop/first-folder-setup.png" alt="The Sync screen of the first-run tour, Step 2 of 5, titled Pick a folder. It's backed up. It offers a Hippius Drive folder at ~/Hippius Drive with Not now and Change buttons, with Next and Back below" dark raw />
+
 ## Protect your account with an unlock password {#protect-your-account}
 
 Your unlock password lets you open your encrypted files on your other computers and on the web. After you first sign in with Apple, Google or GitHub, the app asks you to set one in a dialog called **Protect your account**. You can't skip it:
@@ -74,6 +87,16 @@ Your unlock password lets you open your encrypted files on your other computers 
 3. Press **Save password**.
 
 The app then says "Unlock password set. Your account is now protected." If you sign in with an access key, the app doesn't ask: set one later in **Settings**, **Security**, **Unlock password**, **Set**.
+
+Right after that, the app shows your **recovery seed** once, in **Save your recovery seed**. These 12 words are the only way back into your files if you forget your unlock password, and we can't recover them for you.
+
+1. Press **Show the words** and write each word down in order, on paper. You can also press **Copy**, or **Encrypted file** to save the words as a password-protected file.
+2. Tick **I saved my recovery seed safely**.
+3. Press **Continue**.
+
+<Screenshot src="/img/desktop/recovery-seed-setup.png" alt="The Save your recovery seed dialog: the 12 words hidden behind a Show the words button, Copy and Encrypted file buttons, an I saved my recovery seed safely checkbox, a Continue button that stays off until it is ticked, and Not now" dark raw />
+
+Not ready? Press **Not now**. Settings, **Security**, then says "Not saved yet" on the **Recovery seed** row, with **Back up now**, so you can [back it up later](/use/desktop/settings#recovery-seed). An account that signs in with an access key skips this step, because its access key is its recovery seed.
 
 On a computer where you've already set one, the app asks for it instead, in **Unlock your account**. We never see your unlock password, so we can't reset it for you. To learn how it works, how to change it and what to do if you forget it, see [Your unlock password](/use/desktop/drive#unlock-password).
 
@@ -93,15 +116,15 @@ The sidebar on the left has three groups:
 | FILES | **Shared**, **Captures** (only on a computer that can capture), **Starred**, **Trash** |
 | ACCOUNT | **Storage & Plan**, **Settings** |
 
-**New** sits at the top of the sidebar, and your account menu (your name) sits at the bottom.
+**New** sits at the top of the sidebar, and your account menu (your name) sits at the bottom. The **?** in the top bar, beside the bell, opens **Help**, **Docs** and **Keyboard shortcuts**.
 
 **My Drive** lists your folders. Each synced folder is a drive, and its row tells you where it lives:
 
-- A drive synced with a folder on this computer shows its sync state, such as **Syncing**, and the folder's path under its name, for example `/Users/alex/Work`.
+- A drive synced with a folder on this computer shows its sync state, such as **Up to date**, **Syncing 12 files**, **Paused** or **3 can't sync**, when it last synced, such as "Synced 2 min ago", and the folder's path under its name, for example `/Users/alex/Work`. Every state is explained in [Sync problems](/use/desktop/troubleshooting#sync-problems).
 - **On** followed by a device name, for example **On STUDIO-PC**: synced from another of your computers.
 - **Not synced here**: in your Hippius Drive, but not on this computer.
 
-<Screenshot src="/img/desktop/switching-between-sync-folders.png" alt="My Drive listing four drives: three synced on this computer, marked Syncing with their folder paths, and Studio Projects marked On STUDIO-PC. The top has + Add and Sync a folder buttons" dark raw />
+<Screenshot src="/img/desktop/switching-between-sync-folders.png" alt="My Drive listing four drives: three synced on this computer, two marked Up to date and Work marked Syncing 12 files, with their folder paths, and Studio Projects marked On STUDIO-PC. The top has + Add and Sync a folder buttons" dark raw />
 
 Open a folder to see its files.
 
@@ -115,9 +138,9 @@ When you sync a folder, we keep it the same on this computer and in your Hippius
 2. In the **Sync a folder** dialog, press **Choose a folder, or drop one here**, or drag a folder onto it.
 3. Press **Sync a folder**.
 
-If this computer has no password for sync yet, the app first shows a separate dialog, **Set up sync**. Type a password of at least 8 characters in **Password** and again in **Confirm password**, then press **Set up sync**. This password protects the files you sync. To learn more, see [how we encrypt your files](/use/desktop/drive#encryption).
+If this computer has no password for sync yet, the app first shows a separate dialog, **Set up sync**. Type a password in **Password** and again in **Confirm password**, then press **Set up sync**. It follows the same rule as your unlock password: at least 10 characters, and the strength meter must read **Strong**. This password protects the files you sync. To learn more, see [how we encrypt your files](/use/desktop/drive#encryption).
 
-You're done when the app says the folder was added to sync (for example "Photos added to sync") and **My Drive** shows it marked **Syncing**, with its path under its name. The sync panel at the bottom right shows the upload as it happens.
+You're done when the app says the folder was added to sync (for example "Photos added to sync") and **My Drive** shows it marked **Syncing**, with its path under its name. Press **Open** in the message to go into it. The sync panel at the bottom right shows the upload as it happens.
 
 <Screenshot src="/img/desktop/set-up-your-first-sync-folder.png" alt="My Drive before any folder is synced: No folders yet with a Sync a folder button, and the storage plans below it on the Free plan" dark raw />
 
@@ -135,7 +158,13 @@ You can upload to any of your drives without syncing a folder for it.
 
 You can also drop files onto an open drive. Either way, we encrypt them on your computer before they leave it.
 
-If a file with the same name is already in that folder, the upload fails. Rename your file and upload it again.
+If something with the same name is already in that folder, the **Name already used** dialog asks what to do:
+
+- **Keep both** adds yours under a numbered name, such as `report (1).pdf`.
+- **Replace** puts your file in place of the one that is there. A folder can't be replaced, so for a folder you choose **Keep both** or **Skip**.
+- **Skip** leaves that item out.
+
+When several names are taken, tick **Do this for all** to answer the rest the same way.
 
 <Screenshot src="/img/desktop/new-menu.png" alt="The New menu open at the top of the sidebar, with New folder and Sync a folder under Create, Upload files and Upload folder under Upload, and Record screen and Take screenshot under Capture" dark raw />
 
@@ -159,8 +188,8 @@ If files fail, see "Sync problems" in [the desktop troubleshooting page](/use/de
 
 ## Find files {#search}
 
-- **Search all your drives:** press **Search Files** in the top bar, or press ⌘F (Ctrl+F). Before you type, it shows your **Last uploads**.
-- **Search one folder:** open the folder and press its search button.
+- **Search all your drives:** press **Search files** in the top bar, or press ⌘F or ⌘K (Ctrl+F or Ctrl+K). Before you type, it shows your **Recent uploads**. Each result shows its drive and folder under its name, such as "My Drive / Work".
+- **Search one folder:** open the folder and press its search button, or press /.
 - **Narrow the list:** use the filters above the files: file type, size and date range. In a shared drive you can also filter by **Added by**.
 
 Settings has its own search: open **Settings** and press ⌘K (Ctrl+K).
@@ -172,26 +201,32 @@ On macOS (menu bar) and Windows (system tray), the app keeps a small window you 
 - **Record**, **Screenshot** and **Upload** tiles (only **Upload** on a computer that can't capture).
 - A **Search your files** field, which opens search in the main window.
 - **Link activity**, when there is any: the latest views and comments on your links. Click one to open its Insights, or press **See all** to open your shared links.
-- Your recent uploads, under **Captures** and **All files** tabs (or **Your uploads** where captures are off). Point at a row and press **Copy link** to copy a link to it.
+- Your recent uploads, under **Captures** and **All files** tabs (or **Your uploads** where captures are off), with the sync state beside the tabs, such as **Up to date** or **Paused**. Point at a row and press **Copy link** to copy a link to it.
 - A **More** menu with your balance, your plan, **Open Hippius Drive**, **Open captures folder**, **Settings**, **Help & Support** and **Quit Hippius Drive**.
 - Your account at the bottom, with an **Open Hippius Drive** button that brings the main window to the front.
 
-Links made with **Copy link** expire after 30 days. To change that, use **Links expire after** in [Settings](/use/desktop/settings#files-and-links).
+Links made with **Copy link** never expire unless you choose otherwise. To give them an end date, use **Links expire after** in [Settings](/use/desktop/settings#files-and-links).
 
-Right-click the Hippius icon for a short menu with **Open Drive** and **Quit Hippius Drive**. On Linux there is no small window: clicking the icon opens this menu, which starts with **Open Hippius Drive**.
+Point at the Hippius icon to see how sync is going, such as "Hippius Drive: up to date". The icon also shows a dot: blue while files sync, amber when sync is paused or you're offline, red when something needs you. Right-click the icon for a short menu with **Open Drive** and **Quit Hippius Drive**. On Linux there is no small window: clicking the icon opens a menu that starts with the sync state, then **Open Hippius Drive** and **Quit Hippius Drive**.
 
-<Screenshot src="/img/desktop/menu-bar-window.png" alt="The menu bar window: your balance, the notifications bell and the More menu at the top, Record, Screenshot and Upload tiles, a Search your files field, Link activity, recent uploads under the Captures and All files tabs, and your account with an Open Hippius Drive button at the bottom" dark raw />
+<Screenshot src="/img/desktop/menu-bar-window.png" alt="The menu bar window: your balance, the notifications bell and the More menu at the top, Record, Screenshot and Upload tiles, a Search your files field, Link activity, recent uploads under the Captures and All files tabs with Up to date beside them, and your account with an Open Hippius Drive button at the bottom" dark raw />
 
 ## Keyboard shortcuts {#keyboard-shortcuts}
 
-Mac keys first, then Windows and Linux in brackets.
+Mac keys first, then Windows and Linux in brackets. The app lists them too: press **?** in the top bar and choose **Keyboard shortcuts**.
 
 | Shortcut | What it does |
 | --- | --- |
 | ⌘N (Ctrl+N) | Open **New** |
-| ⌘F (Ctrl+F) | Search all your drives |
-| ⌘K (Ctrl+K) | Search Settings (on the Settings page) |
+| ⌘F or ⌘K (Ctrl+F or Ctrl+K) | Search all your drives |
+| ⌘K (Ctrl+K) on the Settings page | Search Settings |
+| ⌘, (Ctrl+,) | Open Settings |
+| ⌘\ (Ctrl+\) | Hide or show the sidebar |
+| / | Search the folder you're in |
+| ⌘R (Ctrl+R) | Refresh the folder |
+| ⌘A (Ctrl+A) | Select everything in the folder |
 | F2 | Rename the selected item |
+| M | Move the selected item |
 | Arrow keys, Enter | Move through files, open the selected one |
 | ⌘⌫ (Delete) | Move the selection to Trash |
 | ⌘⌥⌫ (Shift+Delete) | Delete the selection forever, after asking |

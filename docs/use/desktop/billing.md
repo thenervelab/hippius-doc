@@ -59,18 +59,18 @@ The card of the paid plan you're on also has a menu (the ⋮ button beside its n
 
 1. On **Storage & Plan**, find the plan you want and press **Choose**.
 2. If you don't have a paid plan yet, choose how to pay under **Pay with**:
-   - **Card**: Stripe Checkout opens in your browser. Stripe keeps your card and charges it at each renewal.
+   - **Card**: the dialog says "Checkout opens in your browser. Your card is kept for renewals." Stripe keeps your card and charges it at each renewal.
    - **Account Balance**: we take the payment from your account balance, now and at each renewal. If your balance is too low, the dialog says "Not enough in your account balance for this plan. Top up, or pay by card." and offers **Top up**, which opens the top up on drive.hippius.com in your browser. To top up by card inside the app, close the dialog and use **Top up** on the **Account Balance** card.
 3. Press **Pay** (new plan) or **Confirm** (moving up or down from a paid plan).
 
-<Screenshot src="/img/desktop/billing-subscribe.png" alt="The dialog for subscribing to Starter Plan at $4 a month, with two Pay with choices, Card and Account Balance ($12.48 available), a note that checkout opens on Stripe, and Cancel and Pay buttons" dark raw />
+<Screenshot src="/img/desktop/billing-subscribe.png" alt="The dialog for subscribing to Starter Plan at $4 a month, with two Pay with choices, Card and Account Balance ($12.48 available), a note that checkout opens in your browser, and Cancel and Pay buttons" dark raw />
 
 What happens next:
 
 - **Card**: the app shows "Finish your payment in the browser". Finish paying on Stripe. You can close the dialog: your plan shows up in the app once Stripe confirms the payment.
-- **Account Balance**: the app shows "Processing your plan" while we set it up. This usually takes a few seconds. If it takes longer than a minute, a dialog titled "Something went wrong" says "Still confirming on chain. This page will catch up shortly. Refresh if it has not in a minute." Your payment is not lost, so don't pay again: press **Back** and open the page again in a minute.
+- **Account Balance**: the app shows "Processing your plan" while we set it up. This usually takes a few seconds. If it takes longer than a minute, a dialog titled "Something went wrong" says "Still confirming. Check again in a minute." Your payment is not lost, and **Try again** only checks again, it doesn't pay a second time. Press **Try again** in a minute, or **Back** to close the dialog.
 
-You're done when the app says "You're subscribed to" with your plan name, and **Current plan** shows on that plan's card. Press **Continue** to go back to the page.
+You're done when the app says "You're subscribed to" with your plan name, and **Current plan** shows on that plan's card. The dialog lists the plan's storage, such as "2 TB of encrypted storage", and "Synced across your devices". Press **Continue** to go back to the page.
 
 <Screenshot src="/img/desktop/billing-subscribed.png" alt="The confirmation that says You're subscribed to Starter Plan, with a Continue button" dark raw />
 
@@ -78,7 +78,7 @@ A move to a bigger plan starts as soon as it's paid. A move to a smaller plan wa
 
 ## Top up your account balance {#top-up}
 
-The **Account Balance** card shows how much money is on your account. When your plan renews from it, the card says how long the money lasts, for example "Covers about 6 months of Starter." A top up adds money to your balance. It doesn't change your plan.
+The **Account Balance** card shows how much money is on your account, cut down to the cent and never rounded up: $9.999 shows as $9.99. When your plan renews from it, the card says how long the money lasts, for example "Covers about 6 months of Starter." A top up adds money to your balance. It doesn't change your plan.
 
 1. On the **Account Balance** card, press **Top up**.
 2. Under **Method**, choose **Card**, **BTC**, **USDC**, **TAO** or **hAlpha**.
@@ -132,7 +132,7 @@ You're done when the banner says "You now pay by card" or "You now pay from Acco
 
 1. Open the menu (⋮) on your current plan's card and choose **Cancel plan**.
 2. Read the dialog "Cancel &lt;plan&gt;?". It says when the plan ends and what you're on afterwards.
-3. Press **Cancel plan** to go ahead, or **Keep &lt;plan&gt;** to back out.
+3. Press **Cancel plan** to go ahead, or **Keep &lt;plan&gt;** to back out. When the plan is cancelled, the app says "Subscription cancelled." (with "You are back on the Free plan." if your account has the Free plan).
 
 <Screenshot src="/img/desktop/billing-cancel.png" alt="The Cancel Plus dialog: it shows the date the plan ends and the Free plan you move to, warns what happens if you store more than Free holds, and has Keep Plus and Cancel plan buttons" dark raw />
 
@@ -162,7 +162,8 @@ The app tells you in a banner on Overview and My Drive, and in a dialog when an 
 | "Not enough storage" | An upload was refused for lack of space. | Press **Upgrade** (or **Subscribe**), or **Not now** to close it and free up space. |
 | "Storage full. Upgrade or subscribe to sync a folder." | A folder can't be added for sync because your storage is full. | Choose a bigger plan or free up space, then add the folder again. |
 | "Setting up your Drive plan" | Your payment went through and the plan is being set up. This usually takes two to three minutes. | Wait. Nothing else is needed. |
-| "Your Drive plan could not be renewed" | The last payment did not go through. | Press **Top up** and add money to your account balance. If you pay by card, you can also choose **Update card** in your plan's menu. |
+| "Your Drive plan could not be renewed" | The last payment did not go through. | Press **Fix payment** to open Storage & Plan. Top up your account balance, or, if you pay by card, choose **Update card** in your plan's menu. |
+| "Account balance too low" | Files are waiting to upload, and your account balance doesn't cover them. The banner says how many files, what they need and what you have. | Press **Top up**. It opens **Storage & Plan**, where you top up on the **Account Balance** card. |
 | "Your Drive plan has been cancelled" | Your plan ended. Apple, Google and GitHub accounts are back on Free. An account that signs in with an access key has no storage, and its files are deleted 30 days after the plan ends. | Press **See storage plans** and choose a plan. |
 | "Couldn't load the plans right now." or "Couldn't load your plan right now." | The app couldn't reach us. | Press **Try again**. |
 | A plan button is greyed out with "Managed in your Stripe billing portal" (or Hippius Console, the App Store, Google Play or another store) | Your plan was bought somewhere else, so the desktop app can't change it. | Change or cancel the plan where you bought it. The app picks up the change. |

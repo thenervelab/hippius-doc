@@ -22,7 +22,7 @@ This works in Finder on macOS and in the common Linux file managers. We haven't 
 
 1. Right-click a file or folder in Finder or your file manager.
 2. Choose **Share with Hippius**.
-3. The app comes to the front with the **Share link** dialog (**Share folder link** for a folder). Choose when the link expires under **Expires** (**Never**, **1 day**, **7 days** or **30 days**; it starts on **1 day**). Turn on **Require a password** if you want one.
+3. The app comes to the front with the **Share link** dialog (**Share folder link** for a folder). Choose when the link expires under **Expires** (**Never**, **1 day**, **7 days** or **30 days**; it starts on **7 days**). Turn on **Require a password** if you want one.
 4. Press **Create share link**.
 
 You're done when the dialog shows the link with **Copy link**. The link is already on your clipboard. If you turned on a password, copy it with **Copy password** now and send it separately. We show it only once.
@@ -31,7 +31,7 @@ You're done when the dialog shows the link with **Copy link**. The link is alrea
 
 The dialog and its options are the same as inside the app. See [Share files with a link](/use/desktop/shared-links) for passwords, rules and what recipients see.
 
-<Screenshot src="/img/desktop/share-from-finder-dialog.png" alt="The Share link dialog the app opens after Share with Hippius, for Q4 Investor Update.pdf, with Expires set to 1 day, Require a password off, the Insights, Comments and Reactions switches, and Cancel and Create share link buttons" dark raw />
+<Screenshot src="/img/desktop/share-from-finder-dialog.png" alt="The Share link dialog the app opens after Share with Hippius, for Q4 Investor Update.pdf, with Expires set to 7 days, Require a password off, the Insights, Comments and Reactions switches, and Cancel and Create share link buttons" dark raw />
 
 ### Sharing a folder
 
@@ -47,7 +47,7 @@ A folder that is in one of your drives gets a live link: people see the folder a
 
 ### Turn the Finder item on or off
 
-Open **Settings**, **General**, and under **This computer** turn **Show "Share with Hippius" in Finder** on or off. If the item is missing from Finder's menu, check this switch first.
+Open **Settings**, **General**, and under **This computer** turn **Finder integration** on or off. It covers both the sync badges and **Share with Hippius**, which turn on and off together. If the item is missing from Finder's menu, check this switch first.
 
 ## Linux: your file manager {#linux}
 
@@ -89,7 +89,7 @@ The install script copies the item into your own folders, and uninstalling the a
 
 | What you see | What it means | What to do |
 | --- | --- | --- |
-| **Share with Hippius** is missing (macOS) | The Finder item is turned off, or the file is outside your home folder or inside another sync app's folder. | Turn on **Show "Share with Hippius" in Finder** in **Settings**, **General**. Or share the file from inside the app. |
+| **Share with Hippius** is missing (macOS) | The Finder item is turned off, or the file is outside your home folder or inside another sync app's folder. | Turn on **Finder integration** in **Settings**, **General**. Or share the file from inside the app. |
 | **Share with Hippius** is missing (Linux) | The file manager hasn't loaded the item yet, or it needs the install script. | Restart the file manager or log out and in. For Caja and Thunar, run the install script above. |
 | **Open Hippius to share** (macOS) | The app isn't running, or you're signed out. | Choose it, sign in, then right-click the file again. |
 | "This folder has no files to share." | The folder is empty. | Add files to it, or share a different folder. |

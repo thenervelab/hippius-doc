@@ -17,10 +17,10 @@ You usually take a capture to show it to someone, so we make the link for you. A
 
 Anyone you send the link to can open it in a browser, with no Hippius account, and see the screenshot or play the video right on the page, with a button to download it. Links open on drive.hippius.com.
 
-How long the link keeps working depends on the app that made it:
+The link keeps working until you turn it off, unless you choose otherwise:
 
 <Unordered>
-  <li><strong>Desktop app</strong>: 30 days, unless you changed <strong>Links expire after</strong> in Settings, General, <a href="/use/desktop/settings#files-and-links">Files and links</a> (1 day, 7 days, 30 days or Never). The card after a capture says so, for example <em>Anyone with the link can view. Expires in 30 days.</em> The same setting decides how long a link from <strong>Copy link</strong> lasts.</li>
+  <li><strong>Desktop app</strong>: until you turn it off, unless you changed <strong>Links expire after</strong> in Settings, General, <a href="/use/desktop/settings#files-and-links">Files and links</a> (1 day, 7 days, 30 days or Never). The card after a capture says so: <em>Anyone with the link can view. Never expires.</em>, or for example <em>Expires in 7 days.</em> The same setting decides how long a link from <strong>Copy link</strong> lasts.</li>
   <li><strong>Hippius Drive on the web</strong>: until you turn it off. The card says <em>Anyone with the link can view. Never expires.</em></li>
   <li><strong>Browser extension</strong>: until you turn it off.</li>
 </Unordered>
@@ -33,7 +33,7 @@ The key that unlocks the file is inside the link, after the `#`, so it never rea
 
 Sharing is unlimited on every plan, including Free.
 
-A capture link is an ordinary share link, so it shows up next to the links you made yourself, and you manage it there the same way: in the desktop app under **Shared**, tab **Shared links** (see [Share links in the desktop app](/use/desktop/shared-links)), and on drive.hippius.com under **Shared**, tab **Shared links** (see [share links on the web](/use/drive/web/share-links)). The only difference is how it starts: a link you make yourself asks you for an expiry first, while a capture link is ready the moment you need it.
+A capture link is an ordinary share link, so it shows up next to the links you made yourself, and you manage it there the same way: in the desktop app under **Shared**, tab **Shared links** (see [Share links in the desktop app](/use/desktop/shared-links)), and on drive.hippius.com under **Shared**, tab **Shared links** (see [share links on the web](/use/drive/web/share-links)). The only difference is how it starts: a link you make yourself asks you for an expiry first (it starts on 7 days), while a capture link is ready the moment you need it.
 
 ## A preview when you paste the link in a chat {#a-preview-when-you-paste-the-link-in-a-chat}
 
@@ -70,7 +70,7 @@ When you no longer want people to open a capture, turn its link off. In the apps
   <li>Confirm. The dialog asks <em>Revoke this link?</em>: press <strong>Revoke link</strong> in the desktop app, or <strong>Revoke</strong> on drive.hippius.com.</li>
 </Ordered>
 
-The link stops working at once for everyone who has it, and we delete its encrypted copy. You're done when the link is no longer in your list of live links. You can turn a link off from either app, whichever one made it. While the desktop app's capture card is still on screen, **Revoke link** in its More menu does the same: it asks *Turn off this link? Anyone who has it won't be able to open it.*, and you press **Revoke**.
+The link stops working at once for everyone who has it, and we delete its encrypted copy. You're done when the link is no longer in your list of live links. You can turn a link off from either app, whichever one made it. While the desktop app's capture card is still on screen, **Revoke link** in its More menu does the same: it asks *Revoke this link? Anyone who has it won't be able to open it.*, and you press **Revoke link** (or **Keep link** to leave it on).
 
 Turning a link off also deletes its chat preview picture from our servers. A chat app that already showed the preview keeps its own copy, though, and we can't reach it. If the preview itself shouldn't be seen, delete the message in the chat as well.
 

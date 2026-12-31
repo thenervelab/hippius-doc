@@ -31,16 +31,16 @@ A share link gives anyone who has it a view of one file or folder, no account ne
 
 1. In **My Drive** (or any drive), find the file or folder.
 2. Right-click it, or open the menu (⋮) on its row. Choose **Share**, then **Share via link**. (When **Share via link** is the only share item, it's in the menu directly.)
-3. The **Share link** dialog opens (**Share folder link** for a folder). Under **Expires**, choose **Never**, **1 day**, **7 days** or **30 days**. A new link starts on **1 day**.
+3. The **Share link** dialog opens (**Share folder link** for a folder). Under **Expires**, choose **Never**, **1 day**, **7 days** or **30 days**. A new link starts on **7 days**.
 4. To lock the link, turn on **Require a password** (see [Add a password](#requiring-a-password)).
 5. Choose the switches you want, if the dialog offers them: **Insights**, **Comments**, **Reactions**, and **Show a preview in chats** for pictures and videos.
 6. Press **Create share link**. The dialog shows "Encrypting…", "Uploading…" and "Finishing up…" while it works.
 
 You're done when the dialog shows the link in a field with **Open in browser** and **Copy link**. The link is already copied to your clipboard, and it works straight away. Press **Done** to close the dialog.
 
-<Screenshot src="/img/desktop/shared-links/share-link-made.png" alt="The Share link dialog after a link is made: the link in a field with open and copy buttons, Expires choices Never, 1 day, 7 days and 30 days, switches for Insights, Comments and Reactions, More settings, Revoke share and Done" dark raw />
+<Screenshot src="/img/desktop/shared-links/share-link-made.png" alt="The Share link dialog after a link is made: the link in a field with open and copy buttons, Expires choices Never, 1 day, 7 days and 30 days with 7 days picked, switches for Insights, Comments and Reactions, More settings, Revoke link and Done" dark raw />
 
-After the link is made, the same dialog also shows the expiry and switches, **More settings** (the link's rules, links per person and emails), and **Revoke share**.
+After the link is made, the same dialog also shows the expiry and switches, **More settings** (the link's rules, links per person and emails), and **Revoke link**.
 
 If the file or folder already has a live link, **Share via link** first shows "This file already has a link" (or "This folder already has a link"), with the link, **View insights**, **Create a new link** and **Manage in Shared Links**. **Create a new link** makes a separate link; the one you already have keeps working.
 
@@ -48,7 +48,7 @@ If the file or folder already has a live link, **Share via link** first shows "T
 
 ### Links the app makes for you
 
-Some links are made in one press, without the dialog: **Copy link** on a recent upload in the menu bar (tray) panel, **Create link** in a capture's Insights on the Captures page, and links made after a screenshot or recording. These are public and last as long as **Links expire after** says, in **Settings**, **General**, **Files and links**: **1 day**, **7 days**, **30 days** (the default) or **Never**. This setting does not change the **Share link** dialog, which starts on **1 day**.
+Some links are made in one press, without the dialog: **Copy link** on a recent upload in the menu bar (tray) panel, **Create link** in a capture's Insights on the Captures page, and links made after a screenshot or recording. These are public and last as long as **Links expire after** says, in **Settings**, **General**, **Files and links**: **1 day**, **7 days**, **30 days** or **Never**. It starts on **Never**, so these links work until you revoke them. This setting does not change the **Share link** dialog, which starts on **7 days**.
 
 ### Add a password {#requiring-a-password}
 
@@ -60,7 +60,7 @@ We show the password once, in this dialog. We don't keep it, so nobody can recov
 
 The **Show a preview in chats** switch is only in the dialog where you make the link, before and right after you press **Create share link**. Once you close that dialog, the only way to remove the preview is to revoke the link.
 
-A password link never gets a chat preview, can't have comments (they could only be read on the link's page), and can't have an NDA.
+A password link never gets a chat preview, can't have comments (they could only be read on the link's page, so the dialog says "Comments are off for password links."), and can't have an NDA.
 
 ### Share a folder {#sharing-a-folder}
 
@@ -128,7 +128,7 @@ Open **Shared** in the sidebar, then the **Shared links** tab. **Your links** li
 
 Open a row's menu for these actions:
 
-- **Copy link** copies the full link. A link made on another device may not be copyable here ("The link can only be copied from the device that created it."). A password link still needs the password you set.
+- **Copy link** copies the full link. You'll see "Link copied" with a reminder: "Share the whole link. The part after # is its key." A link made on another device may not be copyable here ("The link can only be copied from the device that created it."). A password link still needs the password you set.
 - **Change expiry**: **Never**, **1 day**, **7 days** or **30 days**. The new expiry applies straight away ("Link expiry updated", or "Link will stay active until you revoke it" for **Never**), and the link stays the same. To end a file link on a set day, use its [Expiry rule](#choose-the-day-a-link-ends).
 - **Revoke** turns the link off (see [Turn off a link](#turn-off-a-link)).
 
@@ -142,8 +142,8 @@ A folder link whose folder is in Trash shows **Paused**: it's off while the fold
 
 ## Turn off a link {#turn-off-a-link}
 
-1. On **Shared**, **Shared links**, open the link's menu and choose **Revoke**. (Or press **Revoke share** in the link's dialog.)
-2. In "Revoke this link?", press **Revoke link**.
+1. On **Shared**, **Shared links**, open the link's menu and choose **Revoke**. (Or press **Revoke link** in the link's dialog.)
+2. In "Revoke this link?", press **Revoke link**. **Keep link** closes the question and leaves the link as it is.
 
 You're done when you see "Share link revoked" and the link moves to **History** as **Revoked**. Anyone with the link loses access at once, and you can't undo it. We delete the encrypted copy, and the storage comes back within a few minutes.
 

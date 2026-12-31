@@ -27,12 +27,14 @@ You always see app update notices. You choose the other kinds in [Settings, Noti
 
 ## Check your notifications from the bell {#bell}
 
-Press the bell. The number on it is how many you haven't read.
+Press the bell. The number on it is how many you haven't read. A finished sync is listed already read, so it doesn't add to the number: the number shows what needs you, such as a sync that failed.
 
 - Pick a kind from the menu at the top right of the panel to see only those.
 - **Mark all as read** marks everything as read.
 - **Clear all** deletes them all, after you confirm.
 - Click a notification to open it on the Notifications page, or press **View more** at the bottom to open the page.
+
+With the panel open, the arrow keys move between the notifications, **Mark all as read**, **Clear all** and **View more**, and Enter opens the one you're on.
 
 <Screenshot src="/img/desktop/notifications/notifications-dropdown.png" alt="The notifications panel open under the bell, with Mark all as read, Clear all and a filter at the top, recent notifications with unread dots, and View more at the bottom" dark raw />
 
@@ -66,7 +68,8 @@ If every kind is off, the bell and the page say "Notifications are off" and "Cho
 
 | What you see | What to do |
 | --- | --- |
-| "Couldn't load notifications." | Press **Try again**. If it stays, restart the app. |
+| "Couldn't load notifications." | Press **Try again**. If it stays, restart the app. The bell and the page keep what they already showed, so this doesn't mean you have none, or that your notifications are off. |
+| "Couldn't refresh notifications." above the list | The list is what you had before. Press **Try again** to load the newest. |
 | "Couldn't mark your notifications as read" | Try again in a moment. |
 | "Failed to delete notifications" | Try **Clear all** again. |
 | "Couldn't load your notification settings." in Settings | Press **Try again** next to the message. |
