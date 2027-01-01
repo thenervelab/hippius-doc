@@ -12,7 +12,7 @@ Start here: [Drive quickstart, first file in five minutes on drive.hippius.com](
 - [Unlock password and recovery seed on the web (asks again in every new tab, after a reload and after 5 minutes in the background)](https://docs.hippius.com/use/drive/web/unlock-password)
 - [Upload (100 MB per file in the browser), download, preview, search, move, star](https://docs.hippius.com/use/drive/web/files)
 - [Get back a deleted file on the web (Trash, 30 days), delete forever, empty Trash](https://docs.hippius.com/use/drive/web/trash)
-- [Share a file or folder with a link (expires after 1 day unless you change it), rules, what recipients see](https://docs.hippius.com/use/drive/web/share-links)
+- [Share a file or folder with a link (expires after 7 days unless you change it), rules, what recipients see](https://docs.hippius.com/use/drive/web/share-links)
 - [Link insights: views, comments, reactions, CSV export](https://docs.hippius.com/use/drive/web/insights)
 - [Share a Drive folder with a teammate (shared drives, not Shared accounts), join, leave](https://docs.hippius.com/use/drive/web/shared-drives)
 - [Subscribe, change plan, top up, cancel (also for mobile users)](https://docs.hippius.com/use/drive/web/storage-and-plan)
@@ -76,7 +76,7 @@ Start here: [Drive quickstart, first file in five minutes on drive.hippius.com](
 ## Facts that differ per app
 
 - Trash: on in every app. Deleted items stay 30 days, then are deleted forever. A whole drive never goes to Trash.
-- New share link expiry: desktop share dialog 1 day; desktop Copy link and captures 30 days (setting "Links expire after"); web Share 1 day; mobile 7 days; web and extension capture links never expire.
+- New share link expiry: desktop share dialog 1 day; desktop Copy link and captures 30 days (setting "Links expire after"); web Share 7 days; mobile 7 days; web and extension capture links never expire.
 - When the unlock password is asked again: web in every new tab, after a reload, after sign-out and after 5 minutes in the background; desktop when you sign in on a new computer; mobile once on a new phone, right after sign-in.
 - Find your recovery seed: desktop Settings, Security, Encryption, Recovery seed, **Back up**; mobile Settings, Security, **Recovery Seed**; web shows it once, at setup, and never again. For an access-key account, the access key is the recovery seed. Nobody can reset it.
 - Delete the account: Drive web app (Settings, Account) or mobile (Settings, Account). The desktop app has no Delete account.

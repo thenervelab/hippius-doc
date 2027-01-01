@@ -25,7 +25,7 @@ For screenshots and screen recordings from any web page, we also make a [browser
 | **Sync a folder on your device** | No | Yes | No. **Offline files** keeps chosen files on the phone. |
 | **Back up photos** | No | No | Yes, with **Camera Uploads** |
 | **Screenshots and screen recording** | Yes, on a computer (**+ New**) | Yes | No. The **Captures** tab shows the ones you made elsewhere. |
-| **New share link lasts** | 1 day from **Share**, unless you choose otherwise. Links to screenshots and recordings never expire. | 1 day from the share dialog; 30 days for **Copy link** and capture links (a setting) | 7 days, unless you choose otherwise |
+| **New share link lasts** | 7 days from **Share**, unless you choose otherwise. Links to screenshots and recordings never expire. | 1 day from the share dialog; 30 days for **Copy link** and capture links (a setting) | 7 days, unless you choose otherwise |
 | **Shared drives** | Yes | Yes | Yes |
 | **Trash** | Yes, 30 days | Yes, 30 days | Yes, 30 days |
 | **Change your plan** | **Storage & Plan** | **Storage & Plan** in the app | On the web: **Storage & Plan** at drive.hippius.com |

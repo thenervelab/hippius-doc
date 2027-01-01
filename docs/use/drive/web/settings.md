@@ -24,7 +24,7 @@ Open it from **Settings** in the sidebar, or from the account menu (your name or
 
 Every change first asks you to **Confirm it's you**: **Sign with your wallet** (enter your access key), or **Email me a code** to an address already on the account. An account must keep at least one way to sign in, so the last one can't be removed.
 
-An account that only has an access key and no plan gets the banner **Your Drive is suspended**, which says when its files will be deleted. The banner links the ways out: **Link an email or a social login** (or **Ask support to link an email or a social login**, while linking from Settings is switched off), **Buy a Drive plan**, and **Add credits** (top up your account balance). Plans and top ups are both in [Storage & Plan](/use/drive/web/storage-and-plan). Once deletion has started, the banner reads **Your Drive files are being deleted**.
+An account that only has an access key and no plan gets the banner **Your Drive is suspended**, which says when its files will be deleted. The banner links the ways out: **Link an email or a social login** (or **Ask support to link an email or a social login**, while linking from Settings is switched off), **Buy a Drive plan**, and **Top up** (add to your account balance). Plans and top ups are both in [Storage & Plan](/use/drive/web/storage-and-plan). Once deletion has started, the banner reads **Your Drive files are being deleted**.
 
 ### Account address {#account-address}
 

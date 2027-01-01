@@ -36,7 +36,7 @@ Links open on drive.hippius.com, for example `https://drive.hippius.com/share/..
 ## Share a file or folder {#share}
 
 1. In **My Drive**, open the menu on a file or folder and choose **Share**. On a whole drive the item is **Share via public link**, to set it apart from **Share drive**, which invites people with an account.
-2. The **Share link** dialog opens (**Share folder link** for a folder). Under **Expires**, choose **Never**, **1 day**, **7 days** or **30 days**. It starts on **1 day**, so pick a longer time now if the link should last.
+2. The **Share link** dialog opens (**Share folder link** for a folder). Under **Expires**, choose **Never**, **1 day**, **7 days** or **30 days**. It starts on **7 days**, so choose **30 days** or **Never** if the link should last longer.
 3. Optional: turn on **Require a password**. See [Require a password](#password).
 4. Press **Create share link**.
 
@@ -45,7 +45,7 @@ You're done when the dialog shows the link. It's already on your clipboard and w
 For a file, the finished dialog also shows the link's **Expires** row, any rules your plan offers, and **Links per person**. Changes there apply to the link at once, and the link itself stays the same, so there is nothing to send again.
 
 :::note Screenshots and recordings
-A screenshot or recording you take in the web app gets its link the moment it's saved, and that link never expires until you turn it off. A link you make with **Share** starts on 1 day. See [Share links for captures](/use/captures/share-links).
+A screenshot or recording you take in the web app gets its link the moment it's saved, and that link never expires until you turn it off. A link you make with **Share** starts on 7 days. See [Share links for captures](/use/captures/share-links).
 :::
 
 <Screenshot src="/img/drive-web/sharing/share-new-link.png" alt="The Share link dialog on drive.hippius.com before the link is made: Expires with Never, 1 day, 7 days and 30 days, the Require a password and Email me when any link is first opened switches, and Cancel and Create share link buttons" dark raw />
@@ -218,7 +218,7 @@ A folder link opens a page where they can browse, **Search this folder**, previe
 - The copy is deleted when you revoke the link or it expires, and you get the space back within a few minutes. A link set to **Never** keeps using space until you revoke it.
 - Links per person share one copy, so they don't add storage.
 - A folder link uploads nothing and uses no extra storage.
-- If you're out of storage, the link isn't made and the dialog shows a message that mentions "Drive storage quota exceeded. Upgrade your plan or free space to upload." Free up space or change your plan, then press **Try again**.
+- If you're out of storage, the link isn't made. The dialog says "You're out of storage, so this link can't be made. Free up space or move to a larger plan in Storage & Plan, then try again."
 
 ## Errors and limits {#limits}
 
@@ -231,7 +231,7 @@ A folder link opens a page where they can browse, **Search this folder**, previe
 | "Links per person are available on paid Drive plans." | You're on the Free plan. | Upgrade, or send the same link to everyone. |
 | "Unlock your Drive to change these" | Some rules need your unlock password. | Unlock your Drive with your unlock password, then try again. |
 | "Couldn't create share. Try again." | The upload of the copy failed. | Check your connection and press **Try again**. |
-| A message that mentions "Drive storage quota exceeded. Upgrade your plan or free space to upload." | The link's copy doesn't fit in your plan. | Free up space or change your plan, then press **Try again**. |
+| "You're out of storage, so this link can't be made. Free up space or move to a larger plan in Storage & Plan, then try again." | The link's copy doesn't fit in your plan. | Free up space or move to a larger plan in [Storage & Plan](/use/drive/web/storage-and-plan), then try again. |
 | "Session expired. Sign in again." | Your sign-in ended. | Sign in again, then share the file again. |
 
 Every limit in the web app, with its message, is on [Limits and errors](/use/drive/web/limits) .
