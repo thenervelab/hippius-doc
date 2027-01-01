@@ -44,7 +44,7 @@ For a window or the whole screen, or when you want a timer, use the capture bar.
   <li>The <strong>Captures</strong> page: the <strong>Screenshot</strong> button at the top.</li>
 </Unordered>
 
-The bar sits at the bottom of the screen your pointer is on. Its icons are **Capture entire screen**, **Capture a window** and **Capture an area** (hover over one to see its name). Pick one, then do this:
+The bar sits at the bottom of the screen your pointer is on. Its icons are **Capture an area**, **Capture a window** and **Capture entire screen**, in the same order as in every capture menu (hover over one to see its name). Pick one, then do this:
 
 <Unordered>
   <li><strong>Capture an area</strong>: drag out the area, adjust it by dragging or with the arrow keys, then double-click or press <BgStyledText>Enter</BgStyledText> (<BgStyledText>Return</BgStyledText> on a Mac).</li>
@@ -52,7 +52,7 @@ The bar sits at the bottom of the screen your pointer is on. Its icons are **Cap
   <li><strong>Capture entire screen</strong>: click the screen you want, or press <BgStyledText>Enter</BgStyledText>.</li>
 </Unordered>
 
-Under <BgStyledText>Options</BgStyledText>, **Save to** shows your captures drive, and **Timer** offers **None**, **5 seconds** or **10 seconds**, which helps when you need to open a menu or hover over something first. Under **After capture** are three switches, all on to begin with: **Copy a share link after capture**, **Open the link in your browser** (shown only while the first is on) and **Show a preview in chats** (a [preview picture for chats](/use/captures/share-links#a-preview-when-you-paste-the-link-in-a-chat)). You can change them here or in [Settings, Screenshots &amp; Recording](/use/desktop/settings#screenshots--recording).
+Under <BgStyledText>Options</BgStyledText>, **Timer** offers **None**, **5 seconds** or **10 seconds**, which helps when you need to open a menu or hover over something first. Under **After capture** are three switches, all on to begin with: **Copy a share link after capture**, **Open the link in your browser** (shown only while the first is on) and **Show a preview in chats** (a [preview picture for chats](/use/captures/share-links#a-preview-when-you-paste-the-link-in-a-chat)). You can change them here or in [Settings, Screenshots &amp; Recording](/use/desktop/settings#screenshots--recording). Where captures are saved isn't chosen on the bar: the card after each capture shows the folder, and you change it in Settings.
 
 To keep a copy on your computer as well, turn on **Also save a copy to the Desktop** in the same Settings section. It's off to begin with, and recordings are only copied if you also turn on **Include recordings**.
 
@@ -61,10 +61,12 @@ To keep a copy on your computer as well, turn on **Also save a copy to the Deskt
 macOS needs your permission before any app can see your screen, so before your first capture the app shows a dialog called **Allow screen recording**:
 
 <Ordered>
-  <li>Press <BgStyledText>Allow</BgStyledText>, then choose <strong>Open System Settings</strong> in the message macOS shows. If macOS has asked before, the dialog's button is <BgStyledText>Open System Settings</BgStyledText> instead.</li>
+  <li>Press <BgStyledText>Allow</BgStyledText>, the dialog's only button at this point, then choose <strong>Open System Settings</strong> in the message macOS shows. If macOS has asked before, the dialog offers <BgStyledText>Open System Settings</BgStyledText> instead.</li>
   <li>In System Settings, Privacy &amp; Security, <strong>Screen &amp; System Audio Recording</strong> (<strong>Screen Recording</strong> on macOS 13), switch <strong>Hippius</strong> on.</li>
-  <li>Press <BgStyledText>Relaunch Hippius</BgStyledText> in the dialog. macOS only applies the change after the app restarts. You're done when the next capture works.</li>
+  <li>Press <BgStyledText>Relaunch Hippius</BgStyledText> in the dialog. macOS only applies the change after the app restarts. The button appears once macOS has asked. You're done when the next capture works.</li>
 </Ordered>
+
+macOS 15 and later asks about once a month whether Hippius can keep recording your screen. That's macOS checking in, not a lost permission: allow it to keep capturing. Settings, Screenshots &amp; Recording says the same under **Screen recording permission**.
 
 If the app still can't capture after the relaunch, see [Nothing gets captured on a Mac](/use/captures/troubleshooting#nothing-gets-captured-on-a-mac).
 
@@ -84,7 +86,7 @@ On the [beta channel](/use/desktop/beta-channel), the app can ask desktops that 
 
 A small card in the corner shows the link and who can open it. We may copy the link before the upload has finished. When that happens, the card says **Link copied, uploading…** and *Keep Hippius open until the upload finishes*. If you quit the app before then, the link won't open.
 
-When the upload is done the card says **Public link copied**, and under it *Anyone with the link can view. Expires in 30 days.* The last part follows what you chose in Settings, General, **Links expire after**: for example *Expires in 24 hours.* for 1 day, or *Never expires.* for Never. From the card you can:
+When the upload is done the card says **Public link copied**, and under it *Anyone with the link can view. Never expires.* The last part follows what you chose in Settings, General, **Links expire after**: for example *Expires in 24 hours.* for 1 day, or *Expires in 30 days.* for 30 days. The card shows the whole picture you took, and under the status, where it was saved: your captures drive, or the drive and folder when your captures folder is inside another drive, for example *Work › Captures*. From the card you can:
 
 <Unordered>
   <li>Press <BgStyledText>Copy link</BgStyledText> if something else has taken over your clipboard.</li>

@@ -53,7 +53,7 @@ On the bar, choose what to record: an area, a window or the entire screen. Turn 
   <li>On the web, <strong>Also download a copy of each recording</strong> saves the video to your browser's downloads folder as well. In the desktop app, the same thing is <strong>Also save a copy to the Desktop</strong> with <strong>Include recordings</strong> in Settings. Both are off to begin with.</li>
 </Unordered>
 
-<Screenshot src="/img/desktop/captures/capture-bar-options.png" alt="The desktop capture bar with Options open: Save to, Recording countdown with None, 3 seconds and 5 seconds, Record system audio, Show mouse clicks, Copy a share link after capture, Open the link in your browser and Show a preview in chats" dark raw />
+<Screenshot src="/img/desktop/captures/capture-bar-options.png" alt="The desktop capture bar with Options open: Recording countdown with None, 3 seconds and 5 seconds, Record system audio, Show mouse clicks, Copy a share link after capture, Open the link in your browser and Show a preview in chats" dark raw />
 
 <Screenshot src="/img/drive-web/captures/capture-bar-record-options.png" alt="The capture bar on drive.hippius.com with Options open: Also download a copy of each recording, Recording countdown with None, 3 seconds and 5 seconds, Record tab or computer sound, and Show a preview in chats" dark raw />
 
@@ -95,7 +95,7 @@ Hover over Stop to see the keys.
 
 ### When you stop {#when-you-stop}
 
-We save and upload the recording and copy its link. In the desktop app the link may be copied while the video is still uploading: the card then says **Link copied, uploading…** and *Keep Hippius open until the upload finishes*, because quitting the app before the upload ends leaves a link that won't open. When the upload is done, the card says **Public link copied**. On drive.hippius.com the card says **Link ready**; keep the tab open until it does.
+We save and upload the recording and copy its link. In the desktop app the link may be copied while the video is still uploading: the card then says **Link copied, uploading…** and *Keep Hippius open until the upload finishes*, because quitting the app before the upload ends leaves a link that won't open. When the upload is done, the card says **Public link copied**. If our server is slow to finish the link once the whole video is uploaded, the link you copied stays the same: the app keeps finishing it in the background, even after a restart, and only tells you if it really can't (see [Messages in the desktop app](/use/captures/troubleshooting#desktop-messages)). On drive.hippius.com the card says **Link ready**; keep the tab open until it does.
 
 From the card you can copy the link again, open it and see its [Insights](/use/captures/insights). In the desktop app, the card's <BgStyledText>More</BgStyledText> menu also has **Show in Finder** (**Show in Explorer** on Windows, **Show in file manager** on Linux) and **Manage link**. On drive.hippius.com, the card has <BgStyledText>Open</BgStyledText>, <BgStyledText>Download</BgStyledText>, <BgStyledText>Show in folder</BgStyledText> and <BgStyledText>View insights</BgStyledText>. In most browsers, recordings start playing straight away for the people you send them to, without downloading the whole video first.
 

@@ -21,7 +21,7 @@ Start here: [Drive quickstart, first file in five minutes on drive.hippius.com](
 
 ## Desktop app
 
-- [Install the desktop app (macOS 11+, Windows 64-bit with the SmartScreen step, Linux .deb via apt), keep it running, update, sign out and uninstall](https://docs.hippius.com/use/desktop/getting-started)
+- [Install the desktop app (macOS 11+, Windows 64-bit with the SmartScreen step, Linux .deb via apt), keep it running (tray, Open at login), update, sign out and uninstall](https://docs.hippius.com/use/desktop/getting-started)
 - [Sign in, recover files with a recovery seed, sync your first folder, upload, keyboard shortcuts](https://docs.hippius.com/use/desktop/using-the-app)
 - [Move, star, preview, sync exclusions, conflicts, pause, stop syncing vs delete](https://docs.hippius.com/use/desktop/drive)
 - [Get back a deleted file (Trash, 30 days), delete forever, empty Trash](https://docs.hippius.com/use/desktop/trash)
@@ -76,7 +76,7 @@ Start here: [Drive quickstart, first file in five minutes on drive.hippius.com](
 ## Facts that differ per app
 
 - Trash: on in every app. Deleted items stay 30 days, then are deleted forever. A whole drive never goes to Trash.
-- New share link expiry: desktop share dialog 1 day; desktop Copy link and captures 30 days (setting "Links expire after"); web Share 1 day; mobile 7 days; web and extension capture links never expire.
+- New share link expiry: desktop share dialog 7 days; desktop Copy link and captures never (setting "Links expire after" offers 1, 7 or 30 days); web Share 1 day; mobile 7 days; web and extension capture links never expire.
 - When the unlock password is asked again: web in every new tab, after a reload, after sign-out and after 5 minutes in the background; desktop when you sign in on a new computer; mobile once on a new phone, right after sign-in.
 - Find your recovery seed: desktop Settings, Security, Encryption, Recovery seed, **Back up**; mobile Settings, Security, **Recovery Seed**; web shows it once, at setup, and never again. For an access-key account, the access key is the recovery seed. Nobody can reset it.
 - Delete the account: Drive web app (Settings, Account) or mobile (Settings, Account). The desktop app has no Delete account.

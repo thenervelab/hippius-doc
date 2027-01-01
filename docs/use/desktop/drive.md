@@ -61,7 +61,7 @@ Open **Settings**, **Security**, and under **Encryption** press **Back up** on t
 
 Open **My Drive** in the sidebar. You'll see every drive on your account, and each row tells you where that drive lives:
 
-- A drive synced here shows its sync state, such as **Syncing** or **Paused**. The line under its name is the folder on this computer, for example `/Users/alex/Work`.
+- A drive synced here shows its sync state, such as **Up to date**, **Syncing 12 files** or **Paused**, and when it last synced, such as "Synced 2 min ago". The line under its name is the folder on this computer, for example `/Users/alex/Work`.
 - **On** followed by a computer's name, for example **On STUDIO-PC**, means another of your computers syncs it.
 - **Not synced here** means it is online only.
 
@@ -71,20 +71,20 @@ Open a drive to see its files. You can open a drive that lives on another comput
 
 Inside a drive you can:
 
-- Switch between **List View** and **Card View** with the buttons at the top right of the file list.
+- Switch between **List View** and **Card View** with the buttons at the top right of the file list. In Card View, photos and videos show a picture of what's inside.
 - Sort from the menu on the drive or folder name, under **Sort by**: **Name**, **Size**, **Date Added** or **File Type**.
 - Narrow the list with the **File Type**, **Size** and **Date Range** filters. Shared drives add **Added by**.
-- Search the drive you are in with the search button next to **Files**, or every drive at once with **Search Files** in the top bar, ⌘F (Ctrl+F). How search works is in [Sign in and find your way around, Search](/use/desktop/using-the-app#search).
+- Search the drive you are in with the search button next to **Files**, or every drive at once with **Search files** in the top bar, ⌘F (Ctrl+F). How search works is in [Sign in and find your way around, Search](/use/desktop/using-the-app#search).
 
 <Screenshot src="/img/desktop/file-view-modes.png" alt="A folder's files in Card View: a grid of cards with a preview or file type icon, the name, and who changed it and when, with the list and card view buttons at the top right" dark raw />
 
 <Screenshot src="/img/desktop/drive-search-folder.png" alt="Searching inside the Projects folder: the search field next to Files holds the word floor, and the list shows the one matching file" dark raw />
 
-<Screenshot src="/img/desktop/drive-search-global.png" alt="The Search Files palette open over the app, with the word floor typed and one matching file listed with its size and age" dark raw />
+<Screenshot src="/img/desktop/drive-search-global.png" alt="The Search files palette open over the app, with the word floor typed and one matching file listed with its folder and age" dark raw />
 
 ## What you can do with a file {#file-menu}
 
-Right-click a file or folder, or press its **⋯** button, to open its menu. The app shows only the items that apply, so a folder, a file that failed to sync, or a file in someone else's drive shows fewer.
+Right-click a file or folder, or press its **⋯** button, to open its menu. You get the same menu either way, in the list and in Card View. The app shows only the items that apply, so a folder, a file that failed to sync, or a file in someone else's drive shows fewer.
 
 | Item | What it does |
 | --- | --- |
@@ -209,7 +209,7 @@ Your stars belong to your account, so you see the same ones in the desktop app, 
 
 ## Delete files {#delete}
 
-When you delete a file or folder, it goes to Trash, where it waits 30 days before it is deleted forever. The app doesn't ask first. Choose **Move to Trash** in the item's menu, or select items and press Delete, or ⌘⌫ (Ctrl+Backspace). You'll see `Moved “<name>” to Trash` with an **Undo** button for a few seconds.
+When you delete a file or folder, it goes to Trash, where it waits 30 days before it is deleted forever. The app doesn't ask first. A file that is still uploading can't go to Trash yet: **Move to Trash** is greyed out until the upload finishes. Choose **Move to Trash** in the item's menu, or select items and press Delete, or ⌘⌫ (Ctrl+Backspace). You'll see `Moved “<name>” to Trash` with an **Undo** button for a few seconds.
 
 A file you delete from a synced folder in Finder, Explorer or your file manager also goes to Trash on Hippius, unless **Skip Trash when deleting** is on.
 
@@ -303,12 +303,9 @@ If a lot of files disappear from a synced drive at once, for example because you
 
 Pause a drive when you don't want it to upload or download for a while, for example on a slow connection.
 
-1. Open the drive's menu in **My Drive**, or in **Settings**, **Synced folders**, and choose **Pause syncing**.
-2. The dialog `Pause syncing “<name>”?` says nothing is uploaded or downloaded until you resume. Press **Pause syncing**.
+Open the drive's menu in **My Drive**, or in **Settings**, **Synced folders**, and choose **Pause syncing**. It takes effect at once, without asking: nothing is uploaded or downloaded until you resume.
 
-You'll see `Sync paused for "<name>"`, and the drive shows **Paused**. Your files on this computer are not touched. To start again, choose **Resume syncing** in the same menu. You'll see `Sync resumed for "<name>"`.
-
-<Screenshot src="/img/desktop/pause-sync-dialog.png" alt="The Pause syncing Work dialog, which says nothing is uploaded or downloaded until you resume, with Cancel and Pause syncing buttons" dark raw />
+You'll see `Sync paused for "<name>"` with a **Resume** button, and the drive shows **Paused**. Your files on this computer are not touched. To start again, press **Resume** in the message, or choose **Resume syncing** in the same menu. You'll see `Sync resumed for "<name>"`.
 
 ## When you're offline {#offline}
 

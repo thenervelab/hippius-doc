@@ -21,6 +21,8 @@ When you delete a file or folder in Hippius Drive, it goes to Trash first, and y
 
 Choose **Move to Trash** in a file's or folder's menu, or select items and press Delete, or ⌘⌫ (Ctrl+Backspace). The app doesn't ask first. You'll see `Moved “<name>” to Trash` with an **Undo** button for a few seconds. Press **Undo** and the items go back where they were ("Put back").
 
+A file that is still uploading can't go to Trash yet: **Move to Trash** is greyed out, and pointing at it says "Available when the upload finishes".
+
 A file you delete from a synced folder in Finder, Explorer or your file manager also goes to Trash on Hippius, so you can restore it here (unless you turned on [Skip Trash when deleting](#skip-trash)).
 
 <Screenshot src="/img/desktop/trash/moved-to-trash.png" alt="A folder in My Drive after a delete, with the message Moved Timeline.pdf to Trash and an Undo button at the bottom of the window" dark raw />
@@ -94,3 +96,4 @@ Turn it off again to go back to Trash. The setting is for your account on this c
 | "Some drives' Trash couldn't be read." | Trash loaded for some drives but not all. | Press **Try again**. |
 | "Couldn't restore it" | The restore didn't go through. | Try again. If it keeps failing, check your connection. |
 | "Trash was partly emptied" | Some items couldn't be deleted. | Press **Empty Trash** again, or delete the rest one by one. |
+| "Couldn't restore them. Try again.", "Couldn't empty Trash. Try again.", "Couldn't move it to Trash. Try again." or "Couldn't delete it. Try again." | The request didn't reach Hippius, so nothing changed. | Check your connection and do it again. |

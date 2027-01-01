@@ -22,9 +22,9 @@ You won't find your plan, payments or invoices here. They live on **Storage & Pl
 
 ## General {#general}
 
-The everyday choices: how the app looks, what Delete does, how long quick links last, and this computer's name.
+The everyday choices: how the app looks, what Delete does, how long quick links last, whether the app opens at login, and this computer's name.
 
-<Screenshot src="/img/desktop/settings/general.png" alt="Settings, General: Theme with Light, Dark and System; under Files and links, the Skip Trash when deleting switch and Links expire after with 1 day, 7 days, 30 days and Never; under This computer, the Show Share with Hippius in Finder switch and the Device name with an Edit button" dark raw />
+<Screenshot src="/img/desktop/settings/general.png" alt="Settings, General: Theme with Light, Dark and System; under Files and links, the Skip Trash when deleting switch and Links expire after set to Never; under This computer, the Open at login and Finder integration switches and the Device name with an Edit button" dark raw />
 
 ### Appearance {#appearance}
 
@@ -33,11 +33,12 @@ The everyday choices: how the app looks, what Delete does, how long quick links 
 ### Files and links {#files-and-links}
 
 - **Skip Trash when deleting**: off by default. "Items you delete from your own drives are removed for good." What that means for your files, and what still goes to Trash, is explained in [Trash](/use/desktop/trash).
-- **Links expire after**: **1 day**, **7 days**, **30 days** or **Never**. It starts on **30 days**. It applies "For links made with Copy link or after a capture", which means the links the app makes in one click. Links you make in the **Share via link** dialog have their own expiry, which you choose in the dialog. See [Share links](/use/desktop/shared-links).
+- **Links expire after**: **1 day**, **7 days**, **30 days** or **Never**. It starts on **Never**, so these links work until you revoke them. It applies "For links made with Copy link or after a capture", which means the links the app makes in one click. Links you make in the **Share via link** dialog have their own expiry, which you choose in the dialog and which starts on **7 days**. See [Share links](/use/desktop/shared-links).
 
 ### This computer {#this-computer}
 
-- **Show "Share with Hippius" in Finder** (macOS only): "Right-click a file in your Hippius folder to share it." Turn it off to take the item out of Finder's menu. See [Share from your file manager](/use/desktop/share-from-finder).
+- **Open at login**: on by default. "Starts in the tray, so your files keep syncing after a restart." The app opens quietly in the menu bar or tray when you log in to your computer, without a window. Turn it off if you'd rather open the app yourself. If you used Hippius before this was added, the app tells you once that it was turned on. On a Linux desktop that shows no tray icons, the app opens with its window instead. See [Keep sync running](/use/desktop/getting-started#keep-sync-running).
+- **Finder integration** (macOS only): "Sync badges and right-click sharing." It covers the sync badges on your files in Finder and the **Share with Hippius** item in Finder's menu. Turn it off to remove both. See [Share from your file manager](/use/desktop/share-from-finder).
 - **Device name**: "Shown on your other devices and on files you upload here." Press **Edit** next to the name, type a new one (for example "Work MacBook") and press **Save**. The same name shows in [Devices](#devices) and in a file's **Uploaded from** detail.
 
 ## Notifications {#notifications}
@@ -82,7 +83,7 @@ These switches cover your whole account, so they are the same on the web. The sh
 
 Here you see the folders this computer syncs, under **On this computer**. To add one, press **Sync a folder**, then choose a folder or drop one on the dialog. We encrypt its files on this computer, then keep them in sync with your other devices. You'll see "Folder added. Your sync will start soon." With nothing added yet, the list says "No synced folders yet".
 
-<Screenshot src="/img/desktop/settings/sync-and-storage-settings.png" alt="Settings, Synced folders: under On this computer, three folders marked Syncing, each with its size, file count, last change and folder path, and a Sync a folder button" dark raw />
+<Screenshot src="/img/desktop/settings/sync-and-storage-settings.png" alt="Settings, Synced folders: under On this computer, two folders marked Up to date and Work marked Syncing 12 files, each with its size, file count, when it last synced and folder path, and a Sync a folder button" dark raw />
 
 Each folder's menu offers:
 
@@ -103,7 +104,7 @@ To delete a drive and everything in it, or to sync a drive from another computer
 
 ## Screenshots & Recording {#screenshots--recording}
 
-Your capture shortcuts, where we save your captures, and what happens after each one. You only see this section on a computer where Hippius can take [screenshots and recordings](/use/captures). If this computer can take screenshots but not recordings, a **Screen recording** row says why.
+Your capture shortcuts, where we save your captures, and what happens after each one. You only see this section on a computer where Hippius can take [screenshots and recordings](/use/captures). If this computer can take screenshots but not recordings, a **Screen recording** row says why. On a Mac, a **Screen recording permission** row reminds you that macOS 15 and later asks about once a month whether Hippius can keep recording your screen. Allow it to keep capturing.
 
 <Screenshot src="/img/desktop/captures/settings-captures.png" alt="Settings, Screenshots and Recording: the Recording shortcut and Screenshot shortcut with Change buttons, the Capture folder in Documents, hippius-captures, the Also save a copy to the Desktop switch, When saving an edited image, and Copy a share link after capture" dark raw />
 
@@ -143,7 +144,7 @@ These start on, unless your plan doesn't include them. Most are also in the capt
 
 Your account address, your recovery seed and your unlock password.
 
-<Screenshot src="/img/desktop/settings/security-settings-tab.png" alt="Settings, Security: the Account address with Copy and View on Hipstats, Recovery seed with a Back up button, and Unlock password, set, with a Change button" dark raw />
+<Screenshot src="/img/desktop/settings/security-settings-tab.png" alt="Settings, Security: the Account address with Copy and View on Hipstats, Recovery seed, saved on Dec 3, 2026, with a Back up button, and Unlock password, set, with a Change button" dark raw />
 
 ### Account {#account}
 
@@ -153,7 +154,9 @@ Your account address, your recovery seed and your unlock password.
 
 Your **recovery seed** is the 12 words that belong to your account. If you lose it and also forget your unlock password, you lose your encrypted files for good. Nobody can recover it for you, not even us, so please back it up now.
 
-1. Under **Encryption**, press **Back up** on the **Recovery seed** row.
+If you signed in with Apple, Google or GitHub, the **Recovery seed** row tells you whether you've saved it: "Saved on" and the date, or "Not saved yet" with a **Back up now** button. The app shows your seed once during setup, and finishing that step, or the steps below, counts as saved. For now, this is kept on this computer only. If you signed in with an access key, the row reminds you that your recovery seed is also your access key.
+
+1. Under **Encryption**, press **Back up** (or **Back up now**) on the **Recovery seed** row.
 2. The dialog **Secure your recovery seed** lists how to keep it safe: on paper, a second copy in another place, never shared (not even with support), never in email, cloud storage or a photo. Press **Show my recovery seed**.
 3. In **Your recovery seed**, press **Show the words** and write down each word in order. You can also press **Copy**, or press **Encrypted file** and then **Save encrypted file** to save the words as a password-protected ZIP file where you choose. That password needs at least 8 characters. Keep the file and its password apart.
 4. Press **I have written it down**.
@@ -174,9 +177,11 @@ Your unlock password opens your files on the web and on other computers, and thi
 
 Here you see the phones and computers linked to your account. We list every phone with the [mobile app](/use/mobile/getting-started) and every computer with the desktop app that has signed in, with its name, what it is and when it was last active ("Active today").
 
-This computer comes first, marked **This device**. It is added the first time you sign in. It has no **Unlink** here, and signing out doesn't remove it: it stays in the list, and signing in again is the same computer. To remove it, unlink it from **Devices** on your phone, another computer or [drive.hippius.com](https://drive.hippius.com).
+This computer comes first, marked **This device**. It is added the first time you sign in. Its **Rename** button takes you to **Device name** in [General](#this-computer). It has no **Unlink** here, and signing out doesn't remove it: it stays in the list, and signing in again is the same computer. To remove it, unlink it from **Devices** on your phone, another computer or [drive.hippius.com](https://drive.hippius.com).
 
-<Screenshot src="/img/desktop/settings/devices.png" alt="Settings, Devices: this computer first, marked This device, then a phone and another computer, each with its system, when it was last active and an Unlink button" dark raw />
+Under your devices, **Mobile app** has **App Store** and **Google Play** buttons that open the Hippius Drive app's store pages, so you can add your phone.
+
+<Screenshot src="/img/desktop/settings/devices.png" alt="Settings, Devices: this computer first, marked This device, with a Rename button, then a phone and another computer, each with its system, when it was last active and an Unlink button, and under Apps the Mobile app row with App Store and Google Play buttons" dark raw />
 
 ### Unlink a device {#unlink-a-device}
 
@@ -210,10 +215,11 @@ On macOS and Windows, the app downloads the update and restarts. On Linux it can
 2. Press **Save changes**. The app first checks that the endpoint answers.
 3. In the **Confirm RPC endpoint** dialog, press **Update & Restart**. The app restarts to use it.
 
-To go back, enter `wss://rpc.hippius.network` again the same way.
+To go back to the default, press **Reset** beside the address. It shows only while you use another endpoint. The app checks the default answers and asks you to confirm, as above.
 
 | What you see | What to do |
 | --- | --- |
+| "Enter an RPC endpoint." | The field is empty. Type an address, or press **Reset** to use the default. |
 | "Invalid endpoint format. The URL must start with ws:// or wss://." | Check the address. Use `wss://` for any node that is not on this computer. |
 | "Plaintext ws:// is only allowed for localhost. Use wss:// for remote nodes." | Change `ws://` to `wss://`. |
 | "Connection refused. The server might be down or not accepting connections." | Check the address and that the node is running. |

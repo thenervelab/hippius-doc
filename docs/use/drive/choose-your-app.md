@@ -25,11 +25,11 @@ For screenshots and screen recordings from any web page, we also make a [browser
 | **Sync a folder on your device** | No | Yes | No. **Offline files** keeps chosen files on the phone. |
 | **Back up photos** | No | No | Yes, with **Camera Uploads** |
 | **Screenshots and screen recording** | Yes, on a computer (**+ New**) | Yes | No. The **Captures** tab shows the ones you made elsewhere. |
-| **New share link lasts** | 1 day from **Share**, unless you choose otherwise. Links to screenshots and recordings never expire. | 1 day from the share dialog; 30 days for **Copy link** and capture links (a setting) | 7 days, unless you choose otherwise |
+| **New share link lasts** | 1 day from **Share**, unless you choose otherwise. Links to screenshots and recordings never expire. | 7 days from the share dialog, unless you choose otherwise. **Copy link** and capture links never expire (a setting) | 7 days, unless you choose otherwise |
 | **Shared drives** | Yes | Yes | Yes |
 | **Trash** | Yes, 30 days | Yes, 30 days | Yes, 30 days |
 | **Change your plan** | **Storage & Plan** | **Storage & Plan** in the app | On the web: **Storage & Plan** at drive.hippius.com |
-| **Sign out** | Account menu, **Log Out** | Account menu, **Log Out** | Settings, **Logout** |
+| **Sign out** | Account menu, **Log Out** | Account menu, **Sign out** | Settings, **Logout** |
 | **Delete your account** | Settings, Account, **Delete your account** | Not in the app: use the web app | Settings, Account, **Delete my account** |
 
 Sharing a drive with other people needs the Plus, Max or Scale plan in every app. Our [browser extension](/use/browser-extension) also takes screenshots and recordings, in Chrome and Edge, and saves them to the same Captures drive.

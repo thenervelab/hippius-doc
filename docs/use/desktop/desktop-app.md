@@ -88,22 +88,24 @@ On KDE use `xdg-desktop-portal-kde`, and on wlroots desktops such as Sway use `x
 
 ## Sign in and sync your first folder {#sign-in-and-sync}
 
-When the app opens, sign in with Apple, Google, GitHub or your access key. [Sign in and find your way around](/use/desktop/using-the-app) walks you through [each option](/use/desktop/using-the-app#sign-in). Then [sync your first folder](/use/desktop/using-the-app#set-up-your-first-sync-folder).
+When the app opens, sign in with Apple, Google, GitHub or your access key. [Sign in and find your way around](/use/desktop/using-the-app) walks you through [each option](/use/desktop/using-the-app#sign-in). On a new account, setup offers a **Hippius Drive** folder in your home folder, which becomes your first synced folder. To sync a folder of your own, see [sync your first folder](/use/desktop/using-the-app#set-up-your-first-sync-folder).
 
 You're all set when:
 
 - **Overview** opens after you sign in.
-- **My Drive** lists your folder marked **Syncing**, with its path on your computer under its name (for example `/Users/alex/Photos`).
+- **My Drive** lists your folder with its path on your computer under its name (for example `/Users/alex/Photos`), marked **Syncing** followed by a file count while it uploads, then **Up to date**.
 - The sync panel at the bottom right says your files are done, for example **Uploaded 12 files** or **Sync complete**.
 
 ## Keep sync running {#keep-sync-running}
 
-Your folders sync only while the app is running, so keep it open.
+Your folders sync only while the app is running. We keep it running for you:
 
-- **macOS:** closing the window keeps the app running in the menu bar. To stop it, right-click the Hippius icon in the menu bar and choose **Quit Hippius Drive**.
-- **Windows and Linux:** closing the main window quits the app, and sync stops with it. Minimize the window instead to keep syncing. During a screen recording, closing the window only hides it, so you don't lose the recording.
+- **Closing the window doesn't quit the app.** It keeps syncing in the menu bar on a Mac, or in the system tray on Windows and Linux. The first time, a notification says "Hippius Drive is still running" and how to quit.
+- **It opens when you log in to your computer.** It starts quietly in the menu bar or tray, without a window, so your files keep syncing after a restart. To turn this off, open **Settings**, **General**, and under **This computer** turn off **Open at login**.
 
-The app doesn't start by itself when you turn on your computer. After a restart, open Hippius again and it carries on where it left off.
+To quit for real, press ⌘Q on a Mac, or right-click the Hippius icon in the menu bar or tray and choose **Quit Hippius Drive**. On Linux, open the Hippius icon's menu in the top bar and choose **Quit Hippius Drive**.
+
+On a Linux desktop that shows no tray icons, the app can't stay in the tray: closing the window quits it, and **Open at login** opens it with its window. KDE, XFCE and Ubuntu's GNOME show tray icons. Plain GNOME needs the AppIndicator extension for them.
 
 ## Update the app {#update-the-app}
 
@@ -126,7 +128,7 @@ Your synced folders, settings and sign-in stay as they are. Want new versions be
 
 ### Sign out {#sign-out}
 
-Open the account menu (your name at the bottom of the sidebar) and choose **Log Out**. The app doesn't ask to confirm.
+Open the account menu (your name at the bottom of the sidebar) and choose **Sign out**. The app doesn't ask to confirm.
 
 Signing out stops sync and removes your sign-in from this computer. The files in your synced folders stay on your computer and in your Hippius Drive. This computer stays in your list of devices, and when you sign in again we treat it as the same computer. To remove it from the list, unlink it from another device: see [Devices](/use/desktop/settings#devices).
 
