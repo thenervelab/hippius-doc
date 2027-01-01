@@ -35,7 +35,7 @@ The people you send the link to, and anyone they pass it on to. The key that ope
 
 ### Do links expire? {#do-links-expire}
 
-Links the extension makes don't. They keep working until you turn them off at drive.hippius.com or delete the capture from the popup. If you want a link that expires, or one with a password, share the capture from drive.hippius.com instead. Other Hippius apps start their links with an expiry, for example 30 days in the desktop app. [Who can open a link, and for how long](/use/browser-extension/sharing#who-can-open-a-link-and-for-how-long).
+Links the extension makes don't. They keep working until you turn them off at drive.hippius.com or move the capture to Trash from the popup. If you want a link that expires, or one with a password, share the capture from drive.hippius.com instead. Other Hippius apps start their links with an expiry, for example 30 days in the desktop app. [Who can open a link, and for how long](/use/browser-extension/sharing#who-can-open-a-link-and-for-how-long).
 
 ### Why does it ask me to connect again after I restart my browser? {#connect-again-after-restart}
 

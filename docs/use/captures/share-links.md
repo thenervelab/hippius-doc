@@ -85,7 +85,7 @@ A share link is its own encrypted copy of the file, made when the link was creat
 
 To delete forever in the desktop app, hold <BgStyledText>Option</BgStyledText> (<BgStyledText>Alt</BgStyledText> on Windows and Linux) while you open the menu, or press <BgStyledText>⌘⌥⌫</BgStyledText> (<BgStyledText>Shift+Delete</BgStyledText> on Windows and Linux). On drive.hippius.com, press <BgStyledText>Shift+Delete</BgStyledText>. A capture already in Trash has no **Also turn off its links**: revoke its links in **Shared**, **Shared links** first. In both apps, **Skip Trash when deleting** in Settings makes every delete a Delete forever. See [Trash in the desktop app](/use/desktop/trash) and [Trash on the web](/use/drive/web/trash).
 
-The [browser extension](/use/browser-extension/captures#delete-a-capture) works differently: deleting a capture from its popup turns off the capture's links first, wherever they were made, and then deletes the file.
+The [browser extension](/use/browser-extension/captures#delete-a-capture) works differently: **Move to Trash** in its popup turns off the capture's links first, wherever they were made, and then moves the file to Trash. Restoring it from Trash doesn't turn the links back on.
 
 <Screenshot src="/img/desktop/captures/delete-forever-links.png" alt="The Delete forever dialog in the desktop app for a recording, which says it will be deleted and can't be undone, with Also turn off its links ticked, and Cancel and Delete forever buttons" dark raw />
 

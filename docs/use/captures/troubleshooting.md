@@ -190,7 +190,7 @@ There's no setting that turns capture off in the apps. You can turn off or chang
 
 **If I delete a capture, does its link stop working?**
 
-Not when you move it to Trash: the link keeps working, and you can still restore the capture. When you delete it forever from Captures or a drive (not from Trash), the desktop app and drive.hippius.com offer **Also turn off its links**, ticked to begin with. In the [browser extension](/use/browser-extension/captures#delete-a-capture), deleting a capture from the popup turns its links off for you. See [Delete a capture and its links](/use/captures/share-links#deleting-a-capture-doesnt-end-its-link) and [Remove a capture completely](/use/captures/share-links#remove-a-capture).
+Not when you move it to Trash: the link keeps working, and you can still restore the capture. When you delete it forever from Captures or a drive (not from Trash), the desktop app and drive.hippius.com offer **Also turn off its links**, ticked to begin with. In the [browser extension](/use/browser-extension/captures#delete-a-capture), moving a capture to Trash from the popup turns its links off for you. See [Delete a capture and its links](/use/captures/share-links#deleting-a-capture-doesnt-end-its-link) and [Remove a capture completely](/use/captures/share-links#remove-a-capture).
 
 **Do captures use my storage?**
 

@@ -3,7 +3,7 @@ id: captures
 title: Find and manage your captures
 sidebar_label: Find and manage captures
 slug: /use/browser-extension/captures
-description: Find your screenshots and recordings in the Hippius extension's popup and in Hippius Drive, upload a file you already have, download or delete a capture and its links, save a capture that couldn't upload, and change what happens after each capture.
+description: Find your screenshots and recordings in the Hippius extension's popup and in Hippius Drive, upload a file you already have, download a capture, move one to Trash and restore it, save a capture that couldn't upload, and change what happens after each capture.
 ---
 
 import Unordered from '@site/src/components/Unordered';
@@ -26,10 +26,10 @@ Click a capture to open it in Hippius Drive. Hover over it to copy its link, and
   <li><strong>Edit</strong>, for a screenshot, opens it in the editor in Hippius Drive (<a href="/use/captures/edit">Edit a screenshot</a>).</li>
   <li><strong>Copy link</strong> and <strong>Open link</strong>.</li>
   <li><strong>Download</strong> saves a copy to your computer.</li>
-  <li><strong>Delete from Drive</strong> (<a href="#delete-a-capture">below</a>).</li>
+  <li><strong>Move to Trash</strong> (<a href="#delete-a-capture">below</a>).</li>
 </Unordered>
 
-<Screenshot src="/img/extension/popup-row-menu.png" alt="The menu of a capture with no link yet: View in Hippius, Copy link, Download and Delete from Drive" dark raw />
+<Screenshot src="/img/extension/popup-row-menu.png" alt="The menu of a capture with no link yet: View in Hippius, Copy link, Download and Move to Trash" dark raw />
 
 At the bottom of the popup, next to your account, two buttons open **Captures** and **My Drive** at drive.hippius.com.
 
@@ -43,18 +43,25 @@ Your captures are files in your Captures drive, a drive in your Hippius Drive th
 
 To see your captures outside the extension, sign in at [drive.hippius.com](https://drive.hippius.com) and open **Captures** in the sidebar. A capture is an ordinary file there, so you can rename, move, download or share it like any other. The Hippius desktop and mobile apps show them too. [Screenshots and recording](/use/captures) covers the other apps that capture.
 
-## Delete a capture {#delete-a-capture}
+## Move a capture to Trash {#delete-a-capture}
 
-A share link keeps its own encrypted copy of the file, so on its own it would keep working after the file is deleted. To avoid that, deleting from the popup turns off the capture's share links first, including links made at drive.hippius.com, in the desktop app or in another browser, then deletes the capture.
+Deleting from the popup moves a capture to Trash in your Drive, where you can restore it for 30 days. A share link keeps its own encrypted copy of the file, so it would keep working on its own. To avoid that, we turn off the capture's share links first, including links made at drive.hippius.com, in the desktop app or in another browser, then move the capture.
 
-1. Open the capture's three-dot menu and choose <BgStyledText>Delete from Drive</BgStyledText>.
-2. It changes to <BgStyledText>Click again to delete</BgStyledText>, with a line saying its links will be turned off. Click it.
+1. Open the capture's three-dot menu and choose <BgStyledText>Move to Trash</BgStyledText>.
+2. It changes to <BgStyledText>Click again to confirm</BgStyledText>, with a note that you can restore it from Trash and that its links will be turned off. Click it.
 
-You're done when the capture leaves the list. It's deleted for good: it doesn't go to Trash, so it can't be restored, and nobody can open it from an old link.
+You're done when the capture leaves the list and the popup shows **Moved to Trash**. Nobody can open it from an old link. Click <BgStyledText>Open Trash</BgStyledText> to see it, or <BgStyledText>Dismiss</BgStyledText> to close the note.
 
-If a link can't be turned off, nothing is deleted and the popup says "Couldn't check its share links, so nothing was deleted. Try again." If the links were turned off but the file couldn't be deleted, the popup says so, and you can try again.
+If we can't check a capture's share links, it stays where it is and the popup says "Couldn't check its share links, so nothing was deleted. Try again." If the links were turned off but the capture couldn't be moved, the popup says so, and you can try again. If a link couldn't be turned off, the capture still moves to Trash and the popup tells you that its link still works.
 
-On the Free plan, deleting a recording this way gives you one of your 25 recordings back ([Plans and limits](/use/browser-extension/plans#when-youve-used-all-25-recordings)).
+To restore a capture:
+
+1. Click <BgStyledText>Open Trash</BgStyledText> on the note, or open [drive.hippius.com/trash](https://drive.hippius.com/trash).
+2. Press <BgStyledText>Restore</BgStyledText> on the capture's row.
+
+The capture comes back to your Captures drive. Links that were turned off stay off, so copy a new link if you want to share it again.
+
+A capture in Trash still uses storage, and on the Free plan a recording there still counts as one of your 25. To get the space or the slot back, delete it forever in [Trash](/use/drive/web/trash#delete-forever) ([Plans and limits](/use/browser-extension/plans#when-youve-used-all-25-recordings)).
 
 ## If a capture isn't saved yet {#if-a-capture-isnt-saved-yet}
 
