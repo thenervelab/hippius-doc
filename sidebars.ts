@@ -9,6 +9,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         "learn/intro",
+        "blockchain/hipstats",
         {
           type: "category",
           label: "How it Works",
