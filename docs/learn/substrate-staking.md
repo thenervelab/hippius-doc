@@ -42,7 +42,7 @@ This hybrid approach ensures both consistent block production and fast finality,
 
 ## Nominated Proof-of-Stake (NPoS)
 
-Hippius uses Nominated Proof-of-Stake to secure the network and distribute block rewards efficiently.
+Hippius uses Nominated Proof-of-Stake to secure the network and distribute staking rewards.
 
 **Key components of NPoS:**
 
@@ -62,26 +62,19 @@ Hippius uses Nominated Proof-of-Stake to secure the network and distribute block
   <li>Lower barrier to participation through nomination</li>
 </Unordered>
 
-## Economic Model
+## Staking Rewards and Risks
 
-Staking on Hippius creates a robust economic model that aligns incentives for network security:
-
-<Unordered>
-  <li><strong>Bittensor Alpha Emission</strong>: As a Bittensor subnet, rewards are distributed in Alpha tokens controlled by Bittensor's emission schedule (maximum supply of 21M)</li>
-  <li><strong>Marketplace Revenue Sharing</strong>: Stakers earn a proportional share of revenue generated from marketplace sales</li>
-  <li><strong>Slashing</strong>: Economic penalties for validators who misbehave or go offline</li>
-  <li><strong>Bonding periods</strong>: Tokens are locked during staking to ensure commitment</li>
-  <li><strong>Reward distribution</strong>: Automatic distribution based on stake and validator performance</li>
-</Unordered>
-
-### Revenue Distribution
-
-Marketplace revenue is distributed according to the following allocation:
+Staking locks your hALPHA to help secure the network, and pays you for it:
 
 <Unordered>
-  <li><strong>60%</strong> to miners who provide storage and compute resources</li>
-  <li><strong>30%</strong> to validators and stakers who secure the network</li>
-  <li><strong>10%</strong> to treasury for ongoing development and ecosystem growth</li>
+  <li><strong>Where rewards come from</strong>: Alpha earned on Bittensor is bridged to Hippius as hALPHA and paid into the staking pot</li>
+  <li><strong>How they are shared</strong>: in proportion to stake, once per era. An era lasts 6 hours</li>
+  <li><strong>Unbonding</strong>: when you unstake, your tokens stay locked for 8 eras, 2 days, and earn nothing in that time</li>
+  <li><strong>Slashing</strong>: if a validator breaks the consensus rules, for example by signing two blocks for the same slot, part of its stake and of its nominators' stake can be taken</li>
 </Unordered>
 
-By participating in staking, users not only earn rewards from token emissions and marketplace revenue but also contribute directly to the security and distribution of the Hippius network.
+Marketplace revenue is not shared with stakers.
+
+To stake, use the [Console](/use/console/staking). To see validators, stake and recent rewards, open [Hipstats](https://hipstats.com/staking).
+
+Storage miners are paid separately, from the network's bank: see [How Weights & Rewards Work](/learn/weights).

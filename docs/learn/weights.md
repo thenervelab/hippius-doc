@@ -1,100 +1,92 @@
 ---
-description: 6
+description: How Hippius decides what a storage miner earns. The score formula, a worked example, payout timing, and why a payout can be zero.
 ---
-
-import Ordered from '@site/src/components/Ordered';
-import Unordered from '@site/src/components/Unordered';
 
 # How Weights & Rewards Work
 
-If you're running a miner or thinking about becoming one, this is how Hippius decides how much you earn. The system recalculates every 6 hours and distributes rewards automatically — no manual claiming needed.
+If you run a storage miner, this page tells you what your payout depends on and how to raise it. In short: store more data, stay online, and pass every storage check.
 
-## The Restaurant Analogy
+You don't claim anything. Payouts arrive in the free balance of your **family** account, the coldkey that registered your miners.
 
-Think of the Hippius weight system like a restaurant rating that determines how much of the tip pool each waiter gets.
+## What decides your share
 
-A **manager (validator)** watches each waiter and scores them on two things: how many customers they served (bandwidth, 70%) and how many tables they manage (storage, 30%). The scoring uses a "diminishing returns" curve — going from 0 to 10 tables matters a lot more than going from 100 to 110.
+Your family gets a score, and each payout is split between families in proportion to their scores:
 
-Waiters can work in **teams (families)**. A team's reputation is built from its best members, but each additional member counts a little less than the previous one (80% decay). Only the top 10 members count. The team score is smoothed over time so one bad or good shift doesn't swing things wildly.
+```text
+your payout = payout amount × your score / sum of all scores
+```
 
-The **tip pool** itself isn't fixed — it depends on how busy the restaurant is. When the restaurant is full (the network stores lots of data), waiters get a bigger share. When it's slow, more goes to the house (validator).
+The score is built from the totals of all your active miners together:
 
-Finally, each waiter's cut is simply their team's share of the total: `your_team_score / all_teams_scores * tip_pool`.
+1. **Storage, 80%.** The data your miners hold, on a straight line from 0 to 200 TiB.
+2. **Bandwidth, 20%.** The data your miners served in the reporting window, on the same scale.
+3. **Uptime.** The result is multiplied by your uptime, weighted by how much data each miner holds.
+4. **Penalties.** Each strike costs 50 points and each failed integrity check 100 points, averaged over your miners.
 
-## How It Actually Works
+Storage and bandwidth each count as **zero below 100 GiB**, and stop growing at 200 TiB. The highest possible score is 60,000.
 
-The weight calculation flows through five layers:
+### Example
 
-### 1. Node Scoring
+A family runs 4 miners. Together they hold 40 TiB, served 2 TiB, have 99% uptime and 2 strikes.
 
-The validator observes each miner and scores it based on two metrics with a **log2 diminishing returns** curve:
+| Step | Calculation | Points |
+|---|---|---|
+| Storage | 40 / 200 × 60,000 × 80% | 9,600 |
+| Bandwidth | 2 / 200 × 60,000 × 20% | 120 |
+| Uptime | 9,720 × 99% | 9,622 |
+| Penalties | 2 strikes × 50 / 4 miners | -25 |
+| **Score** | | **9,597** |
 
-<Unordered>
-  <li><strong>Bandwidth served (70%)</strong> — how much data you delivered in the reporting window</li>
-  <li><strong>Storage held (30%)</strong> — how much shard data you're storing</li>
-</Unordered>
+If all families together score 1,000,000, this family gets 0.96% of each payout.
 
-Your score is then multiplied by your uptime percentage, and any strikes or integrity failures are subtracted directly.
+### Splitting data does not help
 
-### 2. Family Aggregation
+The score uses the family's total, so 40 TiB on one miner scores the same as 40 TiB on ten. Adding empty miners adds nothing, and each one after the first needs a [deposit](/earn/arion/running-miner).
 
-Miners can operate as a **family** — one account owning multiple child nodes. The family's weight is computed by taking the top 10 nodes, sorted by score, with each subsequent node contributing 80% of the previous one's factor.
+## When you are paid
 
-The family weight is then smoothed with an exponential moving average (30% new value, 70% previous) and clamped so it can't jump more than 100 points per update cycle. This prevents sudden spikes from gaming.
+The scores come from the network's validator, which reports every miner's data about every 30 minutes. A payout uses the latest report, with no smoothing, so changes in your storage or uptime show up in the next payout.
 
-### 3. Pool Economics
+In December 2026, payouts arrived about every 2 hours and added up to about 2,900 hALPHA per day for all storage miners. The chain caps payouts at 3,500 hALPHA per 24 hours, shared by storage and compute miners. The amounts are not guaranteed: they depend on the funds in the network's [bank](/pallets/hippocampus).
 
-The total weight budget is 65,535 (the max value of a 16-bit integer). This budget is split between all miners and the validator based on how much real storage the network holds relative to token emissions. More storage on the network = bigger share for miners.
+Check your own payouts on [Hipstats](https://hipstats.com/hippocampus) or in the [provider dashboard](/operators/getting-started).
 
-### 4. Weight Assignment
+## Why a payout can be zero
 
-Each miner's final weight is their family's share of the total: `family_weight / all_families_weight * miner_pool`. Miners that go offline get zeroed out. New miners face an 80% weight reduction for the first ~100 minutes.
+| What you see | Cause | What to do |
+|---|---|---|
+| A new miner earns nothing | It holds less than 100 GiB so far | Keep it online while the network moves data to it |
+| Payouts stopped | The miner had no fresh report for more than 4 reporting windows, about 2 hours | Check that it is running and [registered](/earn/arion/running-miner) |
+| Payouts dropped after you removed a miner | Deregistered miners stop counting at once | Expected |
+| The score is lower than your storage suggests | Low uptime, strikes or failed integrity checks | Look at the miner's log and its page on [Hipstats](https://hipstats.com/nodes) |
 
-### 5. Rewards
+## How to earn more
 
-Every 3,600 blocks (~6 hours), rewards are distributed proportionally based on weight and automatically staked to the node owner's account.
+- **Hold more data.** Storage is 80% of the score, and every extra TiB counts the same up to 200 TiB.
+- **Stay online.** At 95% uptime you lose 5% of your score.
+- **Avoid failed checks.** Reliable disks matter more than fast ones.
+- **Keep bandwidth available.** It is 20% of the score, and slow transfers can also cost you strikes.
 
-## What Matters Most
+## Two weights on chain
 
-Ordered by impact on your rewards:
+The [Arion pallet](/pallets/arion-pallet) also stores a smoothed version of the score, `FamilyWeight`. It moves 30% of the way to the new score in each reporting window, by at most 2,000 points, and new families get a floor of 10 points for their first 24 windows. **Payouts do not use it.** They use the unsmoothed score described above.
 
-<Ordered>
-  <li><strong>Bandwidth (70% of your score)</strong> — This is the biggest lever. The log2 curve means the first few GB matter far more than going from 100 TB to 200 TB. Focus on consistent, reliable bandwidth.</li>
-  <li><strong>Storage (30% of your score)</strong> — Store more shard data. Same diminishing returns apply — initial capacity matters most.</li>
-  <li><strong>Uptime</strong> — Your score is multiplied by your uptime. At 95% uptime you lose 5% of your score. At 50%, you lose half.</li>
-  <li><strong>Avoid penalties</strong> — Each strike costs 50 weight points. Each integrity failure costs 100. Respond correctly to validator challenges and maintain data integrity.</li>
-  <li><strong>Stay online</strong> — If your heartbeat goes stale, your weight drops to <strong>zero</strong>. Storage miners get ~5 hours of grace; other types get ~30 minutes.</li>
-  <li><strong>Family strategy: quality over quantity</strong> — Adding nodes helps, but with heavy diminishing returns. Your best node contributes 100%, the second best 80%, third 64%, and so on. A few solid nodes beats many weak ones.</li>
-  <li><strong>Be patient</strong> — New families get a minimum floor weight during a grace period. EMA smoothing means weight builds gradually, not overnight.</li>
-</Ordered>
+## Key numbers
 
-## Key Numbers
+Read from the live chain in December 2026. You can check each one under `arion` constants in [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate/constants).
 
-| Parameter | Value |
-|-----------|-------|
-| Bandwidth weight | 70% |
-| Storage weight | 30% |
-| Reward cycle | Every 6 hours (3,600 blocks) |
-| Max nodes per family | Top 10 count |
-| Rank decay per node | 80% of previous |
-| Weight smoothing | 30% new / 70% previous |
-| Max weight change per cycle | +/- 100 |
-| Newcomer grace period | 24 update cycles |
-| Offline threshold (storage) | ~5 hours |
-| Offline threshold (other) | ~30 minutes |
-| Strike penalty | 50 points |
-| Integrity failure penalty | 100 points |
+| Setting | Value | Constant |
+|---|---|---|
+| Storage share | 80% | `nodeStorageWeightPermille` |
+| Bandwidth share | 20% | `nodeBandwidthWeightPermille` |
+| Lowest counted amount | 100 GiB | `familyScoreFloorBytes` |
+| Highest counted amount | 200 TiB | `familyScoreCeilBytes` |
+| Highest score | 60,000 | `maxFamilyScore` |
+| Strike | 50 points | `strikePenalty` |
+| Failed integrity check | 100 points | `integrityFailPenalty` |
+| Miner stops counting after | 4 windows without a report | `staleChildBuckets` |
 
-## Full Technical Reference
+## Next steps
 
-For the complete specification — formulas, code references, worked examples, and configuration parameters — see the detailed weight calculation documentation:
-
-**[Hippius Subnet Weight Calculation — Full Technical Reference](https://raw.githubusercontent.com/thenervelab/thebrain/main/readme_weights.md)**
-
-## Ready to Start?
-
-<Unordered>
-  <li><a href="/earn/storage-miner">Set up a storage miner</a> — Start earning rewards by providing storage to the network</li>
-  <li><a href="/earn/arion/running-blockchain-node">Run a blockchain node</a> — The first step to becoming a miner</li>
-  <li><a href="/earn/installing-validator">Set up a validator</a> — Run the infrastructure that scores miners and submits weights</li>
-</Unordered>
+- [Set up a storage miner](/earn/storage-miner)
+- [Run a compute node](/operators/getting-started): compute rewards follow separate rules

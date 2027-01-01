@@ -1,60 +1,50 @@
-# Hippius Pallets
+---
+description: The custom pallets in the live Hippius runtime, what each one does, and which ones were removed.
+---
 
-This document provides an overview of the custom pallets integrated into TheBrain runtime. Each pallet serves a specific purpose and contributes to the overall functionality of the blockchain.
+# Pallets
 
-## 1. AlphaBridge
-- **Description**: Manages the minting and burning of alpha tokens. It includes logic for confirming mint requests, handling burn requests, and maintaining a record of required confirmations.
+A pallet is a module of the Hippius blockchain. Look here when you want to submit a transaction, read chain state, or understand an error from the chain.
 
-## 2. Credits
-- **Description**: Handles user credits within the system. Users can convert credits to alpha and vice versa, facilitating a seamless interaction between credits and alpha tokens.
+These are the custom pallets in the live runtime, spec version 92030 (December 2026). The runtime also includes standard Substrate pallets such as `Balances`, `Staking` and `Proxy`, and an EVM.
 
-## 3. Rankings
-- **Description**: Manages the ranking system for miners based on various criteria. It integrates with the staking pallet to reward users based on their contributions.
+| Pallet | What it does |
+|---|---|
+| [Registration](/pallets/registration) | Links a node's identity to the account that owns it. A storage family needs a registration here before it can add miners on the Arion pallet. |
+| [ExecutionUnit](/pallets/executionUnit) | Holds hardware details, uptime and challenge results of registered nodes. |
+| [Metagraph](/pallets/metagraph) | Keeps a copy of Bittensor subnet 75: which accounts are registered there, and their dividends. The Registration pallet uses it to decide who may register a node. |
+| [Marketplace](/pallets/marketplace) | Handles credits purchases, plans, usage billing and referral commissions on chain. |
+| [Bittensor](/pallets/bittensor) | Calculates and submits miner weights to Bittensor from an off-chain worker. |
+| [AccountProfile](/pallets/accountProfile) | Stores public details for an account: username, public keys and small public or private entries. |
+| [Utils](/pallets/utils) | Switches that turn background jobs of the runtime on or off. |
+| [Rankings](/pallets/rankings) | Rank nodes and hold the era rewards reserved for them. The runtime has three copies with identical calls: `RankingStorage`, `RankingCompute` and `RankingValidators`. |
+| [Credits](/pallets/credits) | Keeps every account's credit balance, the alpha price used to buy credits, and referral codes. |
+| [AlphaBridge](/pallets/alpha-bridge) | Moves value between Bittensor and Hippius: Alpha on Bittensor, hALPHA on Hippius. |
+| [PalletIp](/pallets/palletIp) | Keeps pools of IP addresses for VMs, hypervisors, clients and storage miners. |
+| [Arion](/pallets/arion-pallet) | The storage network on chain: which miners belong to which family, where data is placed, how each miner performs, and the family weights that decide storage rewards. |
+| [ComputeScoring](/pallets/compute-scoring) | The compute network on chain: compute nodes and their families, prices, stake, audits and the weights for compute rewards. |
+| [Hippocampus](/pallets/hippocampus) | The bank of the network. It holds funds by source, and pays storage and compute miners. |
 
-## 4. Marketplace
-- **Description**: Facilitates the buying and selling of compute packages and storage pin requests within the blockchain ecosystem. The Marketplace pallet provides users with a platform to engage in transactions, manage their resources, and leverage referral systems.
+The runtime also contains `PalletCalendar`, which has no calls or storage.
 
-## 5. Registration
-- **Description**: Manages Node registrations within the system. It ensures sommth registration process for nodes.
+## Try it
 
-## 6. IPFS Pin (Deprecated)
-- **Description**: ~~Integrates with IPFS to manage and pin user data.~~ This pallet has been superseded by the [Arion Pallet](/pallets/arion-pallet) for distributed storage operations.
+- **Read state**: [Polkadot.js Apps → Chain state](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate)
+- **Submit a transaction**: [Polkadot.js Apps → Extrinsics](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/extrinsics)
+- **From code**: see [Blockchain RPC](/blockchain/api)
 
-## 7. ExecutionUnit
-- **Description**: Manages the assignment of storage and compute requests to the appropriate miners based on their specifications and capabilities. This pallet ensures that resources are allocated efficiently and effectively within the blockchain ecosystem.
+Polkadot.js Apps shows names in camelCase, so `register_child` is `registerChild` there.
 
-## 8. Backup
-- **Description**: Provides backup functionalities for critical data within the system, ensuring data integrity and availability.
+## Removed pallets
 
-## 9. ContainerRegistry
-- **Description**: Manages the registration and deployment of containers within the ecosystem, facilitating a microservices architecture.
+These are no longer in the runtime. Each page says what to use instead.
 
-## 10. Storage (S3 Pallet)
-- **Description**: Manages storage solutions for user data on S3, ensuring efficient data handling, retrieval, and user bandwidth management. This pallet allows users to create and manage storage buckets, track their sizes, and monitor bandwidth usage.
-
-## 11. Compute Pallet
-- **Description**: Manages compute resources within the blockchain ecosystem, allowing users to create, manage, and charge for compute subscriptions. This pallet integrates with other components to facilitate the execution of compute tasks and resource allocation.
-
-## 12. PalletIp
-- **Description**: Manages IP-related functionalities within the blockchain ecosystem. This pallet provides mechanisms for handling IP addresses, ensuring that network interactions are properly managed and secured.
-
-## 13. Bittensor
-- **Description**: Facilitates the integration with the Bittensor network, allowing our blockchain to connect and interact with its distributed machine learning ecosystem. This pallet is responsible for submitting the weights of all miners that are also available on Bittensor.
-
-## 14. Metagraph
-- **Description**: Manages interactions with the Bittensor network to fetch unique identifiers (UIDs) and dividends of miners. This pallet plays a crucial role in ensuring that our blockchain can retrieve and utilize relevant data from the Bittensor ecosystem.
-
-## 15. SubAccount
-- **Description**: Manages sub-accounts within the ecosystem, allowing users to create and manage multiple accounts under a single primary account. This pallet enhances user flexibility and organization.
-
-## 16. Notifications
-- **Description**: Handles notifications within the blockchain ecosystem, allowing users to receive updates on important events, transactions, and account activities. This pallet enhances user engagement and awareness.
-
-## 17. AccountProfile
-- **Description**: Manages user account profiles within the ecosystem, allowing users to create and update their profiles with relevant information. This pallet enhances user identity and personalization.
-
-## 18. Utils
-- **Description**: Provides utility functions and helper methods that are commonly used across various pallets. This pallet enhances code reusability and simplifies development.
-
-## Conclusion
-These custom pallets enhance the functionality of TheBrain runtime, providing a robust framework for managing tokens, user interactions, and data storage. Each pallet is designed to work seamlessly with others, contributing to the overall efficiency and usability of the system.
+| Pallet | Page |
+|---|---|
+| `Backup` | [What to use instead](/pallets/backup) |
+| `ContainerRegistry` | [What to use instead](/pallets/containerRegistry) |
+| `IpfsPin` | [What to use instead](/pallets/ipfsPin) |
+| `StorageS3` | [What to use instead](/pallets/storageS3) |
+| `Compute` | [What to use instead](/pallets/computePallet) |
+| `SubAccount` | [What to use instead](/pallets/subAccount) |
+| `Notifications` | [What to use instead](/pallets/notifications) |

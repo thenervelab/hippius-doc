@@ -1,85 +1,81 @@
+---
+description: "Moves value between Bittensor and Hippius: Alpha on Bittensor, hALPHA on Hippius."
+---
+
 # AlphaBridge Pallet
 
-The AlphaBridge pallet is a crucial component of the Hippius blockchain ecosystem, designed to manage the minting and burning of alpha tokens. This pallet facilitates seamless interactions between different blockchain networks, allowing users to mint new tokens and burn existing ones as needed.
+Moves value between Bittensor and Hippius: Alpha on Bittensor, hALPHA on Hippius.
 
-## Overview
+To move tokens, use the [Token Bridge](/use/bridge).
 
-The AlphaBridge pallet provides functionalities to handle the following operations:
+- **Any account** can call `withdraw`. It burns hALPHA on Hippius, and guardians release Alpha on Bittensor. The minimum is 15 hALPHA (December 2026; stored in `MinWithdrawalAmount`).
+- In the other direction you deposit on Bittensor. Guardians confirm the deposit with `attest_deposit`, and hALPHA is minted once 3 of them agree (`ApproveThreshold`).
+- All other calls are for guardians, whitelisted accounts or root.
 
-- **Minting Tokens**: Users can mint alpha tokens by confirming mint requests. This process ensures that the tokens are generated in a controlled manner, requiring validation from designated authorities.
-- **Burning Tokens**: Users can initiate burn requests to remove alpha tokens from circulation. This feature is essential for maintaining the token supply and ensuring the integrity of the ecosystem.
+## Calls
 
-## Key Features
+| Call | Arguments | Description |
+|---|---|---|
+| `withdraw` | `amount` | User burns hAlpha to initiate a withdrawal to Bittensor hAlpha is burned immediately - no escrow. |
+| `attest_deposit` | `request_id`, `recipient`, `amount`, `nonce` | Guardian attests a deposit (first attestation creates the record) When guardians observe a deposit_request on Bittensor, they call this to vote for crediting hAlpha. |
+| `cleanup_deposit` | `deposit_id` | Guardian can cleanup a finalized deposit after TTL |
+| `cleanup_withdrawal_request` | `request_id` | Guardian can cleanup a withdrawal request after TTL (no status check for source records) |
+| `propose_staking_reward_transfer` | `amount` | A whitelisted account proposes a staking reward transfer to be distributed to stakers. |
+| `attest_staking_reward_transfer` | `staking_reward_transfer_id` | Guardian votes to approve a pending staking reward transfer Once threshold is reached, rewards are automatically minted to the staking pot Caller must be in `RewardBridgeWhitelist` to attest staking reward transfers Note: If finalization fails (e.g., global cap exceeded), the entire extrinsic rolls back including the vote. |
+| `admin_cancel_staking_reward_transfer` | `staking_reward_transfer_id` | Admin cancels a staking reward transfer that is stuck (Pending but not reaching threshold) |
+| `cleanup_staking_reward_transfer` | `staking_reward_transfer_id` | Guardian can cleanup a finalized staking reward transfer after TTL |
+| `set_guardians_and_threshold` | `guardians`, `approve_threshold` | Atomically set the guardian set and threshold (sudo/root only) |
+| `pause` | none | Pause the bridge (sudo/root only) |
+| `unpause` | none | Unpause the bridge (sudo/root only) |
+| `set_global_mint_cap` | `cap` | Set the global mint cap (sudo/root only) |
+| `set_cleanup_ttl` | `ttl_blocks` | Admin sets the cleanup TTL (in blocks) |
+| `set_min_withdrawal_amount` | `amount` | Admin sets the minimum withdrawal amount |
+| `add_reward_bridge_whitelist` | `account` | Admin adds an address to reward bridge whitelist |
+| `remove_reward_bridge_whitelist` | `account` | Admin removes an address from reward bridge whitelist |
+| `set_max_mint_per_era` | `max_amount` | Set the maximum hAlpha that can be minted per era This is a security limit to prevent sudden large mints that could destabilize staking rewards. |
+| `admin_cancel_deposit` | `request_id`, `reason` | Admin cancels a deposit that is stuck (Pending but not reaching threshold) |
+| `admin_fail_withdrawal_request` | `request_id` | Admin marks a withdrawal request as failed and manually mints hAlpha back This restores the hAlpha that was burned during withdraw(). |
+| `admin_manual_mint` | `recipient`, `amount`, `deposit_id` | Admin manually mints hAlpha to a recipient (for emergency recovery) WARNING: This mints new hAlpha that wasn't part of a deposit flow. |
 
-### 1. Minting Alpha Tokens
+## Storage
 
-The minting process involves the following steps:
+Read these in [Chain state](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate).
 
-- **Request Submission**: Users submit a mint request along with necessary proof (e.g., block hash and event index).
-- **Authority Confirmation**: Designated operators confirm the mint request, ensuring that it meets the required criteria.
-- **Token Generation**: Upon confirmation, the specified amount of alpha tokens is minted and credited to the user's account.
-
-#### Function: `confirm_mint_alpha`
-
-- **Parameters**:
-  - `origin`: The origin of the transaction, representing the user initiating the mint.
-  - `amount`: The amount of alpha tokens to mint.
-  - `user`: The account ID of the user receiving the minted tokens.
-  - `proof`: A vector containing proof data for the mint request.
-
-- **Returns**: A `DispatchResult` indicating success or failure of the operation.
-
-### 2. Burning Alpha Tokens
-
-The burning process allows users to remove tokens from circulation:
-
-- **Request Initiation**: Users can initiate a burn request by specifying the amount of tokens to burn and their associated account details.
-- **Pending Status**: The burn request is marked as pending until it is confirmed by the authorities.
-- **Finalization**: Once confirmed, the tokens are permanently removed from the user's balance.
-
-#### Function: `burn_alpha_for_bridge`
-
-- **Parameters**:
-  - `origin`: The origin of the transaction, representing the user initiating the burn.
-  - `amount`: The amount of alpha tokens to burn.
-  - `bittensor_coldkey`: The cold key associated with the Bittensor network.
-  - `user`: The account ID of the user burning the tokens.
-  - `nonce`: A unique identifier for the burn request.
-
-- **Returns**: A `DispatchResult` indicating success or failure of the operation.
-
-## Storage Structures
-
-The AlphaBridge pallet utilizes several storage structures to manage state:
-
-- **AlphaBalances**: A mapping of user account IDs to their respective alpha token balances.
-- **PendingMints**: A mapping to track mint requests that are pending confirmation.
-- **PendingBurns**: A mapping to track burn requests that are pending confirmation.
-- **Authorities**: A list of authorized accounts that can confirm mint and burn requests.
-- **MinRequiredSignatures**: A value indicating the minimum number of confirmations required for minting and burning operations.
-
-## Events
-
-The pallet emits several events to notify the system and users about significant actions:
-
-- `AlphaMintPending`: Triggered when a mint request is submitted and is pending confirmation.
-- `AlphaMinted`: Triggered when alpha tokens are successfully minted.
-- `AlphaBurnPending`: Triggered when a burn request is submitted and is pending confirmation.
-- `AlphaBurned`: Triggered when alpha tokens are successfully burned.
-- `AuthorityAdded` and `AuthorityRemoved`: Triggered when authorities are added or removed from the system.
-- `MinRequiredSignaturesUpdated`: Triggered when the minimum required signatures for operations are updated.
+`Guardians`, `ApproveThreshold`, `GlobalMintCap`, `TotalMintedByBridge`, `Paused`, `Deposits`, `StakingRewardTransfers`, `NextStakingRewardTransferNonce`, `MaxMintPerEra`, `EraMintedAmount`, `LastTransferEra`, `RewardBridgeWhitelist`, `WithdrawalRequests`, `NextWithdrawalRequestNonce`, `CleanupTTLBlocks`, `MinWithdrawalAmount`.
 
 ## Errors
 
-The pallet defines several error types to handle various failure scenarios:
+| Error | Meaning |
+|---|---|
+| `NotGuardian` | Caller is not a guardian |
+| `AlreadyVoted` | Guardian has already voted on this deposit |
+| `InsufficientBalance` | User has insufficient hAlpha balance |
+| `CapExceeded` | Minting would exceed the global mint cap |
+| `BridgePaused` | Bridge is currently paused |
+| `DepositNotFound` | Deposit not found |
+| `WithdrawalRequestNotFound` | Withdrawal request not found |
+| `InvalidStatus` | Invalid status for this operation |
+| `ThresholdTooLow` | Threshold cannot be zero |
+| `ThresholdTooHigh` | Threshold exceeds guardian count |
+| `TooManyGuardians` | Too many guardians provided |
+| `AmountConversionFailed` | Failed to convert between numeric balance types |
+| `MintFailed` | Failed to mint tokens |
+| `ArithmeticOverflow` | Arithmetic overflow |
+| `DepositAlreadyCompleted` | Deposit already completed |
+| `WithdrawalRequestAlreadyFinalized` | Withdrawal request already completed or failed |
+| `AmountTooSmall` | Amount must be greater than zero |
+| `AccountingUnderflow` | Accounting underflow - indicates a bug |
+| `RecordNotFinalized` | Record is not finalized (not Completed or Cancelled) |
+| `TTLNotExpired` | TTL has not expired yet |
+| `InvalidTTL` | TTL must be greater than zero |
+| `InvalidRequestId` | Recomputed request ID does not match the provided one |
+| `AmountNotBridgeable` | Withdrawal amount must be divisible by the conversion factor (no dust) |
+| `StakingRewardTransferNotFound` | Staking reward transfer request not found |
+| `StakingRewardTransferAlreadyVoted` | Guardian has already voted on this staking reward transfer |
+| `StakingRewardTransferAlreadyCompleted` | Staking reward transfer already completed |
+| `NotWhitelisted` | Caller is not whitelisted to bridge rewards |
+| `EraLimitExceeded` | Minting would exceed the per-era limit |
 
-- `Unauthorized`: Raised when an unauthorized account attempts to perform an operation.
-- `DoubleSpendDetected`: Raised if a mint request is confirmed more than once.
-- `InsufficientBalance`: Raised when a user tries to burn more tokens than they hold.
-- `NotEnoughConfirmations`: Raised when the required number of confirmations for a mint or burn request is not met.
+## Events
 
-## Conclusion
-
-The AlphaBridge pallet plays a vital role in the Hippius blockchain ecosystem by enabling efficient and secure minting and burning of alpha tokens. Its design ensures that only authorized operators can perform critical operations, maintaining the integrity and stability of the token economy.
-
-For further information, please refer to the related pallets and documentation within the Hippius ecosystem.
+`DepositAttested`, `DepositCompleted`, `DepositCancelled`, `WithdrawalRequestCreated`, `WithdrawalRequestFailed`, `AdminManualMint`, `Paused`, `Unpaused`, `GlobalMintCapUpdated`, `GuardiansUpdated`, `MinWithdrawalAmountUpdated`, `DepositCleanedUp`, `WithdrawalRequestCleanedUp`, `CleanupTTLUpdated`, `StakingRewardTransferAttested`, `StakingRewardTransferCompleted`, `StakingRewardTransferCancelled`, `StakingRewardTransferCleanedUp`, `RewardBridgeWhitelistAdded`, `RewardBridgeWhitelistRemoved`, `MaxMintPerEraUpdated`.

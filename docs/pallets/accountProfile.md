@@ -1,100 +1,46 @@
-# Account Profile Pallet
+---
+description: "Stores public details for an account: username, public keys and small public or private entries."
+---
 
-The Account Profile pallet is a crucial component of the Hippius blockchain ecosystem, designed to manage user account profiles, including public and private data storage, usernames, and cryptographic keys. This pallet facilitates the secure handling of user information, ensuring data integrity and accessibility.
+# AccountProfile Pallet
 
-## Overview
+Stores public details for an account: username, public keys and small public or private entries.
 
-The Account Profile pallet provides functionalities to handle the following operations:
+Everything written here is visible to anyone who reads the chain. Encrypt private data before you store it.
 
-- **Setting Public and Private Data**: Users can store public and private data associated with their accounts.
-- **Managing Usernames**: Users can set unique usernames that are mapped to their account IDs.
-- **Storing Cryptographic Keys**: Users can store their data and message public keys for secure transactions.
+## Calls
 
-## Key Features
+| Call | Arguments | Description |
+|---|---|---|
+| `set_public_item` | `item` | Set a hex-encoded string in the public storage |
+| `set_private_item` | `item` | Set a hex-encoded string in the private storage |
+| `set_username` | `account`, `username` | Set a unique username for the user |
+| `set_data_public_key` | `account`, `key` | Set the Data Public Key for an account |
+| `set_message_public_key` | `account`, `key` | Set the public key others use to send you messages. |
+| `force_update_account_profile` | `account`, `node_id`, `encryption_key` | Update the account profile for the user. |
+| `set_account_profile` | `node_id`, `encryption_key`, `challenge_bytes`, `signature`, `public_key`, `node_id_hex` | Link a node ID and encryption key to your account, with a signature from the node. |
 
-### 1. Setting Public and Private Data
+## Storage
 
-Users can store data in both public and private storage:
+Read these in [Chain state](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network#/chainstate).
 
-#### Function: `set_public_item`
-
-- **Parameters**:
-  - `origin`: The origin of the transaction, representing the user setting the public item.
-  - `item`: The hex-encoded string representing the public item.
-
-- **Returns**: A `DispatchResult` indicating success or failure of the operation.
-
-#### Function: `set_private_item`
-
-- **Parameters**:
-  - `origin`: The origin of the transaction, representing the user setting the private item.
-  - `item`: The hex-encoded string representing the private item.
-
-- **Returns**: A `DispatchResult` indicating success or failure of the operation.
-
-### 2. Managing Usernames
-
-Users can set unique usernames for their accounts:
-
-#### Function: `set_username`
-
-- **Parameters**:
-  - `origin`: The origin of the transaction, representing the user setting the username.
-  - `username`: The desired username as a byte vector.
-
-- **Returns**: A `DispatchResult` indicating success or failure of the operation.
-
-### 3. Storing Cryptographic Keys
-
-Users can store their cryptographic keys for secure transactions:
-
-#### Function: `set_data_public_key`
-
-- **Parameters**:
-  - `origin`: The origin of the transaction, representing the user setting the data public key.
-  - `key`: The hex-encoded data public key.
-
-- **Returns**: A `DispatchResult` indicating success or failure of the operation.
-
-#### Function: `set_message_public_key`
-
-- **Parameters**:
-  - `origin`: The origin of the transaction, representing the user setting the message public key.
-  - `key`: The hex-encoded message public key.
-
-- **Returns**: A `DispatchResult` indicating success or failure of the operation.
-
-## Storage Structures
-
-The Account Profile pallet utilizes several storage structures to manage state:
-
-- **UserPublicStorage**: A mapping of user account IDs to their respective public data.
-- **DataPublicKeys**: A mapping of user account IDs to their data public keys.
-- **MessagePublicKeys**: A mapping of user account IDs to their message public keys.
-- **UserPrivateStorage**: A mapping of user account IDs to their respective private data.
-- **Usernames**: A mapping of usernames to account IDs, ensuring uniqueness.
-- **AccountUsernames**: A mapping of account IDs to their corresponding usernames.
-
-## Events
-
-The pallet emits several events to notify the system and users about significant actions:
-
-- `PublicItemSet`: Triggered when a public item is successfully set for a user.
-- `PrivateItemSet`: Triggered when a private item is successfully set for a user.
-- `UsernameSet`: Triggered when a username is successfully set for a user.
-- `DataPublicKeySet`: Triggered when a data public key is successfully set for a user.
-- `MessagePublicKeySet`: Triggered when a message public key is successfully set for a user.
+`UserPublicStorage`, `AccountProfiles`, `UsedChallenges`, `DataPublicKeys`, `MessagePublicKeys`, `UserPrivateStorage`, `Usernames`, `AccountUsernames`.
 
 ## Errors
 
-The pallet defines several error types to handle various failure scenarios:
+| Error | Meaning |
+|---|---|
+| `InvalidHexString` | The hex string provided is invalid. |
+| `UsernameAlreadySet` | The account already has a username set. |
+| `InvalidSignature` | Invalid signature |
+| `InvalidChallenge` | Invalid challenge |
+| `ChallengeExpired` | Challenge expired |
+| `ChallengeReused` | Challenge reused |
+| `PublicKeyMismatch` | Public key mismatch |
+| `NodeIdMismatch` | Node ID mismatch |
 
-- `InvalidHexString`: Raised when the provided hex string is invalid.
-- `UsernameAlreadySet`: Raised when a user tries to set a username that they already have.
-- `UsernameAlreadyTaken`: Raised when attempting to set a username that is already in use.
+Also: `UsernameAlreadyTaken`, `NodeNotRegistered`, `InvalidNodeType`.
 
-## Conclusion
+## Events
 
-The Account Profile pallet plays a vital role in the Hippius blockchain ecosystem by enabling efficient management of user account profiles. Its design allows for secure storage of public and private data, usernames, and cryptographic keys, ensuring a robust and user-friendly experience.
-
-For further information, please refer to the related pallets and documentation within the Hippius ecosystem.
+`PublicItemSet`, `PrivateItemSet`, `UsernameSet`, `AccountProfileUpdated`, `DataPublicKeySet`, `AccountProfileSet`, `MessagePublicKeySet`.
