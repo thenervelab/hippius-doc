@@ -1,922 +1,262 @@
 ---
-description: 10
+description: Query the Hippius blockchain over JSON-RPC. Endpoint, chain details, every Hippius RPC method with a working example, and what each error means.
 ---
 
 # API - Blockchain RPC
 
-Explore the Hippius API for interacting with the Substrate blockchain, including balance history and more.
+Use this page to read data straight from the Hippius chain: node metrics, credit balances, credit batches and referral codes, plus everything a standard Substrate or Ethereum client can ask. No account or API key is needed.
 
-# Node Metrics RPC API
+For your account, billing, S3 or compute, use the [Management API](/use/api) instead.
 
-## Overview
+## Connect
 
-The Node Metrics RPC API provides a comprehensive set of methods to retrieve detailed metrics and reward information for nodes in the Hippius network. These endpoints enable users and developers to access real-time performance and reward data across different node types.
+| | |
+|---|---|
+| **HTTPS** | `https://rpc.hippius.network` |
+| **WebSocket** | `wss://rpc.hippius.network` |
+| **Chain** | Hippius Mainnet, a Substrate chain |
+| **Token** | hALPHA, 18 decimals |
+| **Address format** | SS58 prefix 42 |
+| **Block time** | 6 seconds |
+| **Browser UI** | [Polkadot.js Apps](https://polkadot.js.org/apps/?rpc=wss%3A%2F%2Frpc.hippius.network) |
 
-## Available RPC Methods
+Check that you can reach it:
 
-### 1. `get_active_nodes_metrics_by_type`
-
-#### Description
-
-Retrieves detailed metrics for active nodes of a specified node type.
-
-#### Parameters
-
-- `node_type` (NodeType): The type of node to retrieve metrics for
-  - Possible values:
-    - `Validator`
-    - `StorageMiner`
-    - `StorageS3`
-    - `ComputeMiner`
-    - `GpuMiner`
-
-#### Response
-
-Returns a list of `NodeMetricsData` objects, which include:
-
-- Miner ID
-- Bandwidth usage
-- Storage metrics
-- Geolocation
-- Performance indicators (pin checks, latency, challenges)
-- System specifications (CPU, memory, GPU)
-- Network and disk information
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_active_nodes_metrics_by_type",
-  "params": ["StorageMiner"],
-  "id": 1
-}
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"system_chain","params":[]}'
 ```
 
-### 2. `get_total_node_rewards`
-
-#### Description
-
-Retrieves the total rewards for a specific account across all node types.
-
-#### Parameters
-
-- `account` (AccountId32): The account to check rewards for
-
-#### Response
-
-Returns the total rewards as a `u128` value representing the cumulative rewards.
-
-#### Example Request
-
 ```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_total_node_rewards",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
+{"jsonrpc":"2.0","result":"Hippius Mainnet","id":1}
 ```
 
-### 3. `get_total_distributed_rewards_by_node_type`
+`rpc_methods` returns the full list of methods the endpoint serves.
 
-#### Description
+## Parameter types
 
-Retrieves the total distributed rewards for a specific node type.
+Most failed calls come from a parameter in the wrong form.
 
-#### Parameters
+| Type | How to send it | Example |
+|---|---|---|
+| Account | SS58 address string | `"5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"` |
+| Node type | One of `"StorageMiner"`, `"StorageS3"`, `"Validator"`, `"ComputeMiner"`, `"GpuMiner"` | `"StorageMiner"` |
+| Bytes | JSON array of byte values, **not** a string | `[49, 50, 68]` |
 
-- `node_type` (NodeType): The node type to check rewards for
-  - Possible values:
-    - `Validator`
-    - `StorageMiner`
-    - `StorageS3`
-    - `ComputeMiner`
-    - `GpuMiner`
+To turn a string such as a node ID into a byte array:
 
-#### Response
-
-Returns the total distributed rewards as a `u128` value.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_total_distributed_rewards_by_node_type",
-  "params": ["StorageMiner"],
-  "id": 1
-}
+```bash
+python3 -c 'import json,sys; print(json.dumps(list(sys.argv[1].encode())))' 12D3KooWLKzxyKq6fmBw15NBAETXunNf74KfCcBsVSiWW9gpNDsZ
 ```
 
-### 4. `get_miners_total_rewards`
+Amounts are integers in the smallest unit. Divide by 10^18 for credits or hALPHA.
 
-#### Description
+:::warning Large integers
+Amounts can exceed what a JavaScript `number` holds exactly. Parse responses with a BigInt-aware JSON parser.
+:::
 
-Retrieves total rewards for miners of a specific node type.
+## Credits
 
-#### Parameters
+### `get_free_credits`
 
-- `node_type` (NodeType): The node type to retrieve miner rewards for
+The on-chain credit balance of an account.
 
-#### Response
+- **Params**: `account`, optional. Leave it out to get every account with credits, which is a large response.
+- **Returns**: a list of `[account, amount]` pairs.
 
-Returns a list of `MinerRewardSummary` objects, each containing:
-
-- Account ID
-- Total reward amount
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_miners_total_rewards",
-  "params": ["ComputeMiner"],
-  "id": 1
-}
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"get_free_credits","params":["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"]}'
 ```
 
-### 5. `get_account_pending_rewards`
+### `get_batches_for_user`
 
-#### Description
+The credit batches of an account that can still pay or still release alpha. Fully spent batches (no remaining credits, no remaining alpha and no pending alpha) are left out; look one of those up with [`get_batch_by_id`](#get_batch_by_id).
 
-Retrieves pending rewards for a specific account.
+- **Params**: `account`
+- **Returns**: a list of batches, in the form shown below.
 
-#### Parameters
-
-- `account` (AccountId32): The account to check pending rewards for
-
-#### Response
-
-Returns a list of `MinerRewardSummary` objects representing pending rewards.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_account_pending_rewards",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"get_batches_for_user","params":["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"]}'
 ```
 
-### 6. `get_miners_pending_rewards`
+### `get_batch_by_id`
 
-#### Description
+One credit batch, spent or not.
 
-Retrieves pending rewards for miners of a specific node type.
+- **Params**: `batch_id`, an integer
+- **Returns**: the batch, or `null` if the ID does not exist.
 
-#### Parameters
-
-- `node_type` (NodeType): The node type to retrieve pending rewards for
-
-#### Response
-
-Returns a list of `MinerRewardSummary` objects representing pending rewards.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_miners_pending_rewards",
-  "params": ["StorageS3"],
-  "id": 1
-}
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"get_batch_by_id","params":[1]}'
 ```
 
-### 7. `calculate_total_file_size`
+| Field | Meaning |
+|---|---|
+| `owner` | Account that owns the batch |
+| `credit_amount`, `remaining_credits` | Credits bought, and credits not yet spent |
+| `alpha_amount`, `remaining_alpha`, `pending_alpha` | Alpha behind the batch, not yet released, and waiting for release |
+| `is_frozen` | Whether the batch is frozen |
+| `release_time` | Block number at which the batch is released |
 
-#### Description
+## Referrals
 
-Calculates the total file size for all approved and pinned files owned by a specific account.
+### `get_referral_codes`
 
-#### Parameters
+- **Params**: `account`
+- **Returns**: the account's referral codes, each as a byte array.
 
-- `account` (AccountId32): The account to calculate total file size for
-
-#### Response
-
-Returns the total file size in bytes as a `u128` value.
-
-#### Behavior
-
-- Considers only approved storage requests
-- Counts each unique file hash only once
-- Uses the file size of the first pinned request for each unique file hash
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "calculate_total_file_size",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"get_referral_codes","params":["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"]}'
 ```
 
-#### Example Response
+### `get_referred_users`
 
-```json
-{
-  "jsonrpc": "2.0",
-  "result": 1073741824,
-  "id": 1
-}
+- **Params**: `account`
+- **Returns**: the accounts it referred.
+
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"get_referred_users","params":["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"]}'
 ```
 
-### 8. `get_user_files`
+### `total_referral_codes`
 
-#### Description
+- **Params**: none
+- **Returns**: the number of referral codes on the network.
 
-Retrieves all files owned by a specific account, including their file hashes, names, and the miner node IDs that have pinned these files.
-
-#### Parameters
-
-- `account` (AccountId32): The account to retrieve files for
-
-#### Response
-
-Returns a list of `UserFile` objects, each containing:
-
-- `file_hash`: The unique hash of the file
-- `file_name`: The name of the file
-- `miner_ids`: A list of miner node IDs that have pinned the file
-- `file_size`: The size of the file in bytes
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_user_files",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"total_referral_codes","params":[]}'
 ```
 
-#### Example Response
+## Nodes and miners
 
-```json
-{
-  "jsonrpc": "2.0",
-  "result": [
-    {
-      "file_hash": "0x1234...",
-      "file_name": "example.txt",
-      "miner_ids": ["0xabcd...", "0xefgh..."],
-      "file_size": 1024
-    },
-    {
-      "file_hash": "0x5678...",
-      "file_name": "document.pdf",
-      "miner_ids": ["0xijkl..."],
-      "file_size": 2048
-    }
-  ],
-  "id": 1
-}
+### `get_miner_info`
+
+The type and status of the node an account registered.
+
+- **Params**: `account`
+- **Returns**: `[node_type, status]`, for example `["StorageMiner", "Online"]`, or `null` if the account has no node. Status is `Online`, `Degraded` or `Offline`.
+
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"get_miner_info","params":["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"]}'
 ```
 
-#### Notes
+### `get_node_metrics`
 
-- Returns detailed information about files owned by the account
-- Includes the file hash, name, file size, and the list of miner nodes that have pinned the file
-- File size is represented in bytes
-- Useful for tracking file distribution, replication, and storage usage across the network
+Metrics for one node.
 
-### 9. `get_user_buckets`
+- **Params**: `node_id`, the peer ID (`12D3KooW...`) as [bytes](#parameter-types)
+- **Returns**: a metrics object, or `null` if the node has none.
 
-#### Description
+```bash
+NODE_ID=12D3KooWLKzxyKq6fmBw15NBAETXunNf74KfCcBsVSiWW9gpNDsZ
+BYTES=$(python3 -c 'import json,sys; print(json.dumps(list(sys.argv[1].encode())))' "$NODE_ID")
 
-Retrieves all buckets owned by a specific account, including their names and sizes.
-
-#### Parameters
-
-- `account` (AccountId32): The account to retrieve buckets for
-
-#### Response
-
-Returns a list of `UserBucket` objects, each containing:
-
-- `bucket_name`: The name of the bucket (as a byte vector)
-- `bucket_size`: The size of the bucket (as a vector of u128 values)
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_user_buckets",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"get_node_metrics\",\"params\":[$BYTES]}"
 ```
 
-#### Example Response
+The object includes `miner_id`, `bandwidth_bytes`, `current_storage_bytes`, `total_storage_bytes`, `geolocation`, `latency_ms`, `peer_count`, `uptime_minutes`, `total_minutes` and challenge counts.
 
-```json
-{
-  "jsonrpc": "2.0",
-  "result": [
-    {
-      "bucket_name": "personal_docs",
-      "bucket_size": [1024, 2048, 4096]
-    },
-    {
-      "bucket_name": "project_files",
-      "bucket_size": [8192, 16384]
-    }
-  ],
-  "id": 1
-}
+### `get_active_nodes_metrics_by_type`
+
+Metrics for every active node of a type.
+
+- **Params**: `node_type`
+- **Returns**: a list of metrics objects. Entries can be `null`, so skip those. `StorageMiner` returns about 300 KB.
+
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"get_active_nodes_metrics_by_type","params":["Validator"]}'
 ```
 
-### 10. `get_user_vms`
+:::tip Arion storage nodes
+Weights, storage and uptime of Arion miners are in the chain state of the [Arion pallet](/pallets/arion-pallet), not in these metrics. To browse them, use [Hipstats](https://hipstats.com/nodes).
+:::
 
-#### Description
+## Methods that return empty results
 
-Retrieves all virtual machines (VMs) owned by a specific account, including their current status, deployment details, and associated miner information.
+These methods answer, but read storage that current features no longer fill. Do not build on them.
 
-#### Parameters
+| Method | Params | Returns today | Use instead |
+|---|---|---|---|
+| `get_total_node_rewards` | account | `0` | [Hipstats payouts](https://hipstats.com/hippocampus) |
+| `get_total_distributed_rewards_by_node_type` | node type | `0` | [Hipstats payouts](https://hipstats.com/hippocampus) |
+| `get_miners_total_rewards` | node type | `[]` | [Hipstats payouts](https://hipstats.com/hippocampus) |
+| `get_account_pending_rewards` | account | `[]` | [Hipstats payouts](https://hipstats.com/hippocampus) |
+| `get_miners_pending_rewards` | node type | `[]`, or entries with reward `0` | [Hipstats payouts](https://hipstats.com/hippocampus) |
+| `get_user_files` | account | `[]` | [S3](/use/quickstart) or the [HCFS API](/hcfs/api/overview) |
+| `calculate_total_file_size`, `total_file_size_fulfilled` | account | `0` | [S3](/use/quickstart) or the [HCFS API](/hcfs/api/overview) |
+| `get_client_ip` | account | `null` | - |
+| `get_vm_ip`, `get_hypervisor_ip`, `get_storage_miner_ip` | bytes | `null` | [Management API](/use/api) for VMs |
 
-- `account` (AccountId32): The account to retrieve VM details for.
+## Removed methods
 
-#### Response
+If you followed an older version of this page, these calls now fail.
 
-Returns a list of `UserVmDetails` objects, each containing:
+| Method | Error | Replacement |
+|---|---|---|
+| `get_free_credits_rpc` | `-32601` Method not found | [`get_free_credits`](#get_free_credits) |
+| `get_user_buckets`, `get_bucket_size`, `get_total_bucket_size`, `get_user_bandwidth` | `-32601` Method not found | [S3 API](/use/quickstart) |
+| `get_user_vms` | `-32601` Method not found | [Management API](/use/api) |
+| `get_referral_rewards`, `total_referral_rewards` | `-32603` Exported method is not found | [Hipstats referrals](https://hipstats.com/referrals) |
 
-- `request_id`: Unique identifier for the VM request (u128).
-- `status`: Current status of the VM, which can be:
-  - `Pending`
-  - `Stopped`
-  - `InProgress`
-  - `Running`
-  - `Failed`
-  - `Cancelled`
-- `plan_id`: Identifier for the compute plan.
-- `created_at`: Timestamp of VM request creation.
-- `miner_node_id`: Optional ID of the miner hosting the VM.
-- `miner_account_id`: Optional account ID of the miner.
-- `hypervisor_ip`: Optional IP address of the hypervisor.
-- `vnc_port`: Optional VNC port for accessing the VM.
-- `ip_assigned`: Optional IP address assigned to the VM.
-- `error`: Optional error message if the VM deployment failed.
-- `is_fulfilled`: Boolean indicating if the VM request has been fulfilled.
+## Read any chain state
 
-#### Example Request
+Balances, staking, registrations and every other storage item are readable with a Substrate client. This prints an account's free balance in hALPHA:
 
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_user_vms",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
+```bash
+python3 -m venv hippius-rpc && source hippius-rpc/bin/activate
+pip install substrate-interface
 ```
 
-#### Notes
+```python title="balance.py"
+from substrateinterface import SubstrateInterface
 
-- Returns detailed information about VMs owned by the account.
-- Useful for tracking VM deployment and management across the network.
-
-### 11. `get_client_ip`
-
-#### Description
-
-Retrieves the IP address assigned to a specific client account.
-
-#### Parameters
-
-- `client_id` (AccountId32): The account ID of the client to retrieve the IP for
-
-#### Response
-
-Returns an optional IP address as a `Vec<u8>`:
-
-- If an IP is assigned to the client, returns the IP address
-- If no IP is assigned, returns `null`
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_client_ip",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
+chain = SubstrateInterface(url="wss://rpc.hippius.network")
+account = chain.query(
+    "System", "Account", ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY"]
+)
+print(account.value["data"]["free"] / 10**18)
 ```
 
-#### Example Responses
+Submitting transactions works the same way as on any Substrate chain: sign locally, then send with `author_submitExtrinsic`. The [pallet list](/blockchain/pallets) shows what the runtime contains.
 
-```json
-{
-  "jsonrpc": "2.0",
-  "result": "10.0.16.42",
-  "id": 1
-}
+## Ethereum JSON-RPC
+
+The same URL answers `eth_*`, `net_*` and `web3_*` calls, so EVM tools can connect to it.
+
+```bash
+curl -s https://rpc.hippius.network \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
 ```
 
-or
-
-```json
-{
-  "jsonrpc": "2.0",
-  "result": null,
-  "id": 1
-}
-```
-
-#### Notes
-
-- Returns the IP address assigned to a client during account creation or IP allocation
-- Useful for retrieving a client's network-assigned IP
-- Part of the IP management system in the Hippius network
-
-### 12. `get_hypervisor_ip`
-
-#### Description
-
-Retrieves the IP address assigned to a specific hypervisor.
-
-#### Parameters
-
-- `hypervisor_id` (Vec\<u8\>): The unique identifier of the hypervisor
-
-#### Response
-
-Returns an optional IP address as a `Vec\<u8\>`:
-
-- If an IP is assigned to the hypervisor, returns the IP address
-- If no IP is assigned, returns `null`
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_hypervisor_ip",
-  "params": ["hypervisor_unique_id"],
-  "id": 1
-}
-```
-
-#### Example Responses
-
-```json
-{
-  "jsonrpc": "2.0",
-  "result": "10.0.1.42",
-  "id": 1
-}
-```
-
-or
-
-```json
-{
-  "jsonrpc": "2.0",
-  "result": null,
-  "id": 1
-}
-```
-
-### 13. `get_vm_ip`
-
-#### Description
-
-Retrieves the IP address assigned to a specific virtual machine (VM).
-
-#### Parameters
-
-- `vm_id` (Vec\<u8\>): The unique identifier of the VM
-
-#### Response
-
-Returns an optional IP address as a `Vec\<u8\>`:
-
-- If an IP is assigned to the VM, returns the IP address
-- If no IP is assigned, returns `null`
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_vm_ip",
-  "params": ["vm_unique_id"],
-  "id": 1
-}
-```
-
-#### Example Responses
-
-```json
-{
-  "jsonrpc": "2.0",
-  "result": "10.0.80.42",
-  "id": 1
-}
-```
-
-or
-
-```json
-{
-  "jsonrpc": "2.0",
-  "result": null,
-  "id": 1
-}
-```
-
-### 14. `get_storage_miner_ip`
-
-#### Description
-
-Retrieves the IP address assigned to a specific storage miner.
-
-#### Parameters
-
-- `miner_id` (Vec\<u8\>): The unique identifier of the storage miner
-
-#### Response
-
-Returns an optional IP address as a `Vec\<u8\>`:
-
-- If an IP is assigned to the storage miner, returns the IP address
-- If no IP is assigned, returns `null`
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_storage_miner_ip",
-  "params": ["miner_unique_id"],
-  "id": 1
-}
-```
-
-#### Example Responses
-
-```json
-{
-  "jsonrpc": "2.0",
-  "result": "10.0.128.42",
-  "id": 1
-}
-```
-
-or
-
-```json
-{
-  "jsonrpc": "2.0",
-  "result": null,
-  "id": 1
-}
-```
-
-### 15. `get_bucket_size`
-
-#### Description
-
-Retrieves the size of a specific bucket.
-
-#### Parameters
-
-- [bucket_name](cci:1://file:///home/faiz/Documents/GitHub/thebrain/pallets/storage-s3/src/lib.rs:111:8-133:9) (Vec\<u8\>): The name of the bucket to retrieve the size for.
-
-#### Response
-
-Returns the size of the bucket as a `u128` value.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_bucket_size",
-  "params": [["bucket_name"]],
-  "id": 1
-}
-```
-
-### 16. `get_user_bandwidth`
-
-#### Description
-
-Retrieves the bandwidth size for a specific user.
-
-#### Parameters
-
-- `account_id` (AccountId32): The account ID of the user to retrieve bandwidth for.
-
-#### Response
-
-Returns the bandwidth size as a `u128` value.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_user_bandwidth",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
-```
-
-### 17. `get_total_bucket_size`
-
-#### Description
-
-Retrieves the total size of all buckets for a specific user.
-
-#### Parameters
-
-- `account_id` (AccountId32): The account ID of the user to retrieve the total bucket size for.
-
-#### Response
-
-Returns the total bucket size as a `u128` value.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_total_bucket_size",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
-```
-
-### 18. `get_miner_info`
-
-#### Description
-
-Retrieves information about a miner associated with a specific account ID.
-
-#### Parameters
-
-- `account_id` (AccountId32): The account ID of the miner to retrieve information for.
-
-#### Response
-
-Returns an optional tuple containing:
-
-- `NodeType`: The type of the miner (e.g., Validator, StorageMiner).
-- `Status`: The current status of the miner (e.g., Online, Degraded, Offline).
-
-If no miner is found for the provided account ID, the response will be `null`.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_miner_info",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
-```
-
-### 19. `get_free_credits_rpc`
-
-#### Description
-
-Retrieves the free credits for a specific account or all accounts if none is provided.
-
-#### Parameters
-
-- `account` `(Option<AccountId32>)`: The account to check free credits for. If `None`, returns free credits for all accounts.
-
-#### Response
-
-Returns a list of tuples containing:
-
-- `AccountId32`: The account ID.
-- `u128`: The amount of free credits.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_free_credits_rpc",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
-```
-
-### 20. `get_referred_users`
-
-#### Description
-
-Retrieves all users referred by a specific account.
-
-#### Parameters
-
-- `account` (AccountId32): The account to check referrals for.
-
-#### Response
-
-Returns a list of tuples containing:
-
-- Returns a list of AccountId32 objects representing the referred users.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_referred_users",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
-```
-
-### 21. `get_referral_rewards`
-
-#### Description
-
-Retrieves total referral rewards earned by a specific account.
-
-#### Parameters
-
-- `account` (AccountId32): The account to check referral rewards for.
-
-#### Response
-
-- Returns the total rewards as a u128 value.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_referral_rewards",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
-```
-
-### 22. `total_referral_codes`
-
-#### Description
-
-Retrieves the total number of referral codes created in the network.
-
-#### Response
-
-- Returns the total count as a u32 value.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "total_referral_codes",
-  "params": [],
-  "id": 1
-}
-```
-
-### 23. `total_referral_rewards`
-
-#### Description
-
-Retrieves the total referral rewards distributed across the network
-
-#### Response
-
-- Returns the total rewards as a u128 value.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "total_referral_rewards",
-  "params": [],
-  "id": 1
-}
-```
-
-### 24. `get_referral_codes`
-
-#### Description
-
-Retrieves all referral codes owned by a specific account.
-
-#### Parameters
-
-- `account` (AccountId32): The account to check referral codes for.
-
-#### Response
-
-- Returns a list of `Vec<u8>` representing the referral codes.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_referral_codes",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
-```
-
-### 25. `get_batches_for_user`
-
-#### Description
-
-Retrieves the batches associated with a specific user account that can still
-pay or still release alpha. Fully spent batches (no remaining credits, no
-remaining alpha, and no pending alpha) are no longer returned; use
-[`get_batch_by_id`](#26-get_batch_by_id) to look one of those up by id.
-
-#### Parameters
-
-- `account_id` (AccountId32): The account ID of the user to retrieve batches for.
-
-#### Response
-
-Returns a list of `Batch<AccountId32, u32>` objects, each containing:
-
-- `owner`: The account ID of the owner.
-- `credit_amount`: The total credit amount associated with the batch.
-- `alpha_amount`: The total alpha amount associated with the batch.
-- `remaining_credits`: The remaining credits in the batch.
-- `remaining_alpha`: The remaining alpha in the batch.
-- `pending_alpha`: The pending alpha in the batch.
-- `is_frozen`: Indicates whether the batch is frozen.
-- `release_time`: The time at which the batch will be released.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_batches_for_user",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
-```
-
-### 26. `get_batch_by_id`
-
-#### Description
-
-Retrieves a specific batch by its unique ID.
-
-#### Parameters
-
-- `batch_id` (u64): The unique identifier of the batch to retrieve.
-
-#### Response
-
-Returns an optional `Batch<AccountId32, u32>` object containing:
-
-- `owner`: The account ID of the owner.
-- `credit_amount`: The total credit amount associated with the batch.
-- `alpha_amount`: The total alpha amount associated with the batch.
-- `remaining_credits`: The remaining credits in the batch.
-- `remaining_alpha`: The remaining alpha in the batch.
-- `pending_alpha`: The pending alpha in the batch.
-- `is_frozen`: Indicates whether the batch is frozen.
-- `release_time`: The time at which the batch will be released.
-
-If no batch is found for the provided ID, the response will be `null`.
-
-#### Example Request
-
-```json
-{
-  "jsonrpc": "2.0",
-  "method": "get_batches_for_user",
-  "params": ["5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKv3gB"],
-  "id": 1
-}
-```
-
-#### Notes
-
-- These methods are part of the IP management system in the Hippius network
-- Useful for retrieving network-assigned IP addresses for different node types
-- Returns `null` if no IP has been assigned to the specified node
-
-### Notes
-
-- All methods return `RpcResult`, which handles potential errors
-- Ensure proper authentication and authorization when using these RPC methods
-- Reward values are represented in the network's base currency unit
-- The returned value represents the total bytes of unique files owned by the account
-- Only files with approved storage requests are included
-- Duplicate file hashes are counted only once
+## Errors
+
+The endpoint answers most errors with HTTP 200, so check for an `error` field rather than the status code.
+
+| Code and message | Cause | What to do |
+|---|---|---|
+| `-32601` Method not found | Wrong name, or a [removed method](#removed-methods) | Check the name against `rpc_methods` |
+| `-32601` RPC call is unsafe to be called externally | A node-operator method such as `author_insertKey` | Call it on your own node, over `localhost` |
+| `-32602` Invalid params, `Invalid checksum` | The address is mistyped | Copy the address again |
+| `-32602` Invalid params, `expected a sequence` | A string was sent where bytes are needed | Send a [byte array](#parameter-types) |
+| `-32602` Invalid params, `No more params` | A required parameter is missing | Add it to `params` |
+| `-32603` Exported method is not found | The runtime no longer has that call | See [removed methods](#removed-methods) |
