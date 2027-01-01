@@ -19,12 +19,17 @@ A storage miner in the Hippius network is a node that provides distributed stora
 Miners must provide at least **2TB of storage** and a **static public IP**. Machines that don't meet these requirements will fail registration or won't earn rewards.
 :::
 
-- **OS**: Ubuntu 22.04+ (or equivalent modern Linux distribution)
+- **OS**: Ubuntu 24.04 (on 22.04 you must build the miner from source)
 - **CPU**: 4+ dedicated cores (8+ vCPUs recommended)
 - **RAM**: 16GB minimum (32GB+ recommended for ZFS)
 - **Storage (Blockchain)**: 100GB+ SSD
 - **Storage (Arion Data)**: **2TB+ minimum usable space** (NVMe/Enterprise SSDs preferred)
 - **Network**: 1Gbps connection with a **static public IP address**
+
+## Before You Start
+
+- Your family (coldkey) account must be registered as a miner on **Bittensor subnet 75**
+- The first miner of a family needs no deposit. Each further one reserves a [refundable deposit](/earn/arion/running-miner#deposit), currently 50,000 hALPHA
 
 ## Getting Started
 
