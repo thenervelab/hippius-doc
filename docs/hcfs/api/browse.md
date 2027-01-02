@@ -36,7 +36,7 @@ GET /browse/{ss58_address}/{folder_hash}
 |---|---|---|---|
 | `path` | string | `""` (folder root) | Directory path relative to the folder root, POSIX-style (`Documents/2026`). Trailing slash optional. |
 | `offset` | `u32` | `0` | Starting index into the combined folders+files result set |
-| `limit` | `u32` | server default | Results per page |
+| `limit` | `u32` | `50` | Results per page, at most `200`. A larger value is lowered to `200` |
 
 ### Headers
 
@@ -103,7 +103,10 @@ Shared envelope shape in [`errors.md`](./errors.md).
 
 | Status | `error` code | Cause |
 |---|---|---|
-| `400` | `invalid_user_id` / validator errors from `path` | Malformed SS58, or `path` contains `..`, backslashes, etc. |
+| `400` | `invalid_user_id` | Malformed SS58 |
+| `400` | `invalid_relative_path` | `path` contains `..`, backslashes, etc. |
+| `400` | `invalid_folder_hash` | `folder_hash` is not 16 hex characters |
+| `400` | `offset_too_large` | `offset` is over 100,000 |
 | `401` | `unauthorized` | Missing / bad bearer token |
 | `403` | `forbidden` | Token resolves to a different SS58 than the path |
 | `500` | `database_error` | Transient — retry with backoff |
@@ -112,11 +115,11 @@ Shared envelope shape in [`errors.md`](./errors.md).
 
 ```bash
 # Browse the folder root
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      "$SERVER/browse/$SS58/$FOLDER_HASH"
 
 # Browse a subdirectory
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      "$SERVER/browse/$SS58/$FOLDER_HASH?path=Documents/2026&limit=100"
 ```
 

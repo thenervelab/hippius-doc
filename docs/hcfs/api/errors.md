@@ -45,16 +45,23 @@ Only returned by write endpoints when an optimistic-concurrency check fails. Car
 }
 ```
 
+Not every error uses the envelope. Some are a flat `{ "error": "...", "message": "..." }` (for example upload session and quota errors), so check for the envelope first and then the flat shape. A request body that does not parse, or misses a required field, gets a plain text body with status `400`, `415` or `422` and no `error` code.
+
 ## Status code catalog
 
 | Status | Codes | Meaning |
 |---|---|---|
-| `400` | `invalid_manifest`, `stale_sequence`, `invalid_file_id`, `invalid_user_id`, `batch_too_large`, `q_too_long`, `invalid_file_type` | Malformed request, payload fails validation, revision_seq ≤ current, or a batch exceeded its entry / body cap |
+| `400` | `invalid_manifest`, `invalid_signature`, `invalid_folder_hash`, `invalid_relative_path`, `invalid_file_id`, `invalid_user_id`, `stale_sequence`, `batch_too_large`, `offset_too_large`, `q_too_long`, `invalid_file_type`, `parsing_error`, `size_mismatch`, `bad_request`, `multipart_error`, `invalid_request`, `incomplete_upload` | The request fails validation: bad signature, a `folder_hash` that is not 16 hex characters, a path with `..`, `revision_seq` not above the current one, a batch over its cap, and so on |
 | `401` | `unauthorized` | Missing, malformed, or rejected bearer token |
-| `403` | `forbidden` | Token valid but resolved SS58 does not match the URL path segment |
-| `404` | `not_found` | No such file, folder, or session for this user |
-| `409` | `conflict`, `upload_conflict` | `base_revision_id` in the request does not match the current server revision — re-fetch state and retry |
-| `500` | `database_error`, `storage_inconsistency` | Server-side failure; safe to retry with backoff |
+| `402` | `drive_quota_exceeded`, `zero_balance`, `insufficient_balance` | A Drive upload over your plan's storage (see [Drive plans](/use/console/billing#drive-plans)), or an S3 gateway upload without enough credits |
+| `403` | `forbidden`, `chunk_rejected`, `account_suspended`, `account_read_only` | The token has no access to this drive, or the account is suspended or read-only |
+| `404` | `not_found`, `file_not_found`, `session_not_found` | No such file, folder, or upload session |
+| `409` | `conflict`, `upload_conflict` | `base_revision_id` does not match the current server revision. Read the state again and retry |
+| `413` | `payload_too_large`, `chunk_too_large` | A request body, file part or chunk is over its limit |
+| `429` | `download_limit_reached`, `rate_limited` | A download past your plan's [download limits](./download.md#download-limits). Wait for the number of seconds in `Retry-After` |
+| `429` | `session_limit` | The drive already has too many open upload sessions |
+| `500` | `database_error`, `internal_error`, `storage_inconsistency` | Server-side failure. Retry with backoff |
+| `502`, `503` | `upstream_error`, `billing_unavailable`, `database_error` | Storage or billing did not answer. Retry with backoff |
 
 Endpoint pages list any additional codes specific to their handler.
 
@@ -76,7 +83,8 @@ A few endpoints (e.g. [`/register_relative_paths`](./register-relative-paths.md)
 
 ## Client policy recommendations
 
-- Treat `401` / `403` / `404` as terminal; fix the request.
+- Treat `401` / `403` / `404` as terminal; fix the request. The exception is `403 chunk_rejected` on a chunk upload: the session expired, so open a new one.
 - Treat `409` as an expected sync event, not an error. Handle as above.
-- Treat `500` as transient; back off and retry up to a small, bounded number of times.
+- Treat `500`, `502` and `503` as transient; back off and retry up to a small, bounded number of times.
+- On `429`, wait for `Retry-After`. For `download_limit_reached` that can be hours, so do not retry in a loop.
 - Treat unknown `error` codes as terminal and surface to logs — they indicate a server upgrade the client hasn't been updated for.

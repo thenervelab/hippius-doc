@@ -116,7 +116,23 @@ One plan covers your whole account. Everything you upload from any app counts to
 - In the Drive web app, and if you use the mobile app: subscribe, change or cancel on [**Storage & Plan** at drive.hippius.com](/use/drive/web/storage-and-plan). Sign in with the same account you use on your phone, and the app picks up the new plan on its own. The mobile app shows your storage but doesn't sell plans.
 - In the desktop app: [Storage & Plan](/use/desktop/billing) in the app's sidebar.
 
-Our plans and prices are the same everywhere: Free (10 GB), Starter (500 GB, $4 a month), Plus (2 TB, $7 a month), Max (10 TB, $22 a month) and Scale (25 TB, $50 a month).
+Our plans and prices are the same everywhere: Free (10 GB), Starter (500 GB, $4 a month), Plus (2 TB, $7 a month), Max (10 TB, $22 a month) and Scale (25 TB, $50 a month). The Free plan comes with Apple, Google and GitHub sign-ins. An account that signs in with a 12-word access key has no free storage and needs a paid plan before its first upload.
+
+## Download limits {#download-limits}
+
+Each plan also limits how much can be downloaded from your Drive. These are fair-use limits and can change.
+
+| Plan | In any 24 hours | Downloads per minute |
+|---|---|---|
+| Free | 50 GB | 1,000 |
+| Starter | 500 GB | 2,000 |
+| Plus | 1 TB | 3,000 |
+| Max | 2 TB | 5,000 |
+| Scale | 5 TB | 10,000 |
+
+Every download of your files counts against your plan: yours, a shared drive member's, and anyone's through your share links. Share links stop at 80% of the limit, so there is always some left for you.
+
+Past a limit, new downloads fail with an HTTP `429` error. The apps may not say why. Downloads already running finish, and uploading, browsing and deleting keep working. For the per-minute limit, wait a minute. For the 24-hour limit, the wait can be many hours; a [larger plan](/use/drive/web/storage-and-plan) has a higher limit.
 
 ## Bring files from Google Drive, Dropbox or iCloud {#bring-files-from-other-clouds}
 

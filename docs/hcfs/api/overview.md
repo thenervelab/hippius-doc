@@ -11,9 +11,24 @@ The authoritative description of every HCFS HTTP endpoint. Each endpoint has its
 
 Before reading an endpoint page, skim [`auth.md`](./auth.md) and [`errors.md`](./errors.md) — every endpoint assumes that model.
 
-- **Base URL:** `https://<server>/`
+- **Base URL:** `https://eu-central-1-arion.hippius.com` (EU) or `https://us-east-1-arion.hippius.com` (US)
 - **Transport:** HTTPS (TLS terminated upstream)
 - **Content types:** `application/json` for request/response bodies, `multipart/form-data` for uploads, `application/octet-stream` for ciphertext downloads
+
+---
+
+## Try it
+
+The `curl` examples on these pages use three variables:
+
+```bash
+export SERVER=https://eu-central-1-arion.hippius.com
+export HIPPIUS_TOKEN=...   # your console API token, not your account address
+export SS58=...            # your account address (starts with 5)
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" "$SERVER/list_folders/$SS58"
+```
+
+A new account answers `{"Success":{"base_address":"5...","folders":[]}}`. See [`auth.md`](./auth.md) for where the token and address come from.
 
 ---
 
@@ -95,4 +110,4 @@ See [`errors.md`](./errors.md) for the code catalog and the optimistic-concurren
 
 ## Authentication in one line
 
-Send `Authorization: Bearer <token>`. The server resolves the token to an SS58 address and refuses requests whose URL `{ss58_address}` segment does not match. See [`auth.md`](./auth.md).
+Send `Authorization: Bearer <token>`, where the token is your console API token. The server resolves the token to an SS58 address and refuses requests whose URL `{ss58_address}` segment does not match, unless you have access to that shared drive. See [`auth.md`](./auth.md).

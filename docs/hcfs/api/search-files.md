@@ -7,11 +7,11 @@ slug: /hcfs/api/search-files
 
 # `GET /search_files/{ss58}`
 
-Cross-folder file search with server-side filtering, sorting, and pagination. Shipped in PR #143. Use this instead of `GET /list_folders` + per-folder `GET /get_state` when you need to search or filter — client-side filtering against a paginated `get_state` response will miss matches on later pages.
+Cross-folder file search with server-side filtering, sorting, and pagination. Use this instead of `GET /list_folders` + per-folder `GET /get_state` when you need to search or filter — client-side filtering against a paginated `get_state` response will miss matches on later pages.
 
 ## Authentication
 
-Same as `/get_state`: `Authorization: Bearer <token>` where the token is tied to the `{ss58_address}` in the path. `X-Billing-Bypass: <token>` if your environment requires it. Requests authorized as a different ss58 get **403**.
+Same as `/get_state`: `Authorization: Bearer <token>` where the token is tied to the `{ss58_address}` in the path. Requests authorized as a different ss58 get **403**.
 
 ## Query parameters
 
@@ -19,14 +19,14 @@ All are optional. Filters that are set combine with **AND**.
 
 | Name         | Type    | Default       | Notes |
 |--------------|---------|---------------|-------|
-| `q`          | string  | —             | Case-insensitive substring match against `file_name` (falls back to `relative_path` if `file_name` is null). Max 256 chars; longer returns 400 `q_too_long`. |
+| `q`          | string  | —             | Case-insensitive substring match against `file_name` (falls back to `relative_path` if `file_name` is null). Max 256 chars; longer returns 400 `q_too_long`. A term under 3 characters returns an empty page. |
 | `file_type`  | string  | —             | Either a category or an explicit extension like `.png`. See [categories](#file_type-categories). Unknown value returns 400 `invalid_file_type`. |
 | `size_min`   | number  | —             | Bytes, inclusive (`size_bytes >= size_min`). |
 | `size_max`   | number  | —             | Bytes, inclusive (`size_bytes <= size_max`). |
 | `date_from`  | number  | —             | Unix seconds, inclusive (`created_at >= date_from`). |
 | `date_to`    | number  | —             | Unix seconds, inclusive (`created_at <= date_to`). |
-| `offset`     | number  | `0`           | |
-| `limit`      | number  | `25`          | Capped at 10000. |
+| `offset`     | number  | `0`           | Over 10,000 returns 400 `offset_too_large`. |
+| `limit`      | number  | `25`          | At most 200. A larger value is lowered to 200. |
 | `sort_by`    | string  | `created_at`  | One of: `file_name`, `size_bytes`, `created_at`, `updated_at`. Unknown values silently fall back to the default. |
 | `sort_order` | string  | `desc`        | `asc` or `desc` (case-insensitive). Unknown values silently fall back to `desc`. |
 
@@ -56,6 +56,7 @@ Explicit extensions (`file_type=.png`) match files whose name ends with that ext
       {
         "folder_hash": "abc1234567890def",
         "folder_label": "My Documents",
+        "folder_path": "Work",
         "path_hash": [ /* 32 bytes */ ],
         "salted_hash": [ /* 32 bytes */ ],
         "size_bytes": 1048576,
@@ -80,10 +81,10 @@ Explicit extensions (`file_type=.png`) match files whose name ends with that ext
 
 ### Hit shape notes
 
-- `folder_hash` and `folder_label` are added by this endpoint — they tell you which folder each result belongs to so you can render breadcrumbs or group by folder without a second lookup.
+- `folder_hash`, `folder_label` and `folder_path` are added by this endpoint. They tell you which drive and which directory in it each result belongs to, so you can render breadcrumbs or group results without a second lookup. `folder_path` is `""` for a file at the root.
 - `folder_label` is `""` if the folder was never registered via `POST /register_folder` (legacy rows or unregistered test data).
 - Every other field is identical to what `/get_state` returns per file (`RemoteFileEntry` shape, flattened onto the top level — no nested `file: {}` object).
-- `relative_path` is plaintext. If you need the parent directory path, strip the filename client-side: `relative_path.rsplit('/', 1).first()`.
+- `relative_path` is plaintext.
 - `arion_hash` and `chunk_hashes` are `null` when Arion storage metadata is unavailable for the row; `file_name` / `relative_path` are `null` for pre-backfill rows.
 
 ## Response — errors
@@ -122,14 +123,6 @@ GET /search_files/{ss58}?q=photo&file_type=image&size_max=5242880&date_from=1710
 
 ## Caveats
 
+- **Uploads without `encrypted_path`.** A file whose upload manifest had an empty `encrypted_path` does not appear in search results, although `/get_state` and `/browse` list it. Send `encrypted_path` if you want the file to be searchable.
 - **Pre-backfill rows.** Rows where both `file_name` AND `relative_path` are null (uploaded before relative-path support) are invisible to `q` and `file_type` filters. They will still appear when no name/type filter is set. Same caveat applies to `/browse`.
-- **Substring search performance.** `q` uses `ILIKE '%...%'` which does not hit the existing prefix index, so very large folders may be slow under deep substring searches. Fine at current scale; if your UI shows noticeable latency on large libraries, ping backend about adding a `pg_trgm` index.
 - **`list_folders` and `get_state` are unchanged.** This endpoint is additive; existing flows keep working.
-
-## Source
-
-- Plan: `docs/plans/2026-04-20-hcfs-search-files-endpoint.md`
-- Handler: `hcfs-server/src/handlers/search.rs`
-- DB method: `hcfs-server/src/database.rs` (`HcfsStore::search_user_files`)
-- Types: `hcfs-shared/src/network.rs` (`SearchFilesQuery`, `SearchFileHit`, `SearchFilesResult`)
-- PR: [#143](https://github.com/thenervelab/hcfs/pull/143)

@@ -55,7 +55,7 @@ It downloads the signed `hippius-drive` build for your machine from the SDK's [G
 
 ### The Python SDK
 
-You need Python 3.10 to 3.13. A virtual environment keeps the install separate from the rest of your system:
+You need Python 3.10 to 3.13. On Python 3.14 the `[login]` install fails. A virtual environment keeps the install separate from the rest of your system:
 
 ```bash
 python3 -m venv ~/.venvs/hippius-drive
@@ -87,7 +87,7 @@ Do these steps yourself, in your own terminal, not through the agent's chat:
    hippius auth login --extension drive --paste
    ```
 
-   An access-key account has no token in Settings. The way to get one without Settings is to sign in with the key: `--token-file` also writes the token it is issued to a new file only you can read, which you then store for the extension and delete:
+   An access-key account has no token in Settings. Sign in with the key instead: `--token-file` also writes the account's API token to a new file only you can read, which you then store for the extension and delete:
 
    ```bash
    hippius auth wallet --phrase-file ~/.secrets/hippius-access-key --token-file ~/.secrets/drive-token
@@ -95,16 +95,18 @@ Do these steps yourself, in your own terminal, not through the agent's chat:
    rm ~/.secrets/drive-token
    ```
 
-   It has not been confirmed that Drive accepts the token `auth wallet` issues. If `hippius drive files list` then fails with `auth`, it is the scoped kind of token Drive does not take yet, and Drive files need a console token instead, which only a Google, GitHub or Apple sign-in shows in Settings. `auth wallet` also stores that token as your profile's own sign-in (it asks for `--yes` before replacing a different one). Either way, the token goes into the extension's own slot of your `hippius` profile, and `hippius` hands the extension only that token.
+   `auth wallet` also stores that token as your profile's own sign-in (it asks for `--yes` before replacing a different one). Either way, the token goes into the extension's own slot of your `hippius` profile, and `hippius` hands the extension only that token.
 
 2. Enroll the drives the agent may use. This asks for the recovery phrase with hidden input, keeps one key per drive you name under `~/.hippius/drive/`, and never stores the phrase:
 
    ```bash
-   hippius drive key import --drive default --owner YOUR_ACCOUNT_ADDRESS
+   hippius drive key import --drive Documents --owner YOUR_ACCOUNT_ADDRESS
    hippius drive key status
    ```
 
-   `--owner` is the account the drives belong to: `hippius` 0.31.0 does not pass the signed-in account to the extension yet. `--phrase-file FILE` reads the phrase from a file only your user can read instead of asking. `key import` runs only at a terminal, so an agent can't run it.
+   `Documents` is an example: use the exact label of a folder that already exists under **My Drives**, and create it at drive.hippius.com first. `key import` does not check the label, and `files upload` to a label with no folder stores files that the folder list does not show.
+
+   `--owner` is the account the drives belong to: `hippius` 0.33.0 does not pass the signed-in account to the extension yet. `--phrase-file FILE` reads the phrase from a file only your user can read instead of asking. `key import` runs only at a terminal, so an agent can't run it. To find the address from a terminal, see [Authentication](/hcfs/api/auth).
 
 A drive key decrypts and signs for its own drive only, but the token can still list and delete every drive of the account. Before you hand either to an agent, read [Keep your agent safe](#keep-your-agent-safe): a separate account for the agent is usually the better choice.
 
@@ -113,7 +115,7 @@ A drive key decrypts and signs for its own drive only, but the token can still l
 <Unordered>
   <li><strong>Never paste your recovery seed, access key, unlock password or API token into a chat with an agent.</strong> Anything in a chat can end up in the provider's logs and stays in the agent's context, where a file it reads later could talk it into revealing it.</li>
   <li>Let the agent work from what you stored with the steps above. <code>hippius auth tokens list</code> shows what is stored, never a value, and <code>hippius drive key list</code> shows the enrolled drives.</li>
-  <li><code>hippius auth logout --extension drive --yes</code> removes the token from the machine, and <code>hippius drive key delete --drive default --yes</code> removes a drive's key. Rotate the token in the console to revoke it everywhere.</li>
+  <li><code>hippius auth logout --extension drive --yes</code> removes the token from the machine, and <code>hippius drive key delete --drive Documents --yes</code> removes a drive's key. Rotate the token in the console to revoke it everywhere.</li>
 </Unordered>
 
 ## Your first commands
@@ -130,6 +132,8 @@ hippius drive files delete archive/report.pdf --yes
 ```
 
 Folders work too: `upload --recursive` uploads a tree, `download --recursive` downloads one, and `files create PATH --directory` makes an empty folder. Output is JSON on a pipe or with `--json`, and `--dry-run` shows the plan and sends nothing.
+
+`files delete` removes files only. To remove an empty folder, such as one made with `files create`, use the Drive web app.
 
 `upload` never replaces a file silently. Onto a path that already exists it needs `--overwrite --yes`, which only succeeds if nobody changed the file in the meantime (otherwise `conflict`). Errors are one JSON object on stderr, and the exit code is 0, 1 or 2.
 
@@ -149,7 +153,7 @@ token = os.environ["HIPPIUS_TOKEN"]
 account = os.environ["HIPPIUS_ACCOUNT_SS58"]
 phrase = (Path.home() / ".secrets" / "hippius-recovery-seed").read_text().strip()
 
-identity = Identity.from_master(phrase, "default", account_ss58=account)
+identity = Identity.from_master(phrase, "Documents", account_ss58=account)
 
 with Client(token=token, identity=identity) as client:
     client.folders.register()
@@ -158,6 +162,10 @@ with Client(token=token, identity=identity) as client:
 ```
 
 The [SDK quickstart](https://github.com/thenervelab/hippius-drive-sdk/blob/main/docs/quickstart.md) covers the rest: browsing, search, share links, shared drives and the async client.
+
+## Download limits
+
+Downloads count against the [limits of the owner's Drive plan](/use/drive/apps#download-limits), including downloads an agent makes. Past a limit, `files download` fails with the error code `rate_limited`, and the Python SDK raises `RateLimited`. Both report a wait of at most 120 seconds, even when the 24-hour limit needs hours. Tell your agent to stop and report it after one retry, not to loop.
 
 ## Keep your agent safe
 
@@ -171,7 +179,7 @@ An agent that holds your recovery seed can read every file you have ever stored,
    hippius auth wallet --generate --phrase-file ~/.secrets/hippius-agent-key
    ```
 
-   That key is also the agent account's Drive recovery phrase. `--token-file` gives a token for the drive slot as in [How sign-in works](#how-sign-in-works), with the same caveat. Keep a backup of the key: nobody can recover it. The agent's account needs no Drive plan of its own to work in a drive shared with it, because the owner pays for the storage.
+   That key is also the agent account's Drive recovery phrase. `--token-file` gives a token for the drive slot as in [How sign-in works](#how-sign-in-works). Keep a backup of the key: nobody can recover it. The agent's account needs no Drive plan of its own to work in a drive shared with it, because the owner pays for the storage.
 
 2. **Share one folder with it, as a Viewer.** From your own account at drive.hippius.com, open the folder's menu, choose **Invite people**, then the **By link** tab, and make an invite link. A folder invite link works once, for the first account that opens it, and lasts up to 30 days. Choose **Editor** only if the agent must add or change files. Sharing needs the **Plus**, **Max** or **Scale** Drive plan, and the agent's account counts toward the drive's limit of people: 3 on Plus, 8 on Max and 20 on Scale, not counting you. See [Share one folder](/use/drive/web/shared-drives#sharing-a-single-folder).
 
