@@ -5,6 +5,7 @@ WORKDIR /app
 # Copy package.json and lock files
 COPY package*.json ./
 COPY pnpm-lock.yaml ./
+COPY patches ./patches
 
 # Add a custom serve script to package.json
 RUN sed -i 's/"serve": "docusaurus serve"/"serve": "docusaurus serve --port 3000 --host 0.0.0.0"/' package.json
