@@ -9,20 +9,23 @@ import Unordered from '@site/src/components/Unordered';
 
 # Using AWS CLI with Hippius Object Storage
 
-The AWS CLI works out of the box with Hippius Object Storage. All standard `aws s3` and `aws s3api` commands are supported.
+The AWS CLI works out of the box with Hippius Object Storage. `aws s3` works as on AWS. For `aws s3api`, see which operations are supported in the [Compatibility matrix](/storage/s3/compatibility).
 
 ## Prerequisites
 
 <Unordered>
   <li>AWS CLI installed: <a href="https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html">docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html</a></li>
-  <li>Hippius S3 credentials (<code>hip_...</code>) — minted headlessly with <code>hippius</code> (<code>pip install --upgrade hippius</code> → <code>hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes</code> + <code>hippius billing top-up --method x402 --amount 1</code> for <strong>10 GiB free private S3</strong>, or <code>1.0</code> SN75 Gamma) or in the browser at <a href="https://console.hippius.com">console.hippius.com</a> (Google, GitHub, or Apple sign-in includes <strong>2 GiB free private S3 at $0</strong>, and <strong>10 GiB</strong> after $1; card top-ups start at $5 and crypto top-ups at $1).</li>
+  <li>Hippius S3 credentials (<code>hip_...</code>) — minted headlessly with <code>hippius</code> (<code>pip install --upgrade hippius</code> → <code>hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes</code>, then pay $1 as in the <a href="/use/quickstart">Quickstart</a>, for <strong>10 GiB free private S3</strong>) or in the browser at <a href="https://console.hippius.com">console.hippius.com</a> (Google, GitHub, or Apple sign-in includes <strong>2 GiB free private S3 at $0</strong>, and <strong>10 GiB</strong> after $1; card top-ups start at $5 and crypto top-ups at $1).</li>
 </Unordered>
 
 ## Configuration
 
 If you use `hippius`, you can mint credentials, configure `~/.aws/credentials` and `~/.aws/config`, and create your first bucket without opening a browser:
 
+Bucket names are shared by all accounts. Replace `my-bucket` here and in every command on this page with a name of your own, or `mb` answers `BucketAlreadyExists`.
+
 ```bash
+mkdir -p -m 700 ~/.config/hippius
 (umask 077; hippius --json s3 tokens create --kind master --reveal --yes > ~/.config/hippius/s3-token.json)
 hippius s3 configure --from-token-file ~/.config/hippius/s3-token.json --aws-profile hippius
 rm ~/.config/hippius/s3-token.json
@@ -57,10 +60,11 @@ export AWS_DEFAULT_REGION="decentralized"
 [`hippius`](/cli), the Hippius command line, writes the whole profile for you from a token it creates: the key pair, `region = decentralized`, path-style addressing and `endpoint_url = https://s3.hippius.com`.
 
 ```bash
+# A sub token needs a master token on the account first (else: s3_master_key_required), see Configuration above.
 hippius --json s3 tokens create --kind sub --name laptop --scope-type single-bucket \
   --bucket my-bucket --action read --action write --secret-file token.secret --yes > token.json
 hippius s3 configure --aws-profile hippius --from-token-file token.json
-rm token.secret token.json
+rm -f token.secret token.json
 ```
 
 `--secret-file` writes the secret alone to a new file of mode 0600, so it never shows on screen, and the answer on stdout names that file in place of the secret. `hippius s3 configure --from-token-file` reads the secret from the file `secret_file` names, a relative path from the current directory, so run both commands from the same directory.
@@ -150,6 +154,8 @@ aws s3 rm s3://my-bucket/file.txt \
 aws s3 rb s3://my-bucket \
   --profile hippius --endpoint-url https://s3.hippius.com
 ```
+
+Add `--force` to delete the objects first. A bucket with versioning also keeps old versions: see [Deleting a bucket and all its contents](/use/troubleshooting#deleting-a-bucket-and-all-its-contents).
 
 ## Presigned URLs
 

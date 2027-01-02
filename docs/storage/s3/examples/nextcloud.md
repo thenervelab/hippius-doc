@@ -14,7 +14,7 @@ Connection details: [Getting Started](/use/quickstart#connection-details). Alway
 
 ## Prerequisites
 
-Create the bucket before starting Nextcloud:
+Create the bucket before starting Nextcloud. Bucket names are shared by all accounts, so replace `nextcloud-data` with your own, here and below:
 
 ```bash
 aws s3 mb s3://nextcloud-data --endpoint-url https://s3.hippius.com

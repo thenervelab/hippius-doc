@@ -35,7 +35,7 @@ Inspect active sandboxes at [console.hippius.com/dashboard/sandboxes](https://co
 :::tip Zero-Install End-to-End Encrypted Data Plane (CLI `0.29+` & `hippius mcp`)
 Confidential Sandboxes work out of the box from any macOS or Linux terminal, minimal agent container, CI runner (GitHub Actions), serverless function, or autonomous AI coding agent — **only the Hippius CLI (`0.29+`) is required, with zero VPN or root daemon installation**:
 
-- **Zero-`cosign`-blocker installation & MCP Server:** install via `pip install --upgrade hippius` (`uv tool install hippius` / `pipx install hippius` — native macOS `arm64`/`x86_64` and static `musl` Linux `x86_64`/`aarch64` wheels), `install.sh` (verifies Sigstore `cosign` signatures when `cosign` is installed, or HTTPS `SHA256SUMS` automatically in minimal containers without `cosign`; set `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), or Homebrew (`brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`). Connect Claude Code, Cursor, Claude Desktop, Windsurf, or Codex CLI in one command via `claude mcp add hippius -- uvx --from hippius hippius mcp` (see [Hippius MCP Server](/cli/mcp)).
+- **Zero-`cosign`-blocker installation & MCP Server:** install via `uv tool install hippius` / `pipx install hippius` (or `pip install hippius` inside a virtualenv; system `pip` on Ubuntu, Debian and Homebrew Python refuses with `externally-managed-environment`) — native macOS `arm64`/`x86_64` and static `musl` Linux `x86_64`/`aarch64` wheels), `install.sh` (verifies Sigstore `cosign` signatures when `cosign` is installed, or HTTPS `SHA256SUMS` automatically in minimal containers without `cosign`; set `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` to enforce Sigstore), or Homebrew (`brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`). Connect Claude Code, Cursor, Claude Desktop, Windsurf, or Codex CLI in one command via `claude mcp add hippius -- uvx --from hippius hippius mcp` (see [Hippius MCP Server](/cli/mcp)).
 - **Control plane (`api.hippius.com`)** handles **only** lifecycle, `Idempotency-Key` replay safety, billing, quotas, attestation metadata, and single-use `30s` L4 tunnel tickets (`POST /api/compute/sandboxes/<id>/tunnel-ticket/`). There are **no** `exec`, `files`, or `env` endpoints on `api.hippius.com`.
 - **Zero-install encrypted L4 byte tunnel (default)** opens an authenticated binary WebSocket byte stream (`wss://api.hippius.com/ws/compute/sandboxes/<id>/tunnel/?ticket=<ticket>`) and runs an **end-to-end TLS 1.3 mTLS (Ed25519)** session directly between `hippius` and the attested guest `sandbox-agent` (`:8443`), pinned to the AMD SEV-SNP hardware report — supporting foreground `exec`, detached background `jobs`, `512 MiB` chunked `cp`, encrypted local port `forward`, and offline-verifiable SEV-SNP execution receipts (`verify-receipt`). Neither Cloudflare nor Hippius relay pods (`sandbox-tunnel`, `sandbox-bridge`) terminate inner TLS or hold keys.
 - **Optional `--direct` mode** lets advanced users who want zero relay hop enroll a workstation in their **isolated private network** and pass `--direct` to connect directly to `https://<wt0_ip>:8443` over WireGuard.
@@ -51,8 +51,9 @@ Get from install to running code inside an attested SEV-SNP sandbox over end-to-
 <TabItem value="cli" label="hippius CLI (0.29+, Zero-Install)" default>
 
 ```bash
-# 1. Install the Hippius CLI (or use install.sh or Homebrew)
-pip install --upgrade hippius
+# 1. Install the Hippius CLI (or, if you have them: uv tool install hippius, pipx, Homebrew).
+#    Plain `pip install` is refused on Ubuntu, Debian and Homebrew Python (externally-managed-environment).
+curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
 # 2. Sign in and explicitly opt in to the "sandbox" PAT scope
 hippius auth login --web --scopes billing,compute,read,registry,storage,sandbox
@@ -63,9 +64,12 @@ hippius auth login --web --scopes billing,compute,read,registry,storage,sandbox
 hippius sandbox create --template python-3.12 --flavor small --ttl 900 --yes
 
 # 4. Run a command over the encrypted L4 byte tunnel and save a hardware-attested receipt
+#    (use the sandbox_id that create printed; --receipt-out never overwrites a file)
 hippius sandbox exec sbx_0123456789abcdef01234567 \
   --receipt-out ./receipt.json \
   -- python3 -c "import platform; print(platform.node())"
+# owner_ed25519_pk is the public half of your sandbox owner key
+hippius sandbox get sbx_0123456789abcdef01234567   # copy owner_ed25519_pk
 hippius sandbox verify-receipt --receipt-file ./receipt.json --expected-owner-pk <OWNER_ED25519_PK>
 
 # 5. Upload or download files up to 512 MiB (12 MiB chunks over pinned RA-TLS; download into
@@ -83,8 +87,10 @@ hippius sandbox delete sbx_0123456789abcdef01234567 --yes
 <TabItem value="python" label="Python SDK (hippius-sandbox)">
 
 ```python
-# Requires Hippius CLI 0.29+ on PATH (pip install hippius, install.sh, or Homebrew), then:
-# pip install "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python"
+# Requires Hippius CLI 0.29+ on PATH and a sandbox-scoped sign-in. Install both in a virtualenv:
+#   python3 -m venv .venv && . .venv/bin/activate    # Ubuntu/Debian: needs the python3-venv package
+#   pip install hippius "git+https://github.com/thenervelab/hippius-cli.git#subdirectory=sdk/python"
+# and create the file to upload:  printf 'print(6 * 7)\n' > job.py
 from hippius_sandbox import Sandbox
 
 with Sandbox.create(template="python-3.12", flavor="small", ttl=900) as sbx:
@@ -98,8 +104,9 @@ with Sandbox.create(template="python-3.12", flavor="small", ttl=900) as sbx:
 <TabItem value="typescript" label="TypeScript SDK (@hippius/sandbox)">
 
 ```ts
-// Requires Hippius CLI 0.29+ on PATH (pip install hippius, install.sh, or Homebrew), then:
+// Requires Hippius CLI 0.29+ on PATH (install.sh, uv tool install hippius, or Homebrew), then:
 // git clone --depth 1 https://github.com/thenervelab/hippius-cli.git && npm install ./hippius-cli/sdk/typescript
+// echo 'console.log(6 * 7)' > task.mjs, save this as quickstart.mjs, and run: node quickstart.mjs
 import { Sandbox } from "@hippius/sandbox";
 
 const sbx = await Sandbox.create({ template: "node-22", flavor: "small", ttl: 900 });
@@ -118,7 +125,7 @@ try {
 ```bash
 export API="https://api.hippius.com/api/compute/sandboxes"
 export HIPPIUS_PAT="hipc_pat_YOUR_SCOPED_TOKEN"
-export OWNER_PK="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"  # 64-hex Ed25519 public key
+export OWNER_PK="0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"  # replace with your own Ed25519 public key (64 hex)
 
 # 0. Inspect live per-size sandbox rates anonymously (no auth required)
 curl -sS https://api.hippius.com/api/compute/public-prices/ | jq '.sandboxes'
@@ -126,7 +133,7 @@ curl -sS https://api.hippius.com/api/compute/public-prices/ | jq '.sandboxes'
 # 1. Idempotent launch (24h Idempotency-Key replay safety; wait up to 30s for attestation)
 curl -sS -X POST "$API/" \
   -H "Authorization: Token $HIPPIUS_PAT" \
-  -H "Idempotency-Key: quickstart-run-001" \
+  -H "Idempotency-Key: quickstart-run-$(date +%s)" \
   -H "User-Agent: hippius-sandbox-quickstart/1.0" \
   -H "Content-Type: application/json" \
   -d "{
@@ -143,6 +150,9 @@ curl -sS "$API/sbx_0123456789abcdef01234567/" \
   -H "Authorization: Token $HIPPIUS_PAT" \
   -H "User-Agent: hippius-sandbox-quickstart/1.0"
 
+#    The create call can answer 201 while the sandbox is still `booting`: repeat the GET until `ready`.
+#    Keep the answer private: it can hold a one-time secret.
+
 # 3. Mint a single-use 30s L4 tunnel ticket ({ticket, ws_url, expires_in}), verify the SEV-SNP
 #    report + ratls_spki_sha256 locally, and run end-to-end TLS 1.3 mTLS over ws_url to :8443
 curl -sS -X POST "$API/sbx_0123456789abcdef01234567/tunnel-ticket/" \
@@ -152,7 +162,7 @@ curl -sS -X POST "$API/sbx_0123456789abcdef01234567/tunnel-ticket/" \
 # 4. Destroy the sandbox immediately (supports Idempotency-Key too)
 curl -sS -X DELETE "$API/sbx_0123456789abcdef01234567/" \
   -H "Authorization: Token $HIPPIUS_PAT" \
-  -H "Idempotency-Key: quickstart-del-001" \
+  -H "Idempotency-Key: quickstart-del-$(date +%s)" \
   -H "User-Agent: hippius-sandbox-quickstart/1.0"
 ```
 
@@ -220,9 +230,9 @@ All templates boot a read-only `dm-verity` verified squashfs root filesystem pai
 | Size (`flavor`) | vCPUs | Memory | Encrypted NVMe Disk | Hourly Rate | Per-Second Rate | Trial Eligibility |
 |---|---|---|---|---|---|---|
 | `nano` | 1 vCPU | 2 GiB | 4 GiB | **`10 h/mo` free**, then **`$0.020 / hr`** (`$0.019589 / hr` exact) | **`$0.0000054 / sec`** | `$1+` Free Starter Allowance (`10 h/mo`), Promo-Credit Trial & Full GA |
-| `small` *(default)* | 1 vCPU | 4 GiB | 6 GiB | **`$0.039 / hr`** (`$0.039178 / hr` exact) | **`$0.0000108 / sec`** | Promo-Credit Trial (up to 1h) & `$1+` Full GA |
-| `medium` | 2 vCPUs | 8 GiB | 8 GiB | **`$0.078 / hr`** | **`$0.0000217 / sec`** | `$1+` Full GA |
-| `large` | 4 vCPUs | 16 GiB | 8 GiB | **`$0.155 / hr`** | **`$0.0000431 / sec`** | `$1+` Full GA |
+| `small` *(default)* | 1 vCPU | 4 GiB | 6 GiB | **`$0.039 / hr`** (`$0.039178 / hr` exact) | **`$0.0000109 / sec`** | Promo-Credit Trial (up to 1h) & `$1+` Full GA |
+| `medium` | 2 vCPUs | 8 GiB | 8 GiB | **`$0.078 / hr`** | **`$0.0000216 / sec`** | `$1+` Full GA |
+| `large` | 4 vCPUs | 16 GiB | 8 GiB | **`$0.155 / hr`** | **`$0.0000429 / sec`** | `$1+` Full GA |
 
 - **Entry-level & competitive comparison:** `nano` (`$0.020/hr`, `$14.30/mo`) runs at half the price of `small`, while `small`, `medium`, and `large` are ~3× cheaper than E2B (`$0.115–$0.461/hr`) and Daytona (`$0.115–$0.461/hr`) at matched vCPU & RAM, with a dedicated hardware-attested AMD SEV-SNP confidential VM per sandbox — rather than shared-host containers or non-confidential microVMs.
 - **Public machine-readable pricing (`GET /api/compute/public-prices/`, no auth):** returns the active `"sandboxes"` array (`flavor`, `vcpus`, `memory_mb`, `disk_gb`, `hourly_usd`, `per_second_usd`, `unit_price_base_units_per_hour`) computed dynamically from active `ComputeFlavor` (`SANDBOX_SIZE_FLAVORS`) and `ComputePrice` (`sandbox:<size>` or NVMe VM rate) rows (see [Public Price API](/use/api-prices)).
@@ -259,7 +269,7 @@ hippius sandbox exec sbx_0123456789abcdef01234567 -- python3 -c "open('/workspac
 hippius sandbox stop sbx_0123456789abcdef01234567 --yes
 
 # 3. Resume later — VM boots, re-attests SEV-SNP, restores /workspace, and refreshes expires_at
-hippius sandbox start sbx_0123456789abcdef01234567 --yes
+hippius sandbox start sbx_0123456789abcdef01234567 --yes --request-timeout 180
 hippius sandbox exec sbx_0123456789abcdef01234567 -- cat /workspace/state.txt
 
 # 4. Permanently delete VM and crypto-erase the disk when the session is finished
@@ -267,7 +277,7 @@ hippius sandbox delete sbx_0123456789abcdef01234567 --yes
 ```
 
 <Unordered>
-  <li><strong>Pauses CPU billing on <code>stop</code>:</strong> unlike standard <a href="/use/virtual-machines#start-stop-and-reboot">Virtual Machines</a> (which remain billed at their full rate while stopped), calling <code>hippius sandbox stop &lt;id&gt;</code> (<code>POST /api/compute/sandboxes/&lt;id&gt;/stop/</code>) closes the active compute billing interval, sets <code>status: "paused"</code> and <code>expires_at: null</code>, and retains your encrypted disk across turns. A file written before <code>stop</code> was still there after a <code>start</code> about 28 seconds later.</li>
+  <li><strong>Pauses CPU billing on <code>stop</code>:</strong> unlike standard <a href="/use/virtual-machines#start-stop-and-reboot">Virtual Machines</a> (which remain billed at their full rate while stopped), calling <code>hippius sandbox stop &lt;id&gt;</code> (<code>POST /api/compute/sandboxes/&lt;id&gt;/stop/</code>) closes the active compute billing interval, sets <code>status: "paused"</code> and <code>expires_at: null</code>, and retains your encrypted disk across turns. A file written before <code>stop</code> is still there after <code>start</code>. A resume can take longer than the CLI's 30-second request timeout: <code>hippius sandbox start</code> then exits with a <code>timeout</code> error although the resume goes on. Pass <code>--request-timeout 180</code>, or check <code>hippius sandbox get &lt;id&gt;</code> until <code>status</code> is <code>ready</code>.</li>
   <li><strong>Auto-pause on TTL expiry:</strong> if a <code>persistent: true</code> sandbox in <code>ready</code> reaches <code>expires_at</code>, the platform reaper automatically pauses it (<code>status: "paused"</code>) rather than deleting your workspace. Only <code>hippius sandbox delete &lt;id&gt; --yes</code> (<code>DELETE /api/compute/sandboxes/&lt;id&gt;/</code>) permanently destroys a persistent sandbox and its disk.</li>
   <li><strong>Console controls:</strong> persistent sandboxes display a <strong>Persistent</strong> badge on <a href="https://console.hippius.com/dashboard/sandboxes">console.hippius.com/dashboard/sandboxes</a> with one-click <strong>Pause</strong> and <strong>Start</strong> actions.</li>
 </Unordered>
@@ -278,7 +288,7 @@ Start fast in a sandbox when an AI agent or developer is prototyping untrusted c
 
 | Capability | Confidential Sandbox | Full Confidential VM ([Virtual Machines](/use/virtual-machines)) |
 |---|---|---|
-| **Cold boot &amp; root filesystem** | **`< 18s`** from a read-only `dm-verity` verified squashfs rootfs + 4–8 GiB writable LUKS2 volume (`/workspace`, `/home/sandbox`, `/tmp`). | Full writable LUKS2 root disk (40 GiB+ by size) booting Ubuntu 24.04 LTS (`~2–4 min` initial provisioning). |
+| **Cold boot &amp; root filesystem** | About 30–75 s to `ready` (December 2026 test), from a read-only `dm-verity` verified squashfs rootfs + 4–8 GiB writable LUKS2 volume (`/workspace`, `/home/sandbox`, `/tmp`). | Full writable LUKS2 root disk (40 GiB+ by size) booting Ubuntu 24.04 LTS (`~2–4 min` initial provisioning). |
 | **Privileges &amp; system packages** | Locked-down unprivileged user — **no `root`, no `sudo`, no `sshd`**, immutable system binaries. | Full **`root` / `sudo`** (`apt`, systemd services, [Docker &amp; Compose](/use/compute/docker), custom daemons). |
 | **Interactive access** | `hippius sandbox exec`, `jobs`, `cp`, and loopback `forward` over `:8443` RA-TLS mTLS. | Full **OpenSSH** (zero-install `hippius compute vms ssh <vm_id>` or public/private IP) and browser **Web Terminal**. |
 | **Lifetime, backups &amp; networking** | Active window up to `24h` (`86,400s`; pauses CPU billing on `--persistent` `stop`); no public IP or published ports; reach a port with [`hippius sandbox forward`](#ports). | **No 24-hour TTL**, scheduled encrypted [VM backups](/use/compute/vm-backups) &amp; [failover](/use/compute/vm-failover), optional public IPv4 &amp; firewall, published HTTPS ports, and optional [Zero-KBS Sealed customer-held disk keys (`--sealed`)](/use/compute/sealed-customer-keys). |
@@ -368,7 +378,7 @@ console.log("Connect with:", promoted.ssh_command); // hippius compute vms ssh <
 <Unordered>
   <li><strong>Moves:</strong> <code>/workspace</code> to <code>/workspace</code>, and <code>/home/sandbox</code> to the login user's home directory, except <code>/home/sandbox/.ssh</code>.</li>
   <li><strong>Does not move:</strong> <code>/tmp</code>, running processes, detached <code>jobs</code>, and secrets you passed with <code>--env</code> or <code>--env-file</code>. Set those again on the VM.</li>
-  <li><strong>File modes:</strong> migrated files currently arrive with mode <code>0600</code>, not their original mode (tracked in <a href="https://github.com/thenervelab/hippius-cli/issues/240">hippius-cli#240</a>). Run <code>chmod</code> on the VM for files that need another mode, such as scripts.</li>
+  <li><strong>File modes:</strong> files keep the mode they had in the sandbox, without write for group and others (<code>hippius</code> 0.32.0 and later).</li>
   <li><strong>Size limit:</strong> the compressed archive is downloaded the same way as <code>hippius sandbox cp</code>, which refuses files over <strong>512 MiB</strong>. The archive is made and downloaded before the VM is launched. To move more, pass <code>--skip-files</code> and copy your data another way, for example through <a href="/use/quickstart">Object Storage</a>.</li>
 </Unordered>
 
@@ -376,7 +386,15 @@ console.log("Connect with:", promoted.ssh_command); // hippius compute vms ssh <
 
 The new VM is billed like any [VM](/use/compute/billing), from its first run until you delete it, running or stopped. Without `--flavor`, a `nano` sandbox ($0.020 an hour) becomes a Small VM (1 vCPU, 4 GB, 40 GB disk) at **$0.0438 an hour**, about $32 a month. With `--keep-sandbox` you pay for both until you delete the sandbox.
 
-Converting a `nano` sandbox holding one file with `--keep-sandbox` took about 115 seconds and returned `files_migrated: true`.
+Converting a small sandbox with a few files takes about 1.5 to 2.5 minutes and returns `files_migrated: true`.
+
+If you let `hippius` generate the SSH key, the conversion also saves its public key on your account (named `hipc-<date>`). Deleting the VM keeps it. To remove it:
+
+```bash
+hippius compute vms delete <vm_id> --yes
+hippius compute ssh-keys list
+hippius compute ssh-keys delete <key_id> --yes
+```
 
 ### If it fails part way {#convert-failures}
 
@@ -453,7 +471,7 @@ Sandboxes are metered per second from your Hippius compute balance using the sam
 
 <Unordered>
   <li><a href="/cli/mcp">Hippius MCP Server (<code>hippius mcp</code>)</a>: one-line MCP setup for Claude Code, Cursor, Claude Desktop, Windsurf, and OpenAI Codex CLI (<code>claude mcp add hippius -- uvx --from hippius hippius mcp</code>).</li>
-  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: PyPI <code>pip install --upgrade hippius</code>, zero-<code>cosign</code>-blocker <code>install.sh</code> &amp; Homebrew install, opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, <code>Idempotency-Key</code>, <code>512 MiB</code> chunked <code>cp</code>, detached background <code>jobs</code>, local port <code>forward</code>, zero-knowledge promotion (<code>hippius sandbox convert-to-vm</code>), and offline execution receipts (<code>verify-receipt</code>).</li>
+  <li><a href="/use/compute/sandboxes/cli-and-api">CLI and REST API Reference</a>: PyPI <code>hippius</code>, zero-<code>cosign</code>-blocker <code>install.sh</code> &amp; Homebrew install, opt-in <code>sandbox</code> / <code>sandbox:read</code> PAT scopes, <code>Idempotency-Key</code>, <code>512 MiB</code> chunked <code>cp</code>, detached background <code>jobs</code>, local port <code>forward</code>, zero-knowledge promotion (<code>hippius sandbox convert-to-vm</code>), and offline execution receipts (<code>verify-receipt</code>).</li>
   <li><a href="/use/compute/sandboxes/sdk">Python &amp; TypeScript SDKs</a>: typed <code>hippius-sandbox</code> (Python) and <code>@hippius/sandbox</code> (TypeScript) clients for agent loops, evals, VM promotion (<code>convert_to_vm</code> / <code>convertToVm</code>), and backend services.</li>
   <li><a href="/use/compute/sandboxes/security">Security and Networking</a>: AMD SEV-SNP hardware guarantees, offline-verifiable execution receipts, end-to-end TLS 1.3 mTLS over the zero-install L4 byte tunnel, two-layer one-way firewalling, and honest trust boundaries.</li>
   <li><a href="/use/compute/sealed-customer-keys">Sealed VMs — You Hold the Key</a>: promote a sandbox with <code>--sealed</code> into a Zero-KBS Confidential VM whose LUKS2 disk key is derived exclusively from your local 24-word BIP-39 vault, and connect via zero-install <code>hippius compute vms ssh &lt;vm_id&gt;</code>.</li>

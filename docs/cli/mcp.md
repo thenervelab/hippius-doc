@@ -32,7 +32,16 @@ Version 0.29.0 and later name the command line `hippius`; 0.28.0 and earlier nam
 
 ## One-Line Setup in Coding Agents
 
-Pick your agent or editor below. Using `uvx --from hippius hippius mcp` or `npx -y github:thenervelab/hippius-mcp#v0.30.0` requires zero manual CLI installation beforehand.
+Pick your agent or editor below. With `uvx` or `npx` you don't install the CLI first, but the launcher itself must be there:
+
+<Unordered>
+  <li><code>uvx</code> comes with <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>.</li>
+  <li><code>npx github:...</code> needs Node.js 20 or later and <code>git</code>.</li>
+</Unordered>
+
+A desktop app may not see your shell's `PATH`. If it can't find `uvx`, `npx` or `hippius`, put the full path in `command` (`which uvx` prints it).
+
+The server needs a token to act on your account: [sign in](#authentication) on the same machine, or set `HIPPIUS_TOKEN`.
 
 <Tabs groupId="mcp-client">
 <TabItem value="claude-code" label="Claude Code" default>
@@ -57,7 +66,13 @@ claude mcp add hippius -- uvx --from hippius hippius mcp --read-only
 </TabItem>
 <TabItem value="cursor-desktop-windsurf" label="Cursor / Claude Desktop / Windsurf">
 
-Add `"hippius"` to your MCP configuration file (`.cursor/mcp.json`, Windsurf `mcp_config.json`, or Claude Desktop `claude_desktop_config.json`):
+Add `"hippius"` to your MCP configuration file:
+
+<Unordered>
+  <li>Cursor: <code>.cursor/mcp.json</code> in a project, or <code>&#126;/.cursor/mcp.json</code> for all projects.</li>
+  <li>Claude Desktop: <code>&#126;/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS), <code>&#126;/.config/Claude/claude_desktop_config.json</code> (Linux).</li>
+  <li>Windsurf: <code>mcp_config.json</code>. Its maker now documents it as <a href="https://docs.devin.ai/desktop/cascade/mcp">Devin Desktop</a>, at <code>&#126;/.config/devin/mcp_config.json</code>.</li>
+</Unordered>
 
 ```json title="mcp.json (via uvx — zero pre-install)"
 {
@@ -166,7 +181,7 @@ Following a Cloudflare-style single-server architecture, `hippius mcp` combines 
 | Category | MCP Tool(s) | Capabilities |
 |---|---|---|
 | **Account & Status** | `hippius_status` | Inspect active account identity, shared-account context (`X-Hippius-Account`), token scopes, and CLI/API health. |
-| **Billing & Pricing** | `hippius_billing` | Check credit balance, compute runway, active subscriptions, and live public prices across Compute, Sandboxes, DNS, CDN, S3, Drive, and Hub. |
+| **Billing & Pricing** | `hippius_billing` | Check credit balance, free-tier status, compute runway, active subscriptions, transactions, invoices, and compute and sandbox prices. Other products' prices come from their own tools or `hippius_cli_run`. |
 | **Object Storage (S3)** | `hippius_s3_buckets`, `hippius_s3_tokens` | Create, list, inspect and delete buckets on `s3.hippius.com`, list their objects, and read per-bucket daily storage usage and cost (`action: "usage"`, active and deleted buckets, project-scoped); mint, rotate, and revoke master and bucket-scoped `hip_` tokens (writing secrets to `0600` local files). |
 | **Hub Registry** | `hippius_hub` | Read plans and the subscription, read or create the namespace, and manage scoped Hub keys for `hub.hippius.com` and `registry.hippius.com`. |
 | **Confidential Sandboxes** | `hippius_sandbox_create`, `hippius_sandbox_manage`, `hippius_sandbox_exec`, `hippius_sandbox_files`, `hippius_sandbox_jobs`, `hippius_sandbox_convert_to_vm` | Launch AMD SEV-SNP sandboxes (`nano` `$0.020/hr`, `small` `$0.039/hr`, `medium` `$0.078/hr`, `large` `$0.155/hr`, ephemeral or `--persistent` `stop`/`start`), run foreground commands or detached background jobs, transfer files up to `512 MiB` over hardware-attested `:8443` RA-TLS mTLS, verify execution receipts, and promote sandboxes to full Confidential VMs (`convert-to-vm`). |
@@ -197,11 +212,11 @@ Autonomous coding agents can make mistakes or hallucinate tool arguments. `hippi
 
 ### 1. Explicit `"confirm": true` & `"dry_run": true` on Mutating/Billable Calls
 
-Every tool call that creates billed resources, modifies production routing, rotates credentials, or deletes data requires `"confirm": true` in its tool arguments (or `"dry_run": true` to preview the exact API request and validation result without spending credits or mutating state). Calls omitting `"confirm": true` fail closed with a structured preview prompt so the agent or user can verify intent first.
+A tool call for a command that needs `--yes` on the command line (it spends, deletes, rotates or can't be undone) requires `"confirm": true`. `"dry_run": true` shows the API requests and sends nothing. A call with neither is refused with `confirmation_required`. As on the command line, creating or updating a DNS record needs no confirmation and is live at once, so dry-run it first.
 
 ### 2. Server-Level `--read-only` Mode
 
-Start the server with `hippius mcp --read-only` (supported identically via `uvx --from hippius hippius mcp --read-only` and `npx -y github:thenervelab/hippius-mcp#v0.30.0 --read-only`) to disable **all** mutating and billable tools at startup. In `--read-only` mode, even if an agent passes `"confirm": true` or calls `hippius_cli_run` on a write subcommand, the server rejects the request locally before any network call is made.
+Start the server with `hippius mcp --read-only` (supported identically via `uvx --from hippius hippius mcp --read-only` and `npx -y github:thenervelab/hippius-mcp#v0.30.0 --read-only`) to block **all** writes. `hippius_sandbox_exec` leaves the tool list. The other tools stay, and a write through any of them, `hippius_cli_run` included, is refused locally with `read_only_mode`, even with `"confirm": true`. Dry runs still work.
 
 ### 3. Zero Raw One-Time Secrets in LLM Context (`secret_file`)
 

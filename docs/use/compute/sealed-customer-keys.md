@@ -21,17 +21,17 @@ Hippius never receives, stores, or escrow-backs your vault seed, passphrase, `sh
 :::
 
 :::tip Quickstart: a VM only your key can open
-Run these at a terminal. `seal init` and `seal backup-check` need one: without it they stop with an error (see [In scripts](#sealed-in-scripts)).
+[Install the CLI and sign in](#install-the-hippius-cli) first, and have an [SSH key pair](/use/virtual-machines#generate-an-ssh-key-pair-with-ssh-keygen). Run these at a terminal. `seal init` and `seal backup-check` need one: without it they stop with an error (see [In scripts](#sealed-in-scripts)). Without a terminal, `vms create --sealed` also needs `--wait`, or it does not unlock the first boot.
 
 ```bash
 hippius compute seal init           # once: shows your 24 words, write them down
 hippius compute seal backup-check   # type the 24 words back to prove you wrote them correctly
-hippius compute vms create --sealed --flavor small --ssh-key-id 1 --yes   # unlocks the first boot for you
+hippius compute vms create --sealed --flavor small --ssh-public-key-file ~/.ssh/id_ed25519.pub --yes   # unlocks the first boot for you
 hippius compute vms unlock <vm_id>  # after a reboot
 ```
 
 - **Billing:** a sealed VM is launched from the normal VM flavors and, like any VM, is billed from its first run until you delete it, including while it is stopped. See [How billing works](/use/compute#how-billing-works).
-- **Every boot waits for your key.** For unattended reboots, run [`hippius compute seal agent`](#step-4-247-unattended-enterprise-auto-unlock-seal-agent) on a machine you control.
+- **Every boot waits for your key.** For unattended reboots, run [`hippius compute seal agent`](#step-4-247-unattended-enterprise-auto-unlock-seal-agent) on a machine you control. Read its [known limitation](#step-3-unlock-after-start-reboot-or-host-maintenance) first.
 - Lose both the vault file and the 24 words, and nobody can open the disk or its backups.
 :::
 
@@ -182,10 +182,10 @@ Run `hippius compute vms unlock` from any machine holding your vault:
 hippius compute vms unlock <vm_id>
 ```
 
-The unlock after `hippius compute vms reboot` is verified. Resizing a sealed VM, a failover to another server and a restore from a backup boot the VM again and are expected to need the same unlock; this is not yet confirmed. If the VM does not come back after one of them, run `hippius compute vms unlock <vm_id>`, or keep a `seal agent` running.
+A resize and a restore from a backup boot the VM again, and need the same unlock. A failover to another server is expected to need it too, but this is not yet confirmed. Run `hippius compute vms unlock <vm_id>` after each: during a resize while `resize-status` shows `relaunching`, and during a restore while `restore-status` shows `activating`.
 
-:::warning Known limitation: after `vms reboot` the API can still say `running`
-After `hippius compute vms reboot <vm_id>`, the API can keep reporting the VM as `running` while the guest is waiting for its key. `hippius compute seal agent --once` then finds no VM waiting in `awaiting_guardian` and unlocks nothing. If the VM does not come back after a reboot, unlock it by hand with `hippius compute vms unlock <vm_id>`.
+:::warning Known limitation: `seal agent` can miss a waiting VM
+While a sealed VM waits for its key, the API can still say it is `running`. This happens after a resize or a restore, and can happen after a reboot. `hippius compute seal agent` then finds no VM waiting and unlocks nothing. Don't rely on the agent after these actions: unlock by hand with `hippius compute vms unlock <vm_id>`, and check that you can sign in.
 :::
 
 <Unordered>

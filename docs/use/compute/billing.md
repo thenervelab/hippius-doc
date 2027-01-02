@@ -25,7 +25,7 @@ These are the prices in force today. Amounts are in dollars, taken from your bal
 | Dedicated disks | Per TiB-month: $2.50 HDD, $5 SSD, $8 NVMe. See [Dedicated disks](/use/compute/dedicated-disks). |
 | Public IPv4 | $0.005 per hour (about $3.65 a month), while attached |
 | VM backups | $6 per TB-month stored. Each full backup stores the whole disk size. |
-| Outbound bandwidth | Measured per region; $0 today in France, the Netherlands and Australia (Australia: 1 TB per VM per month included). Inbound traffic is free. |
+| Outbound bandwidth | Measured per region; $0 today (Australia: 1 TB per VM per month included). Inbound traffic is free. |
 
 A VM's price depends on its size and on the tier of its OS disk, chosen when you create it. On an NVMe OS disk, the default, a VM costs the sum of its vCPUs, memory and disk:
 
@@ -51,7 +51,7 @@ SSD and HDD OS disks are slower than NVMe, and cost less: the whole VM is cheape
 | **2X-Large** | $512 | $441.60 | Not offered |
 | **4X-Large** | $1024 | $883.20 | Not offered |
 
-Prices are per month. HDD is a slow, shared tier for sandboxes, development and test VMs, not for production or databases. It is offered up to the Large size. Managed databases and Kubernetes nodes always run on NVMe.
+Prices are per month. HDD is a slow, shared tier for sandboxes, development and test VMs, not for production or databases. It is offered up to the Large size. Not every region has every tier: `hippius compute feasibility --flavor small --region FR --os-disk-tier ssd` says whether a launch could land. Managed databases and Kubernetes nodes always run on NVMe.
 
 A VM you have resized keeps its disk, so it is priced on the vCPUs and memory it has now and the disk, and disk tier, it was launched with.
 
@@ -94,7 +94,7 @@ Some examples:
 
 **Stopped VMs.** A stopped VM keeps its server capacity reserved, so it is billed at its full price. Delete a VM to stop paying for it. A VM whose boot stalled, shown as failed, stops being billed when the stall is detected. It still counts against your quotas until you delete it.
 
-**Deleting.** Billing stops when you ask to delete a VM, database or cluster, not when the teardown finishes. A VM's public IPv4 is released with it, so it needs no detach first. Stored VM backups stay billed until they are removed.
+**Deleting.** Billing stops when you ask to delete a VM, database or cluster, not when the teardown finishes. A VM's public IPv4 is released with it, so it needs no detach first. A deleted VM's backups are removed too, and are billed until they are gone. See [What backups cost](/use/compute/vm-backups#what-backups-cost).
 
 **Shared accounts.** What a team member runs in your account is billed to your account and counts against its quotas. See [Shared accounts](/use/console/team#billing-and-quotas).
 
@@ -112,7 +112,7 @@ Compute Usage shows the cost of what you run now, every hour of the month with i
 | **Metered, not charged** | Measured while compute was free, before your account was charged. It will never be charged. |
 | **Under review** | Something on our side needs checking. Nothing for you to do. |
 
-Click **Download CSV** to export a month, hour by hour. Invoices are issued for each payment, when money comes in, not for each hour of usage. Top-ups with hAlpha aren't invoiced. See [Invoices](/use/console/billing#invoices).
+Click **Download CSV** to export a month, hour by hour. From the command line, `hippius billing usage --month 2026-12` lists a month's closed hours, and `hippius billing summary` lists what is being billed now. Invoices are issued for each payment, when money comes in, not for each hour of usage. Top-ups with hAlpha aren't invoiced. See [Invoices](/use/console/billing#invoices).
 
 ## Quotas
 
@@ -122,12 +122,12 @@ Your limits depend on your account's tier. A new account starts on **Starter**:
 
 | Quota | Starter | Standard | Business |
 |---|---|---|---|
-| Virtual machines | 3 | 10 | 25 |
+| Virtual machines | 6 | 10 | 25 |
 | Databases | 1 | 3 | 5 |
 | Kubernetes clusters | 1 | 2 | 5 |
-| vCPUs | 8 | 32 | 96 |
-| Memory | 32 GB | 128 GB | 384 GB |
-| Disk | 320 GB | 1024 GB | 4096 GB |
+| vCPUs | 12 | 32 | 96 |
+| Memory | 48 GB | 128 GB | 384 GB |
+| Disk | 480 GB | 1280 GB | 4096 GB |
 | Dedicated disks | 4 TiB | 16 TiB | 64 TiB |
 | Public IPv4 | 3 | 6 | 15 |
 | GitHub Actions runners (at once) | 3 | 10 | 20 |
@@ -151,7 +151,7 @@ A few things to know:
   <li>Only what you add is checked. If your account is above a limit, you keep everything, but you can't add more until you are back under it.</li>
 </Unordered>
 
-The **Limits** section of Compute Usage shows each quota, how much you use, and your tier (**custom** once support has changed one of your limits). If you need more before your account moves up, click **Need more? Contact support**, or [open a ticket](/use/console/support).
+`hippius compute quota` shows your own limits and use. The **Limits** section of Compute Usage shows each quota, how much you use, and your tier (**custom** once support has changed one of your limits). If you need more before your account moves up, click **Need more? Contact support**, or [open a ticket](/use/console/support).
 
 When a launch would go over a quota, it is refused with **This launch is over your compute quota on the** *tier name* **tier**, followed by the limits it would break. Delete resources you no longer need, wait for your limits to rise, or ask support to raise them sooner.
 

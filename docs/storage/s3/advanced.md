@@ -16,6 +16,8 @@ You already have a bucket and a file. This page covers sharing, public access, s
 
 Connection details (endpoint `https://s3.hippius.com`, region `decentralized`, path-style) live in [Getting Started](/use/quickstart#connection-details). For the full operation list, see the [Compatibility matrix](/storage/s3/compatibility).
 
+Bucket names are shared by all accounts. Replace `my-bucket`, `my-site`, `app-prod` and the other names here with your own.
+
 ## Share a time-limited download {#share-a-time-limited-download}
 
 Generate a URL that works without credentials and expires on its own. Max expiry is 7 days (604800 seconds).
@@ -49,7 +51,7 @@ const url = await getSignedUrl(
 <TabItem value="cli" label="AWS CLI">
 
 ```bash
-aws s3 presign s3://my-bucket/hello.txt \
+aws s3 presign s3://my-bucket/hello.txt --profile hippius \
   --expires-in 86400 \
   --endpoint-url https://s3.hippius.com
 ```
@@ -66,6 +68,15 @@ Client setup: [Python](/storage/s3/python), [JavaScript](/storage/s3/javascript)
 ## Let a browser upload without keys {#let-a-browser-upload-without-keys}
 
 Never put your secret key in client-side code. Generate a presigned `PUT` on your server and have the browser upload to that URL.
+
+First give the bucket a CORS rule, with your site's origin. Without one the browser's preflight request gets `403` and the upload never starts.
+
+```bash
+aws s3api put-bucket-cors --bucket my-bucket --endpoint-url https://s3.hippius.com \
+  --cors-configuration '{"CORSRules":[{"AllowedOrigins":["https://example.com"],"AllowedMethods":["PUT","GET"],"AllowedHeaders":["*"]}]}'
+```
+
+`get-bucket-cors` shows the rules and `delete-bucket-cors` removes them.
 
 **Server (Node.js):**
 
@@ -256,7 +267,7 @@ Do not hand a master token to a backup script, a CDN, or a contractor. Create a 
 
 Create them in the console: [Object Storage → Sub Tokens](/use/console/s3#sub-tokens). Pick **Object Read Only** or **Object Read & Write**, all buckets or specific ones, and a lifespan (Forever, 7 days, 30 days, 1 year, or a custom date). The secret is shown once.
 
-Rotate issues a new Access Key ID and secret with the same permissions, and revokes the old pair. Revoke is immediate and cannot be undone.
+Rotate issues a new Access Key ID and secret with the same permissions, and revokes the old pair. Revoking cannot be undone. The gateway can keep accepting a revoked key for a few minutes.
 
 Programmatic create / list / rotate / revoke: [Management API](/use/api).
 
@@ -267,9 +278,10 @@ With [`hippius`](/cli), create a sub-token for one bucket and turn it into an AW
 ```bash
 hippius --json s3 tokens create --kind sub --name backup-job \
   --scope-type single-bucket --bucket my-bucket --action read --action write \
-  --expires-at 2027-01-01T00:00:00Z --secret-file token.secret --yes > token.json
+  --expires-at "$(date -u -d '+30 days' +%Y-%m-%dT%H:%M:%SZ)" \
+  --secret-file token.secret --yes > token.json
 hippius s3 configure --aws-profile backup-job --from-token-file token.json
-rm token.secret token.json
+rm -f token.secret token.json
 ```
 
 Run it with `--dry-run` in place of `--yes` first to see the request. Leave out `--action write` for a read-only token, and `--expires-at` for one that never expires. `hippius s3 tokens list` shows your tokens, and `hippius s3 tokens revoke --kind sub TOKEN_ID --yes` revokes one. To rotate one, write the new secret to a private file and rewrite the profile, which still holds the old pair (`--yes` because the profile exists):
@@ -277,10 +289,16 @@ Run it with `--dry-run` in place of `--yes` first to see the request. Leave out 
 ```bash
 hippius --json s3 tokens rotate --kind sub TOKEN_ID --secret-file token.secret --yes > token.json
 hippius s3 configure --aws-profile backup-job --yes --from-token-file token.json
-rm token.secret token.json
+rm -f token.secret token.json
 ```
 
-Create the bucket before the token. To change a token's buckets, create a new token and revoke the old one.
+The expiry must be in the future. `date -d` is GNU; on macOS use `date -u -v+30d +%Y-%m-%dT%H:%M:%SZ`.
+
+Create the bucket before the token. Create it with `hippius s3 buckets create` or in the console: a bucket made with an S3 client such as `aws s3 mb` can take a few minutes to reach the token API, which answers `One or more buckets not found` until then.
+
+A token scoped to a bucket cannot list your buckets (`aws s3 ls` answers `AccessDenied`). List the bucket itself: `aws s3 ls s3://my-bucket`.
+
+To change a token's buckets, create a new token and revoke the old one.
 
 ## Separate production and staging {#separate-production-and-staging}
 
@@ -314,8 +332,8 @@ When many machines write to or read from one bucket, such as the nodes of a netw
 <Unordered>
   <li><strong>One sub-token per writer</strong>, scoped to the bucket with <code>--action read --action write</code>. Revoking one writer then leaves the others working.</li>
   <li><strong>Readers</strong> share one read-only sub-token (<code>--action read</code>), or, for data anyone may read, the bucket is <a href="#make-a-bucket-or-object-public">made public</a> and they need no key at all.</li>
-  <li><strong>Changing a shared key without a gap.</strong> Rotate revokes the old key at once, so every client using it fails until it has the new one. To move many clients, create a second token, hand it out, then revoke the first.</li>
-  <li><strong>Load.</strong> There is no fixed request limit per account. Under load the gateway answers <code>503 SlowDown</code>, sometimes with <code>Retry-After</code>: retry with backoff, as the AWS SDKs do.</li>
+  <li><strong>Changing a shared key without a gap.</strong> Rotate revokes the old key, so within minutes every client still using it fails. To move many clients, create a second token, hand it out, then revoke the first.</li>
+  <li><strong><code>503 SlowDown</code>.</strong> The gateway answers this, sometimes with <code>Retry-After</code>, under heavy load or when an account reaches a request or download limit. Retry with backoff, as the AWS SDKs do. If it does not clear, contact <a href="/use/help-support">support</a>.</li>
 </Unordered>
 
 ## Upload large files {#upload-large-files}
@@ -362,7 +380,13 @@ s3.put_object_tagging(
 
 Make the bucket public, then upload. Files are served from the path-style URL, with no extra web server.
 
+:::warning Scripts do not run in pages served by `s3.hippius.com`
+HTML and SVG files are served with `Content-Security-Policy: sandbox`. The page renders, but its JavaScript does not run. There is also no index or error document: a URL ending in `/` returns `403`. Use this for static files and script-free pages, not for a web app.
+:::
+
 ```bash
+aws s3 mb s3://my-site --endpoint-url https://s3.hippius.com
+
 aws s3api put-public-access-block --bucket my-site \
   --public-access-block-configuration \
   BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=false,RestrictPublicBuckets=false \

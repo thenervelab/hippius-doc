@@ -11,6 +11,8 @@ Two libraries work well with Hippius Object Storage: **boto3** (AWS SDK) and **m
 
 Connection details: [Getting Started](/use/quickstart#connection-details). Presigned PUT, ACLs, public buckets, and sub-tokens: [Advanced Usage](/storage/s3/advanced).
 
+Bucket names are shared by all accounts. Replace `my-bucket` with a name of your own, or creating it fails with `BucketAlreadyExists`.
+
 ## boto3
 
 ### Install
@@ -178,9 +180,11 @@ print(url)
 
 ## Complete Working Example (boto3)
 
-Save this script as `hippius_s3.py` and run it with your credentials:
+Save this script as `hippius_s3.py` and run it with your credentials. It creates a new bucket and deletes it at the end.
 
 ```python
+import time
+
 import boto3
 from botocore.config import Config
 
@@ -197,15 +201,12 @@ s3 = boto3.client(
     ),
 )
 
-bucket_name = "hippius-demo-bucket"
+bucket_name = f"hippius-demo-{int(time.time())}"  # names are shared by all accounts
 file_key = "greeting.txt"
 
 # 2. Create bucket
 print(f"Creating bucket: {bucket_name}")
-try:
-    s3.create_bucket(Bucket=bucket_name)
-except s3.exceptions.BucketAlreadyOwnedByYou:
-    print("Bucket already exists.")
+s3.create_bucket(Bucket=bucket_name)
 
 # 3. Upload string
 print(f"Uploading file: {file_key}")
@@ -235,6 +236,10 @@ url = s3.generate_presigned_url(
     ExpiresIn=3600,
 )
 print(f" URL: {url}")
+
+# 7. Clean up (the URL above stops working)
+s3.delete_object(Bucket=bucket_name, Key=file_key)
+s3.delete_bucket(Bucket=bucket_name)
 ```
 
 Sharing, public buckets, ACLs, and large uploads: [Advanced Usage](/storage/s3/advanced).

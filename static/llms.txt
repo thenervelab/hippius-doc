@@ -29,7 +29,7 @@ Install on macOS or Linux, one of:
 - `curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh`
 - `brew trust thenervelab/tap` then `brew install thenervelab/tap/hippius`
 
-Version 0.29.0 and later name the command `hippius`; 0.28.0 and earlier named it `hipc`. On PyPI install `hippius`, never the package `hipc` (an unrelated HPC package). The retired Python package `hippius` 0.2.x also installed a command named `hippius`: if `hippius --version` shows 0.2.x, run `pip install --upgrade hippius`.
+Version 0.29.0 and later name the command `hippius`; 0.28.0 and earlier named it `hipc`. On PyPI install `hippius`, never the package `hipc` (an unrelated HPC package). The retired `hippius` 0.2.x used the same command: if `hippius --help` lacks `compute`, upgrade. If pip says `externally-managed-environment`, use `uv tool install hippius`.
 
 The user runs `hippius auth login` in their own terminal and approves the code in the browser. The default scopes are `billing,compute,dns,read,registry,storage`. `sandbox` and `account` are opt-in: `hippius auth login --scopes billing,compute,dns,read,registry,storage,sandbox,account`. Check with `hippius auth status`. In CI, set `HIPPIUS_TOKEN` from a secret.
 
@@ -39,7 +39,7 @@ With no human in the loop, an agent creates an account from a local key (zero br
 # Local 12-word wallet key (or POST /api/auth/mnemonic/ + /api/auth/verify/ on api.hippius.com):
 hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes
 
-# Or from a Bittensor subnet 75 hotkey (mints a scoped hipc_pat_... token):
+# Or from a Bittensor subnet 75 hotkey:
 btcli --json service key create --netuid 75 -H <hotkey>
 ```
 
@@ -54,7 +54,7 @@ The user adds it to their client, over stdio:
 
 - Claude Code: `claude mcp add hippius -- uvx --from hippius hippius mcp`
 - Clients with an `mcp.json` (Claude Desktop, Cursor, Windsurf): `{"mcpServers": {"hippius": {"command": "uvx", "args": ["--from", "hippius", "hippius", "mcp"]}}}`
-- With Node.js 20+ instead of uv: `npx -y github:thenervelab/hippius-mcp#v0.30.0` (it is not on npm, and runs CLI 0.30.0 unless `hippius` 0.29.0 or later is installed)
+- With Node.js 20+ and git instead of uv: `npx -y github:thenervelab/hippius-mcp#v0.30.0` (it is not on npm, and runs CLI 0.30.0 unless `hippius` 0.29.0 or later is installed)
 - With the CLI installed: `hippius mcp`
 
 Add `--read-only` to block every write. The server uses the login that `hippius auth login` stored on that machine, or `HIPPIUS_TOKEN` in its environment. There are tools for status, billing, S3, Hub, sandboxes, VMs, DNS and CDN. For everything else, find the command with `hippius_cli_search` and run it with `hippius_cli_run`. Pass a narrow query or a limit: long lists fill the context. Setup for each client: https://docs.hippius.com/cli/mcp
@@ -63,8 +63,8 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 
 | Want to | Open |
 |---|---|
-| Store or fetch files from code, rclone, or a backup tool (S3, endpoint https://s3.hippius.com ; `10 GiB` private free after `$1`, `2 GiB` on a `$0` OAuth account, then `$6/TiB-mo`) | [Object Storage quickstart](https://docs.hippius.com/use/quickstart), [hippius-s3 llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-s3/staging/llms.txt). Buckets and keys: `hippius s3`. Daily storage usage and cost per bucket: `hippius s3 buckets usage`, or the console Daily Usage tab |
-| Make a bucket public or host a static site (new buckets block public access and ACLs: `put-public-access-block` with `BlockPublicPolicy=false,RestrictPublicBuckets=false`, then `put-bucket-policy`; any `--acl` on an upload or put-*-acl, even private, returns `400 AccessControlListNotSupported`; `403 public_exposure_locked` until `$5` paid in total, or `$1` paid + `7 days` account age) | [Public buckets](https://docs.hippius.com/storage/s3/advanced#make-a-bucket-or-object-public) |
+| Store or fetch files from code, rclone, or a backup tool (S3, endpoint https://s3.hippius.com ; `10 GiB` private free after `$1`, `2 GiB` on a `$0` OAuth account, then `$6/TiB-mo`) | [Object Storage quickstart](https://docs.hippius.com/use/quickstart), [hippius-s3 llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-s3/staging/llms.txt). Buckets and keys: `hippius s3`; usage and cost: `hippius s3 buckets usage` |
+| Make a bucket public or serve static files (scripts in HTML don't run) (new buckets block public access and ACLs: `put-public-access-block` with `BlockPublicPolicy=false,RestrictPublicBuckets=false`, then `put-bucket-policy`; any `--acl` on an upload or put-*-acl, even private, returns `400 AccessControlListNotSupported`; `403 public_exposure_locked` until `$5` paid in total, or `$1` paid + `7 days` account age) | [Public buckets](https://docs.hippius.com/storage/s3/advanced#make-a-bucket-or-object-public) |
 | Publish or pull a model or a container image (`10 GiB` private free, `100 GiB` public once the exposure gate passes) | [Hub quickstart](https://docs.hippius.com/registry): stock `huggingface_hub` with `HF_ENDPOINT` set to https://hub.hippius.com and a `hip_` key, or `docker`. Keys and plans: `hippius hub` |
 | Run untrusted code, builds, or agent tasks in an isolated VM (`10 h/month` `nano` free after `$1`, then from $0.020/hour) | [Confidential Sandboxes](https://docs.hippius.com/use/compute/sandboxes), [CLI and API](https://docs.hippius.com/use/compute/sandboxes/cli-and-api), [Python and TypeScript SDKs](https://docs.hippius.com/use/compute/sandboxes/sdk), [security](https://docs.hippius.com/use/compute/sandboxes/security): `hippius sandbox` |
 | Reach a web app inside a sandbox (loopback only, one request per connection, no WebSocket) | [Sandbox ports](https://docs.hippius.com/use/compute/sandboxes#ports): `hippius sandbox forward <id> 8080:8000` |
@@ -72,7 +72,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 | Run a VM whose disk key only you hold | [Sealed VMs](https://docs.hippius.com/use/compute/sealed-customer-keys): `hippius compute seal` |
 | Deploy a `docker-compose.yaml` with attested RA-TLS (HTTP/1.1, HTTP/2 & gRPC via `x-hippius.tls.alpn`) that others can verify | [App Engine](https://docs.hippius.com/use/compute/app-engine), [deploy](https://docs.hippius.com/use/compute/app-engine/deploy), [verify](https://docs.hippius.com/use/compute/app-engine/verify), [compose rules](https://docs.hippius.com/use/compute/app-engine/compose-rules): `hippius compute app-engine` |
 | Host a DNS zone (`3` zones free, `50` at `$5+` paid, or DNS Pro `$5/mo`) | [Authoritative DNS](https://docs.hippius.com/use/dns), [quickstart](https://docs.hippius.com/use/dns/quickstart), [targets](https://docs.hippius.com/use/dns/proxy-and-targets), [CLI and API](https://docs.hippius.com/use/dns/cli-and-api): `hippius dns` |
-| Serve an S3 bucket through a CDN, or filter its requests (`50 GB/mo` Europe egress and the first custom domain free after `$1`; WAF Standard `$5/mo` or Advanced `$20/mo` per zone, both with the Managed AOF Shield against agentic offensive frameworks) | [CDN guide](https://docs.hippius.com/use/cdn), [WAF](https://docs.hippius.com/use/cdn/firewall): `hippius cdn`, `hippius cdn waf update <zone_id> --mode on --aof-shield block --aof-enum-rate-limit true --yes` |
+| Serve an S3 bucket through a CDN, or filter its requests (`50 GB/mo` Europe egress and the first custom domain free after `$1`; WAF Standard `$5/mo` or Advanced `$20/mo` per zone, both with the Managed AOF Shield) | [CDN guide](https://docs.hippius.com/use/cdn), [WAF](https://docs.hippius.com/use/cdn/firewall): `hippius cdn`, `hippius cdn waf` |
 | Personal files: web, shared drives, desktop sync, phone backup | [Drive web app](https://docs.hippius.com/use/drive/web), [Desktop](https://docs.hippius.com/use/desktop/getting-started), [Mobile](https://docs.hippius.com/use/mobile/getting-started), [llms-drive.txt](https://docs.hippius.com/llms-drive.txt) |
 | Let an agent or a script use Drive, encrypted on the client | `hippius drive install`, then `hippius drive files`: [Drive files](https://docs.hippius.com/cli/agents/drive), [Drive for AI agents](https://docs.hippius.com/use/drive/agents), [hippius-drive-sdk llms.txt](https://raw.githubusercontent.com/thenervelab/hippius-drive-sdk/main/llms.txt) |
 | Screenshots, recording in Chrome or Edge (agents can't capture) | [Browser extension](https://docs.hippius.com/use/browser-extension): connects at drive.hippius.com/connect-extension until the browser closes |
@@ -99,7 +99,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 
 - 1 credit = $1. Topping up adds balance, not storage: subscribe to a plan for that.
 - Rails: USDC on Base over x402 ($1 to $10,000), subnet 75 gamma from a hotkey ($1 = 1.0 gamma), TAO ($1 from a connected wallet, $20 to the manual deposit address), hAlpha ($1), card ($5 min, $5 to $10,000), Bitcoin ($20 to $100,000), on [Billing](https://docs.hippius.com/use/console/billing). The first deposit of $5 or more on any rail gets a `$5 -> $10` 30-day welcome match, once per account and payer. Never send TAO to the Hippius account address: it is not credited. TAO and hAlpha payments are final.
-- Without a browser: `hippius billing top-up --method x402 --amount 1 --yes`, or POST https://api.hippius.com/api/billing/x402/topup/?amount=1 with your API token (gas is covered). Gamma: `btcli gamma spend --netuid 75 --service-hotkey 5G1Qj93Fy22grpiGKq6BEvqqmS2HVRs3jaEdMhq9absQzs6g --amount-gamma 1 -H <hotkey>`, see https://docs.hippius.com/use/pay-with-gamma
+- Without a browser: `hippius billing top-up --method x402 --amount 1 --yes`, or POST https://api.hippius.com/api/billing/x402/topup/?amount=1 with your API token (gas is covered). Gamma: https://docs.hippius.com/use/pay-with-gamma
 - With enough balance, an agent subscribes without a browser: `hippius drive subscription`, `hippius s3 subscription`, `hippius hub subscription`. Don't send a funded agent to card checkout.
 - Object Storage is pay as you go at $6/TiB-mo; plans are optional. Hub Free plan: creating a namespace has a $0 balance requirement.
 - A compute launch needs a balance that covers 24 hours of the account's compute. VMs are billed, running or stopped, until deleted: https://docs.hippius.com/use/compute/billing
@@ -111,7 +111,7 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 |---|---|---|---|---|---|---|
 | After `$1` on any rail (real payment `>= $1` in the last 365 days or real balance `>= $1`; 1 allowance per payer) | `10 GiB` private | `10 GiB` private + `100 GiB` public | `10 h/month` `nano` (first sandbox `preemptible: false` for 30 min, later ones preemptible with a 12 s warning) | `3` zones (`50` at `>= $5` settled) | `1` custom domain + `50 GB/mo` Europe egress | `10 GiB` if OAuth, else a paid plan |
 | OAuth sign-in at `$0` (Google, GitHub, Apple) | `2 GiB` private | `10 GiB` private | `0` | `3` zones | `0` | `10 GiB` |
-| Wallet or hotkey at `$0` | `0` until `$1`: `403 active_account_required` returns `how_to_activate` | `0` | `0` | `0` | `0` | `0` |
+| Wallet or hotkey at `$0` | `0` until `$1`: creates fail: `402`, or `403 active_account_required` with `how_to_activate` | `0` | `0` | `0` | `0` | `0` |
 | Hippius Pro (`$10/mo` all-inclusive) | `100 GiB` | Hub Builder (`75/200 GiB`) | `$5/mo` compute and sandboxes envelope | `1` DNS Pro zone | `1` custom domain + `50 GB/mo` | none |
 
 - One allowance per payer: keyed to the card fingerprint, the sending wallet, or the hotkey. Status: `hippius billing free-tier` or GET /api/billing/free-tier/ on api.hippius.com.
@@ -131,29 +131,34 @@ Add `--read-only` to block every write. The server uses the login that `hippius 
 
 [Virtual machines](https://docs.hippius.com/use/virtual-machines) · [Networking and firewall](https://docs.hippius.com/use/compute/networking) · [Docker on a VM](https://docs.hippius.com/use/compute/docker) · [Resize](https://docs.hippius.com/use/compute/resize) · [VM backups](https://docs.hippius.com/use/compute/vm-backups) · [Failover](https://docs.hippius.com/use/compute/vm-failover) · [Dedicated disks](https://docs.hippius.com/use/compute/dedicated-disks) · [PostgreSQL](https://docs.hippius.com/use/compute/databases) · [Kubernetes](https://docs.hippius.com/use/compute/kubernetes) · [Worker pools](https://docs.hippius.com/use/compute/kubernetes-worker-pools) · [Kubernetes backups](https://docs.hippius.com/use/compute/kubernetes-backups) · [Runners](https://docs.hippius.com/use/compute/runners) · [Troubleshooting](https://docs.hippius.com/use/compute/troubleshooting)
 
-Create a Kubernetes cluster in the console: its key is made in the user's browser. Database credentials are shown once, when the database is created.
+Create a Kubernetes cluster in the console or with `hippius compute kubernetes clusters create --output-file`; keep that key file. Database credentials are shown once, when the database is created.
 
 ## Recipe: pull a model, run it privately, publish the result
 
 ```bash
 # 1. Hub: a namespace ($0 balance requirement) and a scoped push key
 hippius hub namespace create my-org --yes
+mkdir -p ~/.config/hippius
 hippius hub keys create --name agent --role push --secret-file ~/.config/hippius/hub.key --yes
 HF_ENDPOINT=https://hub.hippius.com hf download archive/Qwen3-0.6B --local-dir ./model
 
-# 2. Sandbox: a fresh AMD SEV-SNP VM booted for you (under 18 s cold boot, once), never a pre-booted one
+# 2. Sandbox: a fresh AMD SEV-SNP VM booted for you (boots in 30-75 s)
 hippius sandbox create --flavor nano --persistent --ttl 3600 --yes
-hippius sandbox exec $ID -- python step1.py  # 0.3-0.7 s per command
+hippius sandbox cp step1.py $ID:/workspace/step1.py  # sandbox_id
+hippius sandbox exec $ID -- python3 /workspace/step1.py
 hippius sandbox stop $ID --yes  # keeps the encrypted disk, pauses CPU billing
-hippius sandbox convert-to-vm $ID --yes  # promote to a full Confidential VM
+hippius sandbox convert-to-vm $ID --yes  # promote to a VM
+# Clean up: sandbox delete $ID; vms delete <vm_id>
 
 # 3. S3: credentials and a bucket, then upload
-hippius s3 tokens create --kind master --secret-file ~/.config/hippius/s3.secret --yes
-hippius s3 buckets create my-results --yes
-aws --endpoint-url https://s3.hippius.com s3 cp out/ s3://my-results/ --recursive
+hippius s3 tokens create --kind master --secret-file s3.secret --yes > t.json
+hippius s3 configure --from-token-file t.json --aws-profile hippius && rm s3.secret t.json
+B=my-results-$(date +%s)  # bucket names are global
+hippius s3 buckets create $B --yes
+aws --profile hippius s3 cp out/ s3://$B/ --recursive
 
-# 4. CDN and DNS: serve on <zone>.c.hipcdn.net or your own domain
-hippius cdn zones create --name results-cdn --bucket my-results --public --yes
+# 4. CDN and DNS
+hippius cdn zones create --name results-cdn --bucket $B --public --yes
 hippius dns zones create example.com --yes
 ```
 

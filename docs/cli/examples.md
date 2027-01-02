@@ -6,7 +6,7 @@ slug: /cli/examples
 description: Common jobs with the Hippius command line as copyable snippets. Sign-in, billing, Drive plans, S3 with an AWS profile, Hub keys, VMs, sandboxes, DNS, CDN, Kubernetes, teams, support and automation.
 ---
 
-Each block is one journey, in order. Reads change nothing. A write is shown with `--dry-run` first (sends nothing); run it again with `--yes` to do it. Replace `<...>` with an id or name from an earlier answer.
+Each block is one journey, in order. Reads change nothing. A write shown with `--dry-run` sends nothing; run it again with `--yes` instead to do it. A line that has `--yes` acts at once. Most creates need an activated account: see [Balance](/cli#balance). Replace `<...>` with an id or name from an earlier answer.
 
 They come from [docs/user-journeys.md](https://github.com/thenervelab/hippius-cli/blob/main/docs/user-journeys.md), run against the live API before each release.
 
@@ -53,6 +53,8 @@ hippius drive subscription cancel --dry-run
 
 Create a bucket, a sub token scoped to it, and an AWS CLI profile from that token; the objects themselves move with `aws s3 cp`. A command that issues a secret writes it to a file here: `--secret-file` creates a new file of mode 0600 that holds the secret alone, the JSON on stdout names that file as `secret_file` in place of the secret, and the file is deleted once it has been used. `hippius s3 configure --from-token-file` reads the secret from the file `secret_file` names, a relative path from the current directory, so run both commands from the same directory.
 
+Bucket names are unique across Hippius, so replace `photos` with a name of your own. The last lines need AWS CLI 2.13 or later (or 1.29), which reads the endpoint from the profile.
+
 ```bash
 hippius s3 plans
 hippius s3 subscription get
@@ -75,10 +77,13 @@ hippius s3 buckets delete photos --yes
 
 A Hub key replaces the robot logins of the old registry. The answer names the key's `login` and a `docker_login_command` that reads the secret on stdin. For models, use `hf` with a Hub key: see the [Hub quickstart](/registry) and [CLI and keys](/registry/cli#keys).
 
+A new account has no Hub namespace, and until it does, `hub usage`, `hub repositories list` and `hub keys list` exit 1 `permission`. Create it once. The name is unique across Hippius.
+
 ```bash
 hippius hub plans
 hippius hub subscription get
 hippius hub namespace status
+hippius hub namespace create <namespace> --yes    # once; choose your own name
 hippius hub usage
 hippius hub repositories list
 hippius hub models list --limit 5
@@ -104,6 +109,7 @@ hippius compute feasibility --flavor small
 hippius compute vms list
 hippius compute ssh-keys list --all
 hippius compute public-ip availability
+mkdir -p -m 700 ~/.ssh
 ssh-keygen -q -t ed25519 -N '' -f ~/.ssh/hippius
 hippius compute ssh-keys create --name laptop --public-key-file ~/.ssh/hippius.pub --yes
 hippius compute vms create --flavor small --name web-1 --ssh-key-id <key_id> --dry-run
@@ -161,14 +167,16 @@ hippius cdn zones create --name site --bucket photos --dry-run
 
 ## 10. Private network and Kubernetes
 
-The first `hippius network get` for an account creates its network, so it is confirmed; the kubeconfig needs the key file the console saved when it created the cluster.
+A new account has no private network, and `network peers list` and `network vpcs list` exit 1 `permission` until it does. `hippius network create` makes it, once; the first `hippius network get` does too, so it is confirmed. The kubeconfig needs the cluster's key file: the one the console saved when it created the cluster, or the one `hippius compute kubernetes clusters create --output-file` wrote. `hippius` refuses a key file that other users can read, or one in a directory they can write.
 
 ```bash
-hippius network get --dry-run
+hippius network create --yes             # once
+hippius network get --yes
 hippius network peers list
 hippius network vpcs list
 hippius compute kubernetes clusters list
 hippius compute kubernetes clusters refusals
+chmod 600 ~/hippius-cluster-prod.key
 hippius compute kubernetes clusters kubeconfig <cluster_id> --cluster-key-file ~/hippius-cluster-prod.key --output-file ~/.kube/hippius --dry-run
 ```
 
@@ -193,6 +201,7 @@ hippius account use self
 ```bash
 hippius support tickets list --limit 5
 hippius support tickets get <ticket_id>
+echo 'What happened, and what you expected.' > ~/ticket.txt
 hippius support tickets create --subject 'VM will not start' --body-file ~/ticket.txt --dry-run
 ```
 
@@ -219,5 +228,5 @@ ls -l ~/.hippius/config.toml         # mode 0600, owner only
 hippius auth status                      # a four-character preview, never the token
 hippius account list --debug             # request lines with no header, no token
 hippius auth logout --yes                # revokes the token the browser sign-in issued
-HIPPIUS_TOKEN=<token> hippius account list    # one run, stored nowhere
+HIPPIUS_TOKEN="$CI_TOKEN" hippius account list    # a token from a secret variable, stored nowhere
 ```

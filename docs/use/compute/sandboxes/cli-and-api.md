@@ -18,18 +18,19 @@ Confidential Sandboxes separate the **control plane** (`api.hippius.com` — lif
 Install the Hippius CLI (`0.29+`) using whichever channel fits your workstation, CI workflow, coding agent, or minimal container:
 
 ```bash
-# 1. PyPI native binary wheel (macOS arm64/x86_64 and static musl Linux x86_64/aarch64 — zero Python deps)
-pip install --upgrade hippius
-#    (or isolated: uv tool install hippius / pipx install hippius)
+# 1. Signed installer: works on a fresh Linux or macOS machine. It prints a PATH line if you need one.
+curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
+#    It verifies Sigstore cosign when installed; without cosign it falls back to HTTPS
+#    SHA256SUMS with a stderr warning. Set HIPPIUS_INSTALL_REQUIRE_COSIGN=1 to require Sigstore.
 
-# 2. One-line MCP server setup in Claude Code (also works in Cursor, Claude Desktop, Windsurf & Codex CLI)
+# 2. If you already have uv or pipx: the PyPI wheel (macOS arm64/x86_64, static musl Linux x86_64/aarch64)
+uv tool install hippius
+#    (or: pipx install hippius, or pip install hippius inside a virtualenv. System pip on Ubuntu,
+#    Debian and Homebrew Python refuses with externally-managed-environment.)
+
+# 3. One-line MCP server setup in Claude Code (also works in Cursor, Claude Desktop, Windsurf & Codex CLI)
 claude mcp add hippius -- uvx --from hippius hippius mcp
 #    (or via Node.js 20+: claude mcp add hippius -- npx -y github:thenervelab/hippius-mcp#v0.30.0)
-
-# 3. Release installer (Linux / macOS / CI / minimal agent containers — no root or cosign required)
-#    Verifies Sigstore cosign when installed; falls back to HTTPS SHA256SUMS verification
-#    with a stderr warning when cosign is absent. Set HIPPIUS_INSTALL_REQUIRE_COSIGN=1 to require Sigstore.
-curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh
 
 # 4. Homebrew (macOS and Linux)
 brew trust thenervelab/tap
@@ -149,7 +150,7 @@ hippius sandbox create \
 ```
 
 - `--template`: guest template (`ubuntu-24.04` default, `python-3.12`, or `node-22`).
-- `--flavor`: sandbox size (`nano` `$0.020/hr` · `$0.0000054/sec`, `small` default `$0.039/hr` · `$0.0000108/sec`, `medium` `$0.078/hr` · `$0.0000217/sec`, or `large` `$0.155/hr` · `$0.0000431/sec`). Promo-credit trial accounts can launch `nano` or `small` (`<= 3600s` TTL).
+- `--flavor`: sandbox size (`nano` `$0.020/hr` · `$0.0000054/sec`, `small` default `$0.039/hr` · `$0.0000109/sec`, `medium` `$0.078/hr` · `$0.0000216/sec`, or `large` `$0.155/hr` · `$0.0000429/sec`). Promo-credit trial accounts can launch `nano` or `small` (`<= 3600s` TTL).
 - `--region`: optional two-letter ISO 3166-1 country code (for example `DE` or `FR`).
 - `--ttl`: active runtime window in seconds (`60..86400`, server default `900`; capped at `3600` on promo-trial sandboxes). On `--persistent` sandboxes, reaching `expires_at` auto-pauses (`stop`) the sandbox instead of deleting its VM and disk.
 - `--persistent`: create a persistent sandbox (CLI `0.29+`, Full GA accounts; refused on promo-trial accounts with `403 trial_persistent_restricted`) that supports `hippius sandbox stop` (pausing CPU billing while retaining the encrypted disk) and `hippius sandbox start`.
@@ -160,6 +161,8 @@ hippius sandbox create \
 - `--request-netbird-setup-key`: optional flag for `--direct` mode only — asks the control plane to mint a short-lived (`600s`) one-off client device setup key in `netbird_setup` (`compute` or `account` scope required).
 - `--wait` / `--no-wait`: wait until `status` is `ready` (default) or return immediately after `201 Created` without polling (`--no-wait` conflicts with `--env` and `--wait-timeout`).
 - `--wait-timeout`: client poll deadline in seconds (`1..3600`, default `180`).
+
+The answer can hold a one-time secret. Keep the output out of shared logs.
 
 ### `hippius sandbox list`
 
@@ -215,6 +218,10 @@ hippius sandbox exec <sandbox_id> \
 - `--detach`: launches `CMD` in a detached background process group recorded under `/tmp/.hippius-jobs/<job_id>/` (`0700`) inside the guest and returns `{"job_id": "job_...", "sandbox_id": "...", "pid": 1234, "status": "running"}` immediately (conflicts with `--timeout` and `--receipt-out`).
 - `--receipt-out` *(alias `--receipt-file`)*: writes a mode-`0600` Ed25519-signed `hippius.sandbox-exec-receipt.v1` JSON receipt to a new local path (exclusive create, refuses existing files and symlinks; conflicts with `--detach`).
 - `--owner-key-file` / `--direct`: Ed25519 owner key path and optional direct private-network transport.
+
+`hippius` exits `1` when the command in the sandbox exits non-zero, whatever its code. The command's own code is in the error message and in `error.details.exit_code`, with its `stdout` and `stderr`. A command that runs past `--timeout` is stopped and reported as a `timeout` error.
+
+The `--env-file` must sit in a directory only you can write. On Linux distributions whose new directories are group-writable, run `chmod 700 .` first.
 
 Interrupting a foreground `exec` (Ctrl-C or SIGTERM) does not stop the command: it keeps running in the sandbox until it exits or `--timeout` ends it. Since `hippius` 0.33.0 the CLI says so before it exits: an `unavailable` error with `side_effects: partial`, `sandbox_id` and `timeout_s` in `details`, and a hint to find the command with `hippius sandbox exec <sandbox_id> -- ps -eo pid,etime,args` and stop it with `hippius sandbox exec <sandbox_id> -- kill <pid>`. Older versions exit silently.
 
@@ -291,7 +298,6 @@ Copy regular files up to **`512 MiB`** in either direction between your local ma
 ```bash
 # Upload a local file (up to 512 MiB, streamed in 12 MiB chunks over a single verified RA-TLS pin)
 hippius sandbox cp ./dataset.parquet sbx_0123456789abcdef01234567:/workspace/dataset.parquet \
-  [--mode <0000..7777>] \
   [--owner-key-file <PATH>] \
   [--direct]
 
@@ -300,6 +306,8 @@ hippius sandbox cp sbx_0123456789abcdef01234567:/workspace/model.bin ./model.bin
   [--owner-key-file <PATH>] \
   [--direct]
 ```
+
+`--mode` doesn't work in `hippius` 0.33.0: the upload is refused with `invalid files/write JSON body`. Upload without it, then `hippius sandbox exec <sandbox_id> -- chmod 755 /workspace/<file>`.
 
 <Unordered>
   <li><strong>Single-attestation <code>12 MiB</code> streaming chunks:</strong> <code>hippius</code> verifies the AMD SEV-SNP <code>ARK -&gt; ASK -&gt; VCEK</code> chain and pins <code>ratls_spki_sha256</code> once at the start of <code>cp</code>, reusing the verified endpoint across all <code>12 MiB</code> upload or download chunks up to <code>512 MiB</code>.</li>
@@ -339,8 +347,11 @@ Resume a `paused` persistent sandbox via `POST /api/compute/sandboxes/<sandbox_i
 hippius sandbox start <sandbox_id> \
   [--wait | --no-wait] \
   [--wait-timeout <1..3600>] \
+  --request-timeout 180 \
   --yes
 ```
+
+A resume can take longer than the default 30-second request timeout (`--request-timeout`). `start` then exits with a `timeout` error, but the sandbox keeps resuming: check `hippius sandbox get <sandbox_id>` before you retry.
 
 ### `hippius sandbox extend`
 
@@ -411,6 +422,8 @@ hippius compute vms ssh <vm_id> \
   [-- <REMOTE_CMD> ...]
 ```
 
+A generated key is saved on your account. After you delete the VM, remove it with `hippius compute ssh-keys delete <key_id> --yes` (`hippius compute ssh-keys list` shows the id).
+
 `hippius compute vms ssh <vm_id>` invokes your system `ssh` client with `-o ProxyCommand="<hippius> compute vms ssh-proxy <vm_id>"` (minting a single-use 60-second HMAC-signed ticket from `POST /api/compute/vms/<vm_id>/ssh-ticket/` without exposing any token in `argv`), defaults to `ubuntu` and `~/.config/hippius/vm_ssh/id_ed25519` (`0600`) when present, and pins the VM's SSH host key (`host_key_fingerprint` or mode-`0600` `~/.config/hippius/vm_ssh/known_hosts`).
 
 ### `hippius sandbox delete`
@@ -420,6 +433,8 @@ Immediately terminate the sandbox VM via the control plane, stop per-second bill
 ```bash
 hippius sandbox delete <sandbox_id> [--idempotency-key <KEY>] --yes
 ```
+
+The delete can take longer than the 30-second default timeout. If it times out, run it again with `--request-timeout 180`, then check the status with `hippius sandbox list`.
 
 ---
 
@@ -447,27 +462,27 @@ All lifecycle endpoints live under `https://api.hippius.com/api/compute/sandboxe
     "vcpus": 1,
     "memory_mb": 4096,
     "disk_gb": 6,
-    "hourly_usd": "0.039000",
-    "per_second_usd": "0.000010833",
-    "unit_price_base_units_per_hour": "39000000000000000"
+    "hourly_usd": "0.039178",
+    "per_second_usd": "0.000010883",
+    "unit_price_base_units_per_hour": "39178082191780821"
   },
   {
     "flavor": "medium",
     "vcpus": 2,
     "memory_mb": 8192,
     "disk_gb": 8,
-    "hourly_usd": "0.078000",
-    "per_second_usd": "0.000021667",
-    "unit_price_base_units_per_hour": "78000000000000000"
+    "hourly_usd": "0.077808",
+    "per_second_usd": "0.000021613",
+    "unit_price_base_units_per_hour": "77808219178082191"
   },
   {
     "flavor": "large",
     "vcpus": 4,
     "memory_mb": 16384,
     "disk_gb": 8,
-    "hourly_usd": "0.155000",
-    "per_second_usd": "0.000043056",
-    "unit_price_base_units_per_hour": "155000000000000000"
+    "hourly_usd": "0.154521",
+    "per_second_usd": "0.000042922",
+    "unit_price_base_units_per_hour": "154520547945205479"
   }
 ]
 ```
@@ -555,7 +570,7 @@ Both `POST /api/compute/sandboxes/` and `DELETE /api/compute/sandboxes/<id>/` ac
     "ratls_spki_sha256": "e3b0...64_hex_chars..."
   },
   "billed_seconds": 60,
-  "estimated_cost": "0.000650",
+  "estimated_cost": "0.000653",
   "error": "",
   "refusal": {},
   "netbird_setup": {

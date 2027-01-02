@@ -6,7 +6,7 @@ slug: /cli
 description: Install hippius, the Hippius command line for coding agents and people, sign in once, and manage accounts, billing, S3, Hub, compute, sandboxes, DNS and CDN from a terminal.
 ---
 
-`hippius` is the Hippius command line, for people and coding agents. It drives everything the console manages: accounts, projects and teams, billing and plans, Object Storage buckets and tokens, Hub, VMs, Confidential Sandboxes and App Engine apps, Kubernetes, PostgreSQL, GitHub Actions runners, DNS, CDN and WAF, the private network, and support.
+`hippius` is the Hippius command line, for people and coding agents. It drives everything the console manages: accounts, projects and teams, billing and plans, Object Storage buckets and tokens, Hub, VMs, Confidential Sandboxes and App Engine apps, Kubernetes, PostgreSQL, GitHub Actions runners, DNS, CDN and WAF, the private network, Hermes agent instances, and support.
 
 It doesn't move your stored files itself. Use an S3 client for objects and `hf` or `docker` for the [Hub](/registry). Drive files go through the Drive extension, `hippius-drive`, which `hippius drive install` adds (see [Drive files](#drive-files)), or the Drive apps. The exceptions are sandbox files, exported VM backups and support attachments. Source: [github.com/thenervelab/hippius-cli](https://github.com/thenervelab/hippius-cli).
 
@@ -34,6 +34,7 @@ Version 0.29.0 and later install the command as `hippius`; 0.28.0 and earlier na
 
 - **The installer** checks the release's SHA-256 hash, and its Sigstore signature when `cosign` 3.0 or later is installed. Set `HIPPIUS_INSTALL_REQUIRE_COSIGN=1` to refuse an install whose signature can't be checked, and `HIPPIUS_INSTALL_DIR` to install somewhere else.
 - **Homebrew** 6.0.0 and later wants a third-party tap to be trusted before you use its formulas by their short names, as in `brew upgrade hippius`. An older version may answer `Unknown command: brew trust`, which is harmless.
+- **pip:** on Debian and Ubuntu 23.04 or later, `pip install` outside a virtual environment stops with `externally-managed-environment`. Use `uv tool install hippius`, `pipx install hippius`, or the installer.
 - **PyPI:** `hippius` 0.2.x was an older Python SDK. `--upgrade` replaces it. If `hippius --help` doesn't list `compute` and `sandbox`, the old one is still first on your `PATH`.
 
 Check it with `hippius version`.
@@ -66,8 +67,14 @@ hippius s3 buckets create photos --dry-run
 
 - `--dry-run` shows the requests and sends nothing.
 - A command that spends, deletes, revokes, rotates or cancels asks first, and needs `--yes` outside a terminal.
-- A command that issues a secret needs `--secret-file` (`--credentials-dir` for a database), which writes it to a new private file, or `--reveal`, which prints it.
+- A command that issues a secret needs `--secret-file` (`--credentials-dir` for a database), which writes it to a new private file, or `--reveal`, which prints it. `sandbox create` output can also hold a one-time secret, so keep it out of shared logs.
 - Every `--help` ends with examples.
+
+## Balance
+
+Signing in and reading cost nothing. On a new wallet-only account with no payment, most creates are refused: a bucket, a VM, a sandbox or a DNS record. Activate the account with a payment of `$1` or more (`$5` minimum by card). `hippius billing top-up --method card --amount 5 --yes` prints a checkout link, and nothing is paid until a person pays there. `--method x402 --amount 1` prints a payment request: a wallet that holds USDC on Base signs it, and `--payment-signature-file` sends the signature. See [Billing](/use/console/billing) for the other methods. A VM also needs a balance that covers 24 hours: see [compute billing](/use/compute/billing).
+
+`hippius billing free-tier` shows where the account stands. A refused create exits 1, with the code `payment_required`, or `permission` with `details.code` `active_account_required`. `details.how_to_activate` lists the amounts and payment methods.
 
 ## Drive files
 
@@ -91,7 +98,7 @@ hippius drive files upload report.pdf work/report.pdf
 ```
 
 - **The token:** `--extension drive` stores it in the extension's own slot of the profile, and `hippius` hands the extension only that one.
-- **The keys:** `key import` runs only at a terminal. It asks for the recovery phrase, keeps one key per drive you name, and never stores the phrase. Pass `--owner` with the account address the drives belong to: `hippius` 0.31.0 does not pass the signed-in account to the extension yet.
+- **The keys:** `key import` runs only at a terminal. It asks for the recovery phrase, keeps one key per drive you name, and never stores the phrase. Pass `--owner` with the account address the drives belong to: `hippius` 0.33.0 does not pass the signed-in account to the extension yet.
 - **The commands:** `files list|get|search|upload|download|move|delete|create` and `key import|list|status|delete`. [Drive files for agents](/cli/agents/drive) covers the rest.
 
 ## Next

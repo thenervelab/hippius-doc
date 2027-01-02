@@ -104,9 +104,13 @@ Automate the boilerplate rewrite and verify grammar v1 locally before launching:
 
 ```bash
 # Deterministic rewrite of a standard compose file (pins public tags to linux/amd64 digests)
+# (--output-file must not exist yet)
 hippius compute app-engine fix \
   --compose-file docker-compose.yaml \
   --output-file hippius-compose.yaml
+
+# fix lists what it can't rewrite under "unresolved": here the ${UPSTREAM_API_KEY} variable and
+# the dstack.sock bind mount. Edit hippius-compose.yaml as in the "after" file above, then:
 
 # Validate every YAML and grammar v1 rule without launching anything
 hippius compute app-engine validate --compose-file hippius-compose.yaml
@@ -348,21 +352,29 @@ If you previously built a custom Unified Kernel Image (`EFI/BOOT/BOOTX64.EFI`) o
 
 ### 1. Prepare your Ed25519 owner key and `secrets.json`
 
-Generate an Ed25519 owner keypair (paste the printed `ed25519:<64 hex>` public key into `x-hippius.owner_keys` in `hippius-compose.yaml`) and create a mode-`0600` `secrets.json` file (`APP_MASTER_SEED` is 64 lowercase hex characters decoding to 32 non-zero bytes):
+Run these in a directory only you can write (`chmod 700 .`), or `hippius` refuses the files. Generate an Ed25519 owner keypair (paste the printed `ed25519:<64 hex>` public key into `x-hippius.owner_keys` in `hippius-compose.yaml`) and create a mode-`0600` `secrets.json` file (`APP_MASTER_SEED` is 64 lowercase hex characters decoding to 32 non-zero bytes):
+
+Run this once. It refuses to run again, because new keys would replace the ones your app's data depends on.
 
 ```bash
+if [ -e owner.pem ] || [ -e secrets.json ]; then
+  echo 'owner.pem or secrets.json already exists; keeping them'
+else
+(
+umask 077
 openssl genpkey -algorithm ed25519 -out owner.pem
 chmod 600 owner.pem
 openssl pkey -in owner.pem -pubout -outform DER | tail -c 32 | xxd -p -c 32 | sed 's/^/ed25519:/'
 
-umask 077
-cat <<'EOF' > secrets.json
+# Then set UPSTREAM_API_KEY in an editor: typed inside this heredoc, a `$`, backtick or `\` would change it.
+cat <<EOF > secrets.json
 {
-  "APP_MASTER_SEED": "11223344556677889900aabbccddeeff11223344556677889900aabbccddeeff",
+  "APP_MASTER_SEED": "$(openssl rand -hex 32)",
   "UPSTREAM_API_KEY": "replace-with-your-secret"
 }
 EOF
-chmod 600 secrets.json
+)
+fi
 ```
 
 ### 2. Launch the app and push secrets over attested RA-TLS
@@ -432,6 +444,8 @@ hippius compute app-engine apps update <vm_id> \
   --compose-file hippius-compose-v2.yaml \
   --yes
 ```
+
+`hippius` 0.33.0 can report `the API hashed other bytes than <file>` for an update that was accepted: check `apps get` before retrying. Keep `APP_MASTER_SEED` safe and send the same value again, or the derived keys change.
 
 If `secrets_persistence` is `"memory"` (or whenever the compose hash changes under `"sealed"`), run `hippius compute app-engine apps push-secrets <vm_id> ...` once the relaunched VM reaches `awaiting-secrets`.
 

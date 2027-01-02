@@ -15,7 +15,7 @@ VM backups take encrypted copies of a VM's disk on a schedule, so you can put th
 ## How VM backups work
 
 <Unordered>
-  <li><strong>The first backup is a full copy</strong> of the disk, taken while the VM runs. It can take several minutes. Later backups copy only what changed.</li>
+  <li><strong>The first backup is a full copy</strong> of the disk, taken while the VM runs. It took a little over 20 minutes for a 40 GB disk when tested. Later backups copy only what changed, and take much less.</li>
   <li><strong>The interval is how much data you can expect to lose.</strong> With a 1-hour interval and backups that succeed, a restore loses at most about the last hour of changes. If backups are failing or out of date, the latest restore point is older: watch the panel's state.</li>
   <li><strong>Backups are crash-consistent</strong>: like pulling the power cord at that moment. Databases and journaled file systems recover from that, but an application in the middle of writing a file may need to repair it.</li>
   <li><strong>Backups are kept 7 days.</strong> You can't change this.</li>
@@ -38,6 +38,24 @@ Every reboot, including a stop and start, starts a new chain: a new full backup 
 </Ordered>
 
 You can change the interval the same way later. Backups are available for VMs launched from one of the standard images.
+
+## From the command line
+
+See [From the command line](/use/virtual-machines#from-the-command-line) to install and sign in to `hippius`.
+
+```bash
+hippius compute backups options                   # intervals, price per GB-month, regions with automatic failover
+hippius compute backups policy update VM_ID --interval 3600 --yes   # turn on, or change the interval
+hippius compute backups policy get VM_ID          # state, latest restore point, stored_bytes
+hippius compute backups list VM_ID                # restore points: run_id, restorable, class
+hippius compute backups restore VM_ID --run-id RUN_ID --yes
+hippius compute backups restore-status VM_ID      # until status is done, failed or reverted
+hippius compute backups policy delete VM_ID --yes # turn backups off
+```
+
+`--interval` is in seconds: `900`, `3600`, `21600` or `86400`. `vms create --backup-interval` turns backups on at launch.
+
+In `policy get`, `state` is `pending` while the first backup runs, `ok` when up to date, `stale` when out of date and `disabled` when off. In `backups list`, restore only a point with `restorable: true`. A point of class `rollback` is from before the last reboot and also needs `--accept-rollback`.
 
 ## Check your backups
 
@@ -76,6 +94,10 @@ What happens next:
 The disk goes back to the moment the backup started, the time shown as **Taken**. Like every backup, it is crash-consistent. Copy anything newer that you need off the VM before you restore.
 :::
 
+When tested with a 40 GB disk, the download took about 8 minutes, and the VM was then down for about 4 minutes.
+
+A restore reboots the VM. So the restore points you had before it become **Earlier boot** points, and the state shows **Out of date** until the next backup completes.
+
 Your current disk is kept until the restored VM is running. If the restore fails before then, the VM is left as it was, and the panel says **Restore failed — your VM was left unchanged**. If it says **Restore failed — contact support**, [contact support](/use/console/support).
 
 Only one restore can run on a VM at a time, and you can't restore while the VM is being resized.
@@ -90,11 +112,11 @@ For independent disaster recovery — especially on [Sealed VMs (`--sealed`)](/u
 
 ## Failover
 
-If the server running your VM dies, the VM can be restarted on another server in the same region from its newest backup of the current boot, manually by support or automatically if you turn on **Automatic failover** when you create the VM, or later **Automatically restart on another server if this server goes down** in the **Backups** panel. Automatic failover is offered in France only for now, and no failover ever moves a VM to another region. Data written after that backup is lost, and a VM without backups can't be failed over. See [VM failover and high availability](/use/compute/vm-failover).
+If the server running your VM dies, the VM can be restarted on another server in the same region from its newest backup of the current boot, manually by support or automatically if you turn on **Automatic failover** when you create the VM, or later **Automatically restart on another server if this server goes down** in the **Backups** panel. Automatic failover is offered in France and the Netherlands today, and no failover ever moves a VM to another region. Data written after that backup is lost, and a VM without backups can't be failed over. See [VM failover and high availability](/use/compute/vm-failover).
 
 ## Turn off backups
 
-Turn off **Scheduled backups** and confirm with **Turn off**. No new backups are taken. The existing ones are kept for 7 days, then deleted. This also turns off [automatic failover](/use/compute/vm-failover#turn-on-automatic-failover-on-an-existing-vm), and turning backups back on doesn't turn it back on.
+Turn off **Scheduled backups** and confirm with **Turn off**, or run `hippius compute backups policy delete VM_ID --yes`. No new backups are taken. The existing ones are kept for 7 days, then deleted. This also turns off [automatic failover](/use/compute/vm-failover#turn-on-automatic-failover-on-an-existing-vm), and turning backups back on doesn't turn it back on.
 
 ## What backups cost
 
@@ -109,6 +131,8 @@ Backup storage costs **$6 per TB-month**, billed on what your backups store, eve
 Storage is measured every few minutes and billed by the hour. The current price is always in the [live price list](https://console.hippius.com/dashboard/billing/compute#prices), and the **Backups** panel shows it too.
 
 Backups that are kept after you turn them off are billed until they are deleted. When you create a VM with backups, the [24-hour balance requirement](/use/compute/billing#the-24-hour-balance-requirement) counts one full copy of its disk.
+
+**Deleting the VM deletes its backups too**, so copy anything you need off the VM first. In testing, the backups could not be listed after the delete, and their storage stopped being billed within about 10 minutes.
 
 ## Why turning on backups can be refused
 

@@ -102,6 +102,8 @@ Two checks run every time you launch something. You see both in the create form 
 
 Monthly figures are estimates over 730 hours. Prices can change: the **Prices** section of <a href="https://console.hippius.com/dashboard/billing/compute#prices">Compute Usage</a> is always current, and every create form shows the hourly and monthly price before you launch.
 
+From the command line, `hippius compute public-prices` lists the prices (no sign-in), `hippius compute quota` your limits, and `hippius billing summary` what is being billed now. [Virtual machines](/use/virtual-machines#from-the-command-line) shows how to install it.
+
 The details, including examples and what happens if your balance runs out, are in [Billing and quotas](/use/compute/billing).
 
 **Working as a team.** You can invite people to run compute in your account, each with their own access per product. What they run is billed to your account. See [Shared accounts](/use/console/team).

@@ -43,6 +43,38 @@ Dedicated disks are chosen when you [create the VM](/use/virtual-machines#create
 
 The VM's page then marks it **Pinned to host**, and lists each disk with its slot, size, tier and state.
 
+### From the command line
+
+See [From the command line](/use/virtual-machines#from-the-command-line) to install and sign in to `hippius`.
+
+```bash
+hippius compute regions                      # free dedicated disks, by region, tier and size
+hippius compute vms create --flavor small --name db-1 --image ubuntu --region FR \
+  --ssh-public-key-file ~/.ssh/id_ed25519.pub --dedicated-disk 1000:nvme --dry-run
+# Check the sizes free (see below), then run it again with --yes instead of --dry-run
+```
+
+`--dedicated-disk SIZE:TIER` is the least size in GiB and the tier. Repeat it for more disks, all of the same size and tier. It can't be combined with `--backup-interval`. Passing it accepts the pinned-VM terms [below](#a-vm-with-dedicated-disks-is-pinned).
+
+Check the sizes free before you launch: you are billed for the disk you get. For example, asking for `1000:nvme` where only 3,500 GiB disks are free gives a 3,500 GiB disk, at about $27 a month.
+
+## Use the disk
+
+The disk is already encrypted and open inside the VM, but it has no file system. The first one is `/dev/mapper/hippius-x0`. `hippius compute vms get VM_ID` lists each disk's slot under `dedicated_disks`. To format it and mount it at every boot:
+
+:::danger `mkfs` erases the disk
+Run it only on a new disk.
+:::
+
+```bash
+sudo mkfs.ext4 /dev/mapper/hippius-x0
+sudo mkdir -p /mnt/data
+sudo mount /dev/mapper/hippius-x0 /mnt/data
+echo '/dev/mapper/hippius-x0 /mnt/data ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab
+```
+
+The mount comes back after a reboot.
+
 ## A VM with dedicated disks is pinned
 
 Your VM stays on the server that holds its disks:

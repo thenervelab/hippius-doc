@@ -32,7 +32,7 @@ Same values as the [Object Storage Quickstart](/use/quickstart#connection-detail
 | `DeleteBucket` | ✅ Supported | Must be empty |
 | `HeadBucket` | ✅ Supported | |
 | `ListBuckets` | ✅ Supported | |
-| `GetBucketLocation` | ✅ Supported | Returns `us-east-1`. Clients still sign with region `decentralized` |
+| `GetBucketLocation` | ✅ Supported | Returns an empty `LocationConstraint`, which in S3 means `us-east-1`. Clients still sign with region `decentralized` |
 | `PutBucketAcl` | ✅ Supported | `private`, `public-read`, `public-read-write`, `authenticated-read`. Needs ACLs enabled (Object Ownership not `BucketOwnerEnforced`). A public ACL needs `BlockPublicAcls` off (else `403`) and `IgnorePublicAcls` off (else ignored) |
 | `GetBucketAcl` | ✅ Supported | |
 | `PutBucketPolicy` | ✅ Supported | AWS policy language, up to 20 KB. A public policy needs `BlockPublicPolicy` off (else `403 AccessDenied`) and `RestrictPublicBuckets` off (else anonymous reads are refused) |
@@ -48,16 +48,20 @@ Same values as the [Object Storage Quickstart](/use/quickstart#connection-detail
 | `PutBucketTagging` | ✅ Supported | |
 | `GetBucketTagging` | ✅ Supported | |
 | `DeleteBucketTagging` | ✅ Supported | |
-| `PutBucketLifecycleConfiguration` | ⚠️ Accepted, not applied | The configuration is acknowledged but not stored. No objects expire |
-| `GetBucketLifecycleConfiguration` | ⚠️ Partial | Always `404 NoSuchLifecycleConfiguration` |
-| `PutBucketVersioning` | ⚠️ Partial | `Enabled` only — `Suspended` returns 501 |
+| `PutBucketLifecycleConfiguration` | ✅ Supported | Expiration rules are applied by a background job, so deletion is not immediate. There is one storage class, so transitions move nothing |
+| `GetBucketLifecycleConfiguration` | ✅ Supported | |
+| `DeleteBucketLifecycle` | ✅ Supported | |
+| `PutBucketVersioning` | ✅ Supported | `Enabled` and `Suspended` |
 | `GetBucketVersioning` | ✅ Supported | Omits `Status` when versioning was never enabled |
 | `PutObjectLockConfiguration` | ✅ Supported | Bucket default retention, `Days` or `Years`. Requires versioning — see [Object Lock](/storage/s3/object-lock) |
 | `GetObjectLockConfiguration` | ✅ Supported | `404 ObjectLockConfigurationNotFoundError` when unset |
 | `PutBucketCors` | ✅ Supported | Per bucket. Enforced on CORS preflight requests. A preflight gets 403 until the bucket has CORS rules |
-| `PutBucketNotificationConfiguration` | ❌ Not supported | |
-| `PutBucketReplication` | ❌ Not supported | Data is replicated by the network automatically |
-| `PutBucketLogging` | ❌ Not supported | |
+| `GetBucketCors`, `DeleteBucketCors` | ✅ Supported | |
+| `PutBucketEncryption`, `GetBucketEncryption` | ✅ Supported | Objects are encrypted at rest (`AES256`) without any setting |
+| `PutBucketNotificationConfiguration` | ⚠️ Partial | AWS SNS, SQS and Lambda destinations are refused with `400 InvalidArgument`. Event delivery is not covered by these docs |
+| `PutBucketReplication` | ⚠️ Not covered | Needs versioning and a replication role. Data is replicated by the network without it |
+| `PutBucketLogging`, `GetBucketLogging` | ⚠️ Partial | The configuration is stored. Log delivery is not covered by these docs |
+| `PutBucketWebsite` | ❌ Not supported | `501 NotImplemented` |
 
 ## Object Operations
 
@@ -69,6 +73,7 @@ Same values as the [Object Storage Quickstart](/use/quickstart#connection-detail
 | `DeleteObject` | ✅ Supported | |
 | `DeleteObjects` | ✅ Supported | Bulk delete |
 | `CopyObject` | ✅ Supported | |
+| `GetObjectAttributes` | ✅ Supported | |
 | `ListObjectsV2` | ✅ Supported | Pagination, prefix, delimiter |
 | `ListObjects` | ✅ Supported | V1 — prefer `ListObjectsV2` |
 | `PutObjectAcl` | ✅ Supported | Per-object ACLs. Same prerequisites as `PutBucketAcl` |
@@ -82,7 +87,7 @@ Same values as the [Object Storage Quickstart](/use/quickstart#connection-detail
 | `PutObjectLegalHold` | ✅ Supported | Indefinite lock, independent of retention |
 | `GetObjectLegalHold` | ✅ Supported | |
 | `SelectObjectContent` | ❌ Not supported | S3 Select |
-| `PostObject` | ❌ Not supported | Browser form uploads — use a presigned `PutObject` |
+| `PostObject` | ✅ Supported | Browser form uploads with a presigned POST policy |
 
 ## Versioning and Object Lock
 
@@ -90,14 +95,15 @@ Both are supported. Object Lock gives you write-once-read-many (WORM) retention 
 
 | Capability | Status | Notes |
 |------------|--------|-------|
-| Bucket versioning | ✅ Supported | `Enabled` only; `Suspended` returns 501 |
+| Bucket versioning | ✅ Supported | `Enabled` and `Suspended`. A bucket with Object Lock cannot be suspended |
 | Object Lock — `GOVERNANCE` | ✅ Supported | Bucket owner can bypass with an explicit header |
 | Object Lock — `COMPLIANCE` | ✅ Supported | Cannot be shortened, cleared, or bypassed by anyone |
 | Legal holds | ✅ Supported | Indefinite; independent of retention |
 | Bucket default retention | ✅ Supported | `Days` or `Years`; applies to PUT, multipart and copy |
 | Enable Object Lock on an existing bucket | ✅ Supported | Requires versioning first; no `x-amz-bucket-object-lock-token` needed |
-| Lock headers on `CompleteMultipartUpload` | ❌ Not supported | Set them on `CreateMultipartUpload` instead |
-| Lock headers on `GetObject` responses | ❌ Not supported | Use `HeadObject` |
+| Lock headers on `CompleteMultipartUpload` | ❌ Not supported | Ignored without an error. Set them on `CreateMultipartUpload` instead |
+| Lock headers on `GetObject` responses | ✅ Supported | Also on `HeadObject` |
+| Lock fields in a `POST Object` form | ❌ Not supported | Ignored without an error. Use a presigned `PutObject` |
 | S3 Batch Operations | ❌ Not supported | Apply locks per object |
 | Replicating lock state | ❌ Not supported | Set the lock on the destination |
 
@@ -130,11 +136,11 @@ Hippius Object Storage is S3-compatible but not a clone of any other provider. H
 <Unordered>
   <li><strong>Path-style only.</strong> Virtual-hosted style (<code>bucket.s3.hippius.com</code>) is not supported. Always use <code>forcePathStyle: true</code> or <code>addressing_style: "path"</code>.</li>
   <li><strong>Single region.</strong> There's no multi-region setup. The region is always <code>decentralized</code>.</li>
-  <li><strong>Versioning cannot be suspended.</strong> You can enable it, but <code>Suspended</code> returns 501. Enable it deliberately. Standard S3 does not allow suspending versioning on a bucket with Object Lock either.</li>
+  <li><strong>HTML is sandboxed.</strong> HTML and SVG objects are served with <code>Content-Security-Policy: sandbox</code>, so their scripts do not run. There is no static website mode (index or error documents).</li>
   <li><strong>Object Lock bypass is owner-only.</strong> Standard S3 gates <code>BypassGovernanceRetention</code> on IAM; Hippius has no IAM, so the bucket owner is the only identity that can bypass a GOVERNANCE retention.</li>
   <li><strong>No S3 Select.</strong> You can't query inside objects. Download the object and process it locally.</li>
-  <li><strong>No event notifications.</strong> There's no equivalent of S3 Event Notifications.</li>
-  <li><strong>Lifecycle rules do nothing yet.</strong> The configuration is accepted so that clients don't fail, but no object is expired or transitioned.</li>
+  <li><strong>No SNS, SQS or Lambda events.</strong> Those notification destinations are refused.</li>
+  <li><strong>One storage class.</strong> Lifecycle rules can expire objects, but there is nothing to transition them to.</li>
   <li><strong>New buckets block public access.</strong> As on AWS, a new bucket has Block Public Access on and ACLs disabled, so a public policy returns <code>403 AccessDenied</code> and an ACL returns <code>400 AccessControlListNotSupported</code> until you change those settings. See <a href="/storage/s3/advanced#make-a-bucket-or-object-public">Make a bucket or object public</a>.</li>
   <li><strong>Replication is automatic.</strong> The Hippius network handles data replication across miners. You don't need to configure cross-region replication.</li>
 </Unordered>

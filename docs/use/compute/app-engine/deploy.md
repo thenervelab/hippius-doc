@@ -38,6 +38,8 @@ The app engine accepts a strict subset of the compose format, called grammar v1.
 
 The [compose rules reference](/use/compute/app-engine/compose-rules) lists every rule.
 
+If `validate` answers `403` with no error code, the request was refused before the compose was checked. Simplify the shell lines in `command` and try again, or contact support.
+
 ### The `x-hippius` block
 
 `x-hippius` is part of the file, so it is measured with the rest: a verifier sees it too. Check which optional capabilities (`tls`, `tls_alpn`, `guest_socket`, `owner_secrets`) are active on your account and guest release with `hippius compute app-engine get` (`GET /api/compute/app-engine/info/`).
@@ -170,7 +172,9 @@ hippius compute app-engine apps create \
   --yes
 ```
 
-The app appears as **Launching** while the VM boots. For `secrets_source: "bundle"`, the containers start once the runner has pulled the images; for `secrets_source: "owner"`, the runner pauses at `awaiting-secrets` until you run `hippius compute app-engine apps push-secrets`. Watch the [app runtime](#deployment-status-and-runtime-status) for that.
+`secrets.json` for bundle secrets is a JSON object of name to value, such as `{"DB_PASSWORD": "..."}`. It must be mode `0600` in a directory only you can write (`chmod 700 .`).
+
+The command's answer holds the app's `vm_id` (`hippius compute app-engine apps list` shows it too). The app appears as **Launching** while the VM boots; in a December 2026 test it was `running` after about 3 minutes. For `secrets_source: "bundle"`, the containers start once the runner has pulled the images; for `secrets_source: "owner"`, the runner pauses at `awaiting-secrets` until you run `hippius compute app-engine apps push-secrets`. Watch the [app runtime](#deployment-status-and-runtime-status) for that.
 
 ## Secrets
 
@@ -219,6 +223,7 @@ x-hippius:
 </Unordered>
 
 ```bash
+chmod 700 .                        # hippius refuses these files in a directory others can write
 chmod 600 owner.pem secrets.json
 hippius compute app-engine apps push-secrets <vm_id> \
   --compose-file docker-compose.yaml \
@@ -348,6 +353,8 @@ So **applied is not running**. A revision can be applied while the runner report
 | `disk-full` | The VM's data disk or runner tmpfs is full (`runner-io` for another local I/O error). |
 | `compose-invalid:<rule>` | The runner refused the file. See the [rules reference](/use/compute/app-engine/compose-rules). |
 
+While the runner is in `awaiting-secrets`, the app's own ports are closed, so `apps verify` on an app with `x-hippius.tls` fails to connect. Push the secrets first; `hippius compute app-engine verify --url tls://<public_ip>:9443 ...` reports `launched` in the meantime.
+
 The runtime panel is labelled *As reported by the VM, not verified by Hippius*, and is cached for 15 seconds. For a verified answer, [verify the app](/use/compute/app-engine/verify).
 
 ## Updates and lineage
@@ -357,6 +364,8 @@ The runtime panel is labelled *As reported by the VM, not verified by Hippius*, 
 Open the app's **Compose** tab, paste or upload the new file, change secrets if needed, and click <BgStyledText>Update and relaunch</BgStyledText> (`hippius compute app-engine apps update <vm_id> --compose-file docker-compose.yaml --yes` or `PUT /api/compute/app-engine/apps/<vm_id>/compose/`).
 
 The compose update is the only way to change what a running app runs. App VMs are sealed: there is no SSH, terminal or other route into the VM to edit the compose or the containers.
+
+`hippius` 0.33.0 can exit `1` with `the API hashed other bytes than <file>` although the update was accepted. Check `hippius compute app-engine apps get <vm_id>`: the new revision shows in `pending_revision`, then in `revision` once applied.
 
 An update is a **relaunch**: the VM stops, then starts with the new compose. Volumes are kept, and the measurement changes. Expect downtime of about a reboot plus the image pulls. The app must be running and powered on to be updated, and only one update or upgrade runs at a time.
 
@@ -427,6 +436,16 @@ In the console, open the app's **Overview** and check the **Guest components** p
 </Unordered>
 
 Volumes and the VM's private-network identity are preserved across a guest component upgrade. If the app uses `x-hippius.secrets_source: "owner"`, push secrets again with `hippius compute app-engine apps push-secrets` after the upgrade changes the launch measurement.
+
+## Delete an app
+
+An app is billed like a VM plus its public IPv4 until you delete it. Deleting destroys the VM and its volumes, and releases the address:
+
+```
+
+This can't be undone.bash
+hippius compute vms delete <vm_id> --yes
+```
 
 ## Backups and automatic failover
 

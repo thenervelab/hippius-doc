@@ -103,7 +103,7 @@ These are optional. Each one is added to the price in the summary.
 
 <Unordered>
   <li><strong>Automatic backups</strong>: encrypted copies of the disk, kept 7 days, taken at the interval you choose. They turn on once the VM is running. Without backups, the VM can't be restored, or <a href="/use/compute/vm-failover">restarted on another server</a> if its server fails. See <a href="/use/compute/vm-backups">VM backups</a>.</li>
-  <li><strong>Automatic failover</strong>: shown under the backups once they are on, in a region where it is offered (France for now). If the VM's server fails, the VM restarts on another server from its latest backup, so you can lose up to one backup interval of data, more if backups were failing. It is active after the first full backup. See <a href="/use/compute/vm-failover#turn-on-automatic-failover-at-creation">Turn on automatic failover at creation</a>.</li>
+  <li><strong>Automatic failover</strong>: shown under the backups once they are on, in a region where it is offered (France and the Netherlands today). If the VM's server fails, the VM restarts on another server from its latest backup, so you can lose up to one backup interval of data, more if backups were failing. It is active after the first full backup. See <a href="/use/compute/vm-failover#turn-on-automatic-failover-at-creation">Turn on automatic failover at creation</a>.</li>
   <li><strong>Public IPv4</strong>: a dedicated public address for this VM. Inbound traffic is blocked unless a firewall rule allows it. It is off by default.</li>
   <li><strong>Open SSH (port 22) to the internet</strong>: shown once you tick Public IPv4, and on by default. It creates a firewall rule named <code>SSH (opened at launch)</code> that lets anyone reach port 22. Ping (ICMP) is always allowed. You can restrict or delete that rule later; see <a href="/use/compute/networking#restrict-ssh-to-your-own-address">Restrict SSH to your own address</a>.</li>
   <li><strong>Dedicated disks</strong>: whole physical HDD, SSD or NVMe disks for this VM only, up to 8, for bulk storage you make redundant yourself. They pin the VM to its server: no backups, no migration and no failover. Offered on plain VMs, within your dedicated-disk quota. See <a href="/use/compute/dedicated-disks">Dedicated disks</a>.</li>
@@ -150,22 +150,20 @@ There are four ways in:
 
 Sign in as the image's default user, **not `root`**. It depends on the distribution:
 
-| Image | Username |
-|---|---|
-| Ubuntu | `ubuntu` |
-| Debian | `debian` |
-| Fedora | `fedora` |
-| CentOS Stream, RHEL | `cloud-user` |
-| Rocky Linux | `rocky` |
-| AlmaLinux | `almalinux` |
-| openSUSE | `opensuse` |
-| Arch Linux | `arch` |
+| Image | Name for `--image` | Username |
+|---|---|---|
+| Ubuntu | `ubuntu` | `ubuntu` |
+| Debian | `debian` | `debian` |
+| Fedora | `fedora` | `fedora` |
+| CentOS Stream 10 | `cs10` | `cloud-user` |
+
+The images on offer change. `hippius compute images` lists them, each with its `default_user`.
 
 The browser terminal fills the right username in for you. The default user can use `sudo`.
 
 ### Connect with zero-install CLI SSH (CLI `0.29+`) {#connect-with-zero-install-cli-ssh}
 
-Once your VM is **Running** and enrolled on your private network, run [`hippius`](/cli/usage) (`0.29+`) from any macOS, Linux, or Windows terminal or CI runner — without buying a public IPv4 (`$0.005/hr`) and without installing any local VPN or private-overlay daemon:
+Once your VM is **Running** and enrolled on your private network, run [`hippius`](/cli/usage) (`0.29+`) from any macOS, Linux, or Windows terminal or CI runner — without buying a public IPv4 (`$0.005/hr`) and without installing any local VPN or private-overlay daemon. `hippius` uses your system's `ssh`, which offers your default keys. Pass `--identity-file` if the VM's key is somewhere else:
 
 ```bash
 # Interactive OpenSSH session (defaults to the VM's default user, e.g. ubuntu)
@@ -230,7 +228,7 @@ A saved key can't be edited, only deleted. Deleting a key doesn't remove it from
 Use the **VM Controls** card on the VM's page, or the VM's menu on the Instances tab:
 
 <Unordered>
-  <li><strong>Stop</strong> powers the VM off. Its disk and its private network address are kept.</li>
+  <li><strong>Stop</strong> powers the VM off. Its disk, its addresses and its private network address are kept.</li>
   <li><strong>Start</strong> powers a stopped VM back on.</li>
   <li><strong>Reboot</strong> restarts it.</li>
 </Unordered>
@@ -250,6 +248,15 @@ Each VM has a setting for what happens when its own operating system powers off,
   <li><strong>Leave it stopped</strong>: the VM stays stopped, exactly as if you had pressed <strong>Stop</strong>, and the console marks it <strong>Stopped by its operating system</strong>. It keeps its disk, its addresses and its server, and it is billed like any stopped VM, at its full price (see <a href="/use/compute/billing#what-is-billed">What is billed</a>). Press <strong>Start</strong> to bring it back.</li>
 </Unordered>
 
+From the command line:
+
+```bash
+hippius compute vms power-policy get VM_ID
+hippius compute vms power-policy update VM_ID --on-guest-poweroff stop   # or restart
+```
+
+After a power-off from inside the VM with `stop` set, `hippius compute vms get VM_ID` shows `power_state: stopped` and `stop_reason: guest-poweroff`. This can take a few minutes to show. `status` stays `running`.
+
 **Leave it stopped** suits one-shot batch jobs and CI workloads that power off when they are done. If the VM's server or hypervisor crashes, the VM is always restarted, whatever the setting.
 
 Choose it when you create the VM, under **Advanced options**, or change it later in the **When the VM powers itself off** card under **VM Controls** on the VM's page. The VM must be running to change it. A change applies to the running VM without a reboot. It may show as pending for a moment, until the server confirms it. Managed services, which have no power controls, don't have this setting.
@@ -265,37 +272,95 @@ Deleting is permanent:
 <Unordered>
   <li>The encrypted disk is crypto-erased. The data can't be recovered.</li>
   <li>The VM's public IPv4, if it has one, is released with the VM and goes back to the pool, so you don't need to detach it first. It is billed until then. You may not get the same address again.</li>
-  <li>Billing for the VM stops when you ask to delete, not when the teardown finishes. Stored backups stay billed until they are removed.</li>
+  <li>Billing for the VM stops when you ask to delete, not when the teardown finishes. The VM's backups are removed too, and are billed until they are gone.</li>
 </Unordered>
 
 You can't delete a VM while it is being resized. Wait for the resize to finish.
 
 ## From the command line
 
-[`hippius`](/cli), the Hippius command line, launches the same VM in one command. Run it with `--dry-run` in place of `--yes` first: it prints the request and sends nothing.
+[`hippius`](/cli), the Hippius command line, does everything on this page. Install it and sign in once:
 
 ```bash
-hippius compute flavors                    # sizes and prices
+curl -q --proto '=https' --tlsv1.2 -fsSL https://github.com/thenervelab/hippius-cli/releases/latest/download/install.sh | sh   # or see /cli
+hippius auth login                   # opens the console in your browser
+```
+
+On a server or in CI, create an API token in the console's settings and set it as `HIPPIUS_TOKEN` instead. Your balance must cover the [24-hour balance requirement](/use/compute/billing#the-24-hour-balance-requirement), and you need the SSH key pair from [above](#generate-an-ssh-key-pair-with-ssh-keygen).
+
+### Launch
+
+Run `vms create` with `--dry-run` in place of `--yes` first: it prints the request and sends nothing.
+
+```bash
+hippius compute flavors                    # sizes and monthly prices
 hippius compute images                     # image names and each one's default user
 hippius compute regions
-hippius compute vms create --flavor small --name web-1 --image IMAGE --region FR \
+hippius compute vms create --flavor small --name web-1 --image ubuntu --region FR \
   --public-ip --open-ssh --ssh-public-key-file ~/.ssh/id_ed25519.pub --yes
 hippius compute vms get VM_ID              # until status is running and network_ready is true
 ```
 
-Flavor codes are lowercase (`small`, not `SMALL`, which `hippius` refuses before sending anything). Without `--image`, the size's default image is used; pass one to know which image, and so which SSH user, the VM gets. The image names and each one's `default_user` are in `hippius compute images`. `--os-disk-tier ssd` or `hdd` picks a cheaper OS disk, fixed for the VM's life; HDD is slow shared storage for development and test, not for production or databases, and offered only up to the Large size (`max_flavor` in `hippius compute public-prices`).
+`vms create` prints the `vm_id`. In a terminal it waits until the VM is running. In a script or a pipe it returns at once, unless you pass `--wait`. A first boot took about two minutes when tested, and the public address opened about a minute after that. `network_ready` stays `null` on a VM with no public IPv4.
+
+Then sign in:
+
+```bash
+hippius compute vms ssh VM_ID              # no public IP needed
+ssh ubuntu@PUBLIC_IP                       # through the public IPv4 (public_ip in vms get)
+```
+
+Flavor codes are lowercase (`small`, not `SMALL`, which `hippius` refuses before sending anything). Without `--image`, the size's default image is used; pass one to know which image, and so which SSH user, the VM gets. `--os-disk-tier ssd` or `hdd` picks a cheaper OS disk, fixed for the VM's life. Not every region has every tier: check with `hippius compute feasibility --flavor small --region FR --os-disk-tier ssd`. HDD is slow shared storage for development and test, not for production or databases, and offered only up to the Large size.
 
 :::warning `hippius` opens no port unless you ask
 A VM launched with `--public-ip` from `hippius` gets no firewall rule, so every port is closed. `--open-ssh` opens port 22 right after the launch, as above, and `--open-port 443` (repeat it for more) opens another TCP port. Both accept every IPv4 address, and the VM that `vms create` prints then carries `firewall`, the rules it sent. To limit who can connect, leave them out and use `hippius compute firewall update` with a rules file: see [Public IPv4 and firewall: From the command line](/use/compute/networking#from-the-command-line).
 :::
 
-A VM is billed from its launch until it is deleted, running or stopped. Stop, start and delete it with `hippius compute vms stop VM_ID --yes`, `hippius compute vms start VM_ID` and `hippius compute vms delete VM_ID --yes`. A delete releases the public IPv4 with the VM, with no detach first; stored backups stay billed until they are removed.
+### Add-ons and options
+
+The create form's options are flags of `vms create`:
+
+| Option | Flag |
+|---|---|
+| Automatic backups | `--backup-interval 3600` (seconds: `900`, `3600`, `21600` or `86400`) |
+| Automatic failover | `--failover auto`, with `--backup-interval` and a region that offers it |
+| Placement group | `--placement-group web-tier` (`hippius compute placement-groups` lists yours) |
+| Leave stopped on power-off | `--on-guest-poweroff stop` |
+| Dedicated disks | `--dedicated-disk 1000:nvme`, see [Dedicated disks](/use/compute/dedicated-disks) |
+| Sealed VM | `--sealed`, see [Sealed VMs](/use/compute/sealed-customer-keys) |
+
+### Saved SSH keys
+
+`--ssh-public-key-file` installs a key on one VM without saving it. To save a key to your account and reuse it:
+
+```bash
+hippius compute ssh-keys create --name laptop --public-key-file ~/.ssh/id_ed25519.pub --yes
+hippius compute ssh-keys list              # shows each key's id
+hippius compute vms create --flavor small --ssh-key-id KEY_ID --yes
+hippius compute ssh-keys delete KEY_ID --yes
+```
+
+### Manage, check and delete
+
+```bash
+hippius compute vms list
+hippius compute vms stop VM_ID --yes       # still billed
+hippius compute vms start VM_ID
+hippius compute vms reboot VM_ID --yes
+hippius compute vms attestation VM_ID      # did it boot as a confidential guest
+hippius compute public-ip create VM_ID --yes   # attach a public IPv4 later
+hippius compute public-ip delete VM_ID --yes   # detach it, billing stops
+hippius compute vms delete VM_ID --yes
+hippius billing summary                    # check nothing is left running
+```
+
+`vms start` on a VM that is already running answers `conflict`. A VM is billed from its launch until it is deleted, running or stopped. A delete releases the public IPv4 with the VM, with no detach first. It also removes the VM's backups, which are billed until they are gone.
 
 ## Where to next
 
 <Unordered>
   <li><a href="/use/compute/sealed-customer-keys">Sealed VMs (You Hold the Key)</a>: Zero-KBS disk self-custody (<code>--sealed</code>), 24/7 customer-side auto-unlock (<code>seal agent</code>), and offline encrypted backup decryption.</li>
-  <li><a href="/use/compute/sandboxes#converting-a-sandbox-to-a-vm">Confidential Sandboxes</a>: prototype in a sub-18s sandbox and promote it to a full Ubuntu 24.04 VM with <code>hippius sandbox convert-to-vm &lt;sandbox_id&gt;</code>.</li>
+  <li><a href="/use/compute/sandboxes#converting-a-sandbox-to-a-vm">Confidential Sandboxes</a>: prototype in a sandbox and promote it to a full Ubuntu 24.04 VM with <code>hippius sandbox convert-to-vm &lt;sandbox_id&gt;</code>.</li>
   <li><a href="/use/compute/networking">Public IPv4 and firewall</a>: open ports, publish a web service, restrict SSH.</li>
   <li><a href="/use/compute/resize">Resize a VM</a>: change its vCPUs and memory.</li>
   <li><a href="/use/compute/vm-backups">VM backups</a>: scheduled backups and restore.</li>

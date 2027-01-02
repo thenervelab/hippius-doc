@@ -28,24 +28,35 @@ Choose **Headless Agent / CLI (`hippius`)** for zero-browser onboarding, or **Br
 # 1. Install the Hippius CLI (`hippius` 0.29+, published on PyPI as `hippius` — never `pip install hipc`)
 #    Or connect an MCP coding agent: claude mcp add hippius -- uvx --from hippius hippius mcp
 pip install --upgrade hippius
+#    Debian and Ubuntu 23.04+ answer `externally-managed-environment`: use `pipx install hippius`
 
 # 2. Create an account from a local 12-word wallet key (no browser or email required)
 #    (Bittensor SN75 hotkey alternative: btcli --json service key create --netuid 75 -H <hotkey>)
 hippius auth wallet --generate --phrase-file ~/.config/hippius/wallet.key --yes
 
-# 3. Pay $1 programmatically to unlock the 10 GiB monthly Free Starter Allowance
-#    (x402 EIP-3009 USDC on Base with gas covered, or 1.0 SN75 Gamma via `btcli gamma spend`)
-hippius billing top-up --method x402 --amount 1
+# 3. Pay at least $1 to unlock the 10 GiB monthly Free Starter Allowance. With x402 (USDC on Base,
+#    gas covered) this takes two commands. The first prints a payment challenge and moves no money:
+hippius billing top-up --method x402 --amount 1 --yes
+#    Sign the challenge with the EVM wallet that holds the USDC (not the key from step 2), using
+#    an x402 client (this signing step was not tested; for a first setup, Gamma or the console
+#    is simpler). Save the base64 payload as x402-payment.txt, readable only by you, then:
+hippius billing top-up --method x402 --amount 1 --payment-signature-file x402-payment.txt --yes
+#    Or pay with 1.0 SN75 Gamma (see the Pay with Gamma page), or top up in the console
 
 # 4. Mint a Master S3 Token (saved to a mode-0600 file), write an AWS CLI profile, and create a bucket
+mkdir -p -m 700 ~/.config/hippius
 (umask 077; hippius --json s3 tokens create --kind master --reveal --yes > ~/.config/hippius/s3-token.json)
 hippius s3 configure --from-token-file ~/.config/hippius/s3-token.json --aws-profile hippius
 rm ~/.config/hippius/s3-token.json
 
-hippius s3 buckets create my-first-bucket --yes
+# Bucket names are shared by all accounts, so make yours unique
+export BUCKET="my-first-bucket-$(date +%s)"
+hippius s3 buckets create "$BUCKET" --yes
 ```
 
-For least-privilege apps and CI jobs, mint a bucket-scoped sub-token instead (`hippius s3 tokens create --kind sub --bucket my-first-bucket --action read --action write --secret-file ~/.config/hippius/s3.secret --yes`).
+The key pair is now in `~/.aws/credentials` under `[hippius]`. Copy it from there into the Python and JavaScript examples below. For the AWS CLI example, run `export AWS_PROFILE=hippius` in place of the three key and region exports.
+
+For least-privilege apps and CI jobs, mint a bucket-scoped sub-token instead (`hippius s3 tokens create --kind sub --bucket "$BUCKET" --action read --action write --secret-file ~/.config/hippius/s3.secret --yes`).
 
 </TabItem>
 <TabItem value="browser" label="Browser Console (OAuth or Access Key)">
@@ -108,8 +119,11 @@ pip install minio
 ```
 
 ```python
-from minio import Minio
+import os
+import time
 from io import BytesIO
+
+from minio import Minio
 
 client = Minio(
     "s3.hippius.com",
@@ -119,18 +133,21 @@ client = Minio(
     region="decentralized",
 )
 
-client.make_bucket("my-first-bucket")
+# Bucket names are shared by all accounts. Uses $BUCKET if set, else a new unique name
+bucket = os.environ.get("BUCKET") or f"my-first-bucket-{int(time.time())}"
+if not client.bucket_exists(bucket):
+    client.make_bucket(bucket)
 
 content = b"Hello from Hippius!"
 client.put_object(
-    "my-first-bucket",
+    bucket,
     "hello.txt",
     BytesIO(content),
     length=len(content),
     content_type="text/plain",
 )
 
-print("Uploaded successfully!")
+print(f"Uploaded to {bucket}")
 ```
 
 </TabItem>
@@ -140,8 +157,10 @@ print("Uploaded successfully!")
 npm install minio
 ```
 
+Save both JavaScript blocks, this one and the download one below, in `quickstart.mjs` and run `node quickstart.mjs`.
+
 ```javascript
-const Minio = require("minio");
+import * as Minio from "minio";
 
 const client = new Minio.Client({
   endPoint: "s3.hippius.com",
@@ -152,14 +171,18 @@ const client = new Minio.Client({
   region: "decentralized",
 });
 
-await client.makeBucket("my-first-bucket", "decentralized");
+// Bucket names are shared by all accounts. Uses $BUCKET if set, else a new unique name
+const bucket = process.env.BUCKET || `my-first-bucket-${Date.now()}`;
+if (!(await client.bucketExists(bucket))) {
+  await client.makeBucket(bucket, "decentralized");
+}
 
 const content = Buffer.from("Hello from Hippius!");
-await client.putObject("my-first-bucket", "hello.txt", content, {
+await client.putObject(bucket, "hello.txt", content, {
   "Content-Type": "text/plain",
 });
 
-console.log("Uploaded successfully!");
+console.log(`Uploaded to ${bucket}`);
 ```
 
 </TabItem>
@@ -170,10 +193,12 @@ export AWS_ACCESS_KEY_ID="YOUR_ACCESS_KEY"
 export AWS_SECRET_ACCESS_KEY="YOUR_SECRET_KEY"
 export AWS_DEFAULT_REGION="decentralized"
 
-aws s3 mb s3://my-first-bucket --endpoint-url https://s3.hippius.com
+# Bucket names are shared by all accounts, so make yours unique
+export BUCKET="${BUCKET:-my-first-bucket-$(date +%s)}"
+aws s3 mb "s3://$BUCKET" --endpoint-url https://s3.hippius.com
 
 echo "Hello from Hippius!" > hello.txt
-aws s3 cp hello.txt s3://my-first-bucket/hello.txt --endpoint-url https://s3.hippius.com
+aws s3 cp hello.txt "s3://$BUCKET/hello.txt" --endpoint-url https://s3.hippius.com
 ```
 
 </TabItem>
@@ -185,7 +210,7 @@ aws s3 cp hello.txt s3://my-first-bucket/hello.txt --endpoint-url https://s3.hip
 <TabItem value="python" label="Python (minio)">
 
 ```python
-response = client.get_object("my-first-bucket", "hello.txt")
+response = client.get_object(bucket, "hello.txt")
 print(response.read().decode())
 response.close()
 response.release_conn()
@@ -195,7 +220,7 @@ response.release_conn()
 <TabItem value="javascript" label="JavaScript (minio)">
 
 ```javascript
-const stream = await client.getObject("my-first-bucket", "hello.txt");
+const stream = await client.getObject(bucket, "hello.txt");
 let data = "";
 for await (const chunk of stream) {
   data += chunk.toString();
@@ -207,11 +232,31 @@ console.log(data);
 <TabItem value="cli" label="AWS CLI">
 
 ```bash
-aws s3 cp s3://my-first-bucket/hello.txt - --endpoint-url https://s3.hippius.com
+aws s3 cp "s3://$BUCKET/hello.txt" - --endpoint-url https://s3.hippius.com
 ```
 
 </TabItem>
 </Tabs>
+
+## Clean Up
+
+Delete the test file and bucket. A bucket must be empty before it can be deleted. These commands use the `hippius` profile from step 1; without it, leave out `--profile hippius` and keep the key exports from above. If you ran the Python or JavaScript example without `$BUCKET`, first set `BUCKET` to the name it printed.
+
+```bash
+aws s3 rm "s3://$BUCKET/hello.txt" --profile hippius --endpoint-url https://s3.hippius.com
+aws s3 rb "s3://$BUCKET" --profile hippius --endpoint-url https://s3.hippius.com
+```
+
+Revoke any token you no longer need. `list` shows each token's ID and kind (`master` or `sub`):
+
+```bash
+hippius s3 tokens list
+hippius s3 tokens revoke --kind master TOKEN_ID --yes
+```
+
+If you no longer use the `hippius` AWS profile, delete its sections from `~/.aws/credentials` and `~/.aws/config`.
+
+Revoking cannot be undone. Within a few minutes, every client that uses the token stops working.
 
 ## Next Steps
 
