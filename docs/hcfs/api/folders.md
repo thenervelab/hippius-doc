@@ -49,21 +49,23 @@ Authorization: Bearer <token>
 { "Success": { "status": "registered" } }
 ```
 
+Registering a `folder_hash` that is already registered also answers `200`, and replaces its `label` and `device_name`.
+
 ### Response — errors
 
 | Status | `error` code | Cause |
 |---|---|---|
-| `400` | `invalid_manifest` | Body malformed or required field missing |
+| `400`, `415`, `422` | none (plain text) | Body is not valid JSON, has no `Content-Type: application/json`, or misses a required field |
+| `400` | `bad_request` | `folder_hash` is not 16 hex characters |
 | `401` | `unauthorized` | Missing / bad bearer token |
 | `403` | `forbidden` | Token resolves to a different SS58 than `ss58_address` |
-| `409` | `conflict` | A folder with this `folder_hash` is already registered for this user |
 | `500` | `database_error` | Transient |
 
 ### Example
 
 ```bash
 curl -X POST "$SERVER/register_folder" \
-  -H "Authorization: Bearer $SS58" \
+  -H "Authorization: Bearer $HIPPIUS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "ss58_address": "'"$SS58"'",
@@ -132,7 +134,7 @@ Authorization: Bearer <token>
 ### Example
 
 ```bash
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      "$SERVER/list_folders/$SS58"
 ```
 
@@ -171,25 +173,26 @@ Authorization: Bearer <token>
 
 ### Response — errors
 
+A `folder_hash` that is not registered is not an error: it answers `200` with `files_deleted: 0`.
+
 | Status | `error` code | Cause |
 |---|---|---|
-| `400` | `invalid_manifest` | Body malformed |
+| `400`, `415`, `422` | none (plain text) | Body is not valid JSON, has no `Content-Type: application/json`, or misses a required field |
 | `401` | `unauthorized` | Missing / bad bearer token |
 | `403` | `forbidden` | SS58 mismatch |
-| `404` | `not_found` | No folder registered at this `folder_hash` for this user |
 | `500` | `database_error` | Transient |
 
 ### Example
 
 ```bash
 curl -X DELETE "$SERVER/unregister_folder" \
-  -H "Authorization: Bearer $SS58" \
+  -H "Authorization: Bearer $HIPPIUS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{ "ss58_address": "'"$SS58"'", "folder_hash": "abc1234567890def" }'
 ```
 
 ## Notes
 
-- `folder_hash` is deterministic: same `label` always produces the same hash. This lets multiple devices register the same folder without coordination — the second caller gets `409 conflict` and can proceed assuming the folder exists.
+- `folder_hash` is deterministic: same `label` always produces the same hash. This lets multiple devices register the same folder without coordination: the second call also succeeds, and its `label` and `device_name` replace the first.
 - Unregistering is destructive and irreversible. To delete a single file instead, use [`/delete`](./delete.md).
 - You can upload files to a `folder_hash` that was never registered — they will show up in `/get_state` but with `folder_label = ""` in `/search_files` results. Registering after-the-fact adds the label.

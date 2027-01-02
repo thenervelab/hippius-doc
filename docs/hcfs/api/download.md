@@ -48,6 +48,7 @@ None.
 |---|---|
 | `200 OK` | Full blob returned |
 | `206 Partial Content` | `Range:` header was honored |
+| `416 Range Not Satisfiable` | The range starts past the end of the file. Empty body |
 
 ### Response headers
 
@@ -77,18 +78,43 @@ Shared envelope shape in [`errors.md`](./errors.md).
 | `401` | `unauthorized` | Missing / bad bearer token |
 | `403` | `forbidden` | Token resolves to a different SS58 than the path |
 | `404` | `not_found` | No file at this `(ss58_address, folder_hash, path_hash)` |
+| `429` | `download_limit_reached`, `rate_limited` | Past a [download limit](#download-limits). Has a `Retry-After` header |
 | `500` | `storage_inconsistency` | Metadata row exists but the ciphertext blob is missing — retry with backoff; re-surface to logs if persistent |
+
+## Download limits
+
+Drive limits how much can be downloaded, by the owner's [Drive plan](/use/console/billing#drive-plans). These are fair-use limits and can change.
+
+| Plan | Bytes in any 24 hours | Downloads started per minute |
+|---|---|---|
+| Free | 50 GB | 1,000 |
+| Starter | 500 GB | 2,000 |
+| Plus | 1 TB | 3,000 |
+| Max | 2 TB | 5,000 |
+| Scale | 5 TB | 10,000 |
+
+- Every download of your files counts against you, whoever makes it: you, a member of a shared drive, or someone with a share link.
+- Share links stop at 80% of each limit. The rest is kept for you and your drive members.
+- What counts is the bytes sent, so a resumed or `Range` download counts only its own part.
+- Past a limit, the next download answers `429` with a `Retry-After` header in seconds. A download that is already running finishes.
+  - `rate_limited`: the per-minute limit. Wait until the minute ends.
+  - `download_limit_reached`: the 24-hour limit. The wait can be many hours.
+- Uploading, listing and deleting are not affected. S3 [Object Storage](/use/quickstart) downloads don't count here; S3 has its own limits.
+
+```json
+{ "Error": { "error": "download_limit_reached", "message": "Too much has been downloaded from this account in the last 24 hours. Try again later." } }
+```
 
 ## Example
 
 ```bash
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      -o "file.enc" \
      -D "headers.txt" \
      "$SERVER/download/$SS58/$FOLDER_HASH/$FILE_ID"
 
 # Range request (resumable download)
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      -H "Range: bytes=1048576-" \
      -o "file.enc.part2" \
      "$SERVER/download/$SS58/$FOLDER_HASH/$FILE_ID"

@@ -69,6 +69,7 @@ Start here: [Drive quickstart, first file in five minutes on drive.hippius.com](
   - Max (`max`): 10 TB (10 TiB), $22/month. Up to 8 people per drive. Extra storage $2.20 per TB-month, default cap 20 TB.
   - Scale (`scale`): 25 TB (25 TiB), $50/month. Up to 20 people per drive. Extra storage $2.00 per TB-month, default cap 50 TB.
   - People counts per drive do not include the owner. Every app sells monthly only.
+- Download limits per plan (fair use, can change), in any 24 hours: Free 50 GB, Starter 500 GB, Plus 1 TB, Max 2 TB, Scale 5 TB, plus a per-minute limit. Past a limit, downloads fail with HTTP `429`; do not retry in a loop, the wait can be hours: https://docs.hippius.com/use/drive/apps#download-limits
 - Where a person subscribes or changes plan: desktop users on **Storage & Plan** in the desktop app; web and mobile users on **Storage & Plan** at https://drive.hippius.com/billing. The mobile app sells nothing and picks the plan up on its own.
 - Subscribe from the account balance with no browser checkout: `POST` https://api.hippius.com/api/drive/subscription/ with `Authorization: Token YOUR_TOKEN` and `{"plan":"solo","period":"monthly","payment":"credits"}` (`solo`, `duo`, `max`, `scale`), or `hippius drive subscription subscribe --plan solo --yes`.
 - Without a plan, files already uploaded are permanently deleted after 30 days. Items in Trash still use storage until they are deleted forever.

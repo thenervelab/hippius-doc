@@ -55,7 +55,9 @@ Authorization: Bearer <token>
 | `chunk_size` | `u64` | Bytes per chunk (last chunk may be smaller). Each chunk ≤ 16 MiB. |
 | `ciphertext_size` | `u64` | Total ciphertext size (base nonce + framing + all chunks) |
 
-### Response — success (200)
+### Response — success (201 or 200)
+
+`201 Created` for a new session. `200 OK` when a live session for the same file and the same bytes already exists, so you can resume it.
 
 ```json
 {
@@ -72,15 +74,19 @@ Store `session_id` — every subsequent endpoint needs it. Sessions expire at `e
 
 | Status | `error` code | Cause |
 |---|---|---|
-| `400` | `invalid_manifest` | Manifest signature invalid, or `chunk_count` / `chunk_size` inconsistent with `ciphertext_size` |
+| `400` | `invalid_signature` | The manifest signature does not verify |
+| `400` | `invalid_request` | `chunk_count` is `0` |
+| `400` | `size_mismatch` | `ciphertext_size` is more than a file of `manifest.size_bytes` can encrypt to |
 | `401` | `unauthorized` | Missing / bad bearer token |
 | `403` | `forbidden` | Token resolves to a different SS58 than `manifest.ss58_address` |
+| `409` | `conflict` | A file is already at this path and `base_revision_id` does not match it (`Conflict` envelope) |
+| `429` | `session_limit` | The drive has too many open sessions |
 
 ### Example
 
 ```bash
 curl -X POST "$SERVER/upload/session" \
-  -H "Authorization: Bearer $SS58" \
+  -H "Authorization: Bearer $HIPPIUS_TOKEN" \
   -H "Content-Type: application/json" \
   -d @create_session.json
 ```
@@ -109,23 +115,24 @@ Body: raw chunk bytes. ≤ 16 MiB.
 ### Response — success (200)
 
 ```json
-{ "Success": { "chunk_index": 7 } }
+{ "chunk_index": 7 }
 ```
 
 ### Errors
 
 | Status | `error` code | Cause |
 |---|---|---|
-| `400` | `invalid_manifest` | Chunk size exceeds 16 MiB, or `chunk_index ≥ chunk_count` |
 | `401` | `unauthorized` | Missing / bad bearer token |
-| `403` | `forbidden` | Token does not own the session |
-| `404` | `not_found` | No such session (never existed, or expired) |
+| `403` | `chunk_rejected` | No such session, no access to it, a finished session, or `chunk_index ≥ chunk_count` |
+| `413` | `chunk_too_large` | The chunk is over 16 MiB |
+
+The success and error bodies of this route are flat: no `Success` or `Error` envelope.
 
 ### Example
 
 ```bash
 curl -X PUT "$SERVER/upload/session/$SESSION_ID/chunk/7" \
-  -H "Authorization: Bearer $SS58" \
+  -H "Authorization: Bearer $HIPPIUS_TOKEN" \
   -H "Content-Type: application/octet-stream" \
   --data-binary "@chunk-7.bin"
 ```
@@ -147,20 +154,18 @@ Authorization: Bearer <token>
 
 ```json
 {
-  "Success": {
-    "session_id":      "<same as URL>",
-    "state":           "receiving",
-    "total_chunks":    64,
-    "chunks_received": [0, 1, 2, 3, 5, 6, 8 /* ... */],
-    "expires_at":      1713225600,
-    "ciphertext_hash": "<BLAKE3 hex from manifest>"
-  }
+  "session_id":      "<same as URL>",
+  "state":           "uploading",
+  "total_chunks":    64,
+  "chunks_received": [0, 1, 2, 3, 5, 6, 8 /* ... */],
+  "expires_at":      1713225600,
+  "ciphertext_hash": "<BLAKE3 hex from manifest>"
 }
 ```
 
 | Field | Meaning |
 |---|---|
-| `state` | `"receiving"` or `"finalized"`. Clients should only call `finalize` when `chunks_received.len() == total_chunks`. |
+| `state` | `pending` (chunk 0 has not arrived), `uploading`, `finalizing`, `failed` or `expired`. Call `finalize` when `chunks_received.len() == total_chunks`. A finalized session is gone and answers `404`. |
 | `chunks_received` | List of chunk indices uploaded so far. To resume, compute `missing = { 0..total_chunks } - chunks_received` and upload those. |
 | `expires_at` | Unix seconds when the session will be garbage-collected if idle |
 | `ciphertext_hash` | Mirror of the session's `Manifest.ciphertext_hash`. Handy when resuming without access to the original manifest — lets you confirm you have the right session. |
@@ -170,13 +175,15 @@ Authorization: Bearer <token>
 | Status | `error` code | Cause |
 |---|---|---|
 | `401` | `unauthorized` | Missing / bad bearer token |
-| `403` | `forbidden` | Token does not own the session |
-| `404` | `not_found` | No such session |
+| `403` | `forbidden` | Token has no access to the session's drive |
+| `404` | `session_not_found` | No such session, or it was already finalized |
+
+The success and error bodies of this route are flat.
 
 ### Example
 
 ```bash
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      "$SERVER/upload/session/$SESSION_ID/status"
 ```
 
@@ -184,7 +191,7 @@ curl -H "Authorization: Bearer $SS58" \
 
 ## `POST /upload/session/{session_id}/finalize` {#post-uploadsessionidfinalize}
 
-Assemble the uploaded chunks into the final ciphertext, verify the BLAKE3 hash against the session manifest, persist to storage, and write the `file_records` row. After this returns `200 Success`, the file behaves identically to one uploaded via the single-shot [`/upload`](./upload.md) endpoint.
+Commit the uploaded chunks as the file and write the `file_records` row. Every chunk must have arrived, and the sizes must add up. After this returns `200 Success`, the file behaves identically to one uploaded via the single-shot [`/upload`](./upload.md) endpoint.
 
 ### Request
 
@@ -215,10 +222,11 @@ Same shape as [`/upload`](./upload.md#response--success-200) — a `UploadResult
 
 | Status | `error` code | Cause |
 |---|---|---|
-| `400` | `invalid_manifest` | Not all chunks have been uploaded, or assembled `ciphertext_hash` does not match the manifest |
+| `400` | `incomplete_upload` | Not all chunks have been uploaded |
+| `400` | `size_mismatch` | The chunk sizes do not add up to `ciphertext_size` |
 | `401` | `unauthorized` | Missing / bad bearer token |
-| `403` | `forbidden` | Token does not own the session |
-| `404` | `not_found` | No such session |
+| `403` | `forbidden` | Token has no access to the session's drive |
+| `404` | `session_not_found` | No such session |
 | `409` | `conflict` / `upload_conflict` | `base_revision_id` does not match current — handle exactly as for a single-shot upload |
 | `500` | `database_error`, `storage_inconsistency` | Transient |
 
@@ -226,7 +234,7 @@ Same shape as [`/upload`](./upload.md#response--success-200) — a `UploadResult
 
 ```bash
 curl -X POST "$SERVER/upload/session/$SESSION_ID/finalize" \
-  -H "Authorization: Bearer $SS58"
+  -H "Authorization: Bearer $HIPPIUS_TOKEN"
 ```
 
 ---
@@ -245,7 +253,7 @@ Authorization: Bearer <token>
 ### Response — success (200)
 
 ```json
-{ "Success": { "deleted": true } }
+{ "deleted": true }
 ```
 
 ### Errors
@@ -253,21 +261,21 @@ Authorization: Bearer <token>
 | Status | `error` code | Cause |
 |---|---|---|
 | `401` | `unauthorized` | Missing / bad bearer token |
-| `403` | `forbidden` | Token does not own the session |
-| `404` | `not_found` | No such session (already deleted, or never existed) |
+| `403` | `forbidden` | Token has no access to the session's drive |
+| `404` | `session_not_found` | No such session (already deleted, finalized, or never existed) |
 
 ### Example
 
 ```bash
 curl -X DELETE "$SERVER/upload/session/$SESSION_ID" \
-  -H "Authorization: Bearer $SS58"
+  -H "Authorization: Bearer $HIPPIUS_TOKEN"
 ```
 
 ---
 
 ## Notes
 
-- Sessions are owned by the SS58 that created them. A different user cannot read, extend, finalize, or delete a session even if they somehow learn the `session_id`.
-- Expired sessions and their chunk data are garbage-collected by a background worker. Treat `404 not_found` on a session you believe you created as "your session expired — open a new one and re-upload".
-- There is no per-chunk signature. The server verifies the whole assembled ciphertext against `manifest.ciphertext_hash` at finalize time — a chunk that is altered in transit will cause `finalize` to fail with `invalid_manifest`, not the individual `PUT`.
+- Sessions are owned by the SS58 that created them. A user without access to the drive cannot read, extend, finalize, or delete a session even if they somehow learn the `session_id`.
+- Expired sessions and their chunk data are garbage-collected by a background worker. Treat `404 session_not_found` (or `403 chunk_rejected` on a chunk upload) on a session you believe you created as "your session expired — open a new one and re-upload".
+- After downloading, check integrity by comparing the decrypted file with its `salted_hash`.
 - Parallel chunk upload is supported and encouraged — the server accepts chunks independently. Bound your client-side concurrency to avoid self-DoS.

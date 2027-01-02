@@ -97,7 +97,7 @@ hf download archive/bge-small-en-v1.5 --include "*.safetensors" --include "*.jso
 git clone https://hub.hippius.com/archive/bge-small-en-v1.5
 ```
 
-Large files are stored with Xet. Install [`git-lfs`](https://git-lfs.com) or [`git-xet`](https://huggingface.co/docs/hub/xet/using-xet-storage#git) so a clone fetches them; without either you get pointer files. For private repos, use your `hip_` key as the password.
+Large files are stored with Xet. Install [`git-lfs`](https://git-lfs.com) so a clone fetches them; without it you get pointer files, even with `git-xet` installed. [`git-xet`](https://huggingface.co/docs/hub/xet/using-xet-storage#git) is an add-on to `git-lfs` that transfers files through Xet. For private repos, use your `hip_` key as the password.
 
 </TabItem>
 </Tabs>
@@ -172,7 +172,7 @@ Repos are git repos, as on Hugging Face. `revision=` takes:
 - a **tag** (`v1`), which stays where it is unless you delete it and create it again (`HfApi().delete_tag`, then `create_tag`);
 - a **commit sha**, which never changes. Pin one for CI, deployments and anything you need to reproduce.
 
-`hf` and `HfApi().list_repo_refs(repo_id)` list a repo's branches and tags; `HfApi().list_repo_commits(repo_id)` lists its history.
+`HfApi().list_repo_refs(repo_id)` lists a repo's branches and tags (`hf repos tag list <repo>` lists the tags); `HfApi().list_repo_commits(repo_id)` lists its history.
 
 ### Pinned digests from the old registry
 

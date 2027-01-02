@@ -35,7 +35,7 @@ GET /get_state/{ss58_address}/{folder_hash}
 | Name | Type | Default | Notes |
 |---|---|---|---|
 | `offset` | `u32` | `0` | Starting index into the full ordered result set |
-| `limit` | `u32` | server default | Results per page (capped server-side; consult server-config for exact max) |
+| `limit` | `u32` | `1000` | Results per page, at most `5000`. A larger value is lowered to `5000` |
 
 ### Headers
 
@@ -102,6 +102,7 @@ Shared envelope shape in [`errors.md`](./errors.md).
 | Status | `error` code | Cause |
 |---|---|---|
 | `400` | `invalid_user_id` | `ss58_address` empty, > 256 bytes, or contains illegal characters |
+| `400` | `invalid_folder_hash` | `folder_hash` is not 16 hex characters |
 | `401` | `unauthorized` | Missing / bad bearer token |
 | `403` | `forbidden` | Token resolves to a different SS58 than `{ss58_address}` |
 | `500` | `database_error` | Transient — retry with backoff |
@@ -116,11 +117,11 @@ Shared envelope shape in [`errors.md`](./errors.md).
 
 ```bash
 # First page
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      "$SERVER/get_state/$SS58/$FOLDER_HASH?offset=0&limit=100"
 
 # Subsequent pages — loop until has_more is false
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      "$SERVER/get_state/$SS58/$FOLDER_HASH?offset=100&limit=100"
 ```
 

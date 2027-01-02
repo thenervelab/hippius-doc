@@ -59,7 +59,7 @@ The endpoint **always** returns `200 Success` even when every entry fails. Inspe
     "errors": [
       {
         "path_hash": "<64-char hex of failing entry>",
-        "reason":    "invalid_path"
+        "reason":    "relative_path segment '..' is not allowed"
       }
     ]
   }
@@ -69,17 +69,10 @@ The endpoint **always** returns `200 Success` even when every entry fails. Inspe
 | Field | Meaning |
 |---|---|
 | `updated` | Count of rows that transitioned from NULL to a valid `relative_path` |
-| `skipped` | Count of entries where the row already had a matching `relative_path` (idempotent no-op) or did not exist |
-| `errors` | Per-entry failures. Each carries the hex `path_hash` of the failing entry and a `reason` code. |
+| `skipped` | Count of entries that changed nothing: the row already had a `relative_path` (the same one or another), or there is no row at that `path_hash` |
+| `errors` | Per-entry failures. Each carries the hex `path_hash` of the failing entry and a `reason`. |
 
-### Known `reason` codes
-
-| `reason` | Meaning |
-|---|---|
-| `invalid_path` | Failed `path_validator` (contains `..`, backslashes, null bytes, etc.) |
-| `not_found` | No `file_records` row at this `path_hash` for this `(ss58, folder)` |
-| `path_mismatch` | Row already has a different non-null `relative_path` — the server refuses to overwrite |
-| `database_error` | Transient per-entry DB failure; safe to retry this entry |
+`reason` is a readable message, such as the one above for a path that contains `..`. Don't match on its wording.
 
 ## Response — errors (non-200)
 
@@ -87,7 +80,9 @@ Only request-level failures produce an `Error` envelope:
 
 | Status | `error` code | Cause |
 |---|---|---|
-| `400` | `invalid_manifest` / `batch_too_large` | Body JSON malformed, or `entries.len() > 500`, or body > 4 MiB |
+| `400` | `batch_too_large` | `entries.len() > 500` |
+| `400`, `415`, `422` | none (plain text) | Body is not valid JSON, or a `path_hash` is not 64-char hex |
+| `413` | none | Body over 4 MiB |
 | `401` | `unauthorized` | Missing / bad bearer token |
 | `403` | `forbidden` | Token resolves to a different SS58 than the path |
 
@@ -95,7 +90,7 @@ Only request-level failures produce an `Error` envelope:
 
 ```bash
 curl -X POST "$SERVER/register_relative_paths/$SS58/$FOLDER_HASH" \
-  -H "Authorization: Bearer $SS58" \
+  -H "Authorization: Bearer $HIPPIUS_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
     "entries": [

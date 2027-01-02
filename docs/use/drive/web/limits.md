@@ -61,7 +61,7 @@ How Trash works is on [Trash](/use/drive/web/trash) .
 
 ## Previews and downloads {#previews-and-downloads}
 
-A file that's too big to preview can still be downloaded.
+A file that's too big to preview can still be downloaded. Each plan also has [download limits](/use/drive/apps#download-limits).
 
 | Limit | Value | What you see | What to do |
 |---|---|---|---|

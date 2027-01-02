@@ -131,7 +131,9 @@ Only request-level failures produce an `Error` envelope:
 
 | Status | `error` code | Cause |
 |---|---|---|
-| `400` | `invalid_manifest` / `batch_too_large` | Body malformed, signature verification failed, or too many entries |
+| `400` | `invalid_signature` | Signature verification failed |
+| `400` | `batch_too_large` | Too many entries |
+| `400`, `415`, `422` | none (plain text) | Body is not valid JSON or misses a required field |
 | `401` | `unauthorized` | Missing / bad bearer token |
 | `403` | `forbidden` | Token resolves to a different SS58 than `ss58_address` |
 
@@ -139,7 +141,7 @@ Only request-level failures produce an `Error` envelope:
 
 ```bash
 curl -X POST "$SERVER/rename_files" \
-  -H "Authorization: Bearer $SS58" \
+  -H "Authorization: Bearer $HIPPIUS_TOKEN" \
   -H "Content-Type: application/json" \
   -d @rename_batch.json
 ```

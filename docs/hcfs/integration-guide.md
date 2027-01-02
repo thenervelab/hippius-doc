@@ -17,13 +17,13 @@ You don't need to build a client. The `hippius-drive` Python SDK, from [github.c
 
 ## 1. Mental Model
 
-HCFS is a sync system with a strict rule: **the server stores ciphertext and metadata, and never holds a key that can decrypt it.** Encryption, decryption, and signing all happen on your client. If a user loses their 24-word mnemonic, their data is unrecoverable — by design.
+HCFS is a sync system with a strict rule: **the server stores ciphertext and metadata, and never holds a key that can decrypt it.** Encryption, decryption, and signing all happen on your client. If a user loses their recovery phrase, their data is unrecoverable — by design.
 
 This shapes every integration choice. You are not building "a UI on top of a file API." You are building **a key-holding agent** that happens to talk to a file API. Three things follow:
 
-- **Identity is a keypair, not a username.** A user is identified by an SS58 address derived (via Substrate's standard format, prefix `42`) from an Ed25519 public key, which is itself derived from a BIP-39 mnemonic. There is no password reset flow on the server side. One master mnemonic can produce many *folder-scoped* identities through deterministic derivation (§3.1, §6.1) — the same person can have several `ss58_address`/`folder_hash` namespaces on the same server.
+- **Identity is a keypair, not a username.** The server knows a user by their account address (SS58, prefix `42`) and authenticates them with an API token. Encryption and signing keys are derived from a BIP-39 mnemonic. There is no password reset flow on the server side. One master mnemonic can produce many *folder-scoped* identities through deterministic derivation (§3.1, §6.1) — so each folder has its own keys under the same account, named by its `folder_hash`.
 
-- **The server is the source of truth, but only for ciphertext.** It tracks revisions, resolves write races (optimistic concurrency via `base_revision_id`), and serves any client who can present a valid token. Plaintext paths, filenames, and file content never reach it.
+- **The server is the source of truth, but only for ciphertext.** It tracks revisions, resolves write races (optimistic concurrency via `base_revision_id`), and serves any client who can present a valid token. File content sent through the native upload flow never reaches it in plaintext (the [S3 gateway](./api/s3-gateway.md) is the exception: it stores what it is sent). File names, relative paths and drive labels reach it when your client sends them, and are stored in plaintext. See §3.2.
 
 - **Sync is a three-tree merge, not a one-way push.** Every change is classified by comparing **local** (disk), **remote** (server), and **synced** (last reconciled state). This is what makes multi-device editing safe — and what makes "just upload everything on save" the wrong mental model.
 
@@ -34,6 +34,10 @@ Your job, regardless of stack, is: hold the keys, drive the merge, and stream ci
 ## 2. Pick Your Integration Path
 
 Four paths exist. Pick by the language you're already writing your UI in — not by what feels closest to HCFS.
+
+:::note The Rust source is not public yet
+The `hcfs-client` crate and the reference CLI (`hcfs-client-cli/`) that this guide mentions live in the `thenervelab/hcfs` repository, which is not public. Without access to it, use the Python SDK, the WASM crate from npm, or raw HTTP.
+:::
 
 | If your app is… | Use | Why |
 |---|---|---|
@@ -54,10 +58,10 @@ Every path requires you to implement the same four responsibilities locally:
 
 1. Mnemonic generation, encryption-at-rest, and password-gated unlock.
 2. Per-file encryption with a fresh nonce, plus `path_hash` and `salted_hash` derivation.
-3. Manifest signing (Ed25519) and Bearer token construction.
+3. Manifest signing (Ed25519), and sending your API token as the bearer.
 4. Three-tree state persistence between sync runs.
 
-The Rust crate does all four for you. The Python SDK covers (1) to (3) and has a one way `sync` command, but keeps no three-tree state, so it is not a two way sync engine. The WASM crate covers (1) and (2). Raw HTTP gives you none of it.
+The Rust crate does all four for you. The Python SDK covers (1) to (3) and keeps no three-tree state, so it is not a sync engine. The WASM crate covers (1) and (2). Raw HTTP gives you none of it.
 
 ---
 
@@ -67,7 +71,7 @@ Five concepts you must internalize. Skip these and the API will surprise you in 
 
 ### 3.1 Identity is derived, not assigned
 
-A user is a 24-word BIP-39 mnemonic. Everything else is derived deterministically. The desktop client supports a *per-folder* derivation so one master mnemonic produces multiple independent identities on the server:
+A user is a BIP-39 mnemonic of 12 or 24 words. The Hippius apps make a 12-word recovery seed, and an access-key account uses its 12-word access key. Everything else is derived deterministically. The desktop client supports a *per-folder* derivation so one master mnemonic produces multiple independent identities on the server:
 
 ```
 master_mnemonic   →  master_seed (64 bytes, empty BIP-39 passphrase)
@@ -77,20 +81,20 @@ folder_label      →  folder_hash = hex(SHA-256(label))[..16]
                   →  folder_seed = folder_mnemonic.to_seed("")
                   →  ed25519 signing key  (folder_seed[..32])
                   →  xchacha20 encryption key (same 32 bytes — see §6.1)
-                  →  ss58_address = SS58(public_key, prefix=42)
+                  →  a per-folder address, SS58(public_key, prefix=42), not the address the server knows you by
 ```
 
-The bearer token presented to the server is the SS58 address (the desktop client falls back to it when no explicit token is configured — `hcfs-client/src/drive/init.rs:67-78`). The mnemonic is stored on-disk encrypted with AES-256-GCM, gated behind a user password (PBKDF2 in the desktop client; Argon2id in the WASM crate — §6.2). The server never sees the mnemonic, the seed, or the password.
+The bearer token presented to the server is your Hippius API token, and `ss58_address` in URLs and manifests is your account address. Neither is derived from the Drive phrase. The mnemonic is stored on-disk encrypted with AES-256-GCM, gated behind a user password (PBKDF2 in the desktop client; Argon2id in the WASM crate — §6.2). The server never sees the mnemonic, the seed, or the password.
 
 ### 3.2 Files are addressed by hash, not path
 
-The server has no concept of `/Documents/taxes/2026.pdf`. It knows only:
+A file's identity on the server is not its path. What identifies it is:
 
 - `path_hash = blake3(relative_path)` — the file's stable identifier across syncs
 - `salted_hash = blake3(user_id || plaintext)` — used for content equality checks during sync (cheaper than re-hashing nonces)
 - `file_id` — the hex form of `path_hash`, used in URLs
 
-Renaming a file changes its `path_hash` and is therefore a delete-plus-create on the server, then promoted to a `RenameOp` by the client's pairing pass (§7.1). **Plaintext paths never leave the client.** If you want browseable folder structures (`/browse`, `/search_files`), you must explicitly upload encrypted relative paths via [`POST /register_relative_paths`](./api/register-relative-paths.md).
+Renaming a file changes its `path_hash` and is therefore a delete-plus-create on the server, then promoted to a `RenameOp` by the client's pairing pass (§7.1). **Paths stay on the client unless you send them.** If you want browseable folder structures (`/browse`, `/search_files`) or folder-scoped grants, send `relative_path` (and `file_name`) in the manifest, or backfill them via [`POST /register_relative_paths`](./api/register-relative-paths.md). They are sent and stored in **plaintext**: the server needs them to list, search and scope. Omit them to keep names out of the server's records, at the cost of those features.
 
 ### 3.3 The three-tree sync model
 
@@ -223,10 +227,12 @@ import { wordlist } from "@scure/bip39/wordlists/english";
 
 await init(); // load the .wasm
 
-// One-time: generate a 24-word mnemonic in JS, then store it encrypted (Argon2id)
-const mnemonic = generateMnemonic(wordlist, 256);
+// One-time, for a user with no Drive yet: generate a mnemonic, then store it encrypted (Argon2id).
+// A user who already has a Drive must enter their own recovery seed instead.
+const mnemonic = generateMnemonic(wordlist, 128);
 
 // Per upload:
+// apiToken: your Hippius API token. ss58Address: your account address (not derived from the phrase).
 const signingKey = derive_signing_key(mnemonic);              // SecretBytes
 const fileKey    = derive_file_key(mnemonic, "default");      // SecretBytes (folder-scoped)
 const plaintext  = await readFile("notes.md");                // Uint8Array
@@ -249,7 +255,7 @@ const manifest = {
   salted_hash:      Array.from(saltedHash),
   revision_seq:     1,                           // strictly increasing per file
   base_revision_id: null,                        // null for new files
-  encrypted_path:   [],                          // see api/register-relative-paths.md
+  encrypted_path:   [],                          // empty: the file will not appear in /search_files
   file_name:        "notes.md",
   relative_path:    "notes.md",
 };
@@ -259,7 +265,7 @@ form.append("manifest", JSON.stringify(manifest));
 form.append("ciphertext", new Blob([encrypted.ciphertext]));
 await fetch(`${serverUrl}/upload`, {
   method: "POST",
-  headers: { Authorization: `Bearer ${ss58Address}` },
+  headers: { Authorization: `Bearer ${apiToken}` },
   body: form,
 });
 ```
@@ -274,11 +280,11 @@ Three calls get you a working read-only viewer:
 
 ```bash
 # 1. List files in a folder
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      "$SERVER/get_state/$SS58/$FOLDER_HASH?offset=0&limit=1000"
 
 # 2. Download a file (returns ciphertext + headers)
-curl -H "Authorization: Bearer $SS58" \
+curl -H "Authorization: Bearer $HIPPIUS_TOKEN" \
      -o ciphertext.bin -D headers.txt \
      "$SERVER/download/$SS58/$FOLDER_HASH/$FILE_ID"
 
@@ -321,7 +327,7 @@ This section is for raw-HTTP integrators. If you are using `hcfs-client` or `hcf
 ### 6.1 Key derivation
 
 ```
-master_mnemonic    : 24 BIP-39 words, generated client-side
+master_mnemonic    : 12 or 24 BIP-39 words, generated client-side
 folder_label       : utf-8 string, user-chosen (e.g., "default", "photos")
 
 folder_entropy     = SHA-256( master_seed[..32] || folder_label )
@@ -329,13 +335,13 @@ folder_mnemonic    = BIP-39::from_entropy( folder_entropy )       // 24 words
 folder_seed        = folder_mnemonic.to_seed("")                  // 64 bytes, empty passphrase
 signing_key        = Ed25519::from_bytes( folder_seed[..32] )     // ed25519-dalek
 encryption_key     = folder_seed[..32]                            // XChaCha20-Poly1305 key
-ss58_address       = SS58( signing_key.public, prefix=42 )        // bittensor-substrate prefix
+folder_address     = SS58( signing_key.public, prefix=42 )        // not the ss58_address sent to the server
 folder_hash        = hex( SHA-256(folder_label) )[..16]
 ```
 
 Two notes that look wrong but are intentional:
 
-- **Empty BIP-39 passphrase.** This is how the client guarantees that the same mnemonic recovers the same `ss58_address` on every device. Adding a passphrase would silently fork identities.
+- **Empty BIP-39 passphrase.** This is how the client guarantees that the same mnemonic recovers the same keys on every device. Adding a passphrase would silently fork identities.
 - **Same 32 bytes used for both signing and encryption.** Ed25519 only consumes the seed, never the public key, and XChaCha20-Poly1305 is a separate primitive. There is no known attack from key reuse across these two algorithms with this specific construction. Do not generalize this pattern.
 
 ### 6.2 Mnemonic-at-rest encryption
@@ -560,6 +566,6 @@ The Rust client's default — `enc_mnemonic.json` with mode `0o600` in the confi
 | Every sync re-uploads all files | Lost / corrupt `sync_state.json` | Atomic write + `.bak`; never edit by hand |
 | `409` storms after a clock change | Multiple devices racing; one wins, others retry | Add jitter; trust the conflict resolver |
 | Plaintext path leaks to logs | Logging the relative path before hashing | Log `path_hash` only; never `relative_path` |
-| Browse / search show empty names | Forgot `POST /register_relative_paths` after upload | Register encrypted relative paths in the same pass as upload |
+| Browse / search show empty names | Upload manifests omitted `relative_path`, and `POST /register_relative_paths` was never called | Send `relative_path` in the manifest, or backfill with `register_relative_paths`. Both send the path in plaintext (§3.2) |
 | `Content-Length` ≠ file size in UI | Showing ciphertext bytes | Use `X-Size-Bytes` for UI, `Content-Length` only for HTTP progress |
 | `Drive::unlock` fails after password change | Old `enc_mnemonic.json` used legacy iterations | Re-encrypt on first successful unlock |

@@ -15,7 +15,9 @@ Every authenticated HCFS endpoint requires a bearer token. The server resolves i
 Authorization: Bearer <token>
 ```
 
-The token is whatever string the configured auth verifier accepts and maps to an SS58 address. The HCFS reference client sends the user's SS58 address itself as the token; a third-party client may send an opaque token issued by the auth service.
+The token is your Hippius API token. With a Google, GitHub or Apple sign-in, copy it from console [Settings](/use/console/settings#api-token). Your account address is not a token: sending it as one answers `401 unauthorized`.
+
+Your account address (SS58, starts with `5`) goes in the URL or the request body. The console Billing page shows it under **Convert balance**. From a terminal, it is `substrate_address` in the answer of `hippius api GET /user-profile/ --reveal`.
 
 ## Identity binding
 
@@ -26,17 +28,7 @@ GET  /get_state/{ss58_address}/{folder_hash}
 POST /register_relative_paths/{ss58_address}/{folder_hash}
 ```
 
-The server rejects any request where the token's resolved SS58 does not match the path segment. This prevents one valid user from probing another user's namespace by guessing path parameters.
-
-## Billing bypass header
-
-Some deployments honour an additional header:
-
-```
-X-Billing-Bypass: <token>
-```
-
-When present and valid, the server skips billing checks for that request. Clients should only set this when their environment explicitly requires it.
+The server rejects a request where the token's resolved SS58 does not match the path segment and has no access to that drive. This prevents one valid user from probing another user's namespace by guessing path parameters.
 
 ## Response behaviour
 
@@ -44,7 +36,7 @@ When present and valid, the server skips billing checks for that request. Client
 |---|---|
 | 200-family | Token valid, identity matches path |
 | 401 `unauthorized` | Missing, malformed, or rejected token |
-| 403 `forbidden` | Token valid, but resolved SS58 does not match the URL's `{ss58_address}` segment |
+| 403 `forbidden` | Token valid, but resolved SS58 does not match the URL's `{ss58_address}` segment and has no access to that drive (shared drive members do) |
 
 See [`errors.md`](./errors.md) for the full error envelope shape.
 
@@ -53,6 +45,5 @@ See [`errors.md`](./errors.md) for the full error envelope shape.
 | Path | Notes |
 |---|---|
 | `GET /health`, `/healthz`, `/readyz` | Liveness / readiness probes |
-| `GET /public/download/{hash}` | Retrieve a blob that a user has explicitly published by its content hash |
 
-All other endpoints require a bearer token.
+Other endpoints take a bearer token unless their page says otherwise.

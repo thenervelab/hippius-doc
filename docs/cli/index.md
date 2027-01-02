@@ -92,7 +92,7 @@ Then give the extension a token and enroll your drives, both in your own termina
 
 ```bash
 hippius auth login --extension drive --paste     # paste the console API token
-hippius drive key import --drive default --owner YOUR_ACCOUNT_ADDRESS   # asks for the recovery phrase, hidden
+hippius drive key import --drive Documents --owner YOUR_ACCOUNT_ADDRESS   # Documents: a folder that already exists; asks for the recovery phrase, hidden
 hippius drive files list
 hippius drive files upload report.pdf work/report.pdf
 ```
