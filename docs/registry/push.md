@@ -24,9 +24,9 @@ Set both before Python starts: `huggingface_hub` reads them when it is imported.
 
 ## Namespaces and keys
 
-Every repo lives at `<namespace>/<repo>`, as on Hugging Face. Create your namespace with `hippius hub namespace create my-namespace --yes` or in [console.hippius.com](https://console.hippius.com) under **Hub** (see the [Hub console page](/use/console/hub)). There is **no `$10` balance gate**: OAuth accounts at `$0` and any account after its first `$1` payment start on the Free Hub plan (**`10 GiB` private storage**; **`100 GiB` public storage** unlocks once your account passes the public exposure gate at `$5` total real payments or `$1` payment + 7 days account age; wallet/hotkey accounts at `$0` pay `$1` first).
+Every repo lives at `<namespace>/<repo>`, as on Hugging Face. Create your namespace with `hippius hub namespace create my-namespace --yes` (install the CLI with `pip install --upgrade hippius` and sign in with `hippius auth login` first) or in [console.hippius.com](https://console.hippius.com) under **Hub** (see the [Hub console page](/use/console/hub)). There is **no `$10` balance gate**: OAuth accounts at `$0` and any account after its first `$1` payment start on the Free Hub plan (**`10 GiB` private storage**; **`100 GiB` public storage** unlocks once your account passes the public exposure gate at `$5` total real payments or `$1` payment + 7 days account age; wallet/hotkey accounts at `$0` pay `$1` first).
 
-Make a key with `hippius hub keys create --name ci --role push --secret-file ~/.config/hippius/hub.key --yes` or under **Hub → Manage → Hub keys** in the console and copy all of it, `hip_<id>:<secret>`. A key is your token everywhere: `HF_TOKEN`, `hf auth login`, the password for `git` and for `docker login`. Hugging Face tokens (`hf_…`) are not accepted. An S3 master token also works as a full key. See [CLI and keys](/registry/cli#keys).
+Make a key with `mkdir -p ~/.config/hippius && hippius hub keys create --name ci --role push --secret-file ~/.config/hippius/hub.key --yes`, then load it with `export HF_TOKEN="$(cat ~/.config/hippius/hub.key)"`. Or make it under **Hub → Manage → Hub keys** in the console and copy all of it, `hip_<id>:<secret>`. A key is your token everywhere: `HF_TOKEN`, `hf auth login`, the password for `git` and for `docker login`. Hugging Face tokens (`hf_…`) are not accepted. An S3 master token also works as a full key. See [CLI and keys](/registry/cli#keys).
 
 For CI, make a key for that job alone, scoped to **Write** on the namespace or repo it pushes to, with an expiry, and store it as a secret. Revoke it under **Hub keys** when the job no longer needs it.
 
@@ -73,6 +73,8 @@ A folder with many files is split into several commits. If the upload is interru
 
 </TabItem>
 <TabItem value="git" label="git">
+
+Install [`git-lfs`](https://git-lfs.com) and [`git-xet`](https://huggingface.co/docs/hub/xet/using-xet-storage#git) first. Create the repo before you clone it (`hf repos create my-namespace/my-model`).
 
 ```bash
 git clone https://hub.hippius.com/my-namespace/my-model
@@ -125,7 +127,7 @@ curl -H "Authorization: Bearer $HF_TOKEN" \
   "https://hub.hippius.com/api/images/my-namespace/my-app?securityStatus=true"
 ```
 
-A tag's overall `status` is `safe`, `unsafe` or `unscanned`. Its `avScan.status` can also be `queued` while the scan waits. An image is `safe` only when every blob it contains was read and found clean; encrypted or zstd-compressed layers, blobs over 2,000 MiB and scan failures are `unscanned`, not safe. `securityRepoStatus.scansDone` tells whether the whole repo has finished scanning, and `filesWithIssues` names tags where malware was found.
+A tag's overall `status` is `safe`, `unsafe` or `unscanned`. Its `avScan.status` can also be `queued` while the scan waits. An image is `safe` only when every blob it contains was read and found clean; encrypted or zstd-compressed layers, blobs over 2,000 MiB and scan failures are `unscanned`, not safe. The same answer also carries `vulnScan` and `secretScan` results, and a tag stays `unscanned` while any of its scans is queued. `securityRepoStatus.scansDone` tells whether the whole repo has finished scanning, and `filesWithIssues` names tags where malware was found.
 
 ---
 
@@ -192,9 +194,13 @@ curl -X PUT "$HF_ENDPOINT/api/namespaces/my-namespace/visibility" \
 
 The answer says how many repos changed. `409` means they would not fit under the storage limit they move to, and nothing changed.
 
+:::warning Check each new repo
+The bulk change applies to the repos that exist when you run it, whether you use this call or `hippius hub namespace update`. Pass `--private` (`private=True`) each time you create a repo that must stay private, then check it: `hf models info my-namespace/my-model --expand private` (`hf datasets info` for a dataset) shows `"private": true`.
+:::
+
 ### Who can change visibility
 
-Changing visibility needs a **full** Hub key. A scoped **Write** key can create a private repo, but not switch a repo between public and private. Private repos are visible only to your account, members of your organisation, and the keys you issue. Plans have separate limits for public and private storage, so making repos private counts them against the private limit. Repos imported from the old registry are what `@sha256:` references point at: once private, those references resolve only with a key.
+Changing visibility needs a **full** Hub key (`hippius hub keys create --name admin --role admin --secret-file ~/.config/hippius/admin.key --yes` for your namespace, or **Full Hub access** in the console). A scoped **Write** key can create a private repo, but not switch a repo between public and private. Private repos are visible only to your account, members of your organisation, and the keys you issue. Plans have separate limits for public and private storage, so making repos private counts them against the private limit. Repos imported from the old registry are what `@sha256:` references point at: once private, those references resolve only with a key.
 
 ---
 
@@ -227,6 +233,7 @@ A model or dataset repo is deleted with the Hugging Face client:
 
 ```bash
 hf repos delete my-namespace/my-model                    # add --repo-type dataset for a dataset
+                                                         # asks to confirm; --yes skips the question
 ```
 
 ```python
@@ -256,7 +263,7 @@ A repo imported from the old registry whose revisions are referenced by `@sha256
 | `401 Unauthorized` on upload | No key, or an `hf_` token | Set `HF_TOKEN` to a `hip_` key from [Hub keys](/registry/cli#keys) |
 | `401 Invalid credentials in Authorization header`, even on public repos | A huggingface.co token saved by `hf auth login` is being sent, or the `hip_` key expired or was revoked | Use a separate `HF_HOME` for Hippius, or set `HF_TOKEN` to a current `hip_` key |
 | `403 Forbidden: this token may not write to …` | A scoped key without **Write** on that namespace or repo | Use a key scoped to it with **Write**, or a full key |
-| `403 Forbidden: this needs the admin role …` on delete or a visibility change | A scoped key. Deleting and switching public or private need a full key | Use a full Hub key |
+| `403 Forbidden: this needs the admin role …` on delete or a visibility change | A scoped key. Deleting and switching public or private need a full key | Use a full Hub key (`--role admin`) |
 | `403 Forbidden: … storage quota exceeded …` | The upload doesn't fit in the plan's public or private storage | Delete something, or move to a bigger [plan](/use/console/hub#hub-plans) |
 | `403 public_exposure_locked` | Creating or publishing a public repo before passing the public exposure gate | Keep the repo `--private` (`10 GiB` included), or reach `$5` total real payments (or `$1` + 7 days account age) to unlock `100 GiB` public storage |
 | `403 DENIED: … the registry API takes container images, not models …` | Any OCI registry push to a model repo's name (or the retired `hippius-hub` CLI) | Push models with `huggingface_hub` or `hf` |

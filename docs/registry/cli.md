@@ -39,6 +39,18 @@ Create Hub keys in the console under **Hub → Manage → Hub keys** (**Create H
 | **Scoped**, **Write** | Also upload, push, create repos in the namespace, and move tags and branches. Not change a repo's visibility or settings, rename it or delete it: those need a full key, and in an organisation an account that is an admin of it | CI jobs that publish, a mirror job |
 | **Full Hub access** | Read, write and manage all your Hub repos, including changing their visibility or settings, renaming and deleting them | Your own machine |
 
+From a terminal (`hippius auth login` first):
+
+```bash
+mkdir -p ~/.config/hippius     # the key file's folder must exist
+hippius hub keys create --name ci --role push --expires-in 30 --secret-file ~/.config/hippius/ci.key --yes
+hippius hub keys list          # ids, names and roles; never the secret
+hippius hub keys rotate <key-id> --secret-file ~/.config/hippius/ci-new.key --yes
+hippius hub keys delete <key-id> --yes
+```
+
+`--role read` makes a **Read** key, `push` a **Write** key, and `admin` a key with full access to your namespace (it can change visibility and delete repos). `push-delete` also makes a **Write** key; when tested, it could not delete a repo. These keys cover the whole namespace; to limit a key to one repo, create it in the console. `--secret-file` does not overwrite a file that exists. After a rotate the old secret stops working, so update every place that uses it.
+
 A scoped key names a namespace and, optionally, one **Repository** in it. With no repository, it reaches every repo in the namespace, of every type. When you name one, set **Repo type** (model, dataset or space) if it is not a model, so the key points at the right repo.
 
 The console shows the key once, as `hip_<id>:<secret>`, with ready-made `HF_TOKEN` and `docker login` lines. Copy all of it, colon included. **Rotate** gives the key a new secret and revokes the old one; **Revoke** disables it for good. An expired key stops working at once, a revoked one within about a minute.
@@ -87,7 +99,7 @@ Hugging Face tokens (`hf_…`) are not accepted. For the same reason, `huggingfa
 | Upload a folder or file (large folders are split into commits; re-run to resume) | `hf upload <repo> <local-path> [<path-in-repo>]` |
 | Create a repo | `hf repos create <repo> [--private]` |
 | Make a repo private or public (full key) | `hf repos settings <repo> --private` / `--public` |
-| Delete a repo (full key) | `hf repos delete <repo>` |
+| Delete a repo (full key) | `hf repos delete <repo>` (`--yes` skips the confirmation) |
 | Tag a revision | `hf repos tag create <repo> <tag> [--revision <rev>]` |
 | See the cache | `hf cache ls` |
 
@@ -99,7 +111,7 @@ Hugging Face tokens (`hf_…`) are not accepted. For the same reason, `huggingfa
 
 These are managed via [`hippius`](/cli/usage) (`pip install --upgrade hippius`) or in the console, not with `hf`:
 
-- **Namespaces:** create one (`hippius hub namespace create <name> --yes`, `$0` balance requirement on OAuth or `$1+` accounts) and make all its repos public or private at once (`hippius hub namespace update --visibility private --yes`), or use the [Hub console page](/use/console/hub).
+- **Namespaces:** create one (`hippius hub namespace create <name> --yes`, `$0` balance requirement on OAuth or `$1+` accounts) and make all its existing repos public or private at once (`hippius hub namespace update --visibility private --yes`; [pass `--private` on each new repo and check it](/registry/push#every-repo-at-once)), or use the [Hub console page](/use/console/hub).
 - **Plans:** Free includes **`10 GiB` private** (plus **`100 GiB` public** once the public exposure gate passes at `$5` paid or `$1` + 7d age); paid plans (**Builder** `75/200 GiB` `$5/mo`, also included in **Hippius Pro `$10/mo`**; **Pro** `250/500 GiB` `$19/mo`; **Team** `2/5 TiB` `$99/mo`) are paid from your [account balance](/use/console/billing) (`hippius hub subscription subscribe --plan Builder --yes`).
 - **From a terminal or MCP agent:** [`hippius hub`](/cli/usage) and [`hippius mcp`](/cli/mcp) manage namespaces, scoped `hip_` keys, plans, and usage.
 

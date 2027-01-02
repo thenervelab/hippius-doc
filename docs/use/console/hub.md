@@ -132,7 +132,7 @@ hf repos settings <your-namespace>/my-model --private
 hf repos settings <your-namespace>/my-model --public
 ```
 
-To change every repository at once, use <BgStyledText>Make all private</BgStyledText> or <BgStyledText>Make all public</BgStyledText> under <BgStyledText>Manage</BgStyledText>. The console asks you to confirm, then tells you how many repositories changed. Pushing always needs a key, whichever you choose. [Public and private](/registry/push#public-and-private) shows the same for image repos and from a script.
+To change every repository at once, use <BgStyledText>Make all private</BgStyledText> or <BgStyledText>Make all public</BgStyledText> under <BgStyledText>Manage</BgStyledText>. The console asks you to confirm, then tells you how many repositories changed. The button changes the repositories that exist now, so check each one you create later. Pushing always needs a key, whichever you choose. [Public and private](/registry/push#public-and-private) shows the same for image repos and from a script.
 
 <Screenshot src="/img/console/hub/manage.png" alt="The Manage Hub page with the plan, the visibility buttons and the Hub keys" dark raw />
 

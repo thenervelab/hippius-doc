@@ -36,9 +36,9 @@ The `archive` mirror is made by a server-side tool that only Hippius runs. Accou
 
 ## Before you start
 
-1. **An account and a namespace.** Your namespace is the first half of the new repo id (`my-namespace/Qwen3-0.6B`). Create it via `hippius hub namespace create my-namespace --yes` or on the console's **Hub** page (`$0` balance requirement on OAuth or `$1+` accounts; wallet/hotkey accounts at `$0` pay `$1` first). See [Before you push](/registry#before-you-push-a-namespace-and-a-key).
-2. **A key that can write to your namespace.** In the console, open **Hub → Manage → Hub keys** and create a key with **Scoped access**, permission **Write**, and your namespace. Leave **Repository** empty: the mirror repo doesn't exist yet, and a key limited to one repo cannot create it. If your console doesn't show **Hub keys** yet, use an S3 master token as a full key, `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
-3. **The tools.** Python 3.10 or later and `pip install -U huggingface_hub`. These steps were checked with `hf` 2.5.0. For the git way, also [`git-lfs`](https://git-lfs.com) (`git lfs version`).
+1. **An account and a namespace.** Your namespace is the first half of the new repo id (`my-namespace/Qwen3-0.6B`). Create it via `hippius hub namespace create my-namespace --yes` (after `pip install --upgrade hippius` and `hippius auth login`) or on the console's **Hub** page (`$0` balance requirement on OAuth or `$1+` accounts; wallet/hotkey accounts at `$0` pay `$1` first). See [Before you push](/registry#before-you-push-a-namespace-and-a-key).
+2. **A key that can write to your namespace.** From a terminal, `mkdir -p ~/.config/hippius && hippius hub keys create --name mirror --role push --secret-file ~/.config/hippius/mirror.key --yes` writes one to that file. Or, in the console, open **Hub → Manage → Hub keys** and create a key with **Scoped access**, permission **Write**, and your namespace. Leave **Repository** empty: the mirror repo doesn't exist yet, and a key limited to one repo cannot create it. If your console doesn't show **Hub keys** yet, use an S3 master token as a full key, `<access key id>:<secret key>` (the access key id already starts with `hip_`, as in `hip_AbC123:SECRET`). See [CLI and keys](/registry/cli#keys).
+3. **The tools.** Python 3.10 or later and `pip install -U huggingface_hub`. These steps were checked with `hf` 2.9.0. For the git way, also [`git-lfs`](https://git-lfs.com) (`git lfs version`).
 4. **For a gated or private model on huggingface.co only:** a Hugging Face token (`hf_…`) with read access to it. See [Gated and private models](#gated-and-private-models) before you copy one.
 
 ---
@@ -189,7 +189,7 @@ For a gated or private repo, git asks for a username and password: use your hugg
 ### 2. Create the repo on Hippius Hub
 
 ```bash
-hf_hip repos create my-namespace/Qwen3-0.6B
+hf_hip repos create my-namespace/Qwen3-0.6B    # add --private to keep it private
 ```
 
 A new repo starts with one commit, its `.gitattributes`.
